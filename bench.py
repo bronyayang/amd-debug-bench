@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -173,12 +174,13 @@ def execute_test(lib, cid, test, test_id, repeats):
         checks = {'exact_output': mismatch.numel() == 0, 'output_guards': not guard_changed,
                   'inputs_unchanged': torch.equal(xs, x_before) and torch.equal(auxs, aux_before)}
         trials.append({'repeat': repeat+1, 'passed': all(checks.values()), 'checks': checks,
+                       'output_sha256': hashlib.sha256(struct.pack(f'<{actual.numel()}i', *actual.flatten().tolist())).hexdigest(),
                        'mismatch_count': mismatch.numel(), 'changed_guard_offsets': guard_changed,
                        'first_mismatches': [{'row': int(i)//64, 'lane': int(i)%64,
                                             'actual': int(actual.flatten()[i]), 'expected': int(reference.flatten()[i])}
                                            for i in mismatch[:8]]})
     return {'test_id': test_id, 'shape': list(x_cpu.shape), 'passed': all(t['passed'] for t in trials),
-            'stable': len({(t['passed'], t['mismatch_count'], json.dumps(t['checks'], sort_keys=True)) for t in trials}) == 1,
+            'stable': len({(t['passed'], t['output_sha256'], json.dumps(t['checks'], sort_keys=True)) for t in trials}) == 1,
             'trials': trials, 'inputs': {'x': x_cpu.tolist(), 'aux': aux_cpu.tolist()},
             'reference_first_row': reference[0].tolist()}
 
@@ -278,8 +280,17 @@ def validate(args):
 
 
 def pack(args):
+    summary = json.loads((args.root/'validation'/args.run/'summary.json').read_text())
+    admitted = {c['case_id']: c for c in summary['cases'] if c['admitted']}
+    selected = args.cases.split(',') if args.cases else [c['case_id'] for c in summary['cases']]
+    if not selected or any(cid not in admitted for cid in selected):
+        raise ValueError('Only GPU-admitted cases from the selected validation run may be exported.')
+    for cid in selected:
+        recorded = admitted[cid]['variants']['faulty']['source_sha256']
+        if digest(args.root/'tasks'/cid/'kernel.hip') != recorded:
+            raise ValueError(f'{cid}: source changed after validation')
     args.destination.mkdir(parents=True, exist_ok=False)
-    for cid in args.cases.split(',') if args.cases else CASES:
+    for cid in selected:
         target = args.destination/cid
         target.mkdir()
         for name in ['kernel.hip', 'contract.json', 'TASK.md', 'failure.json', 'device.json']:
@@ -295,7 +306,7 @@ def main():
     p.add_argument('--cases'); p.add_argument('--repeats', type=int, default=3)
     p = sub.add_parser('pack')
     p.add_argument('--root', type=Path, required=True); p.add_argument('--destination', type=Path, required=True)
-    p.add_argument('--cases')
+    p.add_argument('--cases'); p.add_argument('--run', required=True)
     for name in ['evaluate', '_worker']:
         p = sub.add_parser(name)
         p.add_argument('--case', choices=CASES, required=True); p.add_argument('--candidate', type=Path, required=True)

@@ -1,0 +1,6 @@
+{
+  "case_id": "amd001",
+  "status": "process_failed",
+  "exit_code": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/home/shijyang/amd-kernel-debug-bench/bench.py\", line 334, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/home/shijyang/amd-kernel-debug-bench/bench.py\", line 324, in main\n    elif args.command == '_worker': worker(args)\n                                    ^^^^^^^^^^^^\n  File \"/home/shijyang/amd-kernel-debug-bench/bench.py\", line 189, in worker\n    arch = gpu()\n           ^^^^^\n  File \"/home/shijyang/amd-kernel-debug-bench/bench.py\", line 69, in gpu\n    import torch\nModuleNotFoundError: No module named 'torch'\n"
+}

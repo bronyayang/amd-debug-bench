@@ -35,3 +35,33 @@ reproduction of the production signed-address overflow.
 
 Successful validation supports corpus feasibility only. Repair success, the effect
 of AMD documentation, and generalization across operators remain unmeasured.
+
+## Implementation findings — 2026-10-07
+
+- All six candidate/control sets generate successfully and contain both exposed
+  and withheld triggers plus dormant controls. The healthy and restored sources
+  are byte-identical. Python and shell syntax checks pass.
+- The initial mutation-reversal implementation replaced every occurrence of the
+  shortened token `src`, corrupting unrelated identifiers for amd002. The local
+  build assertion caught this before any GPU submission. Reversal now uses the
+  recorded edit span, and all six cases pass the source audit.
+- Worker processes have a 150-second limit and HIP compilation has a 90-second
+  limit. Failed processes and expected wrong outputs are recorded separately.
+  Repeated-output stability uses a full output hash, not only mismatch counts.
+- Exports require an admitted GPU result and the same candidate-source hash.
+  No native AMD case has been admitted or exported yet.
+- The shared AMD reference note is drafted. It is development material, not a
+  frozen evaluation condition. A scored agent loop is still to be implemented.
+
+## GPU access blocker
+
+The old SPUR shell stopped responding reliably. A fresh authenticated connection
+also timed out before a usable shell. The configured MI300 fallback then timed
+out during SSH banner exchange. No GPU job was submitted; remote file-transfer
+completion is unconfirmed. This prevents compilation/execution verification of
+the new HIP sources, so the six status rows above remain pending.
+
+Next: restore cluster access, transfer/verify this repository, run the bounded
+one-GPU suite, fix any actual compile or runtime failures, then export only cases
+that satisfy the admission checks. The generic Triton pilot's earlier successful
+GPU run is separate evidence and does not validate these native HIP kernels.

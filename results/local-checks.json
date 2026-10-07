@@ -1,0 +1,55 @@
+{
+  "utc": "2026-10-07T07:09:27.395816+00:00",
+  "python_syntax": "pass",
+  "shell_syntax": "pass",
+  "cases": [
+    {
+      "case_id": "amd001",
+      "source_control_check": "pass",
+      "test_definition_check": "pass",
+      "source_sha256": "e22e6e007483242a63e146092c67dfc4d58917f6c97418a3fcaca96b2a8e30ab"
+    },
+    {
+      "case_id": "amd002",
+      "source_control_check": "pass",
+      "test_definition_check": "pass",
+      "source_sha256": "f5731a73dafd4e16fbd2316f19a6823f287347e8c87a4177bf3a0845d44da611"
+    },
+    {
+      "case_id": "amd003",
+      "source_control_check": "pass",
+      "test_definition_check": "pass",
+      "source_sha256": "c719e7bb4d1b49579539809339dbdf4ca185fa101449ce9995ef6de55571d3c5"
+    },
+    {
+      "case_id": "amd004",
+      "source_control_check": "pass",
+      "test_definition_check": "pass",
+      "source_sha256": "fc409de8e27c8d71321e57c182af96d96774c22a85e47a8c32e5109ec1799644"
+    },
+    {
+      "case_id": "amd005",
+      "source_control_check": "pass",
+      "test_definition_check": "pass",
+      "source_sha256": "bb12d27574459bf07850e4b6b25a009766cc32c30b4286c19ba00b5ca52695ef"
+    },
+    {
+      "case_id": "amd006",
+      "source_control_check": "pass",
+      "test_definition_check": "pass",
+      "source_sha256": "b07c2798d4d210b5cffe9f1306b8f79a60c3d59c6af6ca36e73ef92733fbccc9"
+    }
+  ],
+  "hip_compilation": "not_run",
+  "gpu_validation": "not_run",
+  "llm_evaluation": "not_run",
+  "export_without_gpu_admission": "rejected as required",
+  "missing_gpu_dependency_worker_probe": "recorded as process failure, not a reproduced fault",
+  "implementation_sources": {
+    "bench.py": "1272cc102e10e91c541d4f38186cc25d0630d6f8a7e938d422fa21cfcc3726de",
+    "cases.py": "211e522a5f0854d0a4c82b0340cdfadcfd32f5ea04f7a54dbd57762df940b45b",
+    "bridge.hip.cpp": "7b76ae21522bd29f70badfd8243972952d89c2bc427a150a554baa1bf8f9a5a6",
+    "run_gpu.sh": "80ab317f2b1730044bb273322d22877598460680cb9b1a3ecc5f17be9bed4bd4",
+    "submit_spur.sh": "3ce6bf0a8859348a6312c2e38707f3d96cd0b165cb63f64ab90ff60f815cd77a"
+  }
+}

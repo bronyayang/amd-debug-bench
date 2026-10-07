@@ -1,0 +1,93 @@
+[
+  {
+    "case": "amd001",
+    "repository": "aiter-investigation",
+    "repository_head": "874d253dd30770a00565398f901eca577a4478d1",
+    "path": "csrc/include/topk_gating_kernels.cuh",
+    "source_sha256": "1e59a44f583361183bb036885824d0e05cf5af736e61461e00e794e83f71a5d2",
+    "lines": [
+      107,
+      116
+    ],
+    "excerpt": "__device__ __forceinline__ void warpReduceMax_softplus(float& val_o, int& idx)\n{\n    float max_val   = multithread_reduce_max_dpp<WARP_SIZE>(val_o);\n#if defined(__GFX9__)\n    uint64_t mask   = __ballot(val_o == max_val);\n    int win_lane    = (mask != 0) ? __builtin_ctzll(mask) : 0;\n#else\n    unsigned mask   = static_cast<unsigned>(__ballot(val_o == max_val));\n    int win_lane    = (mask != 0) ? __builtin_ctz(mask) : 0;\n#endif",
+    "relationship": "Mechanism reference; synthetic test kernel is newly constructed."
+  },
+  {
+    "case": "amd002",
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/core/arch/utility.hpp",
+    "source_sha256": "13446b9989530d9b9bb24bea7a6afde5a515ba68ac5492c4bb4018937853d8e1",
+    "lines": [
+      81,
+      102
+    ],
+    "excerpt": "    return  __shfl(v_local, src_lane);\n#elif 1\n    if constexpr(sizeof(int32_t) > sizeof(T))\n    {\n        union packet\n        {\n            int32_t x;\n            T v;\n        };\n        packet p;\n        p.v = v_local;\n        packet p_remote;\n        p_remote.x = __builtin_amdgcn_ds_bpermute(src_lane << 2, bit_cast<int32_t>(p));\n\n        return p_remote.v;\n    }\n    else if constexpr(sizeof(int32_t) == sizeof(T))\n    {\n        const int32_t v_remote_tmp =\n            __builtin_amdgcn_ds_bpermute(src_lane << 2, bit_cast<int32_t>(v_local));\n\n        return bit_cast<T>(v_remote_tmp);",
+    "relationship": "Mechanism reference; synthetic test kernel is newly constructed."
+  },
+  {
+    "case": "amd003",
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/core/arch/amd_wave_read_first_lane.hpp",
+    "source_sha256": "1a100a6a2765869fa5843ddce6d58f72d08705d00ed0866752d96a75693ad3f8",
+    "lines": [
+      23,
+      32
+    ],
+    "excerpt": "{\n    return __builtin_amdgcn_readfirstlane(value);\n}\n\n__device__ inline int32_t amd_wave_read_first_lane(int32_t value)\n{\n    return __builtin_amdgcn_readfirstlane(value);\n}\n\ntemplate <typename Object, std::enable_if_t<std::is_trivially_copyable_v<Object>, int> = 0>",
+    "relationship": "Mechanism reference; synthetic test kernel is newly constructed."
+  },
+  {
+    "case": "amd004",
+    "repository": "aiter-investigation",
+    "repository_head": "874d253dd30770a00565398f901eca577a4478d1",
+    "path": "csrc/include/topk_gating_kernels.cuh",
+    "source_sha256": "1e59a44f583361183bb036885824d0e05cf5af736e61461e00e794e83f71a5d2",
+    "lines": [
+      102,
+      109
+    ],
+    "excerpt": "constexpr float RENORM_SUM_FLOOR = 1e-20f;\n\n// Fused DPP warp argmax: 6x v_max_f32+DPP + ballot + ctzll + readlane ~= 9 instr.\n// NaN-safe: if all lanes have NaN (val_o == max_val is always false), ballot is 0\n// and ctzll(0) is UB.  Detect this via the ballot result and fall back to lane 0.\n__device__ __forceinline__ void warpReduceMax_softplus(float& val_o, int& idx)\n{\n    float max_val   = multithread_reduce_max_dpp<WARP_SIZE>(val_o);",
+    "relationship": "Mechanism reference; synthetic test kernel is newly constructed."
+  },
+  {
+    "case": "amd005",
+    "repository": "aiter-investigation",
+    "repository_head": "874d253dd30770a00565398f901eca577a4478d1",
+    "path": "csrc/include/topk_gating_kernels.cuh",
+    "source_sha256": "1e59a44f583361183bb036885824d0e05cf5af736e61461e00e794e83f71a5d2",
+    "lines": [
+      512,
+      528
+    ],
+    "excerpt": "// ---------------------------------------------------------------------------\n\ntemplate <int THREADS_PER_ROW>\n__device__ __forceinline__ int subwarpArgmaxLane(float& val)\n{\n    const float max_val = multithread_reduce_max_dpp<THREADS_PER_ROW>(val);\n\n    constexpr uint64_t GROUP_MASK =\n        (THREADS_PER_ROW >= 64) ? ~0ull : ((1ull << THREADS_PER_ROW) - 1);\n    const int      base = __lane_id() & ~(THREADS_PER_ROW - 1);\n    const uint64_t ties =\n        (static_cast<uint64_t>(__ballot(val == max_val)) >> base) & GROUP_MASK;\n\n    val = max_val;\n    // ties == 0 only when every lane in the group is NaN; ctzll(0) is UB.\n    return (ties != 0) ? __builtin_ctzll(ties) : 0;\n}",
+    "relationship": "Mechanism reference; synthetic test kernel is newly constructed."
+  },
+  {
+    "case": "amd006",
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/core/arch/amd_buffer_addressing.hpp",
+    "source_sha256": "465d894d5eb70b95b1a073a7ddc1d3d083af4fa808aadb6b3791b37335178297",
+    "lines": [
+      51,
+      82
+    ],
+    "excerpt": "namespace ck_tile {\nunion buffer_resource\n{\n    CK_TILE_DEVICE constexpr buffer_resource() : content{} {}\n\n    // 128 bit SGPRs to supply buffer resource in buffer instructions\n    // https://rocm-documentation.readthedocs.io/en/latest/GCN_ISA_Manuals/testdocbook.html#vector-memory-buffer-instructions\n    int32x4_t content;\n    array<void*, 2> address;\n    array<uint32_t, 4> range;\n    array<uint32_t, 4> config;\n};\n\ntemplate <typename ForceSGPR = std::false_type>\nCK_TILE_DEVICE int32x4_t make_wave_buffer_resource(const void* ptr,\n                                                   uint32_t size = 0xffffffff,\n                                                   ForceSGPR     = {})\n{\n    buffer_resource res;\n#if defined(__gfx125__)\n    res.address[0] = const_cast<void*>(ptr);\n    res.range[1] |= (size & 0x7f) << 25;\n    res.range[2] = (size >> 7) & 0xffffffff;\n#else\n    res.address[0] = const_cast<void*>(ptr);\n    res.range[2]   = size;\n#endif\n    res.config[3] = CK_TILE_BUFFER_RESOURCE_3RD_DWORD;\n\n    if constexpr(std::is_same_v<ForceSGPR, std::true_type>)\n    {\n        return amd_wave_read_first_lane(res.content);",
+    "relationship": "Mechanism reference; synthetic test kernel is newly constructed."
+  },
+  {
+    "case": "amd006",
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/core/config.hpp",
+    "source_sha256": "4e27e6a0475d75c7312ccbb8a4ce7d2d634d761c396c71e0d99aa6c07560dc7d",
+    "lines": [
+      288,
+      298
+    ],
+    "excerpt": "#ifndef __HIP_DEVICE_COMPILE__ // for host code\n#define CK_TILE_BUFFER_RESOURCE_3RD_DWORD 0xffffffff\n#elif defined(__gfx803__) || defined(__gfx900__) || defined(__gfx906__) || \\\n    defined(__gfx9__) // for GPU code\n#define CK_TILE_BUFFER_RESOURCE_3RD_DWORD 0x00020000\n#elif defined(__gfx101__) || defined(__gfx103__) // for GPU code\n#define CK_TILE_BUFFER_RESOURCE_3RD_DWORD 0x31014000\n#elif defined(__gfx11__) || defined(__gfx120__)\n#define CK_TILE_BUFFER_RESOURCE_3RD_DWORD 0x31004000\n#elif defined(__gfx125__)\n#define CK_TILE_BUFFER_RESOURCE_3RD_DWORD 0x0",
+    "relationship": "Mechanism reference; synthetic test kernel is newly constructed."
+  }
+]

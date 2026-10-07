@@ -27,7 +27,7 @@ collectives, AMD lane intrinsics, and raw buffer descriptors on gfx950.
 ```bash
 python3 bench.py build --root corpus
 python3 bench.py validate --root corpus --run first-validation --repeats 3
-python3 bench.py pack --root corpus --destination packages/baseline
+python3 bench.py pack --root corpus --run first-validation --destination packages/baseline
 python3 bench.py evaluate --root corpus --case amd002 \
   --candidate /path/to/kernel.hip --split heldout --output candidate-result.json
 ```
@@ -52,5 +52,16 @@ host computation remains a review criterion. Guard regions detect the selected
 writes, not all invalid reads or arbitrary memory corruption. A process failure
 is recorded separately from an expected numerical defect.
 
-The fixed AMD reference note and API-backed agent loop are not implemented yet.
-No LLM success rate or documentation benefit has been measured.
+`amd_reference.md` is a draft shared reference note for the proposed second
+condition; it is not frozen for a scored experiment. The API-backed agent loop
+is not implemented yet. No LLM success rate or documentation benefit has been
+measured. Export refuses cases without a successful GPU admission record.
+
+## Current execution status
+
+Local Python/shell checks and mutation/control audits pass. GPU validation is
+pending: on 2026-10-07 the SPUR gateway authenticated but timed out before a usable
+shell, and the configured MI300 fallback timed out during SSH banner exchange.
+No native-case GPU job has been submitted. Remote transfer completion could not
+be confirmed. `submit_spur.sh` is ready to run on the SPUR login host after the
+project files have been transferred and their hashes verified.

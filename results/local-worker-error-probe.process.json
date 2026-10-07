@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "/home/shijyang/amd-kernel-debug-bench/bench.py",
+    "_worker",
+    "--case",
+    "amd001",
+    "--candidate",
+    "/home/shijyang/amd-kernel-debug-bench/corpus/tasks/amd001/kernel.hip",
+    "--cache",
+    "/home/shijyang/amd-kernel-debug-bench/corpus/cache",
+    "--split",
+    "visible",
+    "--repeats",
+    "1",
+    "--output",
+    "/home/shijyang/amd-kernel-debug-bench/results/local-worker-error-probe.json"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 0.10350593000475783
+}
