@@ -1,0 +1,16 @@
+{
+  "case_id": "amd005",
+  "operation": "Count positive x values independently in contiguous subgroups of width aux[0], repeating each count within its subgroup.",
+  "aux_contract": "All aux entries equal a width in {4, 8, 16, 32, 64}; each row has 64 elements.",
+  "shape": "[rows, 64]",
+  "dtype": "int32",
+  "layout": "contiguous",
+  "signature": "candidate_kernel(const int32_t* x, const int32_t* aux, int32_t* out, int n)",
+  "launch": "One 64-thread block per row; all 64 lanes participate.",
+  "requirements": [
+    "Write all output elements.",
+    "Do not modify inputs or access outside logical tensors.",
+    "Preserve the signature and GPU implementation. Modify only kernel.hip."
+  ],
+  "comparison": "Exact integer equality against an independent reference."
+}

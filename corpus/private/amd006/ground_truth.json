@@ -1,0 +1,68 @@
+{
+  "family": "buffer_descriptors",
+  "mechanism": "descriptor_range_units",
+  "explanation": "A raw buffer range measured in elements is four times too short for int32; valid logical reads are suppressed by the descriptor.",
+  "mutation": {
+    "before": "range_bytes = 64 * sizeof(int32_t)",
+    "after": "range_bytes = 64",
+    "source_offset": 327
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "low",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "identity",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "upper",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zero",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "reverse",
+      "seed": 11,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "permute",
+      "seed": 12,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "last",
+      "seed": 13,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "low",
+      "seed": 14,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "upper",
+      "seed": 15,
+      "faulty_should_fail": true
+    }
+  ]
+}

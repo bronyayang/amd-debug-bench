@@ -1,0 +1,68 @@
+{
+  "family": "lane_permutation",
+  "mechanism": "byte_addressed_shuffle",
+  "explanation": "ds_bpermute consumes a byte address; removing the scale reads the wrong lane.",
+  "mutation": {
+    "before": "src << 2",
+    "after": "src",
+    "source_offset": 382
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "zero",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "identity",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "reverse",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "permute",
+      "seed": 3,
+      "faulty_should_fail": true
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "rotate",
+      "seed": 11,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "upper",
+      "seed": 12,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 1,
+      "pattern": "last",
+      "seed": 13,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "zero",
+      "seed": 14,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 2,
+      "pattern": "identity",
+      "seed": 15,
+      "faulty_should_fail": true
+    }
+  ]
+}
