@@ -1,0 +1,69 @@
+{
+  "family": "wave_collectives",
+  "mechanism": "prefix_mask_lane_alias",
+  "context": "compaction_rank",
+  "explanation": "prefix mask lane alias",
+  "mutation": {
+    "before": "1ull << lane",
+    "after": "1ull << (lane & 31)",
+    "source_offset": 448
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "none",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "lower",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "all",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "none",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "lower",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "all",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "upper",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "none",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "none",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

@@ -118,3 +118,18 @@ CASES = {
                  test(1, 'upper', 15, True)],
     ),
 }
+
+from expanded_cases import make_cases
+CASES.update(make_cases())
+
+_LEGACY_CONTEXTS = {
+    'amd001':'predicate_count', 'amd002':'register_gather',
+    'amd003':'indexed_global_gather', 'amd004':'row_sum',
+    'amd005':'subgroup_predicate_count', 'amd006':'buffer_gather',
+}
+for _cid, _spec in CASES.items():
+    _spec.setdefault('context', _LEGACY_CONTEXTS.get(_cid, 'unspecified'))
+    _spec.setdefault('row_width', 64)
+    if 'data' in _spec:
+        for _test in _spec['heldout']:
+            _test['seed'] += 100

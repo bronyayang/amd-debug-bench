@@ -1,0 +1,69 @@
+{
+  "family": "buffer_descriptors",
+  "mechanism": "descriptor_range_units",
+  "context": "masked_buffer_store",
+  "explanation": "descriptor range units",
+  "mutation": {
+    "before": "range_bytes = 64 * sizeof(int32_t)",
+    "after": "range_bytes = 64",
+    "source_offset": 408
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "low",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "upper",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "lane47",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "none",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "upper",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "lane47",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "all",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "none",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "low",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

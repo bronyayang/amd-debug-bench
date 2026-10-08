@@ -1,0 +1,69 @@
+{
+  "family": "wave_scans",
+  "mechanism": "scan_missing_wave64_stage",
+  "context": "inclusive_sum_scan",
+  "explanation": "scan missing wave64 stage",
+  "mutation": {
+    "before": "offset < 64",
+    "after": "offset < 32",
+    "source_offset": 420
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "upper",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "lower",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "lane0",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "none",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "lower",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "lane0",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "all",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "none",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "upper",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

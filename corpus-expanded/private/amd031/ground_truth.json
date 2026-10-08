@@ -1,0 +1,69 @@
+{
+  "family": "packed_arithmetic",
+  "mechanism": "packed_dot_signedness",
+  "context": "int8_dot_product",
+  "explanation": "packed dot signedness",
+  "mutation": {
+    "before": "__builtin_amdgcn_sdot4",
+    "after": "__builtin_amdgcn_udot4",
+    "source_offset": 386
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "positive",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "signed",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "mixed_sign",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zeros",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "signed",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "mixed_sign",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "negative",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "zeros",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "positive",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "family": "wave_collectives",
+  "mechanism": "subgroup_broadcast_uses_wave_width",
+  "context": "segmented_row_sum",
+  "explanation": "subgroup broadcast uses wave width",
+  "mutation": {
+    "before": "__shfl(value, 0, width)",
+    "after": "__shfl(value, 0, 64)",
+    "source_offset": 549
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "width64",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "width8",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "width32",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zero_values",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "width8",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "width32",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "width16",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "zero_values",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "width64",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+861b46dd3c60f7a8086f05c179309e56192ec16d8ded8b89680ee170a79300fa  /home/shijyang/amd-kernel-debug-bench-expanded/bench.py
+cc04e37616a53675ffc1b0f43254d7cf1eda5fe0108ccf1770bab091d875ff14  /home/shijyang/amd-kernel-debug-bench-expanded/cases.py
+d22abb45b45704acc5664a08906f112e6f3996611a64b21380572477517b6711  /home/shijyang/amd-kernel-debug-bench-expanded/expanded_cases.py
+13e4d42c393852ce06d656fd3d8ce41a9f2bc10f19f95a7d46fcb153f3be12e7  /home/shijyang/amd-kernel-debug-bench-expanded/case_data.py
+3468fe5e7d66f555339a804eb6faf51dcb5a33a21fd9f7103670dc58cd0eeb27  /home/shijyang/amd-kernel-debug-bench-expanded/bridge.hip.cpp
+ccebb4cc80ed68310a9e161a1f9178bde61909072e57185221d663ceb7962ecc  /home/shijyang/amd-kernel-debug-bench-expanded/run_gpu.sh

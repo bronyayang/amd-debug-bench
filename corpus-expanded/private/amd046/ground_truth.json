@@ -1,0 +1,69 @@
+{
+  "family": "wave_collectives",
+  "mechanism": "all_vote_mask_uses_warp32_constant",
+  "context": "wave_consensus",
+  "explanation": "all vote mask uses warp32 constant",
+  "mutation": {
+    "before": "votes == ~0ull",
+    "after": "votes == 0xffffffffull",
+    "source_offset": 435
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "none",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "all",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "lower",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "upper",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "all",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "lower",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "lower",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "upper",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "none",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

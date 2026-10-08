@@ -1,0 +1,69 @@
+{
+  "family": "wave_collectives",
+  "mechanism": "incomplete_reduction",
+  "context": "row_maximum",
+  "explanation": "incomplete reduction",
+  "mutation": {
+    "before": "int offset = 32",
+    "after": "int offset = 16",
+    "source_offset": 404
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "lower",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "upper",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "lane63",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "none",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "upper",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "lane63",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "lane47",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "none",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "lower",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

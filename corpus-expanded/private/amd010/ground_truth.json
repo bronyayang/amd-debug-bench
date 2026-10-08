@@ -1,0 +1,69 @@
+{
+  "family": "wave_collectives",
+  "mechanism": "ballot_bit_index_alias",
+  "context": "predicate_membership",
+  "explanation": "ballot bit index alias",
+  "mutation": {
+    "before": "votes >> lane",
+    "after": "votes >> (lane & 31)",
+    "source_offset": 436
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "all",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "lower",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "lane32",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "none",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "lower",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "lane32",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "upper",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "none",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "all",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

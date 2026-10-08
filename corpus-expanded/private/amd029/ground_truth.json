@@ -1,0 +1,69 @@
+{
+  "family": "lane_uniformity",
+  "mechanism": "readfirstlane_misuse",
+  "context": "per_lane_sign_transform",
+  "explanation": "readfirstlane misuse",
+  "mutation": {
+    "before": "const int flag = aux[tid]",
+    "after": "const int flag = __builtin_amdgcn_readfirstlane(aux[tid])",
+    "source_offset": 375
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "uniform",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "alternating",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "lane47",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "none",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "alternating",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "lane47",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "upper",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "none",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "uniform",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

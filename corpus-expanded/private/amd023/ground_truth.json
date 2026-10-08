@@ -1,0 +1,69 @@
+{
+  "family": "buffer_addressing",
+  "mechanism": "raw_buffer_scalar_offset_units",
+  "context": "window_gather",
+  "explanation": "raw buffer scalar offset units",
+  "mutation": {
+    "before": "window * 4",
+    "after": "window",
+    "source_offset": 665
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "window0",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "window8",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "window32",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "window0",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "window8",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "window32",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "window16",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "window0",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "window0",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

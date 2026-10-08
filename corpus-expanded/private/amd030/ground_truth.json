@@ -1,0 +1,69 @@
+{
+  "family": "lane_uniformity",
+  "mechanism": "fixed_first_lane_vs_selected_lane",
+  "context": "selected_lane_broadcast",
+  "explanation": "fixed first lane vs selected lane",
+  "mutation": {
+    "before": "__builtin_amdgcn_readlane(x[tid], aux[base])",
+    "after": "__builtin_amdgcn_readfirstlane(x[tid])",
+    "source_offset": 386
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "zero",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "last",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "lane32",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "constant",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "last",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "lane32",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "uniform",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "constant",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "zero",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

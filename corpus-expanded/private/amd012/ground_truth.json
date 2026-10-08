@@ -1,0 +1,69 @@
+{
+  "family": "lane_indexing",
+  "mechanism": "mbcnt_missing_low_half_carry",
+  "context": "compaction_rank",
+  "explanation": "mbcnt missing low half carry",
+  "mutation": {
+    "before": "votes >> 32), low_count",
+    "after": "votes >> 32), 0",
+    "source_offset": 574
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "upper",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "lower",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "lane0",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "none",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "lower",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "lane0",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "all",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "none",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "upper",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

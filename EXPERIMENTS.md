@@ -14,3 +14,16 @@ Each GPU run records an immutable image digest, exact source hashes, compiler
 commands/version, hardware identity, worker exit codes, and per-configuration
 results. A scheduler or compiler failure is not counted as a successfully
 reproduced kernel correctness fault.
+
+## 2026-10-08 expansion
+
+| Experiment | Evidence | Outcome |
+|---|---|---|
+| Expand native source corpus | `expanded_cases.py`, `case_data.py`, `corpus-expanded/manifest.json` | 48 candidates with explicit shared mechanism/context identifiers; no added generic sanity tasks. |
+| HIP cross-compilation of first 40 cases for gfx950 on the MI250 host | `results/compile-gfx950-initial40.json` | 79/80 variants compiled; amd008 healthy source has an ambiguous `__ffsll` overload. No GPU on this host was used. |
+| SPUR job 201782, initial six-case attempt | Scheduler stderr: pinned Docker image absent on selected node | Failed before kernel execution. |
+| SPUR job 201795, first 40-case GPU cohort | `results/gpu-201795-summary.json`; `corpus-expanded/validation/gpu-201795/` | MI355X/gfx950, 3,186 kernel executions, 36 admitted. amd008/025/026/027 rejected and investigated. |
+| Fix construction errors and extend to 48 | Source revisions and retained first-run diagnostics | Explicit HIP overload cast; corrected b32 payload types; effective float-conversion mutation; eight new candidates. |
+| Local admission/export integrity checks | `tests/test_evaluator.py`; `results/corpus-audit.json` | Six tests pass; all 48 source triples audited; withheld trigger inputs differ from visible inputs for expanded scalar reference generators. |
+| SPUR job 201806, corrected 48-case cohort | `results/gpu-201806-evidence.tar.gz`; `corpus-expanded/validation/gpu-201806/summary.json` | **48/48 admitted**, **3,888 kernel executions**, MI355X/gfx950. `COMPLETED`, exit `0:0`, elapsed `00:04:38`. |
+| Export all admitted cases | `packages/amd-baseline/`; `results/corpus-audit.json` | 48 packages pass source/contract/definition gates. No private fixes or held-out tests exported. No LLM evaluation performed. |

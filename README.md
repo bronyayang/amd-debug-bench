@@ -1,67 +1,133 @@
 # AMD kernel debugging benchmark
 
 Workspace: `/home/shijyang/amd-kernel-debug-bench`.
-This project is separate from the Overleaf proposal and the generic Triton pilot
-in `/home/shijyang/gpu-fault-bench-pilot`.
+The project builds an AMD-semantics fault-injection benchmark, a debugging
+harness, and an empirical analysis of model repairs. This repository contains
+the corpus and deterministic evaluator; the scored LLM loop is still pending.
+The Overleaf proposal is maintained separately.
 
-The first objective is to validate a small corpus of AMD-specific injected faults
-before implementing a scored LLM experiment. See `FINDINGS.md` and `EXPERIMENTS.md`
-for current status. Candidate kernels are small HIP programs using wave64
-collectives, AMD lane intrinsics, and raw buffer descriptors on gfx950.
+## Corpus
+
+The expanded cohort has **48 GPU-validated synthetic HIP tasks**, up from six.
+It covers ballots, scans, shuffle widths, hardware lane counters, lane uniformity,
+scalar/vector buffer operations, packed integer arithmetic, byte permutations,
+DPP controls, and multi-wave indexing. There are 12 named groups, 41 mutation
+mechanism identifiers, and 39 kernel-context labels. Some labels share broader
+semantics or mathematical operators; these numbers are not counts of independent
+production bug families. Seeds and repeated launches are test conditions.
+
+The kernels are compact and use exact int32 references. Buffer payload cases
+also exercise representation conversions. Forty-six tasks use 64-thread rows;
+two use 128-thread rows containing two full waves. The scored target is
+MI355X/gfx950.
+
+See `results/CATALOG.md` for the per-case mechanism/context inventory and admission
+status, `FINDINGS.md` for debugging findings, and `EXPERIMENTS.md` for failed and
+successful runs. GPU admission is separate from an LLM repair result: a restored
+source simply reverses a recorded mutation and is a known-correct control.
 
 ## Layout
 
-- `cases.py`: private sources, mutations, test configurations, and ground truth.
-- `bridge.hip.cpp`: fixed launch bridge, compiled with each candidate.
-- `bench.py`: corpus generation, HIP compilation, process-isolated execution,
-  independent CPU references, guards, immutable-input checks, and evidence export.
-- `corpus/private/`: generated original/faulty/restored sources and private tests.
-- `corpus/validation/<run>/`: environment, per-variant reports, compiler/worker logs,
-  and admission summary. `corpus/cache/` holds compiled binaries and build logs.
-- `packages/`: exported agent-facing cases, created after GPU validation.
-- `results/<run>/`: container digest, source hashes, and scheduler logs.
-- `provenance/`: source audit records that motivate the synthetic cases.
+- `cases.py`, `expanded_cases.py`: private healthy source, one source mutation per
+  task, contracts, test configurations, and mechanism/context labels.
+- `case_data.py`: independent scalar Python input generators and references for
+  expanded cases. The original six use their existing Torch CPU references.
+- `bridge.hip.cpp`: fixed HIP launch bridge supporting 64- and 128-thread rows.
+- `bench.py`: build, compile, isolated GPU execution, admission, and task export.
+- `audit.py`, `tests/test_evaluator.py`: source/test audits and evidence-integrity
+  checks that run locally without a GPU.
+- `corpus-expanded/`: generated sources, private ground truth, candidate task
+  files, and manifest. Private files contain answers and are not agent inputs.
+- `corpus-expanded/validation/<run>/`: full per-variant GPU reports, source copies,
+  compiler/worker diagnostics, and an environment/admission summary.
+- `packages/`: task packages exported only after GPU admission.
+- `results/`: catalogs, compilation reports, run summaries, and evidence archives.
+- `provenance/`: pinned CK/AITER source references and license notices. References
+  establish implementation context; current referenced code is not claimed faulty.
 
-## Commands
+## Build and inspect
 
 ```bash
-python3 bench.py build --root corpus
-python3 bench.py validate --root corpus --run first-validation --repeats 3
-python3 bench.py pack --root corpus --run first-validation --destination packages/baseline
-python3 bench.py evaluate --root corpus --case amd002 \
+python3 bench.py build --root corpus-expanded --refresh
+python3 bench.py inventory
+python3 audit.py --root corpus-expanded --output results/corpus-audit.json
+python3 -m unittest discover -s tests -v
+```
+
+Use `build --refresh` after editing definitions. It regenerates sources and
+manifests while preserving historical validation directories. Each GPU run saves
+the exact source it executes. Changed source, contracts, tests, or reference code
+invalidate prior export eligibility. Keep a source snapshot with each run.
+
+## Compile and validate
+
+Cross-compilation needs HIP but no GPU or PyTorch:
+
+```bash
+python3 bench.py compile --root corpus-expanded --arch gfx950 \
+  --output results/compile-gfx950.json
+```
+
+GPU validation requires ROCm PyTorch, hipcc, and a gfx950 device:
+
+```bash
+python3 bench.py validate --root corpus-expanded --run validation-name --repeats 3
+python3 audit.py --root corpus-expanded --output results/corpus-audit.json \
+  --validation corpus-expanded/validation/validation-name/summary.json
+```
+
+All healthy and restored tests must pass. Every faulty test must match its
+declared triggering or benign behavior. Outputs must be stable across three
+launches, inputs unchanged, and output guards intact. A crash, compile error, or
+untriggered mutation does not satisfy these numerical-fault admission criteria.
+Four visible and five withheld configurations, three repeats, and three variants
+give **81 executions per case**, or **3,888 for a fully executed 48-case cohort**.
+
+`--cases amd001,amd002` selects a subset. The GPU wrapper uses one
+scheduler-assigned device, a pinned image, per-process timeouts, and a bounded
+container run. On SPUR, use `BENCH_DIR=/path/to/repo bash submit_spur.sh` after
+transferring the source and building the corpus. `BENCH_CASES` can select a subset.
+
+## Export or evaluate a patch
+
+```bash
+python3 bench.py pack --root corpus-expanded --run validation-name \
+  --destination packages/amd-baseline
+python3 bench.py evaluate --root corpus-expanded --case amd002 \
   --candidate /path/to/kernel.hip --split heldout --output candidate-result.json
 ```
 
-Build and pack use standard Python. GPU commands require ROCm PyTorch and hipcc.
-The initial cohort explicitly requires gfx950 and verifies a 64-lane wave.
-The worker script uses an immutable, previously tested ROCm/Miles image and one
-scheduler-assigned GPU. Python references compute exact integer results on CPU.
+Export refuses non-admitted or changed cases. It uses the visible evidence from
+the selected validation run, not whichever run happened most recently. Each task
+contains only faulty source, operation contract, visible evidence, task text, and
+device metadata. Keep the evaluator, correct sources, mutation labels, and
+withheld inputs outside an agent workspace. The future agent loop should call
+the evaluator through a restricted visible-test tool.
 
-Admission requires every original and restored configuration to pass, each
-mutation to match its declared triggering and dormant behavior, and outcomes
-to remain stable over three launches per configuration. Four visible and five
-withheld configurations per case give 27 launches per variant, 81 per mutation.
-The restored source reverses the known mutation; it is an oracle control and
-must never be described as a model-generated repair.
+Process isolation and timeouts support trusted debugging experiments; they are
+not a security sandbox for hostile programs. GPU-only edits and absence of
+hard-coded answers remain patch-review criteria. Guard padding detects selected
+invalid writes rather than all memory errors.
 
-Only exported task packages belong in an agent workspace. Private evaluator code,
-source controls, hidden configurations, and validation reports contain answers.
-Process isolation and timeouts support these trusted experiments; this is not a
-security sandbox for hostile code. Restricting edits to GPU code and excluding
-host computation remains a review criterion. Guard regions detect the selected
-writes, not all invalid reads or arbitrary memory corruption. A process failure
-is recorded separately from an expected numerical defect.
+## Measured status
 
-`amd_reference.md` is a draft shared reference note for the proposed second
-condition; it is not frozen for a scored experiment. The API-backed agent loop
-is not implemented yet. No LLM success rate or documentation benefit has been
-measured. Export refuses cases without a successful GPU admission record.
+The final MI355X run **admitted all 48 cases across 3,888 kernel executions**.
+Job 201806 completed successfully with exit status `0:0` in 4 minutes 38 seconds.
+Every healthy/restored configuration passed; each fault matched its declared
+triggering and benign behavior across three repeats. Inputs and output guards
+remained intact. All 48 task packages are in `packages/amd-baseline/`.
 
-## Current execution status
+The earlier 40-case run admitted 36 cases over 3,186 executions. Its four rejected
+cases exposed construction errors, which are documented and corrected; its
+evidence is preserved. The MI250 host supplied compilation evidence only.
+No LLM repair experiment has run, and no repair success rate or benefit from
+`amd_reference.md` has been measured. That note is a draft and must be reviewed
+for the expanded mechanisms before a scored reference-note comparison.
 
-Local Python/shell checks and mutation/control audits pass. GPU validation is
-pending: on 2026-10-07 the SPUR gateway authenticated but timed out before a usable
-shell, and the configured MI300 fallback timed out during SSH banner exchange.
-No native-case GPU job has been submitted. Remote transfer completion could not
-be confirmed. `submit_spur.sh` is ready to run on the SPUR login host after the
-project files have been transferred and their hashes verified.
+The complete final run can be restored from the committed evidence archive:
+
+```bash
+tar -xzf results/gpu-201806-evidence.tar.gz
+python3 audit.py --root corpus-expanded --output results/corpus-audit.json \
+  --validation corpus-expanded/validation/gpu-201806/summary.json
+```

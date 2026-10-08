@@ -1,0 +1,69 @@
+{
+  "family": "lane_permutation",
+  "mechanism": "gather_scatter_instruction_confusion",
+  "context": "register_permutation",
+  "explanation": "gather scatter instruction confusion",
+  "mutation": {
+    "before": "__builtin_amdgcn_ds_bpermute",
+    "after": "__builtin_amdgcn_ds_permute",
+    "source_offset": 386
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "identity",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "rotate",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "rotate3",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "reverse",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "rotate",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "rotate3",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "permute",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "reverse",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "identity",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "repository": "aiter-investigation",
+    "repository_head": "874d253dd30770a00565398f901eca577a4478d1",
+    "path": "csrc/include/topk_gating_kernels.cuh",
+    "source_sha256": "1e59a44f583361183bb036885824d0e05cf5af736e61461e00e794e83f71a5d2",
+    "lines": [
+      102,
+      117
+    ],
+    "excerpt": "constexpr float RENORM_SUM_FLOOR = 1e-20f;\n\n// Fused DPP warp argmax: 6x v_max_f32+DPP + ballot + ctzll + readlane ~= 9 instr.\n// NaN-safe: if all lanes have NaN (val_o == max_val is always false), ballot is 0\n// and ctzll(0) is UB.  Detect this via the ballot result and fall back to lane 0.\n__device__ __forceinline__ void warpReduceMax_softplus(float& val_o, int& idx)\n{\n    float max_val   = multithread_reduce_max_dpp<WARP_SIZE>(val_o);\n#if defined(__GFX9__)\n    uint64_t mask   = __ballot(val_o == max_val);\n    int win_lane    = (mask != 0) ? __builtin_ctzll(mask) : 0;\n#else\n    unsigned mask   = static_cast<unsigned>(__ballot(val_o == max_val));\n    int win_lane    = (mask != 0) ? __builtin_ctz(mask) : 0;\n#endif\n    idx             = __builtin_amdgcn_readlane(idx, win_lane);",
+    "relevant_groups": [
+      "wave_collectives",
+      "lane_indexing",
+      "wave_partitioning"
+    ],
+    "case_ids": [
+      "amd001",
+      "amd004",
+      "amd005",
+      "amd007",
+      "amd008",
+      "amd009",
+      "amd010",
+      "amd011",
+      "amd012",
+      "amd013",
+      "amd038",
+      "amd039",
+      "amd040",
+      "amd046",
+      "amd047"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  },
+  {
+    "repository": "aiter-investigation",
+    "repository_head": "874d253dd30770a00565398f901eca577a4478d1",
+    "path": "csrc/include/hip_reduce.h",
+    "source_sha256": "2c0e77cd04158a137e1137287a2544ae3b29d9a2bafa8efd258d2a280bdc84d8",
+    "lines": [
+      50,
+      74
+    ],
+    "excerpt": "}\n\n// Move data across lanes via the DPP modifier. dpp_ctrl selects the pattern\n// (quad_perm / row_mirror / row_bcast / row_xmask / row_ror ...); the mask and\n// bound_ctrl defaults mean \"all rows, all banks, keep the old value for an\n// invalid source lane\".\ntemplate <typename T, int dpp_ctrl, int row_mask = 0xf, int bank_mask = 0xf, bool bound_ctrl = false>\n__device__ __forceinline__ T move_dpp(const T& input)\n{\n    return word_wise(input, [](int v) -> int {\n        return __builtin_amdgcn_mov_dpp(v, dpp_ctrl, row_mask, bank_mask, bound_ctrl);\n    });\n}\n\n// Broadcast/read input from src_lane within a logical warp of the given width.\n// width must be a power of 2 and no larger than the wavefront size.\ntemplate <typename T>\n__device__ __forceinline__ T shuffle(const T& input, const int src_lane, const int width)\n{\n    return word_wise(input, [=](int v) -> int { return __shfl(v, src_lane, width); });\n}\n\n} // namespace aiter_dpp\n\n// Reduction operators and the key/value pair the arg-reductions carry.",
+    "relevant_groups": [
+      "lane_permutation",
+      "wave_scans",
+      "dpp_lane_operations"
+    ],
+    "case_ids": [
+      "amd002",
+      "amd014",
+      "amd015",
+      "amd016",
+      "amd017",
+      "amd018",
+      "amd019",
+      "amd020",
+      "amd037",
+      "amd041",
+      "amd042",
+      "amd043",
+      "amd044",
+      "amd045"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  },
+  {
+    "repository": "aiter-investigation",
+    "repository_head": "874d253dd30770a00565398f901eca577a4478d1",
+    "path": "csrc/include/warp_sort.h",
+    "source_sha256": "51d95af9a484b870067c330d064bef20615c243701e62108e6ab625b8fea087e",
+    "lines": [
+      10,
+      51
+    ],
+    "excerpt": "\nnamespace aiter {\n\ntemplate <typename T, int dpp_i, int row_mask = 0xf, int bank_mask = 0xf, bool bound_ctrl = true>\n__device__ __inline__ T mov_dpp_(T x,\n                                 opus::number<dpp_i>,\n                                 opus::number<row_mask>          = {},\n                                 opus::number<bank_mask>         = {},\n                                 opus::bool_constant<bound_ctrl> = {})\n{\n    static_assert(sizeof(T) == 4);\n    return __builtin_bit_cast(\n        T,\n        // __builtin_amdgcn_update_dpp(0,__builtin_bit_cast(int, x),\n        __builtin_amdgcn_mov_dpp(\n            __builtin_bit_cast(int, x), dpp_i, row_mask, bank_mask, bound_ctrl));\n}\n\ntemplate <typename O,\n          typename T,\n          int dpp_i,\n          int row_mask    = 0xf,\n          int bank_mask   = 0xf,\n          bool bound_ctrl = true>\n__device__ __inline__ T upd_dpp_(const O& old,\n                                 T x,\n                                 opus::number<dpp_i>,\n                                 opus::number<row_mask>          = {},\n                                 opus::number<bank_mask>         = {},\n                                 opus::bool_constant<bound_ctrl> = {})\n{\n    static_assert(sizeof(T) == 4);\n    return __builtin_bit_cast(T,\n                              __builtin_amdgcn_update_dpp(__builtin_bit_cast(int, old),\n                                                          __builtin_bit_cast(int, x),\n                                                          dpp_i,\n                                                          row_mask,\n                                                          bank_mask,\n                                                          bound_ctrl));\n}\n\ntemplate <typename T>",
+    "relevant_groups": [
+      "dpp_lane_operations"
+    ],
+    "case_ids": [
+      "amd041",
+      "amd042",
+      "amd043",
+      "amd044",
+      "amd045"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  },
+  {
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/core/arch/utility.hpp",
+    "source_sha256": "13446b9989530d9b9bb24bea7a6afde5a515ba68ac5492c4bb4018937853d8e1",
+    "lines": [
+      25,
+      110
+    ],
+    "excerpt": "CK_TILE_DEVICE void m0_inc_with_memory(index_t v)\n{\n    asm volatile(\"s_add_u32 m0, %0, m0\" : : \"n\"(v) : \"memory\");\n}\n\ntemplate <typename T>\nCK_TILE_DEVICE T warp_shuffle_up(const T& v_local, uint32_t lane_delta)\n{\n#if 0\n    return  __shfl_up(v_local, lane_delta);\n#elif 1\n    static_assert(sizeof(T) == sizeof(int32_t), \"wrong!\");\n\n    const uint32_t wrap_around_lane_delta = get_warp_size() - lane_delta;\n\n    const int32_t v_remote_tmp = __builtin_amdgcn_ds_bpermute(\n        (__lane_id() << 2) + (wrap_around_lane_delta << 2), bit_cast<int32_t>(v_local));\n\n    return bit_cast<T>(v_remote_tmp);\n#endif\n}\n\ntemplate <typename T>\nCK_TILE_DEVICE T warp_shuffle_down(const T& v_local, uint32_t lane_delta)\n{\n#if 0\n    return  __shfl_down(v_local, lane_delta);\n#elif 1\n    static_assert(sizeof(T) == sizeof(int32_t), \"wrong!\");\n\n    const int32_t v_remote_tmp = __builtin_amdgcn_ds_bpermute(\n        (__lane_id() << 2) + (lane_delta << 2), bit_cast<int32_t>(v_local));\n\n    return bit_cast<T>(v_remote_tmp);\n#endif\n}\n\ntemplate <typename T>\nCK_TILE_DEVICE auto warp_shuffle_down_pair(const T& v_local)\n{\n    static_assert(sizeof(T) == sizeof(int32_t), \"wrong!\");\n\n    const int32x2_t x = bit_cast<int32x2_t>(__builtin_amdgcn_permlane32_swap(\n        bit_cast<int32_t>(v_local), bit_cast<int32_t>(v_local), false, false));\n\n    thread_buffer<T, 2> v;\n    v(0) = bit_cast<T>(x[0]);\n    v(1) = bit_cast<T>(x[1]);\n\n    return v;\n}\n\ntemplate <typename T>\nCK_TILE_DEVICE T warp_shuffle(const T& v_local, uint32_t src_lane)\n{\n#if 0\n    return  __shfl(v_local, src_lane);\n#elif 1\n    if constexpr(sizeof(int32_t) > sizeof(T))\n    {\n        union packet\n        {\n            int32_t x;\n            T v;\n        };\n        packet p;\n        p.v = v_local;\n        packet p_remote;\n        p_remote.x = __builtin_amdgcn_ds_bpermute(src_lane << 2, bit_cast<int32_t>(p));\n\n        return p_remote.v;\n    }\n    else if constexpr(sizeof(int32_t) == sizeof(T))\n    {\n        const int32_t v_remote_tmp =\n            __builtin_amdgcn_ds_bpermute(src_lane << 2, bit_cast<int32_t>(v_local));\n\n        return bit_cast<T>(v_remote_tmp);\n    }\n    else\n    {\n        static_assert(sizeof(T) % sizeof(int32_t) == 0, \"wrong!\");\n        constexpr index_t elm = sizeof(T) / sizeof(int32_t);\n        using vector_type     = thread_buffer<int32_t, elm>;\n        auto vs               = bit_cast<vector_type>(v_local);\n        auto vs_remote        = vector_type{};",
+    "relevant_groups": [
+      "lane_permutation"
+    ],
+    "case_ids": [
+      "amd002",
+      "amd014",
+      "amd015",
+      "amd017",
+      "amd018",
+      "amd019",
+      "amd020"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  },
+  {
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/core/arch/amd_wave_read_first_lane.hpp",
+    "source_sha256": "1a100a6a2765869fa5843ddce6d58f72d08705d00ed0866752d96a75693ad3f8",
+    "lines": [
+      15,
+      35
+    ],
+    "excerpt": "}\n\n__device__ inline uint32_t amd_wave_read_first_lane(uint8_t v)\n{\n    return __builtin_amdgcn_readfirstlane(static_cast<uint32_t>(v));\n}\n\n__device__ inline uint32_t amd_wave_read_first_lane(uint32_t value)\n{\n    return __builtin_amdgcn_readfirstlane(value);\n}\n\n__device__ inline int32_t amd_wave_read_first_lane(int32_t value)\n{\n    return __builtin_amdgcn_readfirstlane(value);\n}\n\ntemplate <typename Object, std::enable_if_t<std::is_trivially_copyable_v<Object>, int> = 0>\n__device__ inline auto amd_wave_read_first_lane(const Object& obj)\n{\n    constexpr size_t ObjectSize = sizeof(Object);",
+    "relevant_groups": [
+      "lane_uniformity"
+    ],
+    "case_ids": [
+      "amd003",
+      "amd028",
+      "amd029",
+      "amd030"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  },
+  {
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/core/arch/amd_buffer_addressing_builtins.hpp",
+    "source_sha256": "4f1e89410ffff2262c693bd5666ea207bc00bdc89e589847950b6469b54c1327",
+    "lines": [
+      65,
+      101
+    ],
+    "excerpt": "};\n\ntemplate <typename ForceSGPR = std::false_type>\nCK_TILE_DEVICE int32x4_t make_wave_buffer_resource(const void* ptr,\n                                                   uint32_t size = 0xffffffff,\n                                                   ForceSGPR     = {})\n{\n    buffer_resource res;\n#if defined(__gfx125__)\n    res.address[0] = const_cast<void*>(ptr);\n    res.range[1] |= (size & 0x7f) << 25;\n    res.range[2] = (size >> 7) & 0xffffffff;\n#else\n    res.address[0] = const_cast<void*>(ptr);\n    res.range[2]   = size;\n#endif\n    res.config[3] = CK_TILE_BUFFER_RESOURCE_3RD_DWORD;\n\n    if constexpr(std::is_same_v<ForceSGPR, std::true_type>)\n    {\n        return amd_wave_read_first_lane(res.content);\n    }\n    else\n    {\n        return res.content;\n    }\n}\nCK_TILE_DEVICE __amdgpu_buffer_rsrc_t make_builtin_buffer_resource(const void* ptr,\n                                                                   uint32_t size = 0xffffffff)\n{\n    return __builtin_amdgcn_make_buffer_rsrc(\n        const_cast<void*>(ptr), /*stride*/ 0, size, CK_TILE_BUFFER_RESOURCE_3RD_DWORD);\n}\n\nnamespace impl {\n// below type indicate the data type used for buffer load inline asm\n// clang-format off",
+    "relevant_groups": [
+      "buffer_descriptors",
+      "buffer_addressing"
+    ],
+    "case_ids": [
+      "amd006",
+      "amd021",
+      "amd022",
+      "amd023",
+      "amd024",
+      "amd025",
+      "amd048"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  },
+  {
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/core/arch/amd_buffer_addressing_builtins.hpp",
+    "source_sha256": "4f1e89410ffff2262c693bd5666ea207bc00bdc89e589847950b6469b54c1327",
+    "lines": [
+      198,
+      260
+    ],
+    "excerpt": "\ntemplate <bool pre_nop>\nstruct buffer_load<8, pre_nop>\n{\n    template <typename T>\n    CK_TILE_DEVICE void operator()(T& value,\n                                   int32x4_t res /*buffer resource*/,\n                                   index_t v_offset,\n                                   index_t /*s_offset*/,\n                                   index_t i_offset /*max 0xFFF*/,\n                                   index_t /*flag*/       = 0,\n                                   bool_constant<pre_nop> = {})\n    {\n        static_assert(sizeof(T) == 8);\n        using mbuf_t = typename impl::buffer_load_trait<8, T>::payload_t;\n#if HAS_RAW_BUFFER_BUILTINS\n        index_t s_offset                 = i_offset;\n        reinterpret_cast<mbuf_t&>(value) = bit_cast<mbuf_t>(__builtin_amdgcn_raw_buffer_load_b64(\n            cast_to_amdgpu_buffer_rsrc_t(res), v_offset, s_offset, 0));\n#else\n        if constexpr(pre_nop)\n            asm volatile(\"s_nop 4\\n\"\n                         \"buffer_load_dwordx2 %0, %1, %2,\" BUFFER_NULL_OFFSET \"offen offset:%3\"\n                         : \"+v\"(reinterpret_cast<mbuf_t&>(value))\n                         : \"v\"(v_offset), \"s\"(res), \"n\"(i_offset)\n                         : \"memory\");\n        else\n            asm volatile(\"buffer_load_dwordx2 %0, %1, %2,\" BUFFER_NULL_OFFSET \"offen offset:%3\"\n                         : \"+v\"(reinterpret_cast<mbuf_t&>(value))\n                         : \"v\"(v_offset), \"s\"(res), \"n\"(i_offset)\n                         : \"memory\");\n#endif\n    }\n};\n\ntemplate <bool pre_nop>\nstruct buffer_load<4, pre_nop>\n{\n    template <typename T>\n    CK_TILE_DEVICE void operator()(T& value,\n                                   int32x4_t res /*buffer resource*/,\n                                   index_t v_offset,\n                                   index_t /*s_offset*/,\n                                   index_t i_offset /*max 0xFFF*/,\n                                   index_t /*flag*/       = 0,\n                                   bool_constant<pre_nop> = {})\n    {\n        static_assert(sizeof(T) == 4);\n        using mbuf_t = typename impl::buffer_load_trait<4, T>::payload_t;\n\n#if HAS_RAW_BUFFER_BUILTINS\n        index_t s_offset                 = i_offset;\n        reinterpret_cast<mbuf_t&>(value) = __builtin_amdgcn_raw_buffer_load_b32(\n            cast_to_amdgpu_buffer_rsrc_t(res), v_offset, s_offset, 0);\n#else\n        if constexpr(pre_nop)\n            asm volatile(\"s_nop 4\\n\"\n                         \"buffer_load_dword %0, %1, %2,\" BUFFER_NULL_OFFSET \"offen offset:%3\"\n                         : \"+v\"(reinterpret_cast<mbuf_t&>(value))\n                         : \"v\"(v_offset), \"s\"(res), \"n\"(i_offset)\n                         : \"memory\");\n        else\n            asm volatile(\"buffer_load_dword %0, %1, %2,\" BUFFER_NULL_OFFSET \"offen offset:%3\"",
+    "relevant_groups": [
+      "buffer_payloads",
+      "buffer_addressing"
+    ],
+    "case_ids": [
+      "amd021",
+      "amd022",
+      "amd023",
+      "amd024",
+      "amd026",
+      "amd027",
+      "amd048"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  },
+  {
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck/utility/inner_product.hpp",
+    "source_sha256": "bcfe0019e3a31ad548fdac8213ca620714b834eeb33d5c3aa11ecd385d8cbed5",
+    "lines": [
+      175,
+      219
+    ],
+    "excerpt": "}\n\ntemplate <>\n__device__ void\ninner_product<int8x4_t, int8x4_t, int32_t>(const int8x4_t& a, const int8x4_t& b, int32_t& c)\n{\n#if defined(CK_USE_AMD_V_DOT4_I32_I8)\n#if CK_USE_AMD_V_DOT_INLINE_ASM\n    // Use 3 x s_nop to avoid hazard (mi200 cdna2 isa page 47\n    // https://www.amd.com/system/files/TechDocs/instinct-mi200-cdna2-instruction-set-architecture.pdf\n    // ) s_nop with parameter 2 is equal to 3 x s_nop\n    asm volatile(\"\\n \\\n            v_dot4_i32_i8 %0, %1, %2, %0\\n \\\n            s_nop 2 \\n \\\n            \"\n                 : \"=v\"(c)\n                 : \"v\"(bit_cast<int32_t>(a)), \"v\"(bit_cast<int32_t>(b)), \"0\"(c));\n#else\n    c = __builtin_amdgcn_sdot4(bit_cast<int32_t>(a), bit_cast<int32_t>(b), c, false);\n#endif\n#elif defined(CK_USE_AMD_V_DOT4_I32_I8_GFX11)\n    c = __builtin_amdgcn_sudot4(true, bit_cast<int32_t>(a), true, bit_cast<int32_t>(b), c, false);\n#else\n    const vector_type<int8_t, 4> a_vector{a};\n    const vector_type<int8_t, 4> b_vector{b};\n\n    static_for<0, 4, 1>{}([&](auto i) {\n        c += type_convert<int32_t>(a_vector.AsType<int8_t>()[i]) *\n             type_convert<int32_t>(b_vector.AsType<int8_t>()[i]);\n    });\n#endif\n}\n\ntemplate <>\n__device__ void\ninner_product<int8x8_t, int8x8_t, int32_t>(const int8x8_t& a, const int8x8_t& b, int32_t& c)\n{\n    constexpr auto I0 = Number<0>{};\n    constexpr auto I1 = Number<1>{};\n\n    inner_product(vector_type<int8_t, 8>{a}.AsType<int8x4_t>()[I0],\n                  vector_type<int8_t, 8>{b}.AsType<int8x4_t>()[I0],\n                  c);\n\n    inner_product(vector_type<int8_t, 8>{a}.AsType<int8x4_t>()[I1],",
+    "relevant_groups": [
+      "packed_arithmetic"
+    ],
+    "case_ids": [
+      "amd031",
+      "amd032",
+      "amd033"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  },
+  {
+    "repository": "ck-investigation",
+    "repository_head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck/utility/transpose_vectors.hpp",
+    "source_sha256": "4012fc240fecf912db5bdc36763269e66c938e9092ff09ef2c95b5a0cea51be6",
+    "lines": [
+      12,
+      30
+    ],
+    "excerpt": "template <typename S, index_t NX, index_t NY, typename S2 = void>\nstruct transpose_vectors;\n\n// transpose b16 (bf16/fp16) 2x2\ntemplate <typename T>\n__device__ void transpose_b16_2x2(const T& x0, const T& x1, T& y0, T& y1)\n{\n    constexpr int32_t m0 = 0x05040100;\n    constexpr int32_t m1 = 0x07060302;\n\n    // ex: v_perm_b32(0x 11 22 33 44, 0x 55 66 77 88, 0x 05 01 04 00) -> 0x33774488\n    //                   -- -- -- --     -- -- -- --      -  -  -  -\n    //             index  7  6  5  4      3  2  1  0     33 77 44 88\n    // index is reversed because of little endianness (least significant bits first)\n    y0 = bit_cast<T>(__builtin_amdgcn_perm(bit_cast<int32_t>(x1), bit_cast<int32_t>(x0), m0));\n    y1 = bit_cast<T>(__builtin_amdgcn_perm(bit_cast<int32_t>(x1), bit_cast<int32_t>(x0), m1));\n}\n\ntemplate <typename T, index_t NX, index_t NY>",
+    "relevant_groups": [
+      "packed_layout"
+    ],
+    "case_ids": [
+      "amd034",
+      "amd035",
+      "amd036"
+    ],
+    "relationship": "Context and intrinsic-usage reference. Synthetic kernels and faults are newly constructed; the reference source is not claimed faulty."
+  }
+]

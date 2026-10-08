@@ -1,0 +1,69 @@
+{
+  "family": "lane_permutation",
+  "mechanism": "lane_selector_truncation",
+  "context": "register_gather",
+  "explanation": "lane selector truncation",
+  "mutation": {
+    "before": "src << 2",
+    "after": "(src & 31) << 2",
+    "source_offset": 445
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "zero",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "identity",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "last",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "low",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "identity",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "last",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "upper",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "low",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "zero",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

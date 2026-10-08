@@ -65,3 +65,63 @@ Next: restore cluster access, transfer/verify this repository, run the bounded
 one-GPU suite, fix any actual compile or runtime failures, then export only cases
 that satisfy the admission checks. The generic Triton pilot's earlier successful
 GPU run is separate evidence and does not validate these native HIP kernels.
+
+## Expansion and first native GPU results — 2026-10-08
+
+- The requested expansion now contains 48 source candidates, including ballots,
+  prefix scans, shuffle boundaries, hardware lane counters, scalar/vector raw
+  buffers, packed integer arithmetic, packed byte layouts, multiple waves, and
+  AMD DPP operations. The catalog records shared mechanism/context labels.
+- These are compact synthetic kernels. Case count is not a claim of independent
+  fault families, production failures, or difficult LLM tasks. LLM difficulty
+  remains unmeasured.
+- The configured MI250 host is reachable and has ROCm 7.1.2's HIP compiler, but
+  its AMD kernel driver is unavailable. Cross-compilation there succeeded for
+  79 of the first 80 healthy/faulty variants. This is compilation evidence only.
+- SPUR access works through an interactive SSH shell. SFTP transfers also work.
+  Direct remote-command SSH is rejected by this gateway. An initial long input
+  line exceeded the interactive shell's line limit; no source files were written
+  by that failed transfer. SFTP now avoids this limit.
+- Job 201782 failed before any kernel execution because the selected node did
+  not have the pinned container image. Job 201795 subsequently ran on MI355X
+  node `crsuse2-m2m-212` using that image.
+- The first 40-case GPU cohort admitted **36 cases**, including all original six,
+  over **3,186 kernel executions**. The summary and rejected outcomes are retained
+  in `results/gpu-201795-summary.json` and the run's evidence directory.
+- Case amd008's healthy source used `__ffsll(uint64_t)`, ambiguous between HIP's
+  signed/unsigned long-long overloads. An explicit unsigned-long-long cast fixes
+  the healthy template while preserving the injected 32-bit narrowing fault.
+- Cases amd025/026 exposed an incorrect construction assumption: the tested
+  `raw_buffer_store_b32` API consumes integer payload bits, not a float argument.
+  The healthy stores now pass uint32 payloads. Case amd027's first mutation was
+  ineffective because the raw load already returned an integer; its explicit
+  erroneous float reinterpretation now represents the intended conversion fault.
+- Admission correctly rejected all four cases instead of labeling compiler
+  errors, invalid healthy controls, or an untriggered mutation as reproduced bugs.
+- Eight additional cases introduce DPP controls/masks, wave consensus, a maximum
+  reduction, and vector-buffer stride semantics. The corrected full 48-case
+  cohort was submitted as job 201806; its completed result is recorded below.
+- Export now binds the source, contract, test definitions, and reference code to
+  the selected validation run. Six local integrity tests verify rejection of
+  stale/tampered evidence and prevent mixing evidence from different runs.
+
+## Completed 48-case validation — 2026-10-08
+
+- Job **201806** admitted **48/48 cases** on MI355X/gfx950, with **3,888 kernel
+  executions**. The job completed with scheduler status `COMPLETED`, exit `0:0`,
+  and elapsed time `00:04:38`.
+- Each case has four visible and five withheld configurations. Three launches
+  per configuration and three source variants give 81 executions per case.
+  Every healthy and restored test passed, and all mutations matched their
+  declared failing/benign patterns with stable full-output hashes.
+- The eight new DPP/consensus/reduction/vector-buffer cases all passed admission,
+  as did the four corrected construction failures from the first cohort.
+- All 48 agent task packages were exported through the source/contract/definition
+  hash gates. Packages contain exactly `kernel.hip`, `contract.json`, `TASK.md`,
+  `failure.json`, and `device.json`; correct source and withheld tests remain
+  outside them.
+- Evidence is preserved in `results/gpu-201806-evidence.tar.gz`, including the
+  exact source snapshot, environment, scheduler status, and all per-variant
+  reports. `results/CATALOG.md` lists the complete admitted corpus.
+- Admission validates the injected faults and their known corrections. It is
+  not an LLM debugging success rate. No model-generated repair has been scored.

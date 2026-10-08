@@ -1,0 +1,6 @@
+{
+  "gpu": "AMD Instinct MI355X",
+  "arch": "gfx950",
+  "wave_size": 64,
+  "dtype": "int32"
+}

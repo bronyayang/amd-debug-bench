@@ -1,0 +1,69 @@
+{
+  "family": "wave_collectives",
+  "mechanism": "popcount_operand_width",
+  "context": "predicate_count",
+  "explanation": "popcount operand width",
+  "mutation": {
+    "before": "__popcll(votes)",
+    "after": "__popc(static_cast<uint32_t>(votes))",
+    "source_offset": 435
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "lower",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "upper",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "all",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "none",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "upper",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "all",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "mixed",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "none",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "lower",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

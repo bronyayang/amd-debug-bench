@@ -1,0 +1,69 @@
+{
+  "family": "wave_partitioning",
+  "mechanism": "wave_index_uses_warp32_divisor",
+  "context": "two_wave_gather",
+  "explanation": "wave index uses warp32 divisor",
+  "mutation": {
+    "before": "threadIdx.x / 64;\n    out",
+    "after": "threadIdx.x / 32;\n    out",
+    "source_offset": 396
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "halves_equal",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "identity",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "rotate",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "constant",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "identity",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "rotate",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "reverse",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "constant",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "halves_equal",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

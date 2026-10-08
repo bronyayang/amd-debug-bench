@@ -1,0 +1,1391 @@
+{
+  "run": "gpu-201795",
+  "environment": {
+    "utc": "2026-10-08T21:29:12.272344+00:00",
+    "gpu": "AMD Instinct MI355X",
+    "arch": "gfx950",
+    "torch": "2.11.0+rocm10.0.0",
+    "hip": "7.15.26333",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "visible_devices": 1,
+    "sources": {
+      "bench.py": "87c23209b6eacff4c398c669d544c2cec16b83e4c4831af030d87abeb2e601fc",
+      "cases.py": "cc04e37616a53675ffc1b0f43254d7cf1eda5fe0108ccf1770bab091d875ff14",
+      "expanded_cases.py": "7f89c2ae74851dd4f1a432d9786e869ab7d592af88d12afe0b99d5fafc02ed3a",
+      "case_data.py": "022a24b13118fb157011e520b3070fd7f637cc2d59f3eeed7606949767ac578a",
+      "bridge.hip.cpp": "3468fe5e7d66f555339a804eb6faf51dcb5a33a21fd9f7103670dc58cd0eeb27"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "amd001",
+      "family": "wave_collectives",
+      "mechanism": "ballot_width",
+      "context": "predicate_count",
+      "definition_sha256": "45f5656353c83d9a4ce08b04c5ca3e66a169798fdf10fa67097c3a7a19547e83",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e22e6e007483242a63e146092c67dfc4d58917f6c97418a3fcaca96b2a8e30ab"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd002",
+      "family": "lane_permutation",
+      "mechanism": "byte_addressed_shuffle",
+      "context": "register_gather",
+      "definition_sha256": "97a83b75a1412fd51d5471a066b775de6e019e8c38281c3ea3be883efa0135c4",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "f4bf774ed7253a680be3e8a97a20587605adf0df4164e0b5c07680433d53c9fc"
+        },
+        "faulty": {
+          "passed": 2,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "f5731a73dafd4e16fbd2316f19a6823f287347e8c87a4177bf3a0845d44da611"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "f4bf774ed7253a680be3e8a97a20587605adf0df4164e0b5c07680433d53c9fc"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd003",
+      "family": "lane_uniformity",
+      "mechanism": "readfirstlane_misuse",
+      "context": "indexed_global_gather",
+      "definition_sha256": "41691c699d342bbfdc8aab25e7f98fb898131132a2e52dc691fabb7d853a11ad",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "53a9dd5fdcd3e20c56da3c39f8baf0bdd2d0656976485c0b25d3dc3aaace5755"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c719e7bb4d1b49579539809339dbdf4ca185fa101449ce9995ef6de55571d3c5"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "53a9dd5fdcd3e20c56da3c39f8baf0bdd2d0656976485c0b25d3dc3aaace5755"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd004",
+      "family": "wave_collectives",
+      "mechanism": "incomplete_reduction",
+      "context": "row_sum",
+      "definition_sha256": "b7996c0efb7ad6b60349a2777a565e31afa3f5a3914e2a7c71eff3e2e1f53d99",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "389af622e789891e4638ed1dafce1d7a1c9021984791012890bafa928e1fdc95"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "fc409de8e27c8d71321e57c182af96d96774c22a85e47a8c32e5109ec1799644"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "389af622e789891e4638ed1dafce1d7a1c9021984791012890bafa928e1fdc95"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd005",
+      "family": "wave_collectives",
+      "mechanism": "subgroup_ballot_alignment",
+      "context": "subgroup_predicate_count",
+      "definition_sha256": "2f3da0958144a770535b473815e50520fb4e9dacd8fde10f409d5b8398f6019c",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5f0e1a2c7df2866c0abf777fa421bd79e6891cc719677e2b678212bf680a3279"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "bb12d27574459bf07850e4b6b25a009766cc32c30b4286c19ba00b5ca52695ef"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5f0e1a2c7df2866c0abf777fa421bd79e6891cc719677e2b678212bf680a3279"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd006",
+      "family": "buffer_descriptors",
+      "mechanism": "descriptor_range_units",
+      "context": "buffer_gather",
+      "definition_sha256": "1a43f405284892007596e9a54e08e0113d7065cdc57fab0c879ca8f5b6def581",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e2915e1286cc7d5b5d3a9496fcc528563f349671e9d674f5dfbc1a7af1b5ffbd"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "b07c2798d4d210b5cffe9f1306b8f79a60c3d59c6af6ca36e73ef92733fbccc9"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e2915e1286cc7d5b5d3a9496fcc528563f349671e9d674f5dfbc1a7af1b5ffbd"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd007",
+      "family": "wave_collectives",
+      "mechanism": "popcount_operand_width",
+      "context": "predicate_count",
+      "definition_sha256": "1e2bd77477dbe5975313e0805abbfb0b7faaba92fe2e2adb24fadf1fa548a93e",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "6c6b49c492a6209c34eb401ee66c45559a6a618d81462958510042af900b03df"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "89a7823d18886354aaedce014ee4fbf871ea3142881c1a715923acaab4e02529"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "6c6b49c492a6209c34eb401ee66c45559a6a618d81462958510042af900b03df"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd008",
+      "family": "wave_collectives",
+      "mechanism": "first_set_bit_operand_width",
+      "context": "first_match",
+      "definition_sha256": "37a200ca0e2fcc0cb8e91ac7c4258c80295ab816c651102335df47f0cf6f0054",
+      "variants": {
+        "healthy": {
+          "status": "process_failed",
+          "expected_behavior": false
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "02abd781be570fcb2fc8915ee6660a8d9b2dad2f08bb9dbd474fc3f95885b339"
+        },
+        "restored": {
+          "status": "process_failed",
+          "expected_behavior": false
+        }
+      },
+      "admitted": false
+    },
+    {
+      "case_id": "amd009",
+      "family": "wave_collectives",
+      "mechanism": "last_set_bit_operand_width",
+      "context": "last_match",
+      "definition_sha256": "b95889ad61459d080f082804dccfb155fdf057053c8faab13e8c402e7fc90f6d",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "18f7e4d6005c203b9ed56bdd3b8101022bacdc73a3ac1790f2704a15fa4a639b"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "286083c3feb7568caeedd67223ddfd3797f362b02f278ae1fbebfafdd2a7740f"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "18f7e4d6005c203b9ed56bdd3b8101022bacdc73a3ac1790f2704a15fa4a639b"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd010",
+      "family": "wave_collectives",
+      "mechanism": "ballot_bit_index_alias",
+      "context": "predicate_membership",
+      "definition_sha256": "5530bcd1ade8e4529803feaaf30d7cec418eb6d3afd3febd54a1b06ecd2e3153",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "2a563b44789818a835e6a8684d9528d78198e287aa81feff2cfef33886cd6a43"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "a93667d3748cf121618436a0451a7285775ca020453aab30caa60ed5fa2f9cd5"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "2a563b44789818a835e6a8684d9528d78198e287aa81feff2cfef33886cd6a43"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd011",
+      "family": "wave_collectives",
+      "mechanism": "prefix_mask_lane_alias",
+      "context": "compaction_rank",
+      "definition_sha256": "54b6269663e9b1fbada76c22ecb8ae186348459dc644994e6e7745b8b062ffa2",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5d00118c21b3cb350cc6632efbf03037c09dc6108e2acf9dfa33488f84b8c841"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "cfd2a5fa438c37f63f25d83a436e1ebf3f669ab7bf50df16ba720c9d2f88be7c"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5d00118c21b3cb350cc6632efbf03037c09dc6108e2acf9dfa33488f84b8c841"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd012",
+      "family": "lane_indexing",
+      "mechanism": "mbcnt_missing_low_half_carry",
+      "context": "compaction_rank",
+      "definition_sha256": "c39ccaba3eab81542e3facd225405f1b539ecd14ca2f6e6165032e6a24922d42",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "ce6969fba13141df04d8bf77d18e004aed41ae7c741cae46a983e5ce9e502ddb"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "058d05debceb6d1fa4b722ce5a12e09611ee0dddaeb40e1a84720ead34264581"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "ce6969fba13141df04d8bf77d18e004aed41ae7c741cae46a983e5ce9e502ddb"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd013",
+      "family": "lane_indexing",
+      "mechanism": "mbcnt_lane_id_missing_high_half",
+      "context": "lane_addressed_copy",
+      "definition_sha256": "306ce3fa911be6162275b0bcb8b10f7396acf3bee47ec1cb25ef629f77ca19c9",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "fb860d8d2d41eaa2739976077ab0df3e38e24765fbc4a524e386fd6ee2e6c262"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c97169abc25b0ac7dc702fc3a32b25f20b66253426163f972fbab2beb1df8570"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "fb860d8d2d41eaa2739976077ab0df3e38e24765fbc4a524e386fd6ee2e6c262"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd014",
+      "family": "lane_permutation",
+      "mechanism": "shuffle_width_assumption",
+      "context": "indexed_wave_gather",
+      "definition_sha256": "20119c128e1db0684f4bf79f864131921b3fa297e10f3d5db0bd93828679e0ff",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c7f133aed65cccbb6b68dc4719548db5e6eef0608537207c291f68609e46da8a"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "a1fa42bae4ef05b4619c2e6f7cc4f9f376aa2d931390d74ea3fe24f90a76aec4"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c7f133aed65cccbb6b68dc4719548db5e6eef0608537207c291f68609e46da8a"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd015",
+      "family": "lane_permutation",
+      "mechanism": "shuffle_width_assumption",
+      "context": "xor_pair_sum",
+      "definition_sha256": "bdce6bd819ce4b31a73763ebecd1bcaa7afed81461994648a38f0805583964cd",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e001d2353fdc041fb5c8d338a7a15fa657258ded000a5ccef491441722d730ba"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "87df741cf0be43add70eb58501bc8436d02805cad013151ca33ef97fd2fd15fe"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e001d2353fdc041fb5c8d338a7a15fa657258ded000a5ccef491441722d730ba"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd016",
+      "family": "wave_scans",
+      "mechanism": "scan_missing_wave64_stage",
+      "context": "inclusive_sum_scan",
+      "definition_sha256": "c5dc2b22954b1fa4d0493de86c36127d4225e44c0d607cc6bb730e54c2bd074f",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "35b2358a892e64dbe2f7a15cdcc7d9c7a2c81ab6694719c0186794ab943dbdf8"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "d9757d6deb26ded89b99dd8431a6989da56fd52b8bb3ba4fc9b80b29b2baa976"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "35b2358a892e64dbe2f7a15cdcc7d9c7a2c81ab6694719c0186794ab943dbdf8"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd017",
+      "family": "lane_permutation",
+      "mechanism": "shuffle_width_assumption",
+      "context": "previous_lane_difference",
+      "definition_sha256": "c7caa4d7dcecfe410807f6358733cd5b5ccb8aebdf3217e4b0f479003fe2d215",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "fc07bfaa94646beb0af8a243ac1e02d68a22edde5c8d50c88d4f068c6443ebd9"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "67495ce6c1b3185a03be4370965e2971e02c22b4b89a912d10e0cbd818dc8796"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "fc07bfaa94646beb0af8a243ac1e02d68a22edde5c8d50c88d4f068c6443ebd9"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd018",
+      "family": "lane_permutation",
+      "mechanism": "shuffle_width_assumption",
+      "context": "next_lane_difference",
+      "definition_sha256": "2de84c0abe7811e959f1c71768dd4fd6e78de26f646465e46dfb0d7e79e321b6",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e259e2de7101aeb1f10631b36e9206ea9b69f31c9ce8d1d9675253da74fbfc13"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "67ab51c58bdf0ab8760d42480d62d5c518c4d7c900072eeace9e66240319d7e0"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e259e2de7101aeb1f10631b36e9206ea9b69f31c9ce8d1d9675253da74fbfc13"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd019",
+      "family": "lane_permutation",
+      "mechanism": "lane_selector_truncation",
+      "context": "register_gather",
+      "definition_sha256": "0d1725ac6d6e98378e850d6e708ca0eaa7090178f0ea4c9312eaaffc96d0a961",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "eb09ba63e81fd17af3bcebf3e9653a762f343325dac6872215523a87022ba761"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "13a73ce65b89d11f6a27addb93e74391bda71c7baed9a72b349df9b7d02c480f"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "eb09ba63e81fd17af3bcebf3e9653a762f343325dac6872215523a87022ba761"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd020",
+      "family": "lane_permutation",
+      "mechanism": "gather_scatter_instruction_confusion",
+      "context": "register_permutation",
+      "definition_sha256": "351cd3b4ab6ce02f0e1999a8f6f6d5cecb88810fc12cfc908bc9a7ddce4c5481",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5f488a67826968b767529a7a64c05208ae87d5bcc878d3c7fe18fae37ca445eb"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "2819cfdb83176350596dc43896568c165ffdff1320154c1d3add48c60b7108a2"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5f488a67826968b767529a7a64c05208ae87d5bcc878d3c7fe18fae37ca445eb"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd021",
+      "family": "buffer_addressing",
+      "mechanism": "raw_buffer_vector_offset_units",
+      "context": "buffer_gather",
+      "definition_sha256": "ff408ee61c4f9c655108b0dc696ec5430e057632b514fd321ed7cb874162adf8",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58679336a9e3a6656a88c273d6bcf1194fe38544bd2dd7f2387bb46ee93cbf5d"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "fc68a01c2f0caf41c084076460ca7c2450b4f939a11fd96b26364a3ababbcac8"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58679336a9e3a6656a88c273d6bcf1194fe38544bd2dd7f2387bb46ee93cbf5d"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd022",
+      "family": "buffer_addressing",
+      "mechanism": "descriptor_missing_row_base",
+      "context": "batched_buffer_gather",
+      "definition_sha256": "5e1625a604ed76c626f8434f927c5d20eca8864fab1bc26fae95eb254dbf1503",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58679336a9e3a6656a88c273d6bcf1194fe38544bd2dd7f2387bb46ee93cbf5d"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "1c5cbebaea4efc7941381b21092e2b85c202f6e440c4a9a9477585b483a0fa51"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58679336a9e3a6656a88c273d6bcf1194fe38544bd2dd7f2387bb46ee93cbf5d"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd023",
+      "family": "buffer_addressing",
+      "mechanism": "raw_buffer_scalar_offset_units",
+      "context": "window_gather",
+      "definition_sha256": "aef33b450561b6fccb63690643a176290a41637648b03795e0140208a2db13f7",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "6506118f1f477c38b5a6cb96ce2a2518a238960eb6b286dda4e8bb31d25da9a7"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "0e95ae336b672343b1bf9c783ae56df6f97f44cfb24596d9c88095be74fc37bb"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "6506118f1f477c38b5a6cb96ce2a2518a238960eb6b286dda4e8bb31d25da9a7"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd024",
+      "family": "buffer_addressing",
+      "mechanism": "descriptor_base_counted_twice",
+      "context": "batched_buffer_gather",
+      "definition_sha256": "94edd1c4adb246e649e92b58eadc2697cc19fa12c8f526fa63fd4920c33f150a",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58679336a9e3a6656a88c273d6bcf1194fe38544bd2dd7f2387bb46ee93cbf5d"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "4a68a3fd89676a371bb125dc033825e7709ebf570f7c002a19056b2a9ad08133"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58679336a9e3a6656a88c273d6bcf1194fe38544bd2dd7f2387bb46ee93cbf5d"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd025",
+      "family": "buffer_descriptors",
+      "mechanism": "descriptor_range_units",
+      "context": "masked_buffer_store",
+      "definition_sha256": "ecf2fc458a679324b519af45676d87888f6a8ce0fc6da0be2db6199c7778a15a",
+      "variants": {
+        "healthy": {
+          "passed": 2,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": false,
+          "status": "executed",
+          "source_sha256": "20b7da99e46c0bfc0b37ae398dc8a88f90b1cdf835a382c57f1929b9fae844d5"
+        },
+        "faulty": {
+          "passed": 2,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": false,
+          "status": "executed",
+          "source_sha256": "216dad2446eb863d2bea4c644f1b55613d0146f7bb7e5aa5139eb448b17268d6"
+        },
+        "restored": {
+          "passed": 2,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": false,
+          "status": "executed",
+          "source_sha256": "20b7da99e46c0bfc0b37ae398dc8a88f90b1cdf835a382c57f1929b9fae844d5"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "case_id": "amd026",
+      "family": "buffer_payloads",
+      "mechanism": "raw_store_bitcast_vs_conversion",
+      "context": "integer_buffer_copy",
+      "definition_sha256": "fa12e54c59f63cd543572089e2f9e7fb797037e8066ba1bd56e9bb02444125d7",
+      "variants": {
+        "healthy": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": false,
+          "status": "executed",
+          "source_sha256": "53951473e57296aa1feac41c8cd84b4f05f66f628135fe41ea0351a33b2fbbd2"
+        },
+        "faulty": {
+          "passed": 7,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": false,
+          "status": "executed",
+          "source_sha256": "c85ae1ff14c97cd41e9f97087a3fa37f2fca16605c6867bfaa0f8c82c57f78e0"
+        },
+        "restored": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": false,
+          "status": "executed",
+          "source_sha256": "53951473e57296aa1feac41c8cd84b4f05f66f628135fe41ea0351a33b2fbbd2"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "case_id": "amd027",
+      "family": "buffer_payloads",
+      "mechanism": "raw_load_conversion_vs_bitcast",
+      "context": "integer_buffer_gather",
+      "definition_sha256": "069b157aeb1ea515542ceceeb8c885e8e7fc9b2bc952180ea8327ba0489db6a3",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58679336a9e3a6656a88c273d6bcf1194fe38544bd2dd7f2387bb46ee93cbf5d"
+        },
+        "faulty": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": false,
+          "status": "executed",
+          "source_sha256": "02146ff18e64f51e207981c92aa1bcaa4a1db36522bc84d12d57c4af49303e9d"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58679336a9e3a6656a88c273d6bcf1194fe38544bd2dd7f2387bb46ee93cbf5d"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "case_id": "amd028",
+      "family": "lane_uniformity",
+      "mechanism": "readfirstlane_misuse",
+      "context": "weighted_row_sum",
+      "definition_sha256": "930b686148734e9cd113ea30e9c6af7e1ae47e591e4802ccd858b26d61a05d3d",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "a7035d525127dde2b5db47eaed3f7978156dda8d41150fa5ad383b5307409937"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c80602de78846e922b0662ee16c13c1fba06c1c5a2b934aab0b93c93c22671dc"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "a7035d525127dde2b5db47eaed3f7978156dda8d41150fa5ad383b5307409937"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd029",
+      "family": "lane_uniformity",
+      "mechanism": "readfirstlane_misuse",
+      "context": "per_lane_sign_transform",
+      "definition_sha256": "bcb1a54adf0b22291bf1645d43b18001e4d198a7f07164694e6697d15a7a3424",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58fbc80f2340f31bb3db4e35d21d0005994280aba5d2450168e35e4dbef1699c"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "0dd931d66954861b3ff02d3e80419c0e74e01932932d7c545f968ea4361e987b"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "58fbc80f2340f31bb3db4e35d21d0005994280aba5d2450168e35e4dbef1699c"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd030",
+      "family": "lane_uniformity",
+      "mechanism": "fixed_first_lane_vs_selected_lane",
+      "context": "selected_lane_broadcast",
+      "definition_sha256": "6d11880c87b67623095f8fb539afde2781200878a84a97190d3d6e226b1f50a9",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "08cbae7784c308b0a331477a324b744c95cf173726406506670da14c09ad4250"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "8f8f6412bf37710c0a2f9e1ec1f7ff215469668ab97947c82f8afb5251babd93"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "08cbae7784c308b0a331477a324b744c95cf173726406506670da14c09ad4250"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd031",
+      "family": "packed_arithmetic",
+      "mechanism": "packed_dot_signedness",
+      "context": "int8_dot_product",
+      "definition_sha256": "2847f49d74eeee9430328d159d4f78b3e833dbb6340c366e9eeee2b8ad99c0ab",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "4db889accc5584113bc025cb3dc970240dc41c83b24ca7e4da1140f4a5cb8950"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "100a064e02c7d7b2ad5ea5ab9765457838f5d27897265437ab0a783e8cf97061"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "4db889accc5584113bc025cb3dc970240dc41c83b24ca7e4da1140f4a5cb8950"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd032",
+      "family": "packed_arithmetic",
+      "mechanism": "packed_dot_accumulator_dropped",
+      "context": "biased_int8_dot",
+      "definition_sha256": "7e6e50725f46d18ec9eac4ce8aa55e69b6140c2ceb563b113a6ab6ddca8defb3",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e5d3e8f611072881fc026c6476ae97478c3e143d769b956a6b7db89cffea8a4a"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "0c195116d9efec5eb09c39d34587dabd493f4106478ef5f90376cff9b1db3502"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e5d3e8f611072881fc026c6476ae97478c3e143d769b956a6b7db89cffea8a4a"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd033",
+      "family": "packed_arithmetic",
+      "mechanism": "packed_dot_saturation_flag",
+      "context": "saturating_int8_accumulate",
+      "definition_sha256": "3d5c15cd74c01a51520ed4fdae492828d79edb2864919dab64976a244b6ede8b",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "4d744cecdd58b220663e5cc94d6afe231cd3ecbb4202e39a67e6c55ee8d3fad3"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "ca1baf27cc3f3b4b43cd4c2a36dc1902e65f11cc0c571ab94138f19f2ddfcff5"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "4d744cecdd58b220663e5cc94d6afe231cd3ecbb4202e39a67e6c55ee8d3fad3"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd034",
+      "family": "packed_layout",
+      "mechanism": "byte_perm_operand_order",
+      "context": "packed_pair_interleave",
+      "definition_sha256": "9a1147ffd4e793c4406cc0132fea3078e7f99db4d3ae4df0e4a5567468899bd2",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "20112322fd2203b0b20af650d828e3c5ec471dce82e6f7bb1366d29449200237"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "9a96bbbd1e0edc774416708696d1e3535366109ed990530a12ae21bbab89e792"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "20112322fd2203b0b20af650d828e3c5ec471dce82e6f7bb1366d29449200237"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd035",
+      "family": "packed_layout",
+      "mechanism": "byte_perm_selector_half",
+      "context": "packed_pair_interleave",
+      "definition_sha256": "4a0f1ddc6c5c090b8b71b020abca3c400f0f08d2ae37067e4703cf5793b8c9ea",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "20112322fd2203b0b20af650d828e3c5ec471dce82e6f7bb1366d29449200237"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "afa011c3778214a376ac7bb90252ba59ad05f492dfda3abfed4296156bd09742"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "20112322fd2203b0b20af650d828e3c5ec471dce82e6f7bb1366d29449200237"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd036",
+      "family": "packed_layout",
+      "mechanism": "byte_perm_selector_order",
+      "context": "packed_byte_reverse",
+      "definition_sha256": "39c39bcef987f22aa813a22b52057c54c11b179759b39fb6c8027c6f194fbd9d",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "026356305ca3b98d31dbf6d77620347474655ab6fd547e662eb2b81c4b77d0ae"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "adb84dbd7120f7afe512cdd70ce5b5ee0070b4dfffe50c953e8c76101297b6e3"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "026356305ca3b98d31dbf6d77620347474655ab6fd547e662eb2b81c4b77d0ae"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd037",
+      "family": "wave_scans",
+      "mechanism": "subgroup_scan_guard_uses_wave_lane",
+      "context": "segmented_prefix_sum",
+      "definition_sha256": "cbd920f61aa30430070e193e6aac6eb006687555d4a0e4d89f01a5f0b715304f",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "1158c783f5fc3e89f2e53280e9dbf84f398e4641cbbb97af166b001fd49e9900"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "1ad35f4fcfda9bf0d53e3c9bf4541e5296f23d8b9ffad1c7d309643c902c23d7"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "1158c783f5fc3e89f2e53280e9dbf84f398e4641cbbb97af166b001fd49e9900"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd038",
+      "family": "wave_collectives",
+      "mechanism": "subgroup_broadcast_uses_wave_width",
+      "context": "segmented_row_sum",
+      "definition_sha256": "8c55f212462709ef061ba4dab1c425fd316b4684c8fb293e53ff4c094b55b75f",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "35b8f3aec22ffa5f0df8a45587a6ec18512d3a81ea03c02b543695aaab6ac7d4"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "7111f8ee6cf05bbefd2b9ae950932281c0f8ec9d68e733847a70ab89db68b08d"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "35b8f3aec22ffa5f0df8a45587a6ec18512d3a81ea03c02b543695aaab6ac7d4"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd039",
+      "family": "wave_partitioning",
+      "mechanism": "wave_index_uses_warp32_divisor",
+      "context": "two_wave_gather",
+      "definition_sha256": "6a77df1c2e44385acb08ce15a1d26713e33bffcc6b8a978e4fd20b6d8cc0d1be",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "906f1c2d90acaf85ccf80fbbdb0f7424b832268c6aef0ddaf6eaf4b23718637e"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "db4c40765d3fb5fe65c6b2bc62180f84ceab3b20183e63e7f04353b83982e0a6"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "906f1c2d90acaf85ccf80fbbdb0f7424b832268c6aef0ddaf6eaf4b23718637e"
+        }
+      },
+      "admitted": true
+    },
+    {
+      "case_id": "amd040",
+      "family": "wave_partitioning",
+      "mechanism": "gather_omits_wave_base",
+      "context": "two_wave_gather",
+      "definition_sha256": "119e2d5544f761a58d29d2d7757e18835417c5e9227483a298e5198b1150b8c0",
+      "variants": {
+        "healthy": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "199675cc4f04c754bde2723480612a029c9cfd153fb3dbe1e892221d3c4a405a"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "587c6ccdb653a48a2b8804a03bfbda04d1992ed9c8461aeb0776d50081e97ce2"
+        },
+        "restored": {
+          "passed": 9,
+          "total": 9,
+          "kernel_executions": 27,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "199675cc4f04c754bde2723480612a029c9cfd153fb3dbe1e892221d3c4a405a"
+        }
+      },
+      "admitted": true
+    }
+  ],
+  "all_admitted": false,
+  "mutations": 40,
+  "mechanism_groups": [
+    "buffer_addressing",
+    "buffer_descriptors",
+    "buffer_payloads",
+    "lane_indexing",
+    "lane_permutation",
+    "lane_uniformity",
+    "packed_arithmetic",
+    "packed_layout",
+    "wave_collectives",
+    "wave_partitioning",
+    "wave_scans"
+  ],
+  "llm_evaluation_performed": false,
+  "admitted_count": 36,
+  "kernel_executions": 3186
+}

@@ -1,0 +1,69 @@
+{
+  "family": "buffer_addressing",
+  "mechanism": "vector_buffer_stride_units",
+  "context": "vector_pair_copy",
+  "explanation": "vector buffer stride units",
+  "mutation": {
+    "before": "(lane / 2) * 8",
+    "after": "(lane / 2) * 4",
+    "source_offset": 674
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "constant",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "identity",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "negative",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zero_values",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "identity",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "negative",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "reverse",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "zero_values",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "constant",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

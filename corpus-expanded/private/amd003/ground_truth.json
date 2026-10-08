@@ -1,0 +1,69 @@
+{
+  "family": "lane_uniformity",
+  "mechanism": "readfirstlane_misuse",
+  "context": "indexed_global_gather",
+  "explanation": "Applying readfirstlane to a varying index broadcasts one lane's index to the wave.",
+  "mutation": {
+    "before": "const int src = aux[tid];",
+    "after": "const int src = __builtin_amdgcn_readfirstlane(aux[tid]);",
+    "source_offset": 375
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "uniform",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "identity",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "reverse",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "permute",
+      "seed": 3,
+      "faulty_should_fail": true
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "uniform",
+      "seed": 11,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 5,
+      "pattern": "rotate",
+      "seed": 12,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "upper",
+      "seed": 13,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "last",
+      "seed": 14,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "permute",
+      "seed": 15,
+      "faulty_should_fail": true
+    }
+  ]
+}

@@ -12,8 +12,10 @@ import struct
 import subprocess
 import sys
 import time
+from collections import Counter
 
 from cases import CASES
+from case_data import make_inputs
 
 HERE = Path(__file__).resolve().parent
 
@@ -28,8 +30,25 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
 
 
-def build(root):
-    root.mkdir(parents=True, exist_ok=False)
+SOURCE_FILES = ['bench.py', 'cases.py', 'expanded_cases.py', 'case_data.py', 'bridge.hip.cpp']
+
+
+def definition_digest(cid):
+    payload = json.dumps(CASES[cid], sort_keys=True) + digest(HERE/'case_data.py')
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def inventory():
+    return {'candidate_cases': len(CASES),
+            'mechanism_groups': dict(sorted(Counter(s['family'] for s in CASES.values()).items())),
+            'mutation_mechanisms': len({s['mechanism'] for s in CASES.values()}),
+            'kernel_contexts': len({s['context'] for s in CASES.values()}),
+            'note': 'Candidates are not GPU-admitted cases. Related mechanisms and repeated contexts are explicitly retained.'}
+
+
+def build(root, refresh=False):
+    root.mkdir(parents=True, exist_ok=refresh)
+    manifest = []
     for cid, spec in CASES.items():
         old, new = spec['mutation']
         assert spec['source'].count(old) == 1
@@ -39,16 +58,16 @@ def build(root):
         assert restored == spec['source']
         for variant, src in [('healthy', spec['source']), ('faulty', faulty), ('restored', restored)]:
             folder = root / 'private' / cid / variant
-            folder.mkdir(parents=True)
+            folder.mkdir(parents=True, exist_ok=refresh)
             (folder / 'kernel.hip').write_text(src)
         public = root / 'tasks' / cid
-        public.mkdir(parents=True)
+        public.mkdir(parents=True, exist_ok=refresh)
         (public / 'kernel.hip').write_text(faulty)
         write_json(public / 'contract.json', {
             'case_id': cid, 'operation': spec['operation'], 'aux_contract': spec['aux_contract'],
-            'shape': '[rows, 64]', 'dtype': 'int32', 'layout': 'contiguous',
+            'shape': f'[rows, {spec["row_width"]}]', 'dtype': 'int32', 'layout': 'contiguous',
             'signature': 'candidate_kernel(const int32_t* x, const int32_t* aux, int32_t* out, int n)',
-            'launch': 'One 64-thread block per row; all 64 lanes participate.',
+            'launch': f'One {spec["row_width"]}-thread block per row, partitioned into full 64-lane waves.',
             'requirements': ['Write all output elements.', 'Do not modify inputs or access outside logical tensors.',
                              'Preserve the signature and GPU implementation. Modify only kernel.hip.'],
             'comparison': 'Exact integer equality against an independent reference.',
@@ -57,11 +76,19 @@ def build(root):
             'Repair kernel.hip to satisfy contract.json. Use the supplied failure report and visible-test tool.\n'
             'The final checker uses additional inputs. Return the full corrected kernel.hip.\n')
         write_json(root / 'private' / cid / 'ground_truth.json', {
-            'family': spec['family'], 'mechanism': spec['mechanism'], 'explanation': spec['explanation'],
+            'family': spec['family'], 'mechanism': spec['mechanism'], 'context': spec['context'], 'explanation': spec['explanation'],
             'mutation': {'before': old, 'after': new, 'source_offset': offset},
             'visible': spec['visible'], 'heldout': spec['heldout'],
         })
-    print(json.dumps({'built': str(root), 'mutations': len(CASES)}), flush=True)
+        manifest.append({'case_id':cid, 'family':spec['family'], 'mechanism':spec['mechanism'],
+                         'context':spec['context'], 'row_width':spec['row_width'],
+                         'definition_sha256':definition_digest(cid),
+                         'healthy_sha256':digest(root/'private'/cid/'healthy'/'kernel.hip'),
+                         'faulty_sha256':digest(public/'kernel.hip'),
+                         'contract_sha256':digest(public/'contract.json'),
+                         'status':'candidate_pending_gpu_validation'})
+    write_json(root/'manifest.json', {'inventory':inventory(), 'cases':manifest})
+    print(json.dumps({'built': str(root), **inventory()}), flush=True)
 
 
 def gpu():
@@ -76,17 +103,18 @@ def gpu():
     return arch
 
 
-def compile_candidate(candidate, cache, arch):
+def compile_candidate(candidate, cache, arch, cid):
     hipcc = shutil.which('hipcc') or '/opt/rocm/bin/hipcc'
     compiler = subprocess.check_output([hipcc, '--version'], text=True, stderr=subprocess.STDOUT)
-    key = hashlib.sha256((digest(candidate) + digest(HERE/'bridge.hip.cpp') + arch + compiler + '-O2').encode()).hexdigest()
+    row_width = CASES[cid]['row_width']
+    key = hashlib.sha256((digest(candidate) + digest(HERE/'bridge.hip.cpp') + arch + compiler + '-O2' + str(row_width)).encode()).hexdigest()
     folder = cache / key
     folder.mkdir(parents=True, exist_ok=True)
     library = folder / 'kernel.so'
     if not library.exists():
         shutil.copy2(candidate, folder/'kernel.hip')
         shutil.copy2(HERE/'bridge.hip.cpp', folder/'bridge.hip.cpp')
-        command = [hipcc, '-O2', '-std=c++17', '-shared', '-fPIC', f'--offload-arch={arch}',
+        command = [hipcc, '-O2', '-std=c++17', '-shared', '-fPIC', f'--offload-arch={arch}', f'-DBENCH_ROW_WIDTH={row_width}',
                    str(folder/'bridge.hip.cpp'), '-o', str(library)]
         started = time.monotonic()
         try:
@@ -103,6 +131,8 @@ def compile_candidate(candidate, cache, arch):
 
 
 def inputs_and_reference(cid, test):
+    if 'data' in CASES[cid]:
+        return tuple(torch.tensor(a, dtype=torch.int32) for a in make_inputs(CASES[cid],test))
     rows, pattern = test['groups'], test['pattern']
     rng = torch.Generator().manual_seed(test['seed'])
     lane = torch.arange(64, dtype=torch.int32).repeat(rows, 1)
@@ -176,7 +206,7 @@ def execute_test(lib, cid, test, test_id, repeats):
         trials.append({'repeat': repeat+1, 'passed': all(checks.values()), 'checks': checks,
                        'output_sha256': hashlib.sha256(struct.pack(f'<{actual.numel()}i', *actual.flatten().tolist())).hexdigest(),
                        'mismatch_count': mismatch.numel(), 'changed_guard_offsets': guard_changed,
-                       'first_mismatches': [{'row': int(i)//64, 'lane': int(i)%64,
+                       'first_mismatches': [{'row': int(i)//x_cpu.shape[1], 'column': int(i)%x_cpu.shape[1],
                                             'actual': int(actual.flatten()[i]), 'expected': int(reference.flatten()[i])}
                                            for i in mismatch[:8]]})
     return {'test_id': test_id, 'shape': list(x_cpu.shape), 'passed': all(t['passed'] for t in trials),
@@ -187,7 +217,7 @@ def execute_test(lib, cid, test, test_id, repeats):
 
 def worker(args):
     arch = gpu()
-    library, compiler = compile_candidate(args.candidate, args.cache, arch)
+    library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
     lib = ctypes.CDLL(str(library.resolve()))
     lib.bench_launch.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p]
     lib.bench_launch.restype = ctypes.c_int
@@ -232,38 +262,43 @@ def run_isolated(root, cid, candidate, output, split, repeats):
 def validate(args):
     arch = gpu()
     props = torch.cuda.get_device_properties(0)
-    selected = args.cases.split(',') if args.cases else list(CASES)
-    if any(cid not in CASES for cid in selected):
-        raise ValueError('Unknown case ID')
+    selected = select_cases(args.cases)
+    verify_definitions(args.root, selected)
     report_dir = args.root/'validation'/args.run
     report_dir.mkdir(parents=True, exist_ok=False)
     environment = {'utc': datetime.now(timezone.utc).isoformat(), 'gpu': props.name,
                    'arch': arch, 'torch': torch.__version__, 'hip': torch.version.hip,
                    'python': sys.version, 'visible_devices': torch.cuda.device_count(),
-                   'sources': {p: digest(HERE/p) for p in ['bench.py', 'cases.py', 'bridge.hip.cpp']}}
+                   'sources': {p: digest(HERE/p) for p in SOURCE_FILES}}
     write_json(report_dir/'environment.json', environment)
     cases = []
     for cid in selected:
         spec = CASES[cid]
-        item = {'case_id': cid, 'family': spec['family'], 'mechanism': spec['mechanism'], 'variants': {}}
+        item = {'case_id': cid, 'family': spec['family'], 'mechanism': spec['mechanism'],
+                'context': spec['context'], 'definition_sha256':definition_digest(cid),
+                'contract_sha256':digest(args.root/'tasks'/cid/'contract.json'), 'variants': {}}
         for variant in ['healthy', 'faulty', 'restored']:
             candidate = args.root/'private'/cid/variant/'kernel.hip'
             output = report_dir/cid/f'{variant}.json'
+            output.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(candidate, output.with_suffix('.kernel.hip'))
             report = run_isolated(args.root, cid, candidate, output, 'all', args.repeats)
             checks = []
             if report['status'] == 'executed':
                 configs = spec['visible']+spec['heldout']
                 for result, config in zip(report['tests'], configs):
                     expected = not config['faulty_should_fail'] if variant == 'faulty' else True
-                    checks.append(result['stable'] and result['passed'] == expected)
+                    integrity = all(t['checks']['output_guards'] and t['checks']['inputs_unchanged']
+                                    for t in result['trials'])
+                    checks.append(result['stable'] and result['passed'] == expected and integrity)
                 stats = {'passed': sum(t['passed'] for t in report['tests']), 'total': len(report['tests']),
                          'kernel_executions': sum(len(t['trials']) for t in report['tests']),
-                         'expected_behavior': len(checks) == len(configs) and all(checks),
+                         'expected_behavior': len(report['tests']) == len(checks) == len(configs) and all(checks),
                          'status': 'executed', 'source_sha256': digest(candidate)}
                 if variant == 'faulty':
                     visible = [t for t in report['tests'] if t['test_id'].startswith('visible-')]
-                    write_json(args.root/'tasks'/cid/'failure.json', {'case_id': cid, 'tests': visible})
-                    write_json(args.root/'tasks'/cid/'device.json', {'gpu': props.name, 'arch': arch, 'wave_size': 64, 'dtype': 'int32'})
+                    write_json(report_dir/cid/'failure.json', {'case_id': cid, 'tests': visible})
+                    write_json(report_dir/cid/'device.json', {'gpu': props.name, 'arch': arch, 'wave_size': 64, 'dtype': 'int32'})
             else:
                 stats = {'status': report['status'], 'expected_behavior': False}
             item['variants'][variant] = stats
@@ -273,6 +308,7 @@ def validate(args):
     summary = {'run': args.run, 'environment': environment, 'cases': cases,
                'all_admitted': all(c['admitted'] for c in cases), 'mutations': len(cases),
                'mechanism_groups': sorted({c['family'] for c in cases}), 'llm_evaluation_performed': False,
+               'admitted_count': sum(c['admitted'] for c in cases),
                'kernel_executions': sum(v.get('kernel_executions', 0) for c in cases for v in c['variants'].values())}
     write_json(report_dir/'summary.json', summary)
     print(json.dumps({'all_admitted': summary['all_admitted'], 'kernel_executions': summary['kernel_executions']}), flush=True)
@@ -286,6 +322,10 @@ def pack(args):
     if not selected or any(cid not in admitted for cid in selected):
         raise ValueError('Only GPU-admitted cases from the selected validation run may be exported.')
     for cid in selected:
+        if admitted[cid].get('definition_sha256') != definition_digest(cid):
+            raise ValueError(f'{cid}: case definition changed after validation')
+        if admitted[cid].get('contract_sha256') != digest(args.root/'tasks'/cid/'contract.json'):
+            raise ValueError(f'{cid}: operation contract changed after validation')
         recorded = admitted[cid]['variants']['faulty']['source_sha256']
         if digest(args.root/'tasks'/cid/'kernel.hip') != recorded:
             raise ValueError(f'{cid}: source changed after validation')
@@ -293,14 +333,60 @@ def pack(args):
     for cid in selected:
         target = args.destination/cid
         target.mkdir()
-        for name in ['kernel.hip', 'contract.json', 'TASK.md', 'failure.json', 'device.json']:
+        for name in ['kernel.hip', 'contract.json', 'TASK.md']:
             shutil.copy2(args.root/'tasks'/cid/name, target/name)
+        for name in ['failure.json','device.json']:
+            shutil.copy2(args.root/'validation'/args.run/cid/name, target/name)
+
+
+def select_cases(value):
+    selected = value.split(',') if value else list(CASES)
+    if not selected or len(set(selected)) != len(selected) or any(cid not in CASES for cid in selected):
+        raise ValueError('Case selection must contain distinct, known IDs.')
+    return selected
+
+
+def verify_definitions(root, selected):
+    manifest = {c['case_id']: c for c in json.loads((root/'manifest.json').read_text())['cases']}
+    for cid in selected:
+        if manifest[cid]['definition_sha256'] != definition_digest(cid):
+            raise ValueError(f'{cid}: rebuild the corpus after changing case definitions')
+        if digest(root/'tasks'/cid/'contract.json') != manifest[cid]['contract_sha256']:
+            raise ValueError(f'{cid}: generated contract changed')
+        for variant in ('healthy','faulty','restored'):
+            expected = manifest[cid]['faulty_sha256' if variant=='faulty' else 'healthy_sha256']
+            if digest(root/'private'/cid/variant/'kernel.hip') != expected:
+                raise ValueError(f'{cid}/{variant}: generated source changed')
+
+
+def compile_corpus(args):
+    selected = select_cases(args.cases)
+    verify_definitions(args.root,selected)
+    reports=[]
+    for cid in selected:
+        item={'case_id':cid,'arch':args.arch,'variants':{}}
+        for variant in ('healthy','faulty'):
+            try:
+                lib,compiler=compile_candidate(args.root/'private'/cid/variant/'kernel.hip',args.root/'cache',args.arch,cid)
+                value={'compiled':True,'library':str(lib),'compiler':compiler}
+            except (RuntimeError,OSError,subprocess.SubprocessError) as exc:
+                value={'compiled':False,'error':str(exc)}
+            item['variants'][variant]=value
+            print(json.dumps({'case_id':cid,'variant':variant,**value}),flush=True)
+        reports.append(item)
+    write_json(args.output,{'arch':args.arch,'cases':reports,'gpu_execution_performed':False})
+    return 0 if all(v['compiled'] for r in reports for v in r['variants'].values()) else 1
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('build'); p.add_argument('--root', type=Path, required=True)
+    p.add_argument('--refresh', action='store_true', help='Regenerate sources while preserving previous validation evidence.')
+    sub.add_parser('inventory')
+    p = sub.add_parser('compile')
+    p.add_argument('--root', type=Path, required=True); p.add_argument('--arch', default='gfx950')
+    p.add_argument('--cases'); p.add_argument('--output', type=Path, required=True)
     p = sub.add_parser('validate')
     p.add_argument('--root', type=Path, required=True); p.add_argument('--run', required=True)
     p.add_argument('--cases'); p.add_argument('--repeats', type=int, default=3)
@@ -318,7 +404,9 @@ def main():
         parser.error('--repeats must be positive')
     if hasattr(args, 'run') and not re.fullmatch(r'[a-zA-Z0-9_-]+', args.run):
         parser.error('--run must be a simple identifier')
-    if args.command == 'build': build(args.root)
+    if args.command == 'build': build(args.root,args.refresh)
+    elif args.command == 'inventory': print(json.dumps(inventory(),indent=2))
+    elif args.command == 'compile': return compile_corpus(args)
     elif args.command == 'validate': return validate(args)
     elif args.command == 'pack': pack(args)
     elif args.command == '_worker': worker(args)

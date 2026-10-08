@@ -1,0 +1,69 @@
+{
+  "family": "lane_uniformity",
+  "mechanism": "readfirstlane_misuse",
+  "context": "weighted_row_sum",
+  "explanation": "readfirstlane misuse",
+  "mutation": {
+    "before": "const int weight = aux[tid]",
+    "after": "const int weight = __builtin_amdgcn_readfirstlane(aux[tid])",
+    "source_offset": 375
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "uniform",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "varying",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "upper_weights",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zero_values",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "varying",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "upper_weights",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "alternating",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "zero_values",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "uniform",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

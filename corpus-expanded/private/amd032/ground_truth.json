@@ -1,0 +1,69 @@
+{
+  "family": "packed_arithmetic",
+  "mechanism": "packed_dot_accumulator_dropped",
+  "context": "biased_int8_dot",
+  "explanation": "packed dot accumulator dropped",
+  "mutation": {
+    "before": "aux[tid], bias, false",
+    "after": "aux[tid], 0, false",
+    "source_offset": 475
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "top_zero",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "positive",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "negative",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zeros",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "positive",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "negative",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "signed",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "zeros",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "top_zero",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

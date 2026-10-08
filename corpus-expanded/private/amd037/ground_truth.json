@@ -1,0 +1,69 @@
+{
+  "family": "wave_scans",
+  "mechanism": "subgroup_scan_guard_uses_wave_lane",
+  "context": "segmented_prefix_sum",
+  "explanation": "subgroup scan guard uses wave lane",
+  "mutation": {
+    "before": "local_lane >= offset",
+    "after": "lane >= offset",
+    "source_offset": 596
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "width64",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "width8",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "width32",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zero_values",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "width8",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "width32",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "width16",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "zero_values",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "width64",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

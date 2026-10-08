@@ -1,0 +1,78 @@
+{
+  "family": "wave_collectives",
+  "mechanism": "subgroup_ballot_alignment",
+  "context": "subgroup_predicate_count",
+  "explanation": "The wave-wide ballot must be shifted to the current subgroup before masking.",
+  "mutation": {
+    "before": "(votes >> group_base) & mask",
+    "after": "votes & mask",
+    "source_offset": 539
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "staggered",
+      "seed": 0,
+      "faulty_should_fail": false,
+      "width": 64
+    },
+    {
+      "groups": 1,
+      "pattern": "staggered",
+      "seed": 1,
+      "faulty_should_fail": true,
+      "width": 32
+    },
+    {
+      "groups": 2,
+      "pattern": "staggered",
+      "seed": 2,
+      "faulty_should_fail": true,
+      "width": 16
+    },
+    {
+      "groups": 2,
+      "pattern": "balanced",
+      "seed": 3,
+      "faulty_should_fail": false,
+      "width": 8
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "staggered",
+      "seed": 11,
+      "faulty_should_fail": true,
+      "width": 4
+    },
+    {
+      "groups": 5,
+      "pattern": "staggered",
+      "seed": 12,
+      "faulty_should_fail": true,
+      "width": 8
+    },
+    {
+      "groups": 4,
+      "pattern": "staggered",
+      "seed": 13,
+      "faulty_should_fail": true,
+      "width": 16
+    },
+    {
+      "groups": 2,
+      "pattern": "staggered",
+      "seed": 14,
+      "faulty_should_fail": true,
+      "width": 32
+    },
+    {
+      "groups": 1,
+      "pattern": "staggered",
+      "seed": 15,
+      "faulty_should_fail": false,
+      "width": 64
+    }
+  ]
+}

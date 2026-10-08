@@ -1,0 +1,69 @@
+{
+  "family": "packed_layout",
+  "mechanism": "byte_perm_selector_order",
+  "context": "packed_byte_reverse",
+  "explanation": "byte perm selector order",
+  "mutation": {
+    "before": "0x00010203",
+    "after": "0x03020100",
+    "source_offset": 419
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "palindrome",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "distinct",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "signed",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zeros",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "distinct",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "signed",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "positive",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "zeros",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "palindrome",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

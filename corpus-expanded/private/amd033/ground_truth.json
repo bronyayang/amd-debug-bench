@@ -1,0 +1,69 @@
+{
+  "family": "packed_arithmetic",
+  "mechanism": "packed_dot_saturation_flag",
+  "context": "saturating_int8_accumulate",
+  "explanation": "packed dot saturation flag",
+  "mutation": {
+    "before": "INT_MAX - 512, true",
+    "after": "INT_MAX - 512, false",
+    "source_offset": 427
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "small",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "large_positive",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "mixed_large",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "zeros",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "large_positive",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "mixed_large",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "large_negative_pair",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "zeros",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "small",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}

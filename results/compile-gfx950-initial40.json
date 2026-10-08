@@ -1,0 +1,645 @@
+{
+  "arch": "gfx950",
+  "cases": [
+    {
+      "case_id": "amd001",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/878f10a79dc385670e0876c3cdfa67efe1aa6517b42b4c9ba584c781237704e7/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/a3bc572d35b241fa8cbfd41245955cde71ac80da3bfb4ed471ec9e0703edc89f/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd002",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/1e6069a8603fdf29f6a435584df33ffd7fcabf70cb20481d99b06ef85853bd7e/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/3594ff7792f3b5530b1834648c28dee2447c6feefbb7d61e6683ac8a77eac650/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd003",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/728377339b4981da812653d3f6655cd47324fe3cf80cb1f89688e227b86d4821/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/1c0018670e3557ef997c7fb25f2d55c506ebe6bd0a2c2fa9fa5ebe99721e6d6e/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd004",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/1ab7c3f8b7a6623ba6606938cbdb4aea35d2bda50d9843aea1516d320a4b7489/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/6a7096c11c736d9ae92d30c137cbf73d7f56f8289d9bf0bda19f17c510b35d59/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd005",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/6b2304eb3c00ae67495868dfdd4b812cb5ddffff3b1eaf0b3a7eae41ff387602/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/75bbe03a77c7a91f361a58bd0efce17e480c8a540366d2b21c17d748dc5e038a/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd006",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/8102e5ee9f25f2bbf64e3e31312eb2d1d9aaadb6c4d3776b59b7fda17e9b5527/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/a26a6beda1e3d94722d4c80942829036d7126e4b9c34fc0dc36fd0b3be7999ad/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd007",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/52c05150b78d01d4f35068a7166ea729a4aaf7f90da1d067d093dd4f70bc2eb6/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/b126bfb29f1ae6564ae1d8f261df37a90d28284ae640f4ff14dfd407c9063cab/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd008",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": false,
+          "error": "Compilation failed: In file included from corpus-expanded/cache/cc43499c1dca740333113af5d8ee01797d2de008469bd0754787f673d6703251/bridge.hip.cpp:4:\ncorpus-expanded/cache/cc43499c1dca740333113af5d8ee01797d2de008469bd0754787f673d6703251/kernel.hip:11:16: error: call to '__ffsll' is ambiguous\n   11 |     out[tid] = __ffsll(votes) - 1;\n      |                ^~~~~~~\n/opt/rocm-7.1.2/lib/llvm/bin/../../../include/hip/amd_detail/amd_device_functions.h:67:30: note: candidate function\n   67 | __device__ static inline int __ffsll(unsigned long long int input) {\n      |                              ^\n/opt/rocm-7.1.2/lib/llvm/bin/../../../include/hip/amd_detail/amd_device_functions.h:75:30: note: candidate function\n   75 | __device__ static inline int __ffsll(long long int input) {\n      |                              ^\n1 error generated when compiling for gfx950.\nfailed to execute:/opt/rocm-7.1.2/lib/llvm/bin/clang++  --offload-arch=gfx950 --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=64 -x hip corpus-expanded/cache/cc43499c1dca740333113af5d8ee01797d2de008469bd0754787f673d6703251/bridge.hip.cpp -o \"corpus-expanded/cache/cc43499c1dca740333113af5d8ee01797d2de008469bd0754787f673d6703251/kernel.so\"\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/d355f6f619de6f67b666c24877c3809a76dcebd7452558e1a2dc99f7a986637d/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd009",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/9faf537c85a78e8f06b6766641e1707735ab74f80fd587041092c2b02bd3d14c/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/2ca4394acbb8999dca08a757b6276790c384e558ef9eab7f01561ad2f1a3292f/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd010",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/3780fd95f8124b958820c98b84a8f19db53e2bdcf7ed7e4884ac2d13414722d6/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/27ccf12ca84a9e8880a5afc6bc54b6df4986f6809cbb76f6eb5b3cc718e12860/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd011",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/ebe5b03d125aca85bf999d46b7ad4bfc5aff6fe85a802a7eb40c77a9bf228158/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/e4e902c8c96da80f47b9025329e2cada5865e98ff1a4cfa422220fb8d6767484/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd012",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/bf632aa65bba7c4a212338cfce1c1d43fb00b0960ccb6b7108034749f810c04d/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/00f36e6dcaf200babf9a78ced2bb19076a719a7700f4717ac74eba9365265f08/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd013",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/3b8d679d384d0dc9f235699269aed15ec66d2c5241001e227f442351f3157565/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/ef4c7bbeb6da5ad8b0e90909e5b5c7e50196ceb2a9e8e6b4ccd6194e79d74c51/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd014",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/80891c1bb845d585e9da8f41ba34229bde97dd2d7b5d63337f3296483451eb02/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/e3bef4653b849ba29db79740f1909c356cc2ac91fe831035293c7a0fc2a63063/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd015",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/d11d3c632877c01c0b779eb7731e1f1441d54ca0bb5d6dbfa8792d4e8b4c71ba/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/685e0794813e6a76274e8e0d2df32097654aa5541266eb28dbfb70cd22a51460/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd016",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/b9bab27e528b0951b62e4e111cbe32be94d5f1c0400cb942b005d9e21e23888d/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/772806f4f66ab9e7f0bf7e81f1c93663f414e7f49a59ac6a8ef6d7231505facf/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd017",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/b6e5c35e0d20be98ba5966cdb51c963f8905110b9a65b5abdd4c676e3a805afd/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/14a268ae41a8c9d38fd5074a99b5374235b73d71bccb345d36555ca48eef95ee/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd018",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/376fcbf5caea91492e6e8a2bbecfe120d098965b84821bcbfdba11f67f3848b3/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/b8fb617e6be0525ea9d34c21b9a02d482068efaca842c0943884bf276db2c942/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd019",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/58fe3b4207130dffc0902de37291e355f9683fd06fa4bda4276ee987f5f54a19/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/54ab0860a0e446686951060bb9b6fb38a3ab382fa89908038e51c8633a915336/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd020",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/cf3e6001746a854c43d26337eeeff401f83987a28688173ff03ce09dc17ef2e2/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/089b46ccd7bbb92ea9cf5137a2d2c27e7c2659881ec971da4fbcd9a160d644af/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd021",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/ac468bf9a1df7c88531642586dddd5f8a47d16faeb9acd64d0d34e7303ada7ba/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/0db0faa8fffbbfe1b9a0221f2166886ff00b5b2c9f726b6fa01f915bbbdfbe10/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd022",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/ac468bf9a1df7c88531642586dddd5f8a47d16faeb9acd64d0d34e7303ada7ba/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/61e818a81ec250f76d73fe5e005e9a74774eb0392668f6f5ca2ff9f4483ea923/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd023",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/c8bcb3a1f7a9927f20ca6d881dab23d7cdc40735a36855175f8d1c4de8e049cb/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/035745c44670d2d5ff8663fba55c063ad29d231487be5cee48c138b9c11203fb/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd024",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/ac468bf9a1df7c88531642586dddd5f8a47d16faeb9acd64d0d34e7303ada7ba/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/a23f2040dba3fdd5932ebf9171be265e981dffdcd5acb3c9b2fb4f8bb8fdffc6/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd025",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/e83ea2016c6a7ea8c2a6670ed58b27d9f923fa40417dc39dfeae2d23a0a89432/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/458278b25d3b6369bcf2928f2aabb0cd1daa6e9ec6093edf147468336333ab2f/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd026",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/afaa9b5b497994229dafb81e21da7bd33f9ddeb5625bb6d220fb545a48de75a2/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/a1b0c49c803382371c14e91a93fee6d6bfd45ae11a0d4cd405e7a345931c6e4c/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd027",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/ac468bf9a1df7c88531642586dddd5f8a47d16faeb9acd64d0d34e7303ada7ba/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/278a849d46b2bec8256ed600fa1fc7a045d87ac4de9b0b14c92f9742e7882a2b/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd028",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/e72ea07c90db1f55363c8d69f415b150fc5970a611e5e0bbdc9450069394ac7f/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/9a1642ab9dbe4022b60023daf469d884f11ee3bd2ee53a9ab8208d76ab808d1c/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd029",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/3365566c99c3d3a26f51f5ab5b4daf017ab389b7c0a06633ec6e2085436bd514/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/e4ee26365675dbfab9259b0c92ba882df96b6cd8c8c258539e654bee7ddd98b9/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd030",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/5382231bf979a48fc4439e7f48259c5bc07c793fbe3a8b80ab8d74457f792450/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/a898e7a2bd533507080d2353cc833cb165e27453d31ac1c3720258ec2bbef863/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd031",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/ffd2b1c4abf4d27c54ac4eca4baf4d668491a567d687b8a90d1b4ad2c0635daf/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/4a27a8a7c5f7bb1430b07ce09aa236bbb5a6bf39c059e823a28a789e4fb9776e/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd032",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/e471663c4a694bcb4b77121a8e59a6a02fcdde9c54f4f8f68d9a69f64f410478/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/f2bb01a3239e774803453a65e1057e705318e80e118ac1591b38ed7a4c98753a/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd033",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/fa33883670fcafd82f4ff4ec28c6c475ee15a54756c64b9c6e10583ec5a20712/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/9ef20beca8e36d4ff1be1919821cb1d82cef306f37727a95f19ae7bed29eb043/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd034",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/035a565f85bbb7231f05d9b877c6ffbc8fc0fc49e9e4e34b1f4d5404166d9454/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/4539e93ab916ee663dca0f70badc58c735136140bdb596aedf466b4cdb204dee/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd035",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/035a565f85bbb7231f05d9b877c6ffbc8fc0fc49e9e4e34b1f4d5404166d9454/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/a2806b7aabac155e28beedd9042e0e19c7227c244dd583e364624b996094c54b/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd036",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/5a08928808e3e959d7ca34a4b816bba28a59c868e84d7274dc581ad117d68777/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/416c21864aa41c847c07aecff43182f69f3141cf150e2e68f0ccf8ee20b70b17/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd037",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/a560253195d04dd55495eb4cf4d359c4924546ad519ec1a260726c516175cafb/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/6fb6fa95c2205a24f3cea3038f7695441d82019cba78f2b8ebd433cfd65b52a7/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd038",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/3f641e2efa17e1bc318842d1e873b50e6734c8c6e6deef8ae7d1a7d6deb8f53c/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/b35fcde2aaa5407ccd3b1065c1b7f83a09cb944aa9e8eeaaa8df16ca0b595dd9/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd039",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/d24cbacc0b0d7226f01522527044916af14c618512da5934070589e3bc7e57ca/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/6c67a604dbf4b0ff8ab5840dff327f9acd2391d4bd873001ab14fa1c3bc0a8a9/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    },
+    {
+      "case_id": "amd040",
+      "arch": "gfx950",
+      "variants": {
+        "healthy": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/4149058f68f025d947a3fd9f99eb4899e3cdb33e0d35a35b899a071875617091/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        },
+        "faulty": {
+          "compiled": true,
+          "library": "corpus-expanded/cache/70683fea3dd71476448733290c4fbae37c56ec0d14cbb8e97cc192ccaa0ebafa/kernel.so",
+          "compiler": "HIP version: 7.1.52802-26aae437f6\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.1.2 25444 27682a16360e33e37c4f3cc6adf9a620733f8fe1)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.1.2/lib/llvm/bin\nConfiguration file: /opt/rocm-7.1.2/lib/llvm/bin/clang++.cfg\n"
+        }
+      }
+    }
+  ],
+  "gpu_execution_performed": false
+}

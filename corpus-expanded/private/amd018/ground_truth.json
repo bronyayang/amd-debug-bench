@@ -1,0 +1,69 @@
+{
+  "family": "lane_permutation",
+  "mechanism": "shuffle_width_assumption",
+  "context": "next_lane_difference",
+  "explanation": "shuffle width assumption",
+  "mutation": {
+    "before": "distance, 64",
+    "after": "distance, 32",
+    "source_offset": 448
+  },
+  "visible": [
+    {
+      "groups": 1,
+      "pattern": "constant",
+      "seed": 0,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "distance1",
+      "seed": 1,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "distance15",
+      "seed": 2,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 2,
+      "pattern": "constant",
+      "seed": 3,
+      "faulty_should_fail": false
+    }
+  ],
+  "heldout": [
+    {
+      "groups": 3,
+      "pattern": "distance1",
+      "seed": 100,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 5,
+      "pattern": "distance15",
+      "seed": 101,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 4,
+      "pattern": "distance7",
+      "seed": 102,
+      "faulty_should_fail": true
+    },
+    {
+      "groups": 3,
+      "pattern": "constant",
+      "seed": 103,
+      "faulty_should_fail": false
+    },
+    {
+      "groups": 1,
+      "pattern": "constant",
+      "seed": 104,
+      "faulty_should_fail": false
+    }
+  ]
+}
