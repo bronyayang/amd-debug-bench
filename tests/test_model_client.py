@@ -46,9 +46,47 @@ class ClientTests(unittest.TestCase):
             'choices': [{'message': {'content': 'source'}, 'finish_reason': 'stop'}]})
         self.assertIsNone(result['usage']['prompt_tokens'])
 
+    def test_anthropic_moves_system_prompt_and_includes_cached_input_tokens(self):
+        client = ChatClient('https://example.org/Anthropic/v1', 'Claude-Sonnet-4-6', protocol='anthropic')
+        with patch('model_client.urllib.request.build_opener') as opener:
+            opener.return_value.open.return_value = io.BytesIO(json.dumps({
+                'content': [{'type': 'text', 'text': 'source'}], 'stop_reason': 'end_turn',
+                'usage': {'input_tokens': 10, 'cache_read_input_tokens': 20,
+                          'cache_creation_input_tokens': 30, 'output_tokens': 40}}).encode())
+            result = client.complete([{'role': 'system', 'content': 'instructions'},
+                                      {'role': 'user', 'content': 'task'}], 256)
+            request = opener.return_value.open.call_args.args[0]
+            payload = json.loads(request.data)
+        self.assertEqual(payload['system'], 'instructions')
+        self.assertEqual([m['role'] for m in payload['messages']], ['user'])
+        self.assertEqual(payload['max_tokens'], 256)
+        self.assertEqual(result['usage']['prompt_tokens'], 60)
+        self.assertEqual(result['usage']['completion_tokens'], 40)
+
     def test_invalid_provider_response_fails_explicitly(self):
         with self.assertRaises(ModelError):
             self.reply(ChatClient('https://example.org/v1', 'model'), {'choices': []})
+
+    def test_gemini_stream_collects_code_and_counts_thinking(self):
+        chunks = [
+            {'choices': [{'index': 0, 'delta': {'content': 'part one '}, 'finish_reason': None}]},
+            {'choices': [{'index': 0, 'delta': {'content': 'part two'}, 'finish_reason': 'stop'}],
+             'usage': {'prompt_tokens': 7, 'completion_tokens': 8,
+                       'candidatesTokenCount': 8, 'thoughtsTokenCount': 20}}]
+        events = ''.join('data: '+json.dumps(c)+'\n\n' for c in chunks)+'data: [DONE]\n\n'
+        client = ChatClient('https://example.org/v1', 'gemini', protocol='chat_stream')
+        with patch('model_client.urllib.request.build_opener') as opener:
+            opener.return_value.open.return_value = io.BytesIO(events.encode())
+            result = client.complete([{'role': 'user', 'content': 'task'}], 256)
+        self.assertEqual(result['content'], 'part one part two')
+        self.assertEqual(result['usage']['completion_tokens'], 28)
+
+    def test_incomplete_stream_is_not_accepted(self):
+        client = ChatClient('https://example.org/v1', 'gemini', protocol='chat_stream')
+        with patch('model_client.urllib.request.build_opener') as opener:
+            opener.return_value.open.return_value = io.BytesIO(b'data: {"choices": []}\n\n')
+            with self.assertRaises(ModelError):
+                client.complete([{'role': 'user', 'content': 'task'}], 256)
 
     def test_catalog_routes_use_advertised_capabilities(self):
         self.assertEqual(model_route({'capabilities': {'chat': True}}, 'https://example.org'),

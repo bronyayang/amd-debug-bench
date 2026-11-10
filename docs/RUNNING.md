@@ -66,6 +66,8 @@ The model receives no filesystem or browsing tools.
 
 For a small first run, add `--cases amd001,amd002 --conditions baseline
 --repetitions 1`. Use `--protocol responses` for a Responses-only endpoint.
+Native Claude uses `--protocol anthropic`; streaming chat endpoints use
+`--protocol chat_stream`. The Gateway sweep selects these formats automatically.
 Custom authentication headers and an API version can be supplied separately:
 `--auth-header`, `--auth-prefix`, and `--api-version`. Credential values belong
 only in the named environment variable, never in these arguments or a URL.
@@ -125,6 +127,11 @@ This is a compatibility and repair pilot. It is separate from the full 48-task,
 two-condition experiment. Passing these three tasks does not imply passing the
 whole benchmark. `--cases` can select a larger fixed cohort.
 
+The Gateway's Claude route needs a top-level system field, while its Gemini
+route requires streaming. The client handles both. Gemini's normalized output
+token field omits thinking tokens, so the client uses its native text-plus-thinking
+counters when available. Native Claude input counts include cached input tokens.
+
 Use `--resume` only with an unchanged configuration and source. It skips completed
 work. An interrupted episode with no final record is preserved and flagged
 instead of silently repeating possibly billable model calls. API-failed episodes
@@ -140,6 +147,12 @@ python3 audit.py --root corpus-expanded --output results/local-audit.json
 Tests cover task export, retry limits, compiler feedback, final scoring,
 separation of hidden tests, API accounting, and provider request formats.
 Their synthetic response fixtures are not LLM repair results.
+
+Use `report_pilot.py --runs RUN1 RUN2 --output results/model-screen` to combine
+recorded pilot runs. The report preserves retry history and retains previously
+completed task scores, including unsuccessful repairs. An entire model run
+invalidated by the documented uppercase C++ fence-parser defect can be replaced
+by its corrected run.
 
 API format references:
 [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)

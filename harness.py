@@ -52,7 +52,7 @@ def task_messages(files, note, max_attempts):
 
 
 def extract_kernel(content):
-    blocks = re.findall(r'```(?:cpp|c\+\+|hip|c)?[ \t]*\n(.*?)```', content, re.S)
+    blocks = re.findall(r'```(?:cpp|c\+\+|hip|c)?[ \t]*\n(.*?)```', content, re.S | re.I)
     if len(blocks) != 1:
         raise ValueError('Return exactly one fenced C++ block containing the full kernel.')
     source = blocks[0].strip() + '\n'
@@ -224,7 +224,7 @@ def main():
     parser.add_argument('--auth-header', default='Authorization')
     parser.add_argument('--auth-prefix', default='Bearer ')
     parser.add_argument('--api-version')
-    parser.add_argument('--protocol', choices=('chat', 'responses'), default='chat')
+    parser.add_argument('--protocol', choices=('chat', 'chat_stream', 'responses', 'anthropic'), default='chat')
     parser.add_argument('--api-timeout', type=float, default=120)
     parser.add_argument('--temperature', type=float)
     parser.add_argument('--reasoning-effort')

@@ -14,12 +14,20 @@
 - Added Chat Completions and Responses clients and a remote GPU adapter. The
   model API credential stays local; only candidate source and a test request
   are sent to the GPU machine. API and remote-transport failures are separate
-  from incorrect model patches. The local regression suite has 23 passing tests.
+  from incorrect model patches. The final local regression suite has 29 passing tests.
 - Gateway discovery returned 84 models, including 67 with text-generation
   capability. The remaining models advertise embeddings, reranking, routing,
   or realtime-only interfaces. A catalog entry alone does not establish current
   endpoint compatibility. The three-task Gateway repair pilot is recorded
   separately from the full benchmark evaluation.
+- Live calls exposed two provider differences: Claude requires a top-level system
+  field, and Gemini requires streaming through the Gateway. The client supports
+  both and includes Gemini thinking tokens in output usage. Early API-format
+  failures are preserved separately from corrected runs.
+- The first fence parser incorrectly rejected uppercase `C++`. A regression
+  test now covers this, and the affected Claude-Sonnet-5 model pilot was
+  invalidated and rerun. Genuine model repair failures are retained; API retries
+  cannot replace scores already obtained on completed tasks.
 
 ## Status at implementation start
 

@@ -128,6 +128,10 @@ class HarnessTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             harness.extract_kernel('```cpp\n#include "../private/answer.h"\nvoid candidate_kernel(){}\n```')
 
+    def test_cpp_fence_labels_are_case_insensitive(self):
+        self.assertEqual(harness.extract_kernel(self.code.replace('```cpp', '```C++')),
+                         harness.extract_kernel(self.code))
+
     def test_existing_episode_is_not_overwritten(self):
         self.output.mkdir()
         with self.assertRaises(FileExistsError):

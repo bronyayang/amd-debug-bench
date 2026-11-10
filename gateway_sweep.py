@@ -16,6 +16,10 @@ from remote_evaluator import RemoteEvaluator
 
 def model_route(model, gateway):
     caps = model['capabilities']
+    if model.get('owned_by') == 'AzureOpenAI-Anthropic' and caps.get('chat'):
+        return gateway.rstrip('/')+'/Anthropic/v1', 'anthropic'
+    if model.get('owned_by') == 'VertexGenAI' and caps.get('chat'):
+        return gateway.rstrip('/')+'/api/v1', 'chat_stream'
     if caps.get('responses') and not caps.get('chat'):
         return gateway.rstrip('/')+'/openai', 'responses'
     if caps.get('chat'):
@@ -89,6 +93,7 @@ def main():
         folder.mkdir(exist_ok=args.resume)
         base_url, protocol = model_route(model, args.gateway)
         client = ChatClient(base_url, model['id'], args.api_key_env, args.api_timeout,
+                            token_parameter='max_tokens' if protocol == 'chat_stream' else 'max_completion_tokens',
                             protocol=protocol, auth_header='Ocp-Apim-Subscription-Key', auth_prefix='')
         evaluator = RemoteEvaluator(command) if command else harness.Evaluator(folder/'evaluator-cache')
         results = []

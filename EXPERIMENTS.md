@@ -37,3 +37,7 @@ reproduced kernel correctness fault.
 | LLM-loop and API-client regression checks | `tests/test_harness.py`, `tests/test_model_client.py`, existing export tests | 23 local tests passed; uses synthetic API responses, not model repairs. |
 | Remote evaluator integration | `results/mi250-harness-check/` | Broken amd001 rejected and known-fixed amd001 accepted on all inputs. No LLM involved. |
 | Gateway model discovery | `results/gateway-models-20261110.json` | 84 listed models; 67 advertise text generation. Internal subscription and pricing fields omitted from saved catalog. |
+| Gateway transport development | Client changes and retained pilot runs | Claude requires a native top-level system field; Gemini requires streaming. Its native output counters include thinking tokens omitted by the normalized field. |
+| Model-output parser regression | `tests/test_harness.py` | Fixed rejection of uppercase `C++` fence labels. The affected Claude-Sonnet-5 model pilot was invalidated and rerun; earlier responses are preserved. |
+| Final harness regression suite | Local unittest output | 29 tests pass, including native Claude, Gemini streaming, token accounting, case-insensitive C++ fences, and retaining scored failures across API retries. |
+| MI250 launch SSH transport | Original launch connection returned a transport timeout after the GPU run finished | Independent SSH reads retrieved complete validation results and all worker records; all 48 GPU cases had finished successfully. |

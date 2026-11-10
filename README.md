@@ -37,9 +37,11 @@ source simply reverses a recorded mutation and is a known-correct control.
   expanded cases. The original six use their existing Torch CPU references.
 - `bridge.hip.cpp`: fixed HIP launch bridge supporting 64- and 128-thread rows.
 - `bench.py`: build, compile, isolated GPU execution, admission, and task export.
-- `harness.py`, `model_client.py`: bounded model repair loop, Chat Completions and
-  Responses clients, independent final scoring, and cost records.
+- `harness.py`, `model_client.py`: bounded model repair loop, Chat Completions,
+  streaming, Responses, and native Claude clients; final scoring and cost records.
 - `gateway_sweep.py`: common task pilot across a saved Gateway model catalog.
+- `report_pilot.py`: model results with explicit API retry history and preserved
+  scores from tasks completed before an API interruption.
 - `remote_evaluator.py`, `remote_worker.py`: run GPU tests remotely while API
   credentials and model conversations stay on the local machine.
 - `audit.py`, `tests/test_evaluator.py`: source/test audits and evidence-integrity
