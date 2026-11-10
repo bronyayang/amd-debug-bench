@@ -1,5 +1,28 @@
 # GPU validation results
 
+## MI250 — November 10, 2026
+
+**48/48 AMD fault cases validated; 3,888 kernel executions.**
+
+Device: AMD Instinct MI250X/MI250 (`gfx90a`). The same 48 kernel definitions and
+inputs used on MI355X were executed with PyTorch `2.9.1+rocm7.2.0.git7e1940d4`
+and HIP `7.2.26015-fc0010cf6a`. The runtime now accepts gfx90a as well as gfx950;
+no task mutation, known fix, or reference input was changed for MI250.
+
+Every original and restored version passed all nine configurations. Every faulty
+version matched its expected failing and non-triggering inputs over three
+repetitions. All input and output-guard checks passed. All 48 packages were
+exported from this MI250 run.
+
+Evidence: `mi250-20261110-summary.json`, `mi250-20261110-evidence.tar.gz`,
+`mi250-20261110/audit.json`, and `../packages/mi250/`.
+
+The remote repair evaluator was additionally checked with a broken and restored
+amd001 kernel; it rejected the former and accepted the latter. This integration
+check uses a known correction and is separate from model repair results.
+
+## MI355X — October 8, 2026
+
 **48/48 AMD fault cases admitted; 3,888 kernel executions.**
 
 Device: AMD Instinct MI355X, gfx950. Scheduler job 201806 completed with exit 0:0 in 00:04:38.

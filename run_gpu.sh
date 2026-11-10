@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-BENCH_DIR=${BENCH_DIR:-/home/shijyang/amd-kernel-debug-bench}
+BENCH_DIR=${BENCH_DIR:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)}
 IMAGE=${IMAGE:-rocm/sgl-dev@sha256:9f3b90754a6598829051b8783f31a60528236798d4a62d3e6e1724ea21b4c1ca}
 VISIBLE_GPUS=${ROCR_VISIBLE_DEVICES:-${SPUR_JOB_GPUS:-}}
 test -n "${VISIBLE_GPUS}" || { echo "No scheduler-assigned GPU found"; exit 2; }

@@ -1,5 +1,26 @@
 # Findings and proposal validation
 
+## Approved project: MI250 and repair harness — 2026-11-10
+
+- The saved node-access inventory was used without repeating Conductor discovery.
+  The first candidate was occupied; a second node had idle GPUs. The benchmark
+  used one MI250 GPU in a separate directory and container.
+- The only benchmark runtime change needed for MI250 was accepting `gfx90a`.
+  All 48 existing source mutations reproduced without changing the kernels or
+  test inputs: 3,888 executions, all original/restored checks passing.
+- Added an LLM repair loop with up to three proposed patches, visible compiler
+  and execution feedback, and one final check on supplied plus additional inputs.
+  Correct source and hidden tests are never included in model requests.
+- Added Chat Completions and Responses clients and a remote GPU adapter. The
+  model API credential stays local; only candidate source and a test request
+  are sent to the GPU machine. API and remote-transport failures are separate
+  from incorrect model patches. The local regression suite has 23 passing tests.
+- Gateway discovery returned 84 models, including 67 with text-generation
+  capability. The remaining models advertise embeddings, reranking, routing,
+  or realtime-only interfaces. A catalog entry alone does not establish current
+  endpoint compatibility. The three-task Gateway repair pilot is recorded
+  separately from the full benchmark evaluation.
+
 ## Status at implementation start
 
 The generic Triton pilot is validated, but does not by itself establish an AMD

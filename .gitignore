@@ -4,3 +4,9 @@ corpus-expanded/cache/
 corpus-expanded/validation/
 *.so
 *.pyc
+remote-runs/
+runs/
+results/gateway-pilot-*/
+**/evaluator-cache/
+.env
+*.local.json

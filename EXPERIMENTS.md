@@ -27,3 +27,13 @@ reproduced kernel correctness fault.
 | Local admission/export integrity checks | `tests/test_evaluator.py`; `results/corpus-audit.json` | Six tests pass; all 48 source triples audited; withheld trigger inputs differ from visible inputs for expanded scalar reference generators. |
 | SPUR job 201806, corrected 48-case cohort | `results/gpu-201806-evidence.tar.gz`; `corpus-expanded/validation/gpu-201806/summary.json` | **48/48 admitted**, **3,888 kernel executions**, MI355X/gfx950. `COMPLETED`, exit `0:0`, elapsed `00:04:38`. |
 | Export all admitted cases | `packages/amd-baseline/`; `results/corpus-audit.json` | 48 packages pass source/contract/definition gates. No private fixes or held-out tests exported. No LLM evaluation performed. |
+
+## 2026-11-10 approved-project continuation
+
+| Experiment | Evidence | Outcome |
+|---|---|---|
+| MI250 native validation | `results/mi250-20261110-summary.json`, `results/mi250-20261110-evidence.tar.gz` | 48/48 tasks validated on gfx90a, 3,888 kernel executions; same source mutations and input definitions as MI355X. |
+| MI250 task export and audit | `packages/mi250/`, `results/mi250-20261110/audit.json` | All 48 tasks exported with MI250 device metadata and visible execution evidence. |
+| LLM-loop and API-client regression checks | `tests/test_harness.py`, `tests/test_model_client.py`, existing export tests | 23 local tests passed; uses synthetic API responses, not model repairs. |
+| Remote evaluator integration | `results/mi250-harness-check/` | Broken amd001 rejected and known-fixed amd001 accepted on all inputs. No LLM involved. |
+| Gateway model discovery | `results/gateway-models-20261110.json` | 84 listed models; 67 advertise text generation. Internal subscription and pricing fields omitted from saved catalog. |

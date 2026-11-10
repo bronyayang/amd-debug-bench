@@ -18,6 +18,7 @@ from cases import CASES
 from case_data import make_inputs
 
 HERE = Path(__file__).resolve().parent
+SUPPORTED_ARCHES = {'gfx90a', 'gfx950'}
 
 
 def digest(path):
@@ -98,8 +99,8 @@ def gpu():
         raise RuntimeError('A ROCm PyTorch environment and AMD GPU are required.')
     props = torch.cuda.get_device_properties(0)
     arch = props.gcnArchName.split(':')[0]
-    if arch != 'gfx950':
-        raise RuntimeError(f'This initial cohort is validated only for gfx950; found {arch}.')
+    if arch not in SUPPORTED_ARCHES:
+        raise RuntimeError(f'Expected MI250 (gfx90a) or MI355X (gfx950); found {arch}.')
     return arch
 
 

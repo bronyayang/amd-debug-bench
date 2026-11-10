@@ -1,0 +1,16 @@
+{
+  "case_id": "amd013",
+  "operation": "Copy each input element to the corresponding output element.",
+  "aux_contract": "aux contains the per-lane parameters described by the operation.",
+  "shape": "[rows, 64]",
+  "dtype": "int32",
+  "layout": "contiguous",
+  "signature": "candidate_kernel(const int32_t* x, const int32_t* aux, int32_t* out, int n)",
+  "launch": "One 64-thread block per row, partitioned into full 64-lane waves.",
+  "requirements": [
+    "Write all output elements.",
+    "Do not modify inputs or access outside logical tensors.",
+    "Preserve the signature and GPU implementation. Modify only kernel.hip."
+  ],
+  "comparison": "Exact integer equality against an independent reference."
+}

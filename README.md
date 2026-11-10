@@ -1,10 +1,13 @@
 # AMD kernel debugging benchmark
 
-Workspace: `/home/shijyang/amd-kernel-debug-bench`.
 The project builds an AMD-semantics fault-injection benchmark, a debugging
 harness, and an empirical analysis of model repairs. This repository contains
-the corpus and deterministic evaluator; the scored LLM loop is still pending.
+the 48-task corpus, GPU evaluator, LLM repair loop, and Gateway model screening.
 The Overleaf proposal is maintained separately.
+
+**MI250 and MI355X validation: 48/48 tasks on each GPU, 3,888 executions per
+platform.** See [running instructions](docs/RUNNING.md) for the model harness and
+[validation results](results/VALIDATION.md) for the measured GPU checks.
 
 ## Corpus
 
@@ -18,8 +21,8 @@ production bug families. Seeds and repeated launches are test conditions.
 
 The kernels are compact and use exact int32 references. Buffer payload cases
 also exercise representation conversions. Forty-six tasks use 64-thread rows;
-two use 128-thread rows containing two full waves. The scored target is
-MI355X/gfx950.
+two use 128-thread rows containing two full waves. The supported targets are
+MI250/gfx90a and MI355X/gfx950; task packages retain the GPU they were validated on.
 
 See `results/CATALOG.md` for the per-case mechanism/context inventory and admission
 status, `FINDINGS.md` for debugging findings, and `EXPERIMENTS.md` for failed and
@@ -34,6 +37,11 @@ source simply reverses a recorded mutation and is a known-correct control.
   expanded cases. The original six use their existing Torch CPU references.
 - `bridge.hip.cpp`: fixed HIP launch bridge supporting 64- and 128-thread rows.
 - `bench.py`: build, compile, isolated GPU execution, admission, and task export.
+- `harness.py`, `model_client.py`: bounded model repair loop, Chat Completions and
+  Responses clients, independent final scoring, and cost records.
+- `gateway_sweep.py`: common task pilot across a saved Gateway model catalog.
+- `remote_evaluator.py`, `remote_worker.py`: run GPU tests remotely while API
+  credentials and model conversations stay on the local machine.
 - `audit.py`, `tests/test_evaluator.py`: source/test audits and evidence-integrity
   checks that run locally without a GPU.
 - `corpus-expanded/`: generated sources, private ground truth, candidate task
@@ -68,7 +76,7 @@ python3 bench.py compile --root corpus-expanded --arch gfx950 \
   --output results/compile-gfx950.json
 ```
 
-GPU validation requires ROCm PyTorch, hipcc, and a gfx950 device:
+GPU validation requires ROCm PyTorch, hipcc, and a gfx90a or gfx950 device:
 
 ```bash
 python3 bench.py validate --root corpus-expanded --run validation-name --repeats 3
@@ -101,8 +109,8 @@ Export refuses non-admitted or changed cases. It uses the visible evidence from
 the selected validation run, not whichever run happened most recently. Each task
 contains only faulty source, operation contract, visible evidence, task text, and
 device metadata. Keep the evaluator, correct sources, mutation labels, and
-withheld inputs outside an agent workspace. The future agent loop should call
-the evaluator through a restricted visible-test tool.
+withheld inputs outside the model inputs. The repair loop sends only the exported
+task files and visible-test feedback to the model.
 
 Process isolation and timeouts support trusted debugging experiments; they are
 not a security sandbox for hostile programs. GPU-only edits and absence of
@@ -117,12 +125,18 @@ Every healthy/restored configuration passed; each fault matched its declared
 triggering and benign behavior across three repeats. Inputs and output guards
 remained intact. All 48 task packages are in `packages/amd-baseline/`.
 
-The earlier 40-case run admitted 36 cases over 3,186 executions. Its four rejected
-cases exposed construction errors, which are documented and corrected; its
-evidence is preserved. The MI250 host supplied compilation evidence only.
-No LLM repair experiment has run, and no repair success rate or benefit from
-`amd_reference.md` has been measured. That note is a draft and must be reviewed
-for the expanded mechanisms before a scored reference-note comparison.
+The November 10 MI250 run also admitted all 48 cases across 3,888 executions,
+using the same kernel sources and input definitions. Its packages are in
+`packages/mi250/`, with full evidence in `results/mi250-20261110-evidence.tar.gz`.
+
+The earlier 40-case MI355X run admitted 36 cases over 3,186 executions. Its four
+rejected cases exposed construction errors, which are documented and corrected;
+the evidence is preserved.
+
+The new model harness has local regression tests and an MI250 integration check.
+The Gateway pilot uses three tasks per text-generation model and is separate
+from the full benchmark experiment. Full 48-task repair success and the effect
+of the AMD reference note remain to be measured.
 
 The complete final run can be restored from the committed evidence archive:
 
