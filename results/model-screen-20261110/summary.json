@@ -1,0 +1,6360 @@
+{
+  "tasks": [
+    "amd001",
+    "amd002",
+    "amd006"
+  ],
+  "models_tried": 67,
+  "models_with_all_tasks_completed": 60,
+  "models_fixing_all_tasks": 57,
+  "completed_model_tasks": 185,
+  "fixed_model_tasks": 176,
+  "api_errors_in_selected_runs": 7,
+  "evaluator_errors_in_selected_runs": 0,
+  "rows": [
+    {
+      "model": "Claude-Haiku-4-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 6,
+      "input_tokens": 59165,
+      "output_tokens": 2946,
+      "elapsed_seconds": 68.63,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Haiku-5-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 30360,
+      "output_tokens": 3184,
+      "elapsed_seconds": 47.74,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Opus-4-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 28346,
+      "output_tokens": 1602,
+      "elapsed_seconds": 65.93,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Opus-4-6",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 39504,
+      "output_tokens": 1827,
+      "elapsed_seconds": 78.17,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Opus-4-8",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 30354,
+      "output_tokens": 1121,
+      "elapsed_seconds": 50.08,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Opus-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 30354,
+      "output_tokens": 3166,
+      "elapsed_seconds": 74.57,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Opus-5-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 30360,
+      "output_tokens": 1339,
+      "elapsed_seconds": 47.41,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Sonnet-4-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 28346,
+      "output_tokens": 1464,
+      "elapsed_seconds": 70.91,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Sonnet-4-6",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 39609,
+      "output_tokens": 1995,
+      "elapsed_seconds": 76.08,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "Claude-Sonnet-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 30354,
+      "output_tokens": 2136,
+      "elapsed_seconds": 49.97,
+      "run": "results/gateway-pilot-corrected-20261110"
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 30360,
+      "output_tokens": 1430,
+      "elapsed_seconds": 47.45,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "DeepSeek-Coder-6.7B",
+      "completed_tasks": 1,
+      "fixed_tasks": 0,
+      "scheduled_tasks": 3,
+      "api_errors": 1,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 131.49,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Llama-8B",
+      "completed_tasks": 3,
+      "fixed_tasks": 2,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 7,
+      "input_tokens": 69494,
+      "output_tokens": 9654,
+      "elapsed_seconds": 258.88,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Qwen-14B",
+      "completed_tasks": 0,
+      "fixed_tasks": 0,
+      "scheduled_tasks": 3,
+      "api_errors": 1,
+      "evaluator_errors": 0,
+      "attempts": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 62.34,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 5,
+      "input_tokens": 41235,
+      "output_tokens": 3739,
+      "elapsed_seconds": 60.15,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 31428,
+      "output_tokens": 1429,
+      "elapsed_seconds": 53.06,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 31161,
+      "output_tokens": 1588,
+      "elapsed_seconds": 61.84,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "completed_tasks": 0,
+      "fixed_tasks": 0,
+      "scheduled_tasks": 3,
+      "api_errors": 1,
+      "evaluator_errors": 0,
+      "attempts": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 121.17,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "GPT-6.1-Terra",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 363,
+      "elapsed_seconds": 34.2,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "GPT-oss-120B",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26376,
+      "output_tokens": 5516,
+      "elapsed_seconds": 136.1,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "GPT-oss-20B",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 34422,
+      "output_tokens": 8216,
+      "elapsed_seconds": 136.66,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Gemma-4-31B",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 32876,
+      "output_tokens": 1202,
+      "elapsed_seconds": 93.39,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Grok-4.3",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 37974,
+      "output_tokens": 693,
+      "elapsed_seconds": 71.44,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Grok-4.6",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26892,
+      "output_tokens": 762,
+      "elapsed_seconds": 215.15,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Grok-4.7",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26892,
+      "output_tokens": 653,
+      "elapsed_seconds": 161.1,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Kimi-K2.6",
+      "completed_tasks": 3,
+      "fixed_tasks": 1,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 9,
+      "input_tokens": 79059,
+      "output_tokens": 35789,
+      "elapsed_seconds": 232.65,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Kimi-K2.7-Code",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26190,
+      "output_tokens": 10503,
+      "elapsed_seconds": 97.23,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26442,
+      "output_tokens": 3333,
+      "elapsed_seconds": 57.56,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Llama-4-Maverick-17B",
+      "completed_tasks": 1,
+      "fixed_tasks": 0,
+      "scheduled_tasks": 3,
+      "api_errors": 1,
+      "evaluator_errors": 0,
+      "attempts": 5,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 274.35,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "Phi-4",
+      "completed_tasks": 3,
+      "fixed_tasks": 2,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 5,
+      "input_tokens": 44061,
+      "output_tokens": 2082,
+      "elapsed_seconds": 113.1,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "Phi-4-reasoning",
+      "completed_tasks": 2,
+      "fixed_tasks": 0,
+      "scheduled_tasks": 3,
+      "api_errors": 1,
+      "evaluator_errors": 0,
+      "attempts": 8,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 635.93,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "completed_tasks": 1,
+      "fixed_tasks": 0,
+      "scheduled_tasks": 3,
+      "api_errors": 1,
+      "evaluator_errors": 0,
+      "attempts": 5,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 401.76,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 32822,
+      "output_tokens": 9041,
+      "elapsed_seconds": 67.89,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 43051,
+      "output_tokens": 989,
+      "elapsed_seconds": 43.34,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 7,
+      "input_tokens": 77925,
+      "output_tokens": 24575,
+      "elapsed_seconds": 168.22,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 32822,
+      "output_tokens": 7448,
+      "elapsed_seconds": 94.9,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 6,
+      "input_tokens": 69723,
+      "output_tokens": 18405,
+      "elapsed_seconds": 176.73,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "gemini-4-argon",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 32872,
+      "output_tokens": 1609,
+      "elapsed_seconds": 106.3,
+      "run": "results/gateway-pilot-native-20261110"
+    },
+    {
+      "model": "gpt-4.1",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 35230,
+      "output_tokens": 2254,
+      "elapsed_seconds": 55.23,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-4o",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 35717,
+      "output_tokens": 2138,
+      "elapsed_seconds": 64.74,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 2960,
+      "elapsed_seconds": 71.42,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5-chat",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 812,
+      "elapsed_seconds": 43.03,
+      "run": "results/gateway-pilot-corrected-20261110"
+    },
+    {
+      "model": "gpt-5-codex",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 4242,
+      "elapsed_seconds": 64.28,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5-mini",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 1627,
+      "elapsed_seconds": 51.79,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5-nano",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 2517,
+      "elapsed_seconds": 51.62,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.1",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 1689,
+      "elapsed_seconds": 66.89,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.1-codex",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 34192,
+      "output_tokens": 8047,
+      "elapsed_seconds": 119.85,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.1-codex-max",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 6,
+      "input_tokens": 52539,
+      "output_tokens": 17955,
+      "elapsed_seconds": 192.62,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.2",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 1622,
+      "elapsed_seconds": 53.47,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.2-codex",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 2148,
+      "elapsed_seconds": 65.27,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.3-chat",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 808,
+      "elapsed_seconds": 46.05,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 626,
+      "elapsed_seconds": 45.76,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.4",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 714,
+      "elapsed_seconds": 49.09,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.4-mini",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 35086,
+      "output_tokens": 947,
+      "elapsed_seconds": 45.23,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.4-nano",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 4,
+      "input_tokens": 35160,
+      "output_tokens": 1268,
+      "elapsed_seconds": 55.38,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.5",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 3198,
+      "elapsed_seconds": 75.07,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 2085,
+      "elapsed_seconds": 54.31,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 1196,
+      "elapsed_seconds": 49.7,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 1200,
+      "elapsed_seconds": 46.17,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-6-astra",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 754,
+      "elapsed_seconds": 51.95,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-6-luna",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 2492,
+      "elapsed_seconds": 62.22,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-6-sol",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 654,
+      "elapsed_seconds": 37.91,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 744,
+      "elapsed_seconds": 44.91,
+      "run": "results/gateway-pilot-20261110"
+    },
+    {
+      "model": "o1-mini",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 5685,
+      "elapsed_seconds": 69.02,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "o3",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 4904,
+      "elapsed_seconds": 79.12,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "o3-pro",
+      "completed_tasks": 0,
+      "fixed_tasks": 0,
+      "scheduled_tasks": 3,
+      "api_errors": 1,
+      "evaluator_errors": 0,
+      "attempts": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_seconds": 120.78,
+      "run": "results/gateway-pilot-retry-20261110"
+    },
+    {
+      "model": "o4-mini",
+      "completed_tasks": 3,
+      "fixed_tasks": 3,
+      "scheduled_tasks": 3,
+      "api_errors": 0,
+      "evaluator_errors": 0,
+      "attempts": 3,
+      "input_tokens": 26199,
+      "output_tokens": 2297,
+      "elapsed_seconds": 59.77,
+      "run": "results/gateway-pilot-retry-20261110"
+    }
+  ],
+  "run_history": {
+    "Claude-Haiku-4-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Haiku-4-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.7198754170094617,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Haiku-4-5-fb4ffadf/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Haiku-4-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 2.0,
+              "elapsed_seconds": 68.63417329301592,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 59165,
+              "completion_tokens": 2946
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Haiku-4-5-fb4ffadf/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Haiku-4-5-fb4ffadf/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Haiku-4-5-fb4ffadf/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Haiku-5-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Haiku-5-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.717677705019014,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Haiku-5-5-c39aef01/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Haiku-5-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 47.742831068026135,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 30360,
+              "completion_tokens": 3184
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Haiku-5-5-c39aef01/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Haiku-5-5-c39aef01/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Haiku-5-5-c39aef01/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Opus-4-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Opus-4-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.5075884440157097,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Opus-4-5-7d487a07/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Opus-4-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 65.93375550000928,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 28346,
+              "completion_tokens": 1602
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Opus-4-5-7d487a07/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Opus-4-5-7d487a07/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Opus-4-5-7d487a07/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Opus-4-6": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Opus-4-6",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.744080866978038,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Opus-4-6-6b4b2d23/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Opus-4-6",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 78.16948978198343,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 39504,
+              "completion_tokens": 1827
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Opus-4-6-6b4b2d23/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Opus-4-6-6b4b2d23/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Opus-4-6-6b4b2d23/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Opus-4-8": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Opus-4-8",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 2.2363149429729674,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Opus-4-8-81c27fd0/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Opus-4-8",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 50.07645592803601,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 30354,
+              "completion_tokens": 1121
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Opus-4-8-81c27fd0/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Opus-4-8-81c27fd0/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Opus-4-8-81c27fd0/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Opus-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Opus-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.4924348370113876,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Opus-5-ba1ba4c0/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Opus-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 74.57048125599977,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 30354,
+              "completion_tokens": 3166
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Opus-5-ba1ba4c0/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Opus-5-ba1ba4c0/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Opus-5-ba1ba4c0/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Opus-5-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Opus-5-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 2.2147696469910443,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Opus-5-5-c8fabbe3/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Opus-5-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 47.406868927995674,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 30360,
+              "completion_tokens": 1339
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Opus-5-5-c8fabbe3/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Opus-5-5-c8fabbe3/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Opus-5-5-c8fabbe3/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Sonnet-4-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Sonnet-4-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.925664319016505,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Sonnet-4-5-4233775b/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Sonnet-4-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 70.91274675098248,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 28346,
+              "completion_tokens": 1464
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Sonnet-4-5-4233775b/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Sonnet-4-5-4233775b/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Sonnet-4-5-4233775b/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Sonnet-4-6": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Sonnet-4-6",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.892892178002512,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Sonnet-4-6-4f3e345f/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Sonnet-4-6",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 76.08336299599614,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 39609,
+              "completion_tokens": 1995
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Sonnet-4-6-4f3e345f/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Sonnet-4-6-4f3e345f/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Sonnet-4-6-4f3e345f/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "Claude-Sonnet-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Sonnet-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.8732711919874419,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Sonnet-5-741c68ef/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Sonnet-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 2,
+              "success_rate": 0.6666666666666666,
+              "mean_attempts": 2.3333333333333335,
+              "elapsed_seconds": 67.84323526298977,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": 71643,
+              "completion_tokens": 3791
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Sonnet-5-741c68ef/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Sonnet-5-741c68ef/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Sonnet-5-741c68ef/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      },
+      {
+        "run": "results/gateway-pilot-corrected-20261110",
+        "model": "Claude-Sonnet-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 49.968878625979414,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 30354,
+              "completion_tokens": 2136
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-corrected-20261110/Claude-Sonnet-5-741c68ef/amd001/result.json",
+          "amd002": "results/gateway-pilot-corrected-20261110/Claude-Sonnet-5-741c68ef/amd002/result.json",
+          "amd006": "results/gateway-pilot-corrected-20261110/Claude-Sonnet-5-741c68ef/amd006/result.json"
+        },
+        "supersedes_reason": "Harness fence-parser defect; entire model pilot rerun."
+      }
+    ],
+    "Claude-Sonnet-5-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Claude-Sonnet-5-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.928186598001048,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Claude-Sonnet-5-5-e2b61886/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "Claude-Sonnet-5-5",
+        "protocol": "anthropic",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 47.4499091009784,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 30360,
+              "completion_tokens": 1430
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/Claude-Sonnet-5-5-e2b61886/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/Claude-Sonnet-5-5-e2b61886/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/Claude-Sonnet-5-5-e2b61886/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "DeepSeek-Coder-6.7B": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "DeepSeek-Coder-6.7B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 2,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 2,
+              "completed": 1,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 131.48842536800657,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/DeepSeek-Coder-6-7B-409144fa/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/DeepSeek-Coder-6-7B-409144fa/amd002/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "DeepSeek-Coder-6.7B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 2,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 2,
+              "completed": 1,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 131.48842536800657,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/DeepSeek-Coder-6-7B-409144fa/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/DeepSeek-Coder-6-7B-409144fa/amd002/result.json"
+        },
+        "raw_retry_summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 61.98382750200108,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "supersedes_reason": "API/evaluator retry; previously completed task scores retained."
+      }
+    ],
+    "DeepSeek-R1-Distill-Llama-8B": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "DeepSeek-R1-Distill-Llama-8B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 2,
+              "success_rate": 0.6666666666666666,
+              "mean_attempts": 2.3333333333333335,
+              "elapsed_seconds": 258.87921267401543,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 0
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 69494,
+              "completion_tokens": 9654
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 3
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/DeepSeek-R1-Distill-Llama-8B-22fc6030/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/DeepSeek-R1-Distill-Llama-8B-22fc6030/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/DeepSeek-R1-Distill-Llama-8B-22fc6030/amd006/result.json"
+        }
+      }
+    ],
+    "DeepSeek-R1-Distill-Qwen-14B": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "DeepSeek-R1-Distill-Qwen-14B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 62.30759272299474,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/DeepSeek-R1-Distill-Qwen-14B-08683bbc/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "DeepSeek-R1-Distill-Qwen-14B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 62.343272194004385,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-retry-20261110/DeepSeek-R1-Distill-Qwen-14B-08683bbc/amd001/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "DeepSeek-V4-Flash": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "DeepSeek-V4-Flash",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.6666666666666667,
+              "elapsed_seconds": 60.15067503901082,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 41235,
+              "completion_tokens": 3739
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/DeepSeek-V4-Flash-25ff2f3e/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/DeepSeek-V4-Flash-25ff2f3e/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/DeepSeek-V4-Flash-25ff2f3e/amd006/result.json"
+        }
+      }
+    ],
+    "DeepSeek-V4-Pro": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "DeepSeek-V4-Pro",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 53.05623459201888,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 31428,
+              "completion_tokens": 1429
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/DeepSeek-V4-Pro-9db5201c/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/DeepSeek-V4-Pro-9db5201c/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/DeepSeek-V4-Pro-9db5201c/amd006/result.json"
+        }
+      }
+    ],
+    "DeepSeek-V4.1-Flash": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "DeepSeek-V4.1-Flash",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 61.83641380400513,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 31161,
+              "completion_tokens": 1588
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/DeepSeek-V4-1-Flash-5ebe788a/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/DeepSeek-V4-1-Flash-5ebe788a/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/DeepSeek-V4-1-Flash-5ebe788a/amd006/result.json"
+        }
+      }
+    ],
+    "GLM-5.3-Flash": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "GLM-5.3-Flash",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 120.77566423098324,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/GLM-5-3-Flash-e8f0d28d/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "GLM-5.3-Flash",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 121.16580988498754,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-retry-20261110/GLM-5-3-Flash-e8f0d28d/amd001/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "GPT-6.1-Terra": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "GPT-6.1-Terra",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 34.20482290897053,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 363
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/GPT-6-1-Terra-3a852b78/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/GPT-6-1-Terra-3a852b78/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/GPT-6-1-Terra-3a852b78/amd006/result.json"
+        }
+      }
+    ],
+    "GPT-oss-120B": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "GPT-oss-120B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 136.10403295001015,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26376,
+              "completion_tokens": 5516
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/GPT-oss-120B-777cc15d/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/GPT-oss-120B-777cc15d/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/GPT-oss-120B-777cc15d/amd006/result.json"
+        }
+      }
+    ],
+    "GPT-oss-20B": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "GPT-oss-20B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 136.66323626801022,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 34422,
+              "completion_tokens": 8216
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/GPT-oss-20B-2413ee24/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/GPT-oss-20B-2413ee24/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/GPT-oss-20B-2413ee24/amd006/result.json"
+        }
+      }
+    ],
+    "Gemma-4-31B": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Gemma-4-31B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 93.38618834898807,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 32876,
+              "completion_tokens": 1202
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Gemma-4-31B-f178cab9/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Gemma-4-31B-f178cab9/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Gemma-4-31B-f178cab9/amd006/result.json"
+        }
+      }
+    ],
+    "Grok-4.3": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Grok-4.3",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 71.44473584898515,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 37974,
+              "completion_tokens": 693
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Grok-4-3-0cf85b34/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Grok-4-3-0cf85b34/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Grok-4-3-0cf85b34/amd006/result.json"
+        }
+      }
+    ],
+    "Grok-4.6": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Grok-4.6",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 215.1480830250075,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26892,
+              "completion_tokens": 762
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Grok-4-6-2283360d/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Grok-4-6-2283360d/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Grok-4-6-2283360d/amd006/result.json"
+        }
+      }
+    ],
+    "Grok-4.7": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Grok-4.7",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 161.09793617701507,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26892,
+              "completion_tokens": 653
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Grok-4-7-b15e44a2/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Grok-4-7-b15e44a2/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Grok-4-7-b15e44a2/amd006/result.json"
+        }
+      }
+    ],
+    "Kimi-K2.6": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Kimi-K2.6",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 1,
+              "success_rate": 0.3333333333333333,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 232.64567489997717,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 0
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 79059,
+              "completion_tokens": 35789
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 3
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Kimi-K2-6-e6f6c7f1/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Kimi-K2-6-e6f6c7f1/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Kimi-K2-6-e6f6c7f1/amd006/result.json"
+        }
+      }
+    ],
+    "Kimi-K2.7-Code": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Kimi-K2.7-Code",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 97.23305536902626,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26190,
+              "completion_tokens": 10503
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Kimi-K2-7-Code-0880ca0f/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Kimi-K2-7-Code-0880ca0f/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Kimi-K2-7-Code-0880ca0f/amd006/result.json"
+        }
+      }
+    ],
+    "Kimi-K3.1-Pro": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Kimi-K3.1-Pro",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 57.55615808197763,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26442,
+              "completion_tokens": 3333
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Kimi-K3-1-Pro-e9915925/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Kimi-K3-1-Pro-e9915925/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Kimi-K3-1-Pro-e9915925/amd006/result.json"
+        }
+      }
+    ],
+    "Llama-4-Maverick-17B": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Llama-4-Maverick-17B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 2,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 2,
+              "completed": 1,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 278.9473565030203,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "api_error",
+            "success": false,
+            "attempts": 3
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Llama-4-Maverick-17B-20cb45b4/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Llama-4-Maverick-17B-20cb45b4/amd002/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "Llama-4-Maverick-17B",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 2,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 2,
+              "completed": 1,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 274.3484860290191,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "api_error",
+            "success": false,
+            "attempts": 2
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Llama-4-Maverick-17B-20cb45b4/amd001/result.json",
+          "amd002": "results/gateway-pilot-retry-20261110/Llama-4-Maverick-17B-20cb45b4/amd002/result.json"
+        },
+        "raw_retry_summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 2,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 2,
+              "completed": 1,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 263.8031835060101,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "supersedes_reason": "API/evaluator retry; previously completed task scores retained."
+      }
+    ],
+    "Phi-4": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Phi-4",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 2,
+              "success_rate": 0.6666666666666666,
+              "mean_attempts": 1.6666666666666667,
+              "elapsed_seconds": 113.10103350298596,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 44061,
+              "completion_tokens": 2082
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Phi-4-1cec437e/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Phi-4-1cec437e/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Phi-4-1cec437e/amd006/result.json"
+        }
+      }
+    ],
+    "Phi-4-reasoning": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Phi-4-reasoning",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 2,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 635.9308788589551,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd006",
+            "status": "api_error",
+            "success": false,
+            "attempts": 2
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Phi-4-reasoning-277e0202/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Phi-4-reasoning-277e0202/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Phi-4-reasoning-277e0202/amd006/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "Phi-4-reasoning",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 2,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 635.9308788589551,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd006",
+            "status": "api_error",
+            "success": false,
+            "attempts": 2
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Phi-4-reasoning-277e0202/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Phi-4-reasoning-277e0202/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/Phi-4-reasoning-277e0202/amd006/result.json"
+        },
+        "raw_retry_summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 171.85440765498788,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "supersedes_reason": "API/evaluator retry; previously completed task scores retained."
+      }
+    ],
+    "Qwen3.8-Flash-Next": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "Qwen3.8-Flash-Next",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 2,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 2,
+              "completed": 1,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 401.7617251549964,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "api_error",
+            "success": false,
+            "attempts": 2
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Qwen3-8-Flash-Next-2827717b/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Qwen3-8-Flash-Next-2827717b/amd002/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "Qwen3.8-Flash-Next",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 2,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 2,
+              "completed": 1,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": 0.0,
+              "mean_attempts": 3.0,
+              "elapsed_seconds": 401.7617251549964,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 0
+                }
+              },
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": false,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd002",
+            "status": "api_error",
+            "success": false,
+            "attempts": 2
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/Qwen3-8-Flash-Next-2827717b/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/Qwen3-8-Flash-Next-2827717b/amd002/result.json"
+        },
+        "raw_retry_summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 121.16451207600767,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "supersedes_reason": "API/evaluator retry; previously completed task scores retained."
+      }
+    ],
+    "gemini-3.5-flash": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gemini-3.5-flash",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 2.7888251969998237,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gemini-3-5-flash-855faba1/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "gemini-3.5-flash",
+        "protocol": "chat_stream",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 67.88896421398385,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 32822,
+              "completion_tokens": 9041
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/gemini-3-5-flash-855faba1/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/gemini-3-5-flash-855faba1/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/gemini-3-5-flash-855faba1/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "gemini-3.5-flash-lite": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gemini-3.5-flash-lite",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 2.325836450996576,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gemini-3-5-flash-lite-37a58c16/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "gemini-3.5-flash-lite",
+        "protocol": "chat_stream",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 43.33916792401578,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 43051,
+              "completion_tokens": 989
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/gemini-3-5-flash-lite-37a58c16/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/gemini-3-5-flash-lite-37a58c16/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/gemini-3-5-flash-lite-37a58c16/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "gemini-3.6-flash": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gemini-3.6-flash",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.2938467909989413,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gemini-3-6-flash-cf27b68e/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "gemini-3.6-flash",
+        "protocol": "chat_stream",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 2.3333333333333335,
+              "elapsed_seconds": 168.22152881597867,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 77925,
+              "completion_tokens": 24575
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 3
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/gemini-3-6-flash-cf27b68e/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/gemini-3-6-flash-cf27b68e/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/gemini-3-6-flash-cf27b68e/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "gemini-3.7-flash": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gemini-3.7-flash",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.1848840659949929,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gemini-3-7-flash-4aa2768e/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "gemini-3.7-flash",
+        "protocol": "chat_stream",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 94.89618822402554,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 32822,
+              "completion_tokens": 7448
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/gemini-3-7-flash-4aa2768e/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/gemini-3-7-flash-4aa2768e/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/gemini-3-7-flash-4aa2768e/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "gemini-3.8-flash": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gemini-3.8-flash",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 3.736809239984723,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gemini-3-8-flash-319034f3/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "gemini-3.8-flash",
+        "protocol": "chat_stream",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 2.0,
+              "elapsed_seconds": 176.730187743,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 69723,
+              "completion_tokens": 18405
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 3
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/gemini-3-8-flash-319034f3/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/gemini-3-8-flash-319034f3/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/gemini-3-8-flash-319034f3/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "gemini-4-argon": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gemini-4-argon",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 5.5233731500047725,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gemini-4-argon-fedcf067/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-native-20261110",
+        "model": "gemini-4-argon",
+        "protocol": "chat_stream",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 106.30310945303063,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 32872,
+              "completion_tokens": 1609
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-native-20261110/gemini-4-argon-fedcf067/amd001/result.json",
+          "amd002": "results/gateway-pilot-native-20261110/gemini-4-argon-fedcf067/amd002/result.json",
+          "amd006": "results/gateway-pilot-native-20261110/gemini-4-argon-fedcf067/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "gpt-4.1": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-4.1",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 55.225987416983116,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 35230,
+              "completion_tokens": 2254
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-4-1-5c51a66b/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-4-1-5c51a66b/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-4-1-5c51a66b/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-4o": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-4o",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 64.74109467898961,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 35717,
+              "completion_tokens": 2138
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-4o-a2a69af7/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-4o-a2a69af7/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-4o-a2a69af7/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 71.41746728206635,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 2960
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-b0a9d642/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-b0a9d642/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-b0a9d642/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5-chat": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5-chat",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.0301644050050527,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-chat-f1f59935/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-corrected-20261110",
+        "model": "gpt-5-chat",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 43.03270528902067,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 812
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-corrected-20261110/gpt-5-chat-f1f59935/amd001/result.json",
+          "amd002": "results/gateway-pilot-corrected-20261110/gpt-5-chat-f1f59935/amd002/result.json",
+          "amd006": "results/gateway-pilot-corrected-20261110/gpt-5-chat-f1f59935/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "gpt-5-codex": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5-codex",
+        "protocol": "responses",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 64.28469347200007,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 4242
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-codex-87061d35/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-codex-87061d35/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-codex-87061d35/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5-mini": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5-mini",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 51.79128576803487,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 1627
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-mini-f6a6fd96/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-mini-f6a6fd96/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-mini-f6a6fd96/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5-nano": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5-nano",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 51.623432217980735,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 2517
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-nano-6c132517/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-nano-6c132517/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-nano-6c132517/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.1": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.1",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 66.88908419600921,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 1689
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-1-e7ee8b01/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-1-e7ee8b01/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-1-e7ee8b01/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.1-codex": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.1-codex",
+        "protocol": "responses",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 119.84880414095824,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 34192,
+              "completion_tokens": 8047
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-1-codex-c5f9e7e9/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-1-codex-c5f9e7e9/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-1-codex-c5f9e7e9/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.1-codex-max": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.1-codex-max",
+        "protocol": "responses",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 2.0,
+              "elapsed_seconds": 192.62097037801868,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 52539,
+              "completion_tokens": 17955
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-1-codex-max-d8eef280/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-1-codex-max-d8eef280/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-1-codex-max-d8eef280/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.2": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.2",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 53.46857343899319,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 1622
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-2-131e2083/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-2-131e2083/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-2-131e2083/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.2-codex": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.2-codex",
+        "protocol": "responses",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 65.26883100898704,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 2148
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-2-codex-8ebfb0eb/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-2-codex-8ebfb0eb/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-2-codex-8ebfb0eb/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.3-chat": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.3-chat",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 46.04512626797077,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 808
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-3-chat-86633a44/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-3-chat-86633a44/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-3-chat-86633a44/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.3-codex": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.3-codex",
+        "protocol": "responses",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 45.76307253399864,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 626
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-3-codex-a3da4ff8/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-3-codex-a3da4ff8/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-3-codex-a3da4ff8/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.4": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.4",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 49.08619500102941,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 714
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-4-2a7b79b0/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-4-2a7b79b0/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-4-2a7b79b0/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.4-mini": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.4-mini",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 45.227251997974236,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 35086,
+              "completion_tokens": 947
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-4-mini-d416b3a3/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-4-mini-d416b3a3/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-4-mini-d416b3a3/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.4-nano": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.4-nano",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.3333333333333333,
+              "elapsed_seconds": 55.37837394498638,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 35160,
+              "completion_tokens": 1268
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 2
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-4-nano-d4694a1a/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-4-nano-d4694a1a/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-4-nano-d4694a1a/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.5": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.5",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 75.07409248303156,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 3198
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-5-ffc50c70/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-5-ffc50c70/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-5-ffc50c70/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.6-luna": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.6-luna",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 54.30518518399913,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 2085
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-6-luna-e33230db/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-6-luna-e33230db/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-6-luna-e33230db/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.6-sol": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.6-sol",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 49.704400963993976,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 1196
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-6-sol-419255f2/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-6-sol-419255f2/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-6-sol-419255f2/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-5.6-terra": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-5.6-terra",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 46.16721656700247,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 1200
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-5-6-terra-deda3dc0/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-5-6-terra-deda3dc0/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-5-6-terra-deda3dc0/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-6-astra": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-6-astra",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 51.95231711998349,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 754
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-6-astra-576a599a/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-6-astra-576a599a/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-6-astra-576a599a/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-6-luna": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-6-luna",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 62.21506334899459,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 2492
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-6-luna-9a7e60cd/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-6-luna-9a7e60cd/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-6-luna-9a7e60cd/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-6-sol": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-6-sol",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 37.91136852899217,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 654
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-6-sol-7388db16/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-6-sol-7388db16/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-6-sol-7388db16/amd006/result.json"
+        }
+      }
+    ],
+    "gpt-6.1-sol": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "gpt-6.1-sol",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 44.91249511198839,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 744
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/gpt-6-1-sol-dedfefd5/amd001/result.json",
+          "amd002": "results/gateway-pilot-20261110/gpt-6-1-sol-dedfefd5/amd002/result.json",
+          "amd006": "results/gateway-pilot-20261110/gpt-6-1-sol-dedfefd5/amd006/result.json"
+        }
+      }
+    ],
+    "o1-mini": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "o1-mini",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 1.2957130300055724,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/o1-mini-973c6eb0/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "o1-mini",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 69.02220410801237,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 5685
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-retry-20261110/o1-mini-973c6eb0/amd001/result.json",
+          "amd002": "results/gateway-pilot-retry-20261110/o1-mini-973c6eb0/amd002/result.json",
+          "amd006": "results/gateway-pilot-retry-20261110/o1-mini-973c6eb0/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "o3": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "o3",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 0.9323720399988815,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/o3-de2d91dc/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "o3",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 79.12414930501836,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 4904
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-retry-20261110/o3-de2d91dc/amd001/result.json",
+          "amd002": "results/gateway-pilot-retry-20261110/o3-de2d91dc/amd002/result.json",
+          "amd006": "results/gateway-pilot-retry-20261110/o3-de2d91dc/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "o3-pro": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "o3-pro",
+        "protocol": "responses",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 0.9143564389960375,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/o3-pro-109f0072/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "o3-pro",
+        "protocol": "responses",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 120.78442529999302,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-retry-20261110/o3-pro-109f0072/amd001/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ],
+    "o4-mini": [
+      {
+        "run": "results/gateway-pilot-20261110",
+        "model": "o4-mini",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 1,
+          "complete": false,
+          "conditions": {
+            "baseline": {
+              "runs": 1,
+              "completed": 0,
+              "api_errors": 1,
+              "evaluator_errors": 0,
+              "successful_repairs": 0,
+              "success_rate": null,
+              "mean_attempts": null,
+              "elapsed_seconds": 0.9065215709852055,
+              "groups": {},
+              "prompt_tokens": null,
+              "completion_tokens": null
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "api_error",
+            "success": false,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-20261110/o4-mini-9056e330/amd001/result.json"
+        }
+      },
+      {
+        "run": "results/gateway-pilot-retry-20261110",
+        "model": "o4-mini",
+        "protocol": "chat",
+        "summary": {
+          "scheduled_runs": 3,
+          "recorded_runs": 3,
+          "complete": true,
+          "conditions": {
+            "baseline": {
+              "runs": 3,
+              "completed": 3,
+              "api_errors": 0,
+              "evaluator_errors": 0,
+              "successful_repairs": 3,
+              "success_rate": 1.0,
+              "mean_attempts": 1.0,
+              "elapsed_seconds": 59.772759527055314,
+              "groups": {
+                "wave_collectives": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "lane_permutation": {
+                  "runs": 1,
+                  "successes": 1
+                },
+                "buffer_descriptors": {
+                  "runs": 1,
+                  "successes": 1
+                }
+              },
+              "prompt_tokens": 26199,
+              "completion_tokens": 2297
+            }
+          }
+        },
+        "cases": [
+          {
+            "case_id": "amd001",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd002",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          },
+          {
+            "case_id": "amd006",
+            "status": "completed",
+            "success": true,
+            "attempts": 1
+          }
+        ],
+        "case_result_paths": {
+          "amd001": "results/gateway-pilot-retry-20261110/o4-mini-9056e330/amd001/result.json",
+          "amd002": "results/gateway-pilot-retry-20261110/o4-mini-9056e330/amd002/result.json",
+          "amd006": "results/gateway-pilot-retry-20261110/o4-mini-9056e330/amd006/result.json"
+        },
+        "supersedes_reason": "Previous run had no completed model-task scores."
+      }
+    ]
+  },
+  "internal_errors": [],
+  "scope": "Selected-task compatibility/repair pilot; no reference note; one run per model/task. Not the full benchmark experiment."
+}

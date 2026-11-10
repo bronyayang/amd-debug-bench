@@ -14,7 +14,7 @@
 - Added Chat Completions and Responses clients and a remote GPU adapter. The
   model API credential stays local; only candidate source and a test request
   are sent to the GPU machine. API and remote-transport failures are separate
-  from incorrect model patches. The final local regression suite has 29 passing tests.
+  from incorrect model patches. The final local regression suite has 30 passing tests.
 - Gateway discovery returned 84 models, including 67 with text-generation
   capability. The remaining models advertise embeddings, reranking, routing,
   or realtime-only interfaces. A catalog entry alone does not establish current
@@ -28,6 +28,15 @@
   test now covers this, and the affected Claude-Sonnet-5 model pilot was
   invalidated and rerun. Genuine model repair failures are retained; API retries
   cannot replace scores already obtained on completed tasks.
+- Final pilot: all 67 text-generation model entries were tried. 60 completed
+  all three tasks, and 57 repaired all three. Across completed model-task runs,
+  176 of 185 final patches passed all checks. Seven model runs remained incomplete
+  because of API failures; there were no remote-evaluator errors.
+- Most completed models solve these three simple tasks readily. Some repair an
+  AMD intrinsic; others replace it with ordinary GPU indexing. Observed failures
+  include keeping a truncated ballot mask, dropping a row offset, producing no
+  source before the output-token limit, and malformed responses. These pilot
+  results do not establish performance on the full 48-case benchmark.
 
 ## Status at implementation start
 

@@ -49,6 +49,16 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(result['fixed_model_tasks'], 1)
         self.assertEqual(result['api_errors_in_selected_runs'], 0)
 
+    def test_failed_retry_retains_earlier_score_and_unresolved_api_error(self):
+        old = self.make_run('old', [('amd001', 'completed', False), ('amd002', 'api_error', False)])
+        new = self.make_run('new', [('amd001', 'api_error', False)])
+        with contextlib.redirect_stdout(io.StringIO()):
+            summarize_runs([old, new], self.root/'report')
+        result = json.loads((self.root/'report/summary.json').read_text())
+        self.assertEqual(result['completed_model_tasks'], 1)
+        self.assertEqual(result['fixed_model_tasks'], 0)
+        self.assertEqual(result['api_errors_in_selected_runs'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -9,6 +9,10 @@ The Overleaf proposal is maintained separately.
 platform.** See [running instructions](docs/RUNNING.md) for the model harness and
 [validation results](results/VALIDATION.md) for the measured GPU checks.
 
+**Gateway pilot:** all 67 text-generation entries were tried on three tasks.
+60 models completed all three tasks; 57 repaired all three. Seven models had
+incomplete runs because of API failures. See the [results and analysis](results/model-screen-20261110/README.md).
+
 ## Corpus
 
 The expanded cohort has **48 GPU-validated synthetic HIP tasks**, up from six.
@@ -135,10 +139,13 @@ The earlier 40-case MI355X run admitted 36 cases over 3,186 executions. Its four
 rejected cases exposed construction errors, which are documented and corrected;
 the evidence is preserved.
 
-The new model harness has local regression tests and an MI250 integration check.
-The Gateway pilot uses three tasks per text-generation model and is separate
-from the full benchmark experiment. Full 48-task repair success and the effect
-of the AMD reference note remain to be measured.
+The model harness has 30 passing local tests and an MI250 integration check.
+The Gateway pilot recorded 176 successful repairs across 185 completed model-task
+runs, with API failures and unattempted tasks kept separate. Earlier API-format
+failures and the corrected C++ fence-parser defect remain in the evidence.
+Full 48-task repair success and the effect of the AMD reference note remain to
+be measured. Pilot findings and examples are in
+[the analysis](results/model-screen-20261110/ANALYSIS.md).
 
 The complete final run can be restored from the committed evidence archive:
 

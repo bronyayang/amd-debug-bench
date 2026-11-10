@@ -53,7 +53,11 @@ def summarize_runs(runs, output):
                     # A failed API call can interrupt a model after earlier tasks
                     # have been scored. Preserve those scores, including failures.
                     old = selected[model]
-                    merged = {c['case_id']: c for c in entry['cases']}
+                    entry['raw_retry_summary'] = entry['summary']
+                    merged = {c['case_id']: c for c in old['cases']}
+                    merged.update({c['case_id']: c for c in entry['cases']})
+                    for cid, path in old['case_result_paths'].items():
+                        entry['case_result_paths'].setdefault(cid, path)
                     for c in old['cases']:
                         if c['status'] == 'completed':
                             merged[c['case_id']] = c
@@ -92,7 +96,7 @@ def summarize_runs(runs, output):
               'scope': 'Selected-task compatibility/repair pilot; no reference note; one run per model/task. Not the full benchmark experiment.'}
     bench.write_json(output/'summary.json', report)
     with (output/'models.csv').open('w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     lines = ['# Gateway repair pilot on MI250', '',
              f"Models tried: **{report['models_tried']}**. Tasks: `"+'`, `'.join(expected_cases)+'`.', '',
