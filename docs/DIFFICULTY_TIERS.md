@@ -5,9 +5,10 @@ three-task model pilot was easy for most models; it did not establish that all
 48 tasks are equally easy. Keep its results and definitions unchanged.
 
 The harder extension should come from actual AMD kernel fixes. The
-[PR investigation](../research/amd-prs-20261111/README.md) inspected 20 merged PRs
-and identified six initial extraction candidates. **Levels 2 and 3 are designs,
-not new GPU-validated tasks yet.**
+[expanded PR catalog](../research/amd-prs-expanded-20261111/README.md) now has
+**31 candidates: 13 proposed Level 2 and 18 proposed Level 3**, selected from
+64 reviewed PR records. This includes the original six below. **Levels 2 and 3
+are designs, not new GPU-validated tasks yet.**
 
 | Level | What the model must do | Example |
 |---|---|---|
@@ -19,7 +20,25 @@ Level 3 does **not** require two injected bugs. A single missing synchronization
 point or a single incorrect dispatch condition can be difficult to diagnose.
 The number of changed lines is not a useful difficulty measure.
 
-## First six extraction candidates
+## Expanded extraction queue
+
+The [full candidate tables](../research/amd-prs-expanded-20261111/README.md)
+add quantization tails, grouped-GEMM loop units, packed-output bounds, DPP
+reductions, scale descriptors, uneven split-K, MoE route metadata, segmented
+top-k state, backward-attention strides, and empty attention splits.
+
+Start with the single-GPU operator and multi-stage numerical cases. Large-address
+loads/stores and cooperative fragments follow. Rare races, allocator lifetime,
+graph replay, and multi-GPU synchronization need separate reproduction effort.
+The catalog distinguishes direct AMD semantics from general bugs in AMD libraries,
+and exact upstream paths from proposed HIP adaptations for MI250.
+
+A useful target is at least 12 validated tasks per harder tier: 72 total with the
+existing 48. The current candidate pool supports working toward that target,
+with further discovery if candidates fail extraction. It is not a claim that
+72 tasks exist or that every candidate will be difficult for models.
+
+## Original six extraction candidates
 
 These are six source-derived candidates, not six ready benchmark cases. Start
 with the source-available fixes below, reproduce each mechanism, then decide

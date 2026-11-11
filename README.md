@@ -16,8 +16,10 @@ incomplete runs because of API failures. See the [results and analysis](results/
 **Harder tiers:** the [three-tier extension design](docs/DIFFICULTY_TIERS.md)
 uses real AMD bug-fix PRs to move from local repairs to complete operators and
 interactions between layouts, addressing, and pipeline stages. The
-[PR investigation](research/amd-prs-20261111/README.md) identifies six initial
-extraction candidates; these are not yet new GPU-validated tasks.
+[expanded PR investigation](research/amd-prs-expanded-20261111/README.md)
+identifies **31 candidates: 13 for Level 2 and 18 for Level 3**, selected from
+64 reviewed PR records. These are not yet new GPU-validated tasks; the runnable
+corpus remains 48.
 
 ## Corpus
 

@@ -55,6 +55,36 @@
   establish input conditions, not GPU fault reproduction. See
   [the research record](research/amd-prs-20261111/README.md).
 
+## Expanded harder-tier candidates — November 11, 2026
+
+- Expanded from six to **31 candidates: 13 proposed L2 and 18 proposed L3**.
+  Reviewed 44 additional PR records, for 64 total. The expansion used 20
+  additional GitHub searches and follow-up PR reads. See the
+  [full catalog](research/amd-prs-expanded-20261111/README.md).
+- New operator contexts include quantization, grouped GEMM, RMSNorm, transpose,
+  mHC reductions, segmented top-k, MoE sorting/routing, and attention backward.
+  Preserve whole operators and producer/consumer stages during extraction;
+  longer files alone do not establish greater difficulty.
+- The strongest direct AMD components include DPP lane participation, buffer
+  bounds and address ranges, cooperative fragments, and LDS/peer-memory ordering.
+  Many layout, masking, rounding, and routing errors are general faults found
+  in AMD implementations, not AMD-exclusive semantics.
+- Checked final diffs against PR descriptions. Excluded AITER #5480's claimed
+  group-size regression from the main pool because the final old branch already
+  handles that group size. AITER #4014's claimed over-read also needs additional
+  evidence. AITER #2890's selected final change is the end_sync mode, not the
+  extra scope/fence changes discussed in its body. These qualifications are saved.
+- Kept compile-only gfx90a INT8 MFMA type checking and wave32 build fixes outside
+  the runtime pool. Native gfx1250/RDNA paths and binary-only fixes are reserves
+  or inspirations. The graph-semaphore candidate has a source wrapper but needs
+  a source-consumer adaptation; one selected allreduce candidate needs multiple GPUs.
+- Reproduction effort varies substantially. CK #3625 reports roughly one failure
+  in 8,000–10,000 runs on one machine, making it a high-risk extraction candidate.
+  Begin with concrete single-GPU numerical/metadata triggers and extend the
+  harness only as each case requires.
+- **No new GPU executions or LLM repair runs occurred in this expansion.** The
+  runnable benchmark remains 48 tasks. Candidate tiers await model calibration.
+
 ## Status at implementation start
 
 The generic Triton pilot is validated, but does not by itself establish an AMD
