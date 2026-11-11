@@ -1,0 +1,189 @@
+{
+  "gpu_execution_performed": false,
+  "llm_evaluation_performed": false,
+  "benchmark_cases_added": 0,
+  "experiments": [
+    {
+      "source": "https://github.com/ROCm/aiter/pull/6661",
+      "cases": [
+        {
+          "blocks": 1000,
+          "packed": true,
+          "shape": [
+            1000,
+            16,
+            8,
+            128
+          ],
+          "strides": [
+            32768,
+            256,
+            4096,
+            1
+          ],
+          "logical_bytes": 32768000,
+          "span_bytes": 65535744,
+          "old_buffer_route": true,
+          "span_checked_buffer_route": true
+        },
+        {
+          "blocks": 40000,
+          "packed": false,
+          "shape": [
+            40000,
+            16,
+            8,
+            128
+          ],
+          "strides": [
+            16384,
+            1024,
+            128,
+            1
+          ],
+          "logical_bytes": 1310720000,
+          "span_bytes": 1310720000,
+          "old_buffer_route": true,
+          "span_checked_buffer_route": true
+        },
+        {
+          "blocks": 40000,
+          "packed": true,
+          "shape": [
+            40000,
+            16,
+            8,
+            128
+          ],
+          "strides": [
+            32768,
+            256,
+            4096,
+            1
+          ],
+          "logical_bytes": 1310720000,
+          "span_bytes": 2621439744,
+          "old_buffer_route": true,
+          "span_checked_buffer_route": false
+        }
+      ],
+      "interpretation": "Proves the route predicate differs; no large allocation or GPU load was performed."
+    },
+    {
+      "source": "https://github.com/ROCm/aiter/pull/7472",
+      "cases": [
+        {
+          "query_heads_per_kv_head": 4,
+          "query_length": 17,
+          "block_m": 16,
+          "block_q": 4,
+          "duplicate_old_owners": [],
+          "fixed_has_one_owner_per_query_head": true
+        },
+        {
+          "query_heads_per_kv_head": 3,
+          "query_length": 4,
+          "block_m": 16,
+          "block_q": 5,
+          "duplicate_old_owners": [],
+          "fixed_has_one_owner_per_query_head": true
+        },
+        {
+          "query_heads_per_kv_head": 3,
+          "query_length": 17,
+          "block_m": 16,
+          "block_q": 5,
+          "duplicate_old_owners": [
+            {
+              "query": 5,
+              "head": 0,
+              "writers": 2
+            },
+            {
+              "query": 10,
+              "head": 0,
+              "writers": 2
+            },
+            {
+              "query": 15,
+              "head": 0,
+              "writers": 2
+            }
+          ],
+          "fixed_has_one_owner_per_query_head": true
+        }
+      ],
+      "interpretation": "Enumerates duplicate writers; does not simulate scheduling or reproduce output nondeterminism."
+    },
+    {
+      "source": "https://github.com/triton-lang/triton/pull/11566",
+      "cases": [
+        {
+          "dynamic": 0,
+          "take_small": false,
+          "take_outer": false,
+          "xor_address": 0,
+          "old_partition_address": 0,
+          "agrees": true
+        },
+        {
+          "dynamic": 0,
+          "take_small": false,
+          "take_outer": true,
+          "xor_address": 1296,
+          "old_partition_address": 1296,
+          "agrees": true
+        },
+        {
+          "dynamic": 0,
+          "take_small": true,
+          "take_outer": false,
+          "xor_address": 256,
+          "old_partition_address": 256,
+          "agrees": true
+        },
+        {
+          "dynamic": 0,
+          "take_small": true,
+          "take_outer": true,
+          "xor_address": 1040,
+          "old_partition_address": 1552,
+          "agrees": false
+        },
+        {
+          "dynamic": 16,
+          "take_small": false,
+          "take_outer": false,
+          "xor_address": 16,
+          "old_partition_address": 16,
+          "agrees": true
+        },
+        {
+          "dynamic": 16,
+          "take_small": false,
+          "take_outer": true,
+          "xor_address": 1280,
+          "old_partition_address": 1280,
+          "agrees": true
+        },
+        {
+          "dynamic": 16,
+          "take_small": true,
+          "take_outer": false,
+          "xor_address": 272,
+          "old_partition_address": 272,
+          "agrees": true
+        },
+        {
+          "dynamic": 16,
+          "take_small": true,
+          "take_outer": true,
+          "xor_address": 1024,
+          "old_partition_address": 1536,
+          "agrees": false
+        }
+      ],
+      "interpretation": "Shows a concrete layout-address mismatch; no compiler lowering or LDS instruction was executed."
+    }
+  ]
+}

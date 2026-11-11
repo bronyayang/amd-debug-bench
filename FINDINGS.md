@@ -38,6 +38,23 @@
   source before the output-token limit, and malformed responses. These pilot
   results do not establish performance on the full 48-case benchmark.
 
+## Harder-tier investigation — November 11, 2026
+
+- Searched merged AMD kernel PRs across AITER, CK, rocPRIM, rocWMMA, Triton,
+  and rocm-libraries. Fourteen searches returned 96 distinct PR URLs; 20 PRs
+  were inspected, including 17 with text patches and three binary-only updates.
+- The useful difficulty comes from operator context and interacting assumptions,
+  not necessarily multiple injected bugs. The proposed tiers are local repair,
+  operator repair, and interaction repair.
+- Selected six initial source-derived extraction candidates: CK #3564/#3326,
+  rocPRIM #348, AITER #6661, rocWMMA #501, and CK #323. No new GPU-admitted tasks
+  or hard-tier model results are claimed. Some exact upstream paths require
+  newer architectures or harness capabilities beyond contiguous int32 kernels.
+- Three CPU trigger experiments demonstrate strided-span route disagreement,
+  duplicate padding-row ownership, and an additive/XOR address mismatch. They
+  establish input conditions, not GPU fault reproduction. See
+  [the research record](research/amd-prs-20261111/README.md).
+
 ## Status at implementation start
 
 The generic Triton pilot is validated, but does not by itself establish an AMD

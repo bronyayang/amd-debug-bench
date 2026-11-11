@@ -1,0 +1,1582 @@
+{
+  "retrieved_date": "2026-11-11",
+  "source": "GitHub public pull-request API via gh",
+  "search_queries": 14,
+  "unique_search_results": 96,
+  "pull_requests_inspected": 20,
+  "source_available_prs": 17,
+  "all_assessments_are_provisional": true,
+  "new_gpu_admitted_cases": 0,
+  "note": "A merged upstream fix is evidence of a mechanism, not evidence that a local MI250 reproducer or a difficult LLM task exists.",
+  "searches": [
+    {
+      "query": "repo:ROCm/composable_kernel is:pr is:merged overflow",
+      "total_matches": 13,
+      "returned_urls": [
+        "https://github.com/ROCm/composable_kernel/pull/3773",
+        "https://github.com/ROCm/composable_kernel/pull/3755",
+        "https://github.com/ROCm/composable_kernel/pull/3615",
+        "https://github.com/ROCm/composable_kernel/pull/3599",
+        "https://github.com/ROCm/composable_kernel/pull/3169",
+        "https://github.com/ROCm/composable_kernel/pull/3458",
+        "https://github.com/ROCm/composable_kernel/pull/2970",
+        "https://github.com/ROCm/composable_kernel/pull/2617"
+      ]
+    },
+    {
+      "query": "repo:ROCm/aiter is:pr is:merged fix incorrect",
+      "total_matches": 306,
+      "returned_urls": [
+        "https://github.com/ROCm/aiter/pull/5734",
+        "https://github.com/ROCm/aiter/pull/5775",
+        "https://github.com/ROCm/aiter/pull/6661",
+        "https://github.com/ROCm/aiter/pull/6569",
+        "https://github.com/ROCm/aiter/pull/6481",
+        "https://github.com/ROCm/aiter/pull/6528",
+        "https://github.com/ROCm/aiter/pull/7464",
+        "https://github.com/ROCm/aiter/pull/6736"
+      ]
+    },
+    {
+      "query": "repo:triton-lang/triton is:pr is:merged AMD buffer fix merged:<=2026-11-11",
+      "total_matches": 107,
+      "returned_urls": [
+        "https://github.com/triton-lang/triton/pull/12277",
+        "https://github.com/triton-lang/triton/pull/11904",
+        "https://github.com/triton-lang/triton/pull/11399",
+        "https://github.com/triton-lang/triton/pull/12341",
+        "https://github.com/triton-lang/triton/pull/11535",
+        "https://github.com/triton-lang/triton/pull/11765",
+        "https://github.com/triton-lang/triton/pull/11911",
+        "https://github.com/triton-lang/triton/pull/11474"
+      ]
+    },
+    {
+      "query": "repo:ROCm/rocWMMA is:pr is:merged fix layout merged:<=2026-11-11",
+      "total_matches": 4,
+      "returned_urls": [
+        "https://github.com/ROCm/rocWMMA/pull/507",
+        "https://github.com/ROCm/rocWMMA/pull/501",
+        "https://github.com/ROCm/rocWMMA/pull/368",
+        "https://github.com/ROCm/rocWMMA/pull/206"
+      ]
+    },
+    {
+      "query": "repo:ROCm/aiter is:pr is:merged fix race merged:<=2026-11-11",
+      "total_matches": 64,
+      "returned_urls": [
+        "https://github.com/ROCm/aiter/pull/7617",
+        "https://github.com/ROCm/aiter/pull/7574",
+        "https://github.com/ROCm/aiter/pull/6841",
+        "https://github.com/ROCm/aiter/pull/6916",
+        "https://github.com/ROCm/aiter/pull/6127",
+        "https://github.com/ROCm/aiter/pull/7622",
+        "https://github.com/ROCm/aiter/pull/7503",
+        "https://github.com/ROCm/aiter/pull/7472"
+      ]
+    },
+    {
+      "query": "repo:ROCm/rocm-libraries is:pr is:merged composablekernel fix correctness merged:<=2026-11-11",
+      "total_matches": 97,
+      "returned_urls": [
+        "https://github.com/ROCm/rocm-libraries/pull/15096",
+        "https://github.com/ROCm/rocm-libraries/pull/15430",
+        "https://github.com/ROCm/rocm-libraries/pull/14470",
+        "https://github.com/ROCm/rocm-libraries/pull/14265",
+        "https://github.com/ROCm/rocm-libraries/pull/14087",
+        "https://github.com/ROCm/rocm-libraries/pull/14938",
+        "https://github.com/ROCm/rocm-libraries/pull/14575",
+        "https://github.com/ROCm/rocm-libraries/pull/13296"
+      ]
+    },
+    {
+      "query": "repo:ROCm/rocPRIM is:pr is:merged fix wave",
+      "total_matches": 4,
+      "returned_urls": [
+        "https://github.com/ROCm/rocPRIM/pull/509",
+        "https://github.com/ROCm/rocPRIM/pull/348",
+        "https://github.com/ROCm/rocPRIM/pull/328",
+        "https://github.com/ROCm/rocPRIM/pull/245"
+      ]
+    },
+    {
+      "query": "repo:ROCm/rocWMMA is:pr is:merged fix",
+      "total_matches": 149,
+      "returned_urls": [
+        "https://github.com/ROCm/rocWMMA/pull/602",
+        "https://github.com/ROCm/rocWMMA/pull/586",
+        "https://github.com/ROCm/rocWMMA/pull/576",
+        "https://github.com/ROCm/rocWMMA/pull/577",
+        "https://github.com/ROCm/rocWMMA/pull/592",
+        "https://github.com/ROCm/rocWMMA/pull/566",
+        "https://github.com/ROCm/rocWMMA/pull/562",
+        "https://github.com/ROCm/rocWMMA/pull/585"
+      ]
+    },
+    {
+      "query": "repo:triton-lang/triton is:pr is:merged AMD fix incorrect",
+      "total_matches": 43,
+      "returned_urls": [
+        "https://github.com/triton-lang/triton/pull/12208",
+        "https://github.com/triton-lang/triton/pull/12301",
+        "https://github.com/triton-lang/triton/pull/11809",
+        "https://github.com/triton-lang/triton/pull/12350",
+        "https://github.com/triton-lang/triton/pull/11566",
+        "https://github.com/triton-lang/triton/pull/11673",
+        "https://github.com/triton-lang/triton/pull/11624",
+        "https://github.com/triton-lang/triton/pull/10194"
+      ]
+    },
+    {
+      "query": "repo:ROCm/composable_kernel is:pr is:merged fix race",
+      "total_matches": 3,
+      "returned_urls": [
+        "https://github.com/ROCm/composable_kernel/pull/3061",
+        "https://github.com/ROCm/composable_kernel/pull/3430",
+        "https://github.com/ROCm/composable_kernel/pull/323"
+      ]
+    },
+    {
+      "query": "repo:ROCm/rocPRIM is:pr is:merged fix scan merged:<=2026-11-11",
+      "total_matches": 26,
+      "returned_urls": [
+        "https://github.com/ROCm/rocPRIM/pull/736",
+        "https://github.com/ROCm/rocPRIM/pull/697",
+        "https://github.com/ROCm/rocPRIM/pull/674",
+        "https://github.com/ROCm/rocPRIM/pull/575",
+        "https://github.com/ROCm/rocPRIM/pull/509",
+        "https://github.com/ROCm/rocPRIM/pull/491",
+        "https://github.com/ROCm/rocPRIM/pull/480",
+        "https://github.com/ROCm/rocPRIM/pull/478"
+      ]
+    },
+    {
+      "query": "repo:ROCm/rocm-libraries is:pr is:merged rocprim incorrect merged:<=2026-11-11",
+      "total_matches": 40,
+      "returned_urls": [
+        "https://github.com/ROCm/rocm-libraries/pull/13251",
+        "https://github.com/ROCm/rocm-libraries/pull/12750",
+        "https://github.com/ROCm/rocm-libraries/pull/11620",
+        "https://github.com/ROCm/rocm-libraries/pull/11617",
+        "https://github.com/ROCm/rocm-libraries/pull/11651",
+        "https://github.com/ROCm/rocm-libraries/pull/10769",
+        "https://github.com/ROCm/rocm-libraries/pull/10790",
+        "https://github.com/ROCm/rocm-libraries/pull/8843"
+      ]
+    },
+    {
+      "query": "repo:ROCm/aiter is:pr is:merged fix softmax nan merged:<=2026-11-11",
+      "total_matches": 52,
+      "returned_urls": [
+        "https://github.com/ROCm/aiter/pull/6606",
+        "https://github.com/ROCm/aiter/pull/7550",
+        "https://github.com/ROCm/aiter/pull/7214",
+        "https://github.com/ROCm/aiter/pull/6896",
+        "https://github.com/ROCm/aiter/pull/7128",
+        "https://github.com/ROCm/aiter/pull/7192",
+        "https://github.com/ROCm/aiter/pull/7314",
+        "https://github.com/ROCm/aiter/pull/7574"
+      ]
+    },
+    {
+      "query": "repo:ROCm/composable_kernel is:pr is:merged fix mask merged:<=2026-11-11",
+      "total_matches": 27,
+      "returned_urls": [
+        "https://github.com/ROCm/composable_kernel/pull/3793",
+        "https://github.com/ROCm/composable_kernel/pull/3782",
+        "https://github.com/ROCm/composable_kernel/pull/3755",
+        "https://github.com/ROCm/composable_kernel/pull/3564",
+        "https://github.com/ROCm/composable_kernel/pull/3326",
+        "https://github.com/ROCm/composable_kernel/pull/3373",
+        "https://github.com/ROCm/composable_kernel/pull/3460",
+        "https://github.com/ROCm/composable_kernel/pull/3442"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "repo": "ROCm/aiter",
+      "number": 6481,
+      "title": "[ASM] [Bugfix] Fix gfx950 MLA KV addressing and optimize gfx942 addressing",
+      "url": "https://github.com/ROCm/aiter/pull/6481",
+      "merged_at": "2026-10-16T02:21:02Z",
+      "head_sha": "8b81a54a50863b6b6f021d3a6f63a1c07a61980b",
+      "merge_commit_sha": "42231c91b3a4c3cb98cda7b05a61ef8e154a8035",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_address_carry",
+      "priority": "binary_only_inspiration",
+      "lesson": "MLA page products and address updates need full-width unsigned arithmetic and carry propagation across 4 GiB.",
+      "feasibility": "gfx950/gfx942 binary updates only; do not advertise as source-replay tasks.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "hsa/gfx942/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co",
+          "status": "modified",
+          "blob_sha": "e700ccaa21e94c27817237db6a9a08ac97b65b63",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx942/mla/mla_dec_stage1_bf16_a16w16_subQ128_mqa128.co",
+          "status": "modified",
+          "blob_sha": "bf5fbdb6d2f91aa4510a6e843e2798c27fed55c1",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx942/mla/mla_dec_stage1_bf16_a16w16_subQ16_mqa16.co",
+          "status": "modified",
+          "blob_sha": "1e1086dc2e548d07a2440b2b52c0ad575a980a97",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh16_m16x4_n16x1_coex0_mask1_ps.co",
+          "status": "modified",
+          "blob_sha": "73220bf0a7d2a52334df452d439a90821e997241",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh16_m32x4_n16x1_coex0_mask1.co",
+          "status": "modified",
+          "blob_sha": "2c6148d1ae012a82cc29e130cf71dbb2aca4fc21",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh8_qseqlen1_gqaratio8_v3.co",
+          "status": "modified",
+          "blob_sha": "958942ec5796f6eba9ed32faea15400a434102f1",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh8_qseqlen2_gqaratio8.co",
+          "status": "modified",
+          "blob_sha": "4a67dde7ba060a20f8a87c1721ec13060f87e8f2",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh8_qseqlen2_gqaratio8_causal.co",
+          "status": "modified",
+          "blob_sha": "abf97d7e085fa66dfd3d41c173eacc4733efe637",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w8_qh16_m16x4_n16x1_coex0_mask1_ps.co",
+          "status": "modified",
+          "blob_sha": "014f51d8363a8653f32f4e34dba0a4ef541b8a32",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a8w8_qh128_m32x4_n16x2_msk0.co",
+          "status": "modified",
+          "blob_sha": "3b2cf0be0ccad87f637d71f442171d97a4275daa",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a8w8_qh128_m32x4_n16x2_msk1.co",
+          "status": "modified",
+          "blob_sha": "08b37c129b9c7336adf8192ecff1bf10e219feca",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a8w8_qh16_qseqlen4_gqaratio16_ps_page.co",
+          "status": "modified",
+          "blob_sha": "5c5daf3711888181942cb3649dfa401ff2901007",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a8w8_qh32_qseqlen1_gqaratio32_lse_ps.co",
+          "status": "modified",
+          "blob_sha": "bfcfd73390605f033687a77d66ad86556fa6f01b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a8w8_qh32_qseqlen1_gqaratio32_ps.co",
+          "status": "modified",
+          "blob_sha": "e49fd9cbb95224970bbeacbec840c01d67510dfe",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a8w8_qh8_qseqlen1_gqaratio8_v3.co",
+          "status": "modified",
+          "blob_sha": "a9e1d41d2873c1fa97986948fa5e2ad9f65f6f64",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_dec_stage1_bf16_a16w16_subQ128_mqa128.co",
+          "status": "modified",
+          "blob_sha": "f8202aadbda1c254fe5c38d0e9f36e246394e9aa",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_pfl_bf16_a16w16_causal_subQ128_mqa128.co",
+          "status": "modified",
+          "blob_sha": "343b5d40b388106195c0e29fd74c07f3d17abd61",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_pfl_bf16_a16w16_causal_subQ16_mqa16.co",
+          "status": "modified",
+          "blob_sha": "41a53d2243c2d11a02131ccc1c846ecf872e1c35",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_pfl_qh192_vh128_m32x8_n128x1_causal0.co",
+          "status": "modified",
+          "blob_sha": "62b6ccc4d769f4e26cbe1ffeb7fafe9a8fc22fa9",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_pfl_qh192_vh128_m32x8_n128x1_causal1.co",
+          "status": "modified",
+          "blob_sha": "aa2f2468141685081bdc8428032f29258e608473",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 6528,
+      "title": "[ASM] fix(pa): correct gfx950 page16 short-tail entry guards",
+      "url": "https://github.com/ROCm/aiter/pull/6528",
+      "merged_at": "2026-10-15T03:18:11Z",
+      "head_sha": "79f8c74c4bb1eee18750fccb3ef0909401222e78",
+      "merge_commit_sha": "c538533c013de12d05b236fe4a40659d7eb7c583",
+      "proposed_tier": 2,
+      "mechanism_scope": "generic_tail_bug_in_amd_operator",
+      "priority": "binary_only_inspiration",
+      "lesson": "Rounded page count is not the number of complete tiles; lengths 241-255 must enter the masked tail path.",
+      "feasibility": "gfx950 binary updates only; a synthetic HIP tail case is an adaptation, not this original regression.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_noquant_gqa16_1tg_4w.co",
+          "status": "modified",
+          "blob_sha": "d0322d809050a96f0a642a3bc4330607e8f82058",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_noquant_gqa8_1tg_4w.co",
+          "status": "modified",
+          "blob_sha": "df6345c2fc81efb3cb1f633cb65937751a25f599",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_noquant_gqa8_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "18e6e1ecc8934a1c7f73e2070deb9cf18902ac9b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_noquant_gqa8_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "7a77bf04ec55d1ee07c45a158ce7b15fa0f7c7ee",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenFp8_gqa16_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "0dbca753b34d0dc24f52f9043f93c75e4b57a90b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenFp8_gqa16_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "86983de3812b5e06da9ba63f2dfa72d64f9457ff",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenFp8_gqa16_2tg_4w.co",
+          "status": "modified",
+          "blob_sha": "06d8d32e90b551f170f806470220f2747b00e9af",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenFp8_gqa8_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "9b1b9c980cff3cce5183d850daa2cd3911ab90fa",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenFp8_gqa8_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "59c6a89f67e41836a9f504aa7d82cf509b8cb479",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenFp8_gqa8_2tg_4w.co",
+          "status": "modified",
+          "blob_sha": "18ee8cbb431f5231c6c4e0dd12869c1f3d5755b7",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenFp8_gqa8_2tg_4w_hp.co",
+          "status": "modified",
+          "blob_sha": "cfd8968b1f7447440676d8f86d4e2b001f1f2c81",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenFp8_gqa8_2tg_4w_uhp.co",
+          "status": "modified",
+          "blob_sha": "569183955eb12f9e5540339a5679805336281865",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenInt8_gqa16_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "f0257fa11c98c20ad8b47057acaef65c8cb2e1ee",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenInt8_gqa16_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "667d45b330b6a8f5953327366b2fe7a92bd0f935",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenInt8_gqa16_2tg_4w.co",
+          "status": "modified",
+          "blob_sha": "8ce5749a5ee4b3d7d9d535e7d55df32f52179c3a",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenInt8_gqa8_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "099785a2c134f9faeb1ae243bada84bfdc3a784b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenInt8_gqa8_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "6ab47214655187737c8b8e0baa42602eb214c2ed",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_bf16_pertokenInt8_gqa8_2tg_4w.co",
+          "status": "modified",
+          "blob_sha": "0822e0b8b1b33f0ab9ea51072d4e6c71ecedd64f",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_noquant_gqa16_1tg_4w.co",
+          "status": "modified",
+          "blob_sha": "3b723b587187cc1f4bae31121960ca4d3c8b4328",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_noquant_gqa8_1tg_4w.co",
+          "status": "modified",
+          "blob_sha": "668a87713565179c6f4de1cdf8dd23bcb84e1dfd",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_noquant_gqa8_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "dfe07dbc516abf5332f39c49ae361d311d936fb8",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_noquant_gqa8_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "fd3b6a23be0991b41ca686d62abf391c0d64535a",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenFp8_gqa16_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "920d688f07cc2c5f330498b50fe20174a7e8c846",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenFp8_gqa16_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "d9a13e269e1989e28d3ff585c8b9f22d54210850",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenFp8_gqa16_2tg_4w.co",
+          "status": "modified",
+          "blob_sha": "986ac0c32604653d2976648d759ee47ebc7b6961",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenFp8_gqa8_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "52ba983df4f6efea7250c49d92d1257261ccabc1",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenFp8_gqa8_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "00b18cc3f31f5a334d2570c74b8baa27273afe0f",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenFp8_gqa8_2tg_4w.co",
+          "status": "modified",
+          "blob_sha": "ee381dfc1f4d3f63d02b8f4fd06bb88e921be97b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenFp8_gqa8_2tg_4w_hp.co",
+          "status": "modified",
+          "blob_sha": "931e2d5e623d76efabe5f2a1ad006be2936e44e6",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenFp8_gqa8_2tg_4w_uhp.co",
+          "status": "modified",
+          "blob_sha": "46afa38f437527efe1ee66663e309e10837edf10",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenInt8_gqa16_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "fc93eb3ad1527082a372d56e7cebf514bd0f772e",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenInt8_gqa16_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "b1cae37fba67c142d19e190f315dff8b2a1c410b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenInt8_gqa16_2tg_4w.co",
+          "status": "modified",
+          "blob_sha": "868372333ca72d7c84f1eb84f33f4830cb4d70ec",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenInt8_gqa8_1tg_4w_mtp_msk0.co",
+          "status": "modified",
+          "blob_sha": "e8b3a3836d5c6ef96f67d9e6860631fb43a104b1",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenInt8_gqa8_1tg_4w_mtp_msk1.co",
+          "status": "modified",
+          "blob_sha": "d670523e7cf165a97eba25d76fbc15b80cc7c736",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/pa/pa_fp16_pertokenInt8_gqa8_2tg_4w.co",
+          "status": "modified",
+          "blob_sha": "16a900061d15cd91efc76ad47e7af56b5d021c87",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 6661,
+      "title": "[Triton/Gluon] Fix unified_attention gfx950 wrong output when packed KV cache is 2\u20134 GiB",
+      "url": "https://github.com/ROCm/aiter/pull/6661",
+      "merged_at": "2026-10-22T17:04:11Z",
+      "head_sha": "76bc0db8f99909496c1d6b88feea894534c1a1f1",
+      "merge_commit_sha": "272586aa0901d9b558af3298109d9e77f54b50f2",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_buffer_addressing",
+      "priority": "first_batch",
+      "lesson": "Strided view span exceeds the signed buffer-offset range despite a smaller logical element count.",
+      "feasibility": "Exact path is gfx950; a faithful MI250 HIP reduction needs strided allocations, host dispatch, and real offsets over 2 GiB.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "aiter/ops/triton/attention/unified_attention.py",
+          "status": "modified",
+          "blob_sha": "654823a60be967226456b0d48fc1e16b34449957",
+          "changes": 9,
+          "text_patch_available": true,
+          "patch_sha256": "52ffba222945bb5e07971df3ac5e9693097fd19465f6eaf989a60ae12bf7eb7d"
+        },
+        {
+          "path": "op_tests/triton_tests/attention/test_unified_attention.py",
+          "status": "modified",
+          "blob_sha": "0d00ff03e507d9bdeebdb4a320200760d1c5abf0",
+          "changes": 76,
+          "text_patch_available": true,
+          "patch_sha256": "ea4c979c66cf37d688f91fb0053ad72ccd4ad8eb5e26c889c68647043cae8e3b"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 6736,
+      "title": "[CK] Use K=128 for gfx950 fp8 stage2 when 256 does not divide inter_dim",
+      "url": "https://github.com/ROCm/aiter/pull/6736",
+      "merged_at": "2026-10-27T07:28:05Z",
+      "head_sha": "cf40df8f5d1769e2bf2206c7cc00d33e72078391",
+      "merge_commit_sha": "44b4fea64200eea638770a5815a7d9aa40c752ab",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_mfma_and_dispatch",
+      "priority": "reserve",
+      "lesson": "FP8 stage2 tile eligibility must respect gfx950 MFMA K granularity, intermediate dimensions, and shuffled-weight layout.",
+      "feasibility": "Requires gfx950 for the original FP8 path; MI250 does not implement that instruction path.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "aiter/fused_moe.py",
+          "status": "modified",
+          "blob_sha": "c5980ee83571d483a3fc89ba8914d610af0e5492",
+          "changes": 30,
+          "text_patch_available": true,
+          "patch_sha256": "6c750bcc9fbf935fff857ed1c871c3c9c7e2b0938aae760c81f2251e431a7930"
+        },
+        {
+          "path": "csrc/ck_gemm_moe_2stages_codegen/gemm_moe_ck2stages_common.py",
+          "status": "modified",
+          "blob_sha": "68b3959a681b2b72b3fcfec10d3a10f3b44708a2",
+          "changes": 4,
+          "text_patch_available": true,
+          "patch_sha256": "5ef8c8bfd0ffcec24f4fa4caf02cdc66bfc544b51a343a1a12a718f2d1caeaa2"
+        },
+        {
+          "path": "csrc/ck_gemm_moe_2stages_codegen/gen_instances.py",
+          "status": "modified",
+          "blob_sha": "5f318194e69e7dba8517ccc18e38697bcd94e7cf",
+          "changes": 28,
+          "text_patch_available": true,
+          "patch_sha256": "5cab4bfbea636642180d5a3cd52bd58945c644a07e41e7490fc435440b7dd742"
+        },
+        {
+          "path": "op_tests/test_moe_a16w16_default_dispatch.py",
+          "status": "modified",
+          "blob_sha": "30c79666af185c8dce243a4745b05cb8a00e4b5e",
+          "changes": 399,
+          "text_patch_available": true,
+          "patch_sha256": "0c4b3d61f8d1249dd34373a59647c6e2468baecce443ea2a4fa6d2cb0f806637"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 7472,
+      "title": "[Triton/Gluon] unified_attention: keep 3D split-KV padding rows from storing segment stats",
+      "url": "https://github.com/ROCm/aiter/pull/7472",
+      "merged_at": "2026-11-05T14:48:29Z",
+      "head_sha": "8b5a9128aec7d9b34daa48fefd194234686d953f",
+      "merge_commit_sha": "656e98e68b499dca5748cd87343d9f3e797bc049",
+      "proposed_tier": 3,
+      "mechanism_scope": "generic_work_ownership_in_amd_operator",
+      "priority": "reserve",
+      "lesson": "Padding rows in split-KV attention can belong to another program and overwrite the same segment statistics.",
+      "feasibility": "Reported on gfx942. Preserve competing programs and numeric reduction when reproducing; CPU ownership enumeration alone is not GPU validation.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "aiter/ops/triton/_triton_kernels/attention/unified_attention.py",
+          "status": "modified",
+          "blob_sha": "a18d0049edd6a56c4073e3235b406bd63620d39e",
+          "changes": 5,
+          "text_patch_available": true,
+          "patch_sha256": "46cbe2918d0589a2ff089333f719439e3c451546fe34809a972ba9b5d6f382b7"
+        },
+        {
+          "path": "op_tests/triton_tests/attention/test_unified_attention.py",
+          "status": "modified",
+          "blob_sha": "c111eb5c5683100f22701ff81a729f7d7480a41c",
+          "changes": 61,
+          "text_patch_available": true,
+          "patch_sha256": "0b5e0ac71c1cbb29c05c146e714d3cf76baa2e42c654748240d325da1cc72d24"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 7574,
+      "title": "[ASM] Fix LDS race between V reads and R re-layout in gfx950 BF16 QH3\u2026",
+      "url": "https://github.com/ROCm/aiter/pull/7574",
+      "merged_at": "2026-11-06T22:35:57Z",
+      "head_sha": "0e820587433bfc38fa2de7c026e1d441ffdc652a",
+      "merge_commit_sha": "1bb9d8d4c9d43a7a810b4275c46f752ec833b3bf",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_lds_lifetime",
+      "priority": "binary_only_inspiration",
+      "lesson": "Output re-layout reuses LDS that other waves may still read as V; production failure can depend on inter-wave skew.",
+      "feasibility": "PR publishes 16 code objects, not the edited kernel source; use as mechanism evidence, not a directly reversible source task.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio32_cprr_ps.co",
+          "status": "modified",
+          "blob_sha": "8cd17e157e834f37983eb25052f2381af36cbce9",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio32_lse_cprr_ps.co",
+          "status": "modified",
+          "blob_sha": "22ad986de12d7d89eecc5d80ee95f4462ec50a26",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio32_lse_ps.co",
+          "status": "modified",
+          "blob_sha": "b30bc1c4f8fc11819e22da53824fd3155a011e80",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio32_msk0_cprr_ps.co",
+          "status": "modified",
+          "blob_sha": "a8fe2819dc82d7334341c92ab6a91f3d6713ae4b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio32_msk0_lse_cprr_ps.co",
+          "status": "modified",
+          "blob_sha": "66f17909504856c81534ff27b17814a9fb56460f",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio32_msk0_lse_ps.co",
+          "status": "modified",
+          "blob_sha": "e0510d9d854538093df0b1fab3333060a4843070",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio32_msk0_ps.co",
+          "status": "modified",
+          "blob_sha": "b11ffb01a11e2e51e46bc6cdc1760d0811b98846",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio32_ps.co",
+          "status": "modified",
+          "blob_sha": "9dea896a48790280e2aa5977630c47d279de4d64",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio96_cprr_ps.co",
+          "status": "modified",
+          "blob_sha": "a94ed5dbf34e8ea4e8114e65e3e9f02279407e78",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio96_lse_cprr_ps.co",
+          "status": "modified",
+          "blob_sha": "25e68eb84904cc66f467743ff6c0197c73c8f8dd",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio96_lse_ps.co",
+          "status": "modified",
+          "blob_sha": "b262b7a0cb47a8e6f4fe60b24f0006541e4eeb27",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio96_msk0_cprr_ps.co",
+          "status": "modified",
+          "blob_sha": "19c60b89eddaaeb358d7c5a5be688936d45768e5",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio96_msk0_lse_cprr_ps.co",
+          "status": "modified",
+          "blob_sha": "79fc3a085e517a5b0863863b7da44db6a24ac14b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio96_msk0_lse_ps.co",
+          "status": "modified",
+          "blob_sha": "fc5cc248e2ec25740fdb28603bcac148f9d6bd9b",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio96_msk0_ps.co",
+          "status": "modified",
+          "blob_sha": "ca780a6386c50d6c6822abf0eb7a16f273456931",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        },
+        {
+          "path": "hsa/gfx950/mla/mla_a16w16_qh32_qseqlen4_gqaratio96_ps.co",
+          "status": "modified",
+          "blob_sha": "02890897c6cd52b1b1fbdbf0d89d6231424885b6",
+          "changes": 0,
+          "text_patch_available": false,
+          "patch_sha256": null
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "number": 3169,
+      "title": "[CK] Allow tensors larger than 2GB in grouped conv bwd weight",
+      "url": "https://github.com/ROCm/composable_kernel/pull/3169",
+      "merged_at": "2026-01-08T07:02:02Z",
+      "head_sha": "b408e008795c4f2b0c387bbed485b7f36ad96457",
+      "merge_commit_sha": "ee2c35b92db5ef4c4703935d203e9612e6b5f573",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_buffer_rebasing",
+      "priority": "reserve",
+      "lesson": "Split-K convolution rebases pointers per split while keeping descriptor ranges and logical split indices consistent.",
+      "feasibility": "MI250 candidate but larger extraction effort; requires actual large offsets and dispatcher/descriptor agreement.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "include/ck/tensor_operation/gpu/device/impl/device_grouped_conv_bwd_weight_two_stage_xdl_cshuffle.hpp",
+          "status": "modified",
+          "blob_sha": "cbec98a8ae28734d4d7f1f45e9981122152331fe",
+          "changes": 184,
+          "text_patch_available": true,
+          "patch_sha256": "24a0c403bd856a46e3e4270c52a371fffce21e78ae9d8cceaa1c5a8052d8aa18"
+        },
+        {
+          "path": "include/ck/tensor_operation/gpu/device/impl/device_grouped_conv_bwd_weight_xdl_cshuffle.hpp",
+          "status": "modified",
+          "blob_sha": "976b6f1ef87b91ca50db7d3c0c7fe1d7c2e0cbdd",
+          "changes": 172,
+          "text_patch_available": true,
+          "patch_sha256": "e3d88d0db506ee54c6e2a24aeda6a4d11e4fb1d197eb9ee36828c921e34016ac"
+        },
+        {
+          "path": "include/ck/tensor_operation/gpu/device/impl/device_grouped_conv_bwd_weight_xdl_cshuffle_v3.hpp",
+          "status": "modified",
+          "blob_sha": "101af7862eade903d6ddd8c07e4f0432154ba1a7",
+          "changes": 240,
+          "text_patch_available": true,
+          "patch_sha256": "8822412e2ff5a3ba3e0f08b5411fb37db6778f82b3304b653c68a79db8763459"
+        },
+        {
+          "path": "include/ck/tensor_operation/gpu/device/impl/split_k_offset_utils.hpp",
+          "status": "added",
+          "blob_sha": "6fe4257dbb6cd100ce724e7cf362e93cbf459d37",
+          "changes": 222,
+          "text_patch_available": true,
+          "patch_sha256": "aff784048213aac19d9e25ff633ea40f692d98bee2ede9510dae32f53131393d"
+        },
+        {
+          "path": "include/ck/tensor_operation/gpu/grid/gridwise_gemm_xdl_cshuffle_conv_v3.hpp",
+          "status": "modified",
+          "blob_sha": "8188c42ca5e3dcba9133f8259aee0d85f94b0659",
+          "changes": 34,
+          "text_patch_available": true,
+          "patch_sha256": "463a2bc37222df162c49fb2f9bb3c43b3e6b7f021b45a056d5ddb650a11d11fa"
+        },
+        {
+          "path": "include/ck/tensor_operation/gpu/grid/gridwise_gemm_xdlops_bwd_weight.hpp",
+          "status": "modified",
+          "blob_sha": "e6f055d1832aa233900026f45b749c75a10e6268",
+          "changes": 450,
+          "text_patch_available": true,
+          "patch_sha256": "ddf1d6f646a1bb238c405bbcf1aee245f0cc85871adbefc42e74174519c71fbb"
+        },
+        {
+          "path": "include/ck/tensor_operation/operator_transform/transform_conv_bwd_weight_to_gemm.hpp",
+          "status": "modified",
+          "blob_sha": "3379fb2c597c2b97b2449f8c5f76bf1c1a1fb7ac",
+          "changes": 42,
+          "text_patch_available": true,
+          "patch_sha256": "b5841d0171c7cf603d604eab8605d9b405061d3e0bc46c2d4534f4d749a7f264"
+        },
+        {
+          "path": "include/ck/tensor_operation/operator_transform/transform_conv_bwd_weight_to_gemm_v2.hpp",
+          "status": "modified",
+          "blob_sha": "94eae555e9859205bbe80e709ee7e50100760a2c",
+          "changes": 51,
+          "text_patch_available": true,
+          "patch_sha256": "0dd151bad2a244ec8236d3d4e408dd65aaba496a5fa785240cdbd7d2be7dc612"
+        },
+        {
+          "path": "include/ck/utility/generic_memory_space_atomic.hpp",
+          "status": "modified",
+          "blob_sha": "07388c4847c8abf8e722bb6ba40469b589624c98",
+          "changes": 95,
+          "text_patch_available": true,
+          "patch_sha256": "5127b6493f182452a9aefc69e4ca731862d0d8e5e0d55f2a3267ef968db0afe3"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "number": 323,
+      "title": "Fix sporadic standalone softmax validation failure",
+      "url": "https://github.com/ROCm/composable_kernel/pull/323",
+      "merged_at": "2022-07-15T03:52:45Z",
+      "head_sha": "c097eb349e4bdee9e0e6cbaff0e64cedc66662cc",
+      "merge_commit_sha": "a11680cce6bcd447d32c5f535360d4b43ce000bd",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_lds_lifetime",
+      "priority": "first_batch",
+      "lesson": "Successive softmax block reductions reuse LDS before all reads have completed.",
+      "feasibility": "Potential MI250 reduced HIP pipeline; retain multiple waves, scratch reuse, and repeated-run scoring.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "include/ck/tensor_operation/gpu/grid/gridwise_softmax.hpp",
+          "status": "modified",
+          "blob_sha": "0344e68305b1a951cfc41a53666090bd1e0113b6",
+          "changes": 9,
+          "text_patch_available": true,
+          "patch_sha256": "7511542f01b79baf4b1f4cece352b1ab81424a6bc1169930c7f9f6984abe1141"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "number": 3326,
+      "title": "[CK Tile] Fix FMHA LSE calculation and potential division by zero",
+      "url": "https://github.com/ROCm/composable_kernel/pull/3326",
+      "merged_at": "2026-01-13T05:52:27Z",
+      "head_sha": "fd1d686ed4e50b71007ab401ce0ba7be9ed52812",
+      "merge_commit_sha": "141f77aa122a453184919e00fb8239b26a873a50",
+      "proposed_tier": 2,
+      "mechanism_scope": "generic_numerical_bug_in_amd_operator",
+      "priority": "first_batch",
+      "lesson": "Bias-supplied negative infinity can fully mask a row even when the explicit mask mode is disabled.",
+      "feasibility": "MI250 candidate; needs float outputs, LSE checks, and a specified fully masked-row contract.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "include/ck_tile/ops/fmha/pipeline/block_fmha_pipeline_qr_ks_vs.hpp",
+          "status": "modified",
+          "blob_sha": "201545838a0a38ce5a16ca1d6eb90e2037cb5280",
+          "changes": 30,
+          "text_patch_available": true,
+          "patch_sha256": "7b4bc2aeedb8604e693c8ce46316097447a85c5a94f0f980a01fbeff2f2dffba"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "number": 3564,
+      "title": "Batched gemm softmax gemm descriptor fix",
+      "url": "https://github.com/ROCm/composable_kernel/pull/3564",
+      "merged_at": "2026-01-20T15:25:30Z",
+      "head_sha": "5d9c0bffd23e97f614e9470c6de143c9eef35ed2",
+      "merge_commit_sha": "6300ad3c62298dc6fdddfcf19ecd074f7f08fa96",
+      "proposed_tier": 2,
+      "mechanism_scope": "generic_shape_bug_in_amd_operator",
+      "priority": "first_batch",
+      "lesson": "Fused GEMM-softmax-GEMM constructs the mask from the final output descriptor instead of the score matrix extent.",
+      "feasibility": "MI250 candidate with non-square attention; retain descriptor construction and fused stages, not a standalone scalar bounds exercise.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "include/ck/tensor_operation/gpu/device/impl/device_batched_gemm_softmax_gemm_xdl_cshuffle.hpp",
+          "status": "modified",
+          "blob_sha": "e3a990bcb191787008a5e04fbe6590052c9d2b1b",
+          "changes": 2,
+          "text_patch_available": true,
+          "patch_sha256": "71cf8e35696c02304db5cdf7313450cddfea0eb700a121c4fe9a8ce194268ce0"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "number": 3615,
+      "title": "[CK_TILE] Fix Int32 Overflow in Deterministic FMHA BWD",
+      "url": "https://github.com/ROCm/composable_kernel/pull/3615",
+      "merged_at": "2026-01-21T01:54:46Z",
+      "head_sha": "d321f3a076e0ac0f274413658a89fefb59c54cc9",
+      "merge_commit_sha": "fcc9372c009c8e0a23fece77b582da83b04a654f",
+      "proposed_tier": 3,
+      "mechanism_scope": "large_address_arithmetic_in_amd_stack",
+      "priority": "reserve",
+      "lesson": "FMHA backward dq_acc stride width and layout must agree across arguments, runner, and kernel.",
+      "feasibility": "Requires large tensor/stride support; keep separate from the original virtual-address overflow case.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "example/ck_tile/01_fmha/fmha_bwd.hpp",
+          "status": "modified",
+          "blob_sha": "180d039cd44b60f7c557f3cb96ffb2048f096d00",
+          "changes": 4,
+          "text_patch_available": true,
+          "patch_sha256": "2ee343c28d37168d8742787b4c2d590e0a45675f2528e8585cc3177d61e90c98"
+        },
+        {
+          "path": "example/ck_tile/01_fmha/fmha_bwd_runner.hpp",
+          "status": "modified",
+          "blob_sha": "f41f0668e5427625c0729764caa50654277015fe",
+          "changes": 16,
+          "text_patch_available": true,
+          "patch_sha256": "e4effa7a8c1f3939b7a435b714ea5bf4418e691772dec8fed406a264af81b9b5"
+        },
+        {
+          "path": "include/ck_tile/ops/fmha/kernel/fmha_bwd_kernel.hpp",
+          "status": "modified",
+          "blob_sha": "06b0d76a0d657a6c6778adf5bbca1ad235a6304d",
+          "changes": 20,
+          "text_patch_available": true,
+          "patch_sha256": "0f20fc0aea9f95369b488eb721007a646544b906b65dc0651853fd4db7b25ae1"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "number": 245,
+      "title": "Add wave_barrier intrinsic",
+      "url": "https://github.com/ROCm/rocPRIM/pull/245",
+      "merged_at": "2021-07-16T22:19:39Z",
+      "head_sha": "8088d25b3da4ea215173eba00469b2524fb67aa7",
+      "merge_commit_sha": "4bd6b51478c129c933b11107da7959c6bbf96cc0",
+      "proposed_tier": 2,
+      "mechanism_scope": "amd_wave_memory_ordering",
+      "priority": "related_alternative",
+      "lesson": "Blocked-to-striped exchange needs a wave memory-ordering point.",
+      "feasibility": "Originally reported on Navi; do not assume removing the barrier fails on MI250 or count it as independent of #348.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "rocprim/include/rocprim/block/block_exchange.hpp",
+          "status": "modified",
+          "blob_sha": "8aa7bfc29707171e245477d8f422613f98caa9a7",
+          "changes": 4,
+          "text_patch_available": true,
+          "patch_sha256": "d900e5e25d269b18d67592d664ca40010d94ee1fe4954ba728b776eb00b7b1f4"
+        },
+        {
+          "path": "rocprim/include/rocprim/intrinsics/thread.hpp",
+          "status": "modified",
+          "blob_sha": "f78ce121b98a82e72e2b70878a56a6c790e6a065",
+          "changes": 8,
+          "text_patch_available": true,
+          "patch_sha256": "b5b6228eef05fa0b01a0b1f2d7031da21d4562383a254026686379ecbd8f48f9"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "number": 348,
+      "title": "Fix warp_reduce_shared_mem",
+      "url": "https://github.com/ROCm/rocPRIM/pull/348",
+      "merged_at": "2022-08-10T19:30:26Z",
+      "head_sha": "3d2fe88f8b7f38fb9e2903d38a899581d7629b6e",
+      "merge_commit_sha": "e61924e584f47f51360eb2a86ee2015d2619fb3a",
+      "proposed_tier": 2,
+      "mechanism_scope": "amd_wave_memory_ordering",
+      "priority": "first_batch",
+      "lesson": "Wave scan/reduction must complete reads before overwriting shared scratch; volatile is insufficient.",
+      "feasibility": "Potential MI250 HIP case, but compiler and GPU reproduction must be established; failure may be intermittent.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "rocprim/include/rocprim/detail/various.hpp",
+          "status": "modified",
+          "blob_sha": "7bf320c8c37aa888ba762a458074bd386973e621",
+          "changes": 67,
+          "text_patch_available": true,
+          "patch_sha256": "fb2215f3bb7be67f5f7b909406d9e1f1e21436393134d96236edde380cec0b02"
+        },
+        {
+          "path": "rocprim/include/rocprim/warp/detail/warp_reduce_shared_mem.hpp",
+          "status": "modified",
+          "blob_sha": "ba51c677f22a0838499811c65426df8e89121309",
+          "changes": 46,
+          "text_patch_available": true,
+          "patch_sha256": "c454070a0cccf61b14071582ac98af526fd14e62f937105672318576a7f06e2e"
+        },
+        {
+          "path": "rocprim/include/rocprim/warp/detail/warp_scan_shared_mem.hpp",
+          "status": "modified",
+          "blob_sha": "bedc99b5b16d9f78b454ef40f431228628b84605",
+          "changes": 33,
+          "text_patch_available": true,
+          "patch_sha256": "d1062430ad11c052cc7f4d7169ea4980d4a77cf9d8a8afb75ec2214b5993b31b"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "number": 491,
+      "title": "Lookback state fixes",
+      "url": "https://github.com/ROCm/rocPRIM/pull/491",
+      "merged_at": "2023-12-05T21:00:40Z",
+      "head_sha": "c8eb5882b355860f9718c49d13de45f605de0b3f",
+      "merge_commit_sha": "57c30d8d1feab4f8204fd2d9c751b468bfec8241",
+      "proposed_tier": null,
+      "mechanism_scope": "cache_and_synchronization",
+      "priority": "not_selected",
+      "lesson": "PR discusses MI300 cache-bypassing lookback synchronization and performance, plus API restoration.",
+      "feasibility": "The inspected description does not establish a standalone wrong-result bug; do not count this as a confirmed correctness case.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "rocprim/include/rocprim/device/detail/device_radix_sort.hpp",
+          "status": "modified",
+          "blob_sha": "a809899407079297c19b3f15cfb841408a9e4c98",
+          "changes": 4,
+          "text_patch_available": true,
+          "patch_sha256": "3e11ef508715ba159980fb6932c6f8f7ef334e67190e6d399fb2fcdb5a7da59c"
+        },
+        {
+          "path": "rocprim/include/rocprim/device/detail/lookback_scan_state.hpp",
+          "status": "modified",
+          "blob_sha": "1c36fb509436eff31d510dfdf229209e8350bd0d",
+          "changes": 199,
+          "text_patch_available": true,
+          "patch_sha256": "1e7ced62d2ce89844e4da6a08268471e2eb84c7f02589dd0b8557e922785c8ba"
+        },
+        {
+          "path": "rocprim/include/rocprim/intrinsics/atomic.hpp",
+          "status": "modified",
+          "blob_sha": "16292fbb3aaed63755d09c3346a6feb6e0499eec",
+          "changes": 55,
+          "text_patch_available": true,
+          "patch_sha256": "81a876b0dcad2db3a053f4624b2a16ee500bd3d8bb753bd78a93433cd1c55d93"
+        },
+        {
+          "path": "test/rocprim/test_device_adjacent_difference.cpp",
+          "status": "modified",
+          "blob_sha": "158315fd17d65592360f9b5134528d6dc98215b4",
+          "changes": 2,
+          "text_patch_available": true,
+          "patch_sha256": "0a0086db3e3103a1015643fea336ecf30fa5aab0f6765233580f1c45f22c3301"
+        },
+        {
+          "path": "test/rocprim/test_device_partition.cpp",
+          "status": "modified",
+          "blob_sha": "42ef2bb57e71df4f854551793e7af58739abb2eb",
+          "changes": 8,
+          "text_patch_available": true,
+          "patch_sha256": "96f8f6f60dfcaf5f54b2d92765698a2738bba74fcc203b41207f85e161312bfc"
+        },
+        {
+          "path": "test/rocprim/test_device_scan.cpp",
+          "status": "modified",
+          "blob_sha": "3b29bea48650e81b97a4e8e3a9e8cdda22cbfb64",
+          "changes": 4,
+          "text_patch_available": true,
+          "patch_sha256": "2520f965f029f0a3b698f091537f59451e49d5084abb3fee32900926fe4c39eb"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "number": 501,
+      "title": "Fixes bug in f64 vw=1 transform for interleaved layouts",
+      "url": "https://github.com/ROCm/rocWMMA/pull/501",
+      "merged_at": "2025-02-26T22:42:16Z",
+      "head_sha": "b45932d9c62ed71d397292fd06d0c0206f662f60",
+      "merge_commit_sha": "6bb26b93dcbb5365818a160ab9bf878a67c4245c",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_cooperative_fragment_layout",
+      "priority": "first_batch",
+      "lesson": "Cooperative interleaved transforms need the wave count and must transform only the locally owned fragment.",
+      "feasibility": "MI250 adaptation candidate; isolate the cooperative-fragment issue from the separate temporary-reference fix bundled in the PR.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "library/include/rocwmma/internal/coop_io_config.hpp",
+          "status": "modified",
+          "blob_sha": "2251e5c16cc311df14b80c6ebd72e21f9e913e8f",
+          "changes": 9,
+          "text_patch_available": true,
+          "patch_sha256": "fdaa587f9b162d4281bd3324c80113c38bb119fe4ccc8b1c15d3c54c9e7de39e"
+        },
+        {
+          "path": "library/include/rocwmma/internal/io_config.hpp",
+          "status": "modified",
+          "blob_sha": "07797694cc62c615de5b1a02c7634c7c05548af4",
+          "changes": 12,
+          "text_patch_available": true,
+          "patch_sha256": "4f37919726160b6fb1c47bdb1fbf4fc5c2d8f149d5a2cc05f80bb7c46142d985"
+        },
+        {
+          "path": "library/include/rocwmma/internal/layout/register_layout_transforms.hpp",
+          "status": "modified",
+          "blob_sha": "6e02952f4c2666f02ffb5a2519963d777f7d4816",
+          "changes": 6,
+          "text_patch_available": true,
+          "patch_sha256": "3e65e6f00a19be6be9893b9f3d1cdd9ad50ea3fbd65d497e887e2aac41594ed1"
+        },
+        {
+          "path": "library/include/rocwmma/internal/layout/register_layout_transforms_impl.hpp",
+          "status": "modified",
+          "blob_sha": "ffd5840ce2134d0cec2a54427d0d82d2bde87535",
+          "changes": 28,
+          "text_patch_available": true,
+          "patch_sha256": "a23571756374f731531ba4bdde156b46acb2e7971a09276461f1de323089137d"
+        },
+        {
+          "path": "library/include/rocwmma/internal/layout/transforms/transforms_int_impl.hpp",
+          "status": "modified",
+          "blob_sha": "0354709f3d9a3f0a777dd087856bf2ae0b34de27",
+          "changes": 5,
+          "text_patch_available": true,
+          "patch_sha256": "9aab5bed7c3d404991cc622d3eae85991a27dd6894589c8b8b91f05a9c8c81a6"
+        },
+        {
+          "path": "library/include/rocwmma/internal/mma_config.hpp",
+          "status": "modified",
+          "blob_sha": "f04947707fc1671dbbc13fc9baf1cd071161a4de",
+          "changes": 12,
+          "text_patch_available": true,
+          "patch_sha256": "64a14604314e5fb641eb4683ec0e9f4a4301739fc3b2d7662e0cd6acaa5acbb4"
+        },
+        {
+          "path": "library/include/rocwmma/rocwmma_transforms_impl.hpp",
+          "status": "modified",
+          "blob_sha": "f20c2eaaab2f61401b4564553904d344d933947e",
+          "changes": 2,
+          "text_patch_available": true,
+          "patch_sha256": "f6222c8f8ec4aaf7b47d1d451f13491ea6cc798d6cf4f155f70309804637e744"
+        },
+        {
+          "path": "test/gemm/gemm_driver_impl.hpp",
+          "status": "modified",
+          "blob_sha": "eff19353df16d138e18883a70322dd4ebe6ca1f8",
+          "changes": 8,
+          "text_patch_available": true,
+          "patch_sha256": "3b0d8185f335de760ccdc15f11dc09125b7937ea5781870d4355c554fd9ab8bf"
+        },
+        {
+          "path": "test/gemm/gemm_local_mapping.hpp",
+          "status": "modified",
+          "blob_sha": "8a84cf0760214fc3229b7949f60924bbecd75df6",
+          "changes": 42,
+          "text_patch_available": true,
+          "patch_sha256": "b991ece7a61915cbb8125ac6e9ba5f51cc0c147af79dfa550ea29b8ebbe6dae6"
+        }
+      ]
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 13251,
+      "title": "fix(rocprim): Add proper gfx950 config support, and fix launch_manager Wavefront support",
+      "url": "https://github.com/ROCm/rocm-libraries/pull/13251",
+      "merged_at": "2026-10-08T14:50:51Z",
+      "head_sha": "10ec8db117686d5109b540eab3d202b8bb84ded3",
+      "merge_commit_sha": "b1b0568c63673a7865da4113d33b637a2818318b",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_host_device_wave_configuration",
+      "priority": "reserve_dispatch_track",
+      "lesson": "A fallback launch path drops runtime wave-size information, producing mismatched host/device kernel instantiations.",
+      "feasibility": "Launch/configuration repair rather than numerical kernel repair; the current single-file kernel-only harness cannot score the exact fix.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "projects/hipccl/hipccl3/rocprim/rocprim/include/rocprim/config.hpp",
+          "status": "modified",
+          "blob_sha": "91bb735f7fd79f1391c3c2de16e7a35b3288f8b5",
+          "changes": 4,
+          "text_patch_available": true,
+          "patch_sha256": "3a7b6fed3bbd2e518564d9d478bd84b027033911eb335d8abc89c90440912c7c"
+        },
+        {
+          "path": "projects/hipccl/hipccl3/rocprim/rocprim/include/rocprim/device/config_types.hpp",
+          "status": "modified",
+          "blob_sha": "d5185d3d144af37c4288b139db14652490a9dedb",
+          "changes": 18,
+          "text_patch_available": true,
+          "patch_sha256": "921a3134dec9fa9c762a5905af7abf01189ff091985d7eeef8a7a8b481119b1e"
+        }
+      ]
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 10194,
+      "title": "[AMD] Fixing mi350 BlockPingpong update waits",
+      "url": "https://github.com/triton-lang/triton/pull/10194",
+      "merged_at": "2026-05-05T21:02:15Z",
+      "head_sha": "87fa8fa8a5ea525694e865f4c8c9cadff2680441",
+      "merge_commit_sha": "b45acd4b5c4762a807080054e2cac685337f2a17",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_async_wait_scheduling",
+      "priority": "reserve",
+      "lesson": "Wait counts computed before BlockPingpong reordering are invalid after def-use distances change.",
+      "feasibility": "Exact example targets gfx950 async operations; requires a compiler pass task or an architecture-matched kernel. Not a drop-in MI250 HIP task.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "lib/Dialect/TritonGPU/Transforms/Pipeliner/WGMMAPipeline.cpp",
+          "status": "modified",
+          "blob_sha": "7ac880e56e976dedd3e0ee8887369f3ae4f50e78",
+          "changes": 25,
+          "text_patch_available": true,
+          "patch_sha256": "7299ce455fe4fa8944569e3fa806057a5f3b3699d1b85aa56c3ceb7dc2090618"
+        },
+        {
+          "path": "test/TritonGPU/amd/amd-block-pingpong-asyncmark-multi-token.mlir",
+          "status": "modified",
+          "blob_sha": "8b0d2ffca9dfd8366c2f6843103a395e4227de46",
+          "changes": 17,
+          "text_patch_available": true,
+          "patch_sha256": "9c2d79c77e51015140fea5dec70cebcd6ca22e42fdd6cfd80eb4667b68ad2735"
+        },
+        {
+          "path": "third_party/amd/lib/TritonAMDGPUTransforms/BlockPingpong.cpp",
+          "status": "modified",
+          "blob_sha": "b314bc9ba65be4e3f9a36b97a1317459d3eaa411",
+          "changes": 15,
+          "text_patch_available": true,
+          "patch_sha256": "8cff1d0dffe1e88af6d2b4c2dc645f870adc454defe2f5419f1343340969464d"
+        }
+      ]
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 11566,
+      "title": "[AMD] Fix additive strides for overlapping register bases",
+      "url": "https://github.com/triton-lang/triton/pull/11566",
+      "merged_at": "2026-09-09T13:46:48Z",
+      "head_sha": "99e9972d049d629515f65caacee47240b60d7d14",
+      "merge_commit_sha": "88a4999482d5e195c830d953501b00b3b3c64fba",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_backend_layout_lowering",
+      "priority": "reserve",
+      "lesson": "Transitive overlap between register bases makes additive/XOR address partitioning invalid.",
+      "feasibility": "Original reports are RDNA3/3.5. A HIP layout adaptation must be labeled derived; a compiler repair needs a separate build environment.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "lib/Tools/LayoutUtils.cpp",
+          "status": "modified",
+          "blob_sha": "aed003820caa337c1c9730097c92779fb0aa971f",
+          "changes": 30,
+          "text_patch_available": true,
+          "patch_sha256": "036193f5c8f1ec0e8feacbe6f77bf641fc48def8bcc225f85d1d6f07bf330880"
+        },
+        {
+          "path": "unittest/Dialect/TritonGPU/SwizzleTest.cpp",
+          "status": "modified",
+          "blob_sha": "8328a4fe08629402fcb09d91e7a482a1272ee5b8",
+          "changes": 53,
+          "text_patch_available": true,
+          "patch_sha256": "5198b896bd84c2a05498e1c6f7266042378e0904fbce243cd882af3108a511f6"
+        }
+      ]
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 11765,
+      "title": "[AMD] Fix two-cluster BlockPingpong LDS race",
+      "url": "https://github.com/triton-lang/triton/pull/11765",
+      "merged_at": "2026-09-14T15:08:25Z",
+      "head_sha": "4b983bade48c25a3b13d7a085544370c3855d3b8",
+      "merge_commit_sha": "fe56d08b694285ad4ff923feaa2fdd2792ecb94d",
+      "proposed_tier": 3,
+      "mechanism_scope": "amd_lds_wait_and_barrier",
+      "priority": "reserve",
+      "lesson": "A bare s_barrier can let another warp group overwrite LDS while local reads remain outstanding.",
+      "feasibility": "A source-available compiler scheduling fix; a reduced MI250 implementation needs a demonstrated equivalent instruction path.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "test/TritonGPU/amd/amd-block-pingpong.mlir",
+          "status": "modified",
+          "blob_sha": "dac41097d05b70866d7515b96e7ef6373bd598bf",
+          "changes": 10,
+          "text_patch_available": true,
+          "patch_sha256": "631a67aafe270bc3f2632bb0aad0b2cce5c3a13a188a530dcdcf2985b81cc102"
+        },
+        {
+          "path": "third_party/amd/lib/TritonAMDGPUTransforms/BlockPingpong.cpp",
+          "status": "modified",
+          "blob_sha": "b7e674bdcc9575b6436c6f49f02cfa9946f97f99",
+          "changes": 9,
+          "text_patch_available": true,
+          "patch_sha256": "2959996395cbe3e282067f85f637e44446faa30611081a58d6a03d0c01c81044"
+        }
+      ]
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 11904,
+      "title": "[AMD] Swap floating-point values as integers in buffer atomic xchg",
+      "url": "https://github.com/triton-lang/triton/pull/11904",
+      "merged_at": "2026-10-13T02:38:25Z",
+      "head_sha": "638a49f764d3c4366b5ae7d2cf5a64a00954dedd",
+      "merge_commit_sha": "872c90a6a0574fc30071885186d64c725c1c3ea7",
+      "proposed_tier": 2,
+      "mechanism_scope": "amd_buffer_atomic_types",
+      "priority": "reserve_compiler_track",
+      "lesson": "A float64 buffer atomic exchange must move bits through a same-width integer intrinsic.",
+      "feasibility": "Original AMD validation was compile-only for gfx942/gfx950/gfx1250, not hardware execution. Separate compiler failure from kernel wrong output.",
+      "local_gpu_reproduced": false,
+      "benchmark_case_ids": [],
+      "files": [
+        {
+          "path": "python/src/interpreter.cc",
+          "status": "modified",
+          "blob_sha": "b23c98d2d55430b4537c88c2939983f4283a1d03",
+          "changes": 2,
+          "text_patch_available": true,
+          "patch_sha256": "ae3cb42cd3294ec977f3211c49f265606f2f98482b9f275b707cc954b4d0d206"
+        },
+        {
+          "path": "python/test/unit/language/test_core.py",
+          "status": "modified",
+          "blob_sha": "03914879b87ac810c2b75c5c82dfe03bb7e08339",
+          "changes": 44,
+          "text_patch_available": true,
+          "patch_sha256": "530befdfe900baa8170f3cd842fae29b71d010c53e84651c25cb9b87cd4f51f7"
+        },
+        {
+          "path": "test/Conversion/amd/buffer_load_store.mlir",
+          "status": "modified",
+          "blob_sha": "4a788cf77a1830ed32fc5a0d9f26d1ff4ab04bd1",
+          "changes": 43,
+          "text_patch_available": true,
+          "patch_sha256": "422aad4628bbe0643b41925c7c1a54b91831145af0e9284e67bb4cbc09cd67c2"
+        },
+        {
+          "path": "third_party/amd/lib/TritonAMDGPUToLLVM/BufferOpsEmitter.cpp",
+          "status": "modified",
+          "blob_sha": "5ba8189cb6a89c358f7cc312d5f239ba772c91c6",
+          "changes": 6,
+          "text_patch_available": true,
+          "patch_sha256": "34fe316de193f5be3df7df1f31b822a08095711c03dee3e7f493393c748fc0fd"
+        }
+      ]
+    }
+  ]
+}

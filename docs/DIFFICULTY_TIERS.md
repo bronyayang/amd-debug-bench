@@ -1,0 +1,84 @@
+# Three difficulty tiers
+
+The existing 48 tasks form **Level 1: isolated mechanism repairs**. The first
+three-task model pilot was easy for most models; it did not establish that all
+48 tasks are equally easy. Keep its results and definitions unchanged.
+
+The harder extension should come from actual AMD kernel fixes. The
+[PR investigation](../research/amd-prs-20261111/README.md) inspected 20 merged PRs
+and identified six initial extraction candidates. **Levels 2 and 3 are designs,
+not new GPU-validated tasks yet.**
+
+| Level | What the model must do | Example |
+|---|---|---|
+| 1 — Local repair | Correct an isolated AMD semantic mistake in a short kernel. | A 64-lane ballot was stored in a 32-bit value. |
+| 2 — Operator repair | Find a fault inside a complete operator, tracing its helpers, dimensions, and intermediate values. | A fused attention operator constructs its softmax mask from the wrong tensor descriptor. |
+| 3 — Interaction repair | Find the assumption that fails between layout and addressing, cooperating waves, or successive pipeline stages. The relevant context must be included in the task. | A strided KV view fits the element-count check but exceeds the buffer-offset range; or a later stage overwrites LDS before earlier reads finish. |
+
+Level 3 does **not** require two injected bugs. A single missing synchronization
+point or a single incorrect dispatch condition can be difficult to diagnose.
+The number of changed lines is not a useful difficulty measure.
+
+## First six extraction candidates
+
+These are six source-derived candidates, not six ready benchmark cases. Start
+with the source-available fixes below, reproduce each mechanism, then decide
+whether the reduced task preserves its difficulty.
+
+| Proposed level | Source | Preserve in the task | Inputs that matter |
+|---|---|---|---|
+| 2 | [CK #3564](https://github.com/ROCm/composable_kernel/pull/3564) | Fused GEMM–softmax–GEMM and descriptor construction; the final output width is not the softmax extent. | Rectangular score/output shapes as well as square shapes. |
+| 2 | [CK #3326](https://github.com/ROCm/composable_kernel/pull/3326) | Bias masking, online softmax state, normalization, and log-sum-exp output. | Entire rows suppressed by `-inf` bias, including a configuration without an explicit mask mode. |
+| 2 | [rocPRIM #348](https://github.com/ROCm/rocPRIM/pull/348) | A complete shared-memory scan/reduction, including the read and overwrite phases. | Multiple wave/subgroup configurations and repeated runs; first demonstrate the removed ordering actually fails on MI250. |
+| 3 | [AITER #6661](https://github.com/ROCm/aiter/pull/6661) | Strided packed views, the buffer/global-load decision, and large address offsets. | Equal element counts with different strides; accesses on both sides of the 2 GiB boundary. The exact upstream path is gfx950. |
+| 3 | [rocWMMA #501](https://github.com/ROCm/rocWMMA/pull/501) | Cooperative fragment ownership and the layout transform's wave-count parameter. | One versus multiple cooperating waves and different fragment layouts. Isolate this issue from the other fixes in the same PR. |
+| 3 | [CK #323](https://github.com/ROCm/composable_kernel/pull/323) | Multiple softmax reductions that reuse the same LDS scratch across waves. | Different tiles, repeated scratch reuse, and repeated executions that exercise inter-wave timing. |
+
+The two CK masking cases are general mathematical/shape errors in AMD kernel
+implementations. They should not be advertised as mechanisms exclusive to AMD.
+Wave ordering, cooperative fragment layouts, and buffer/global-load boundaries
+provide the stronger AMD-specific component.
+
+## What must change in the harness
+
+The present evaluator accepts one `kernel.hip`, contiguous int32 tensors, and
+fixed row launches. That is appropriate for Level 1. Reducing every new PR to
+that interface would remove much of the context we want to test.
+
+Add capabilities only as an extracted case needs them:
+
+1. Float outputs, multiple outputs such as attention output and LSE, and
+   per-operation comparison rules for the softmax cases.
+2. Strided views, generated large inputs, and a small editable wrapper/helper
+   file for the buffer-path selection case. Keep the evaluator and reference
+   outside the editable task files. A small integer-only address simulation
+   does not reproduce a large-address GPU bug.
+3. Repeated execution and a distinct nondeterminism result for synchronization
+   cases. The current validation requires stable faulty output; that rule cannot
+   be reused unchanged for an intermittent race.
+
+Preserve the existing Level 1 path. Do not turn the project into a full Triton
+compiler-repair benchmark just to incorporate compiler PRs. Those PRs can
+motivate a kernel task when the same mechanism can be demonstrated in a small
+HIP implementation; otherwise retain them as future candidates.
+
+## Establishing actual difficulty
+
+Use a fixed small model panel, the same feedback policy, and sufficient output
+budget for the larger files. Compare correctness within each tier and report
+attempts and token use. Do not count response truncation caused by a too-small
+file budget as evidence of a difficult kernel bug.
+
+Report success on additional inputs that vary the triggering condition:
+dimensions, strides, tile boundaries, wave ownership, and numerical edge cases.
+For races, report the actual number of executions and observed failures.
+
+A model may replace a specialized operation with ordinary GPU code. Continue
+to count a correct implementation as a functional repair, and separately
+measure its runtime against the healthy implementation. This makes a slow
+rewrite visible without inventing a rule that only the author's patch passes.
+
+Difficulty labels describe the intended reasoning burden. They become supported
+by evidence only after model evaluation. If a proposed Level 3 case is still
+solved immediately, report that result and revise the next benchmark version;
+do not silently change the case or discard its successful runs.

@@ -13,6 +13,12 @@ platform.** See [running instructions](docs/RUNNING.md) for the model harness an
 60 models completed all three tasks; 57 repaired all three. Seven models had
 incomplete runs because of API failures. See the [results and analysis](results/model-screen-20261110/README.md).
 
+**Harder tiers:** the [three-tier extension design](docs/DIFFICULTY_TIERS.md)
+uses real AMD bug-fix PRs to move from local repairs to complete operators and
+interactions between layouts, addressing, and pipeline stages. The
+[PR investigation](research/amd-prs-20261111/README.md) identifies six initial
+extraction candidates; these are not yet new GPU-validated tasks.
+
 ## Corpus
 
 The expanded cohort has **48 GPU-validated synthetic HIP tasks**, up from six.
