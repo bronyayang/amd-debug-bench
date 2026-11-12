@@ -4,11 +4,28 @@ The existing 48 tasks form **Level 1: isolated mechanism repairs**. The first
 three-task model pilot was easy for most models; it did not establish that all
 48 tasks are equally easy. Keep its results and definitions unchanged.
 
-The harder extension should come from actual AMD kernel fixes. The
-[expanded PR catalog](../research/amd-prs-expanded-20261111/README.md) now has
-**31 candidates: 13 proposed Level 2 and 18 proposed Level 3**, selected from
-64 reviewed PR records. This includes the original six below. **Levels 2 and 3
-are designs, not new GPU-validated tasks yet.**
+The current runnable benchmark has **48 L1, 2 proposed L2, and 4 proposed L3
+tasks: 54 total**. The six [operator tasks](../operators/README.md) are validated
+on MI250; their model difficulty remains unmeasured.
+
+The earlier [expanded PR catalog](../research/amd-prs-expanded-20261111/README.md)
+contains **31 candidate designs: 13 proposed L2 and 18 proposed L3**, selected
+from 64 reviewed PR records. This includes the original six candidates below.
+That research snapshot has been preserved. Its 31 designs have not yet been
+implemented as benchmark tasks. The six delivered operator tasks use different
+source records from the later research; they are not completion of the older
+31-candidate queue. Related mechanisms may still overlap.
+
+| Level | Runnable and GPU-validated | Earlier candidate designs still pending | Implementation target |
+|---|---:|---:|---:|
+| L1 | 48 | — | 48 |
+| L2 (proposed) | 2 | 13 | At least 12 |
+| L3 (proposed) | 4 | 18 | At least 12 |
+
+The implementation target remains at least 72 total tasks. Reaching it requires
+**10 additional L2 and 8 additional L3 tasks** beyond the first delivery.
+Candidate counts are not runnable task counts or guarantees of independent
+fault families. The first six-task delivery is an intermediate checkpoint.
 
 | Level | What the model must do | Example |
 |---|---|---|
@@ -58,23 +75,27 @@ implementations. They should not be advertised as mechanisms exclusive to AMD.
 Wave ordering, cooperative fragment layouts, and buffer/global-load boundaries
 provide the stronger AMD-specific component.
 
-## What must change in the harness
+## Harness capabilities and remaining extensions
 
-The present evaluator accepts one `kernel.hip`, contiguous int32 tensors, and
-fixed row launches. That is appropriate for Level 1. Reducing every new PR to
-that interface would remove much of the context we want to test.
+The Level 1 evaluator retains contiguous int32 tensors and fixed row launches.
+The new operator backend supports variable shapes, float64/int32 arrays,
+editable host invocation and multiple device kernels in one `kernel.hip`,
+queried workspace with guards, and repeated checks for intermittent faults.
+It supports the six delivered tasks without reducing them to the old row ABI.
 
 Add capabilities only as an extracted case needs them:
 
-1. Float outputs, multiple outputs such as attention output and LSE, and
-   per-operation comparison rules for the softmax cases.
+1. Multiple outputs such as attention output and LSE, and per-operation
+   floating-point comparison rules for the softmax cases. Current operator
+   references use exactly representable inputs and exact comparison.
 2. Strided views, generated large inputs, and a small editable wrapper/helper
    file for the buffer-path selection case. Keep the evaluator and reference
    outside the editable task files. A small integer-only address simulation
    does not reproduce a large-address GPU bug.
-3. Repeated execution and a distinct nondeterminism result for synchronization
-   cases. The current validation requires stable faulty output; that rule cannot
-   be reused unchanged for an intermittent race.
+3. Fault-specific stress configurations for further synchronization cases.
+   Intermittent-fault validation is already supported: it records varying
+   output hashes and requires an observed failure for each declared triggering
+   configuration, while working/restored versions must pass every repeat.
 
 Preserve the existing Level 1 path. Do not turn the project into a full Triton
 compiler-repair benchmark just to incorporate compiler PRs. Those PRs can
