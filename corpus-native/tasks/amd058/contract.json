@@ -1,0 +1,21 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "Per element: abs(actual-reference) <= 1e-07 + 1e-07*abs(reference). NaNs never pass; infinities pass only where the reference has the same infinity.",
+  "case_id": "amd058",
+  "operation": "Compute model-sensitive RMSNorm with a BF16 normalized intermediate and FP32 gamma product.",
+  "parameters": [
+    "rows",
+    "columns",
+    "epsilon numerator / 65536"
+  ],
+  "tensors": "x[rows,cols], y=gamma[cols], z unused, out[rows,cols], all externally float64. Compute inv=1/sqrt(mean(x^2)+epsilon); convert x*inv to FP32 then BF16 RNE, expand to FP32, multiply FP32 gamma and retain the FP32 product, expanded to float64. Do not round the final product back to BF16.",
+  "dtype": "float64",
+  "workspace": "Arbitrary byte alignment for amd054; 256-byte aligned otherwise. Size is queried from the candidate."
+}

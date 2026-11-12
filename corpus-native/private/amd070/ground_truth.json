@@ -1,0 +1,165 @@
+{
+  "family": "tensor_layout",
+  "mechanism": "amd070",
+  "context": "Compute paged attention for contiguous, interleaved K/V, or padded page layouts.",
+  "explanation": "The cache gather reconstructs contiguous page pitch instead of retaining the physical stride; both score and value stages consume the wrong pages.",
+  "mutation": {
+    "before": "int(p[3]),physical_pitch,p[4]?",
+    "after": "int(p[3]),p[3]*p[2],p[4]?",
+    "source_offset": 1488
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        17,
+        4,
+        8,
+        1,
+        0
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        16,
+        3,
+        4,
+        0,
+        0
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        9,
+        7,
+        4,
+        0,
+        5
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        23,
+        5,
+        8,
+        0,
+        0
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        7,
+        33,
+        3,
+        8,
+        1,
+        7
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        65,
+        9,
+        16,
+        1,
+        0
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        7,
+        4,
+        2,
+        0,
+        9
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        31,
+        5,
+        8,
+        0,
+        0
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        13,
+        6,
+        4,
+        1,
+        0
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        19,
+        7,
+        8,
+        0,
+        3
+      ],
+      "seed": 106,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

@@ -1,0 +1,1190 @@
+{
+  "admitted_count": 24,
+  "all_admitted": true,
+  "cases": [
+    {
+      "case_id": "amd049",
+      "family": "operator_partitioning",
+      "mechanism": "amd049",
+      "context": "Compute C_out = alpha * (A @ B) + beta * C with configurable split-K execution.",
+      "definition_sha256": "4ee3b8a943db0342afc3a1d06ab7c67ac2463222fbdc079d5d617823786edef3",
+      "contract_sha256": "5e0342809ea15769a7153edda8bd894030b7989c293690b49389bde88cb907f2",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5f53c657cc79e24371e9b974e096f552c2be55338639cd83f2e36bf8417eccc6"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "2bf96be4473f61779416a4d70e444ae166dc786497c4d47bf70dbc5514c23ee7"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5f53c657cc79e24371e9b974e096f552c2be55338639cd83f2e36bf8417eccc6"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd050",
+      "family": "operator_epilogue",
+      "mechanism": "amd050",
+      "context": "Compute alpha * (A @ B) + beta * C for configurable matrix storage and output packing.",
+      "definition_sha256": "868fda8e83d1b7ae34abb0c49ef3539b195f425e975622617d680a1b4bd1a41a",
+      "contract_sha256": "e405a38f6e1a96b7e95aef0903b26e4402097f83469c3d273171e3da0e76e838",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "188b4df4dec312df372c5a987ca48e3e9c1a01b6880f0e8d6285ea4ff2c983c3"
+        },
+        "faulty": {
+          "passed": 5,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "21208eed18b96c2f3e96d9ac85f10f414d4675df4b173d3c7f8a3bb1531d8079"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "188b4df4dec312df372c5a987ca48e3e9c1a01b6880f0e8d6285ea4ff2c983c3"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd051",
+      "family": "operator_scheduling",
+      "mechanism": "amd051",
+      "context": "Compute the routing-weighted sum of expert linear projections.",
+      "definition_sha256": "f69a387fd6f040595912872a0fba7a58b7d226fc98ec757e02b55ece1dff2a1a",
+      "contract_sha256": "736a3a55f7f4096056501235fb09be9c94614277450a3ea8a64ae0c7d415295f",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "717d7e09ccb97946fa69a2552a4ec22afb7840f428b1bf748f3792eeece48c0d"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "129a4607e6a687a775334f42d226cd7c8a93c5c475dfe6cbfbca5954223063e3"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "717d7e09ccb97946fa69a2552a4ec22afb7840f428b1bf748f3792eeece48c0d"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd052",
+      "family": "operator_pipeline",
+      "mechanism": "amd052",
+      "context": "Compute a two-stage gated projection with a padded intermediate width.",
+      "definition_sha256": "2bda2ac8e69f327c0a2cf96c237facd8bc94abd8424613d6be44c2585e6e665d",
+      "contract_sha256": "39ec2c286cbf86b5e6152d4b7f8ea01cca425413450f1ca8fabf3c5c65bd7454",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5bf4363b1f1127481f1f036008a43ff2e8f198fedeffe9a45c49172fa1ca449c"
+        },
+        "faulty": {
+          "passed": 5,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "10b63f44bf82566125d983f7b406101d022808a0ca4b958552e109edcd930980"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5bf4363b1f1127481f1f036008a43ff2e8f198fedeffe9a45c49172fa1ca449c"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd053",
+      "family": "operator_dispatch",
+      "mechanism": "amd053",
+      "context": "Compute rowwise weighted sums and return values rounded once to BF16.",
+      "definition_sha256": "008c43e2eccc09544d2020a4b4fb55ed54047d40649cc167815dce960424cec1",
+      "contract_sha256": "e6f1dd0e145631aaad5d4e58842bb6b0c561805fb3365171091306c15bab6b62",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "dfef4f5c686bc2f5cdb0fa76a8e7019b29f6ef66737643e6c7848161b383240c"
+        },
+        "faulty": {
+          "passed": 5,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c55bc7a452080182fe380f6e0302561fd20cca00cb5b63d6f189ab43d629ccb8"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "dfef4f5c686bc2f5cdb0fa76a8e7019b29f6ef66737643e6c7848161b383240c"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd054",
+      "family": "operator_workspace",
+      "mechanism": "amd054",
+      "context": "Compute exclusive prefix sums plus per-element base offsets using caller-owned scratch.",
+      "definition_sha256": "87bb3df420a6e6c279ec7eb32f1ed67440c3b840ddc3cec7f33c1d7f022b53a0",
+      "contract_sha256": "446743a01be92dbfc2b71447816443e831df4b1012018db1c1ba119b787f60e6",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e1921731748d2c4948caa4723ecf9c519c965923747fb0f3f667ce003299f7cf"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "4dc024d61855aa36ce2d66db9f87c87e78c417af211279d7b5ada688c052e51f"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e1921731748d2c4948caa4723ecf9c519c965923747fb0f3f667ce003299f7cf"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd055",
+      "family": "tail_and_shape_masks",
+      "mechanism": "amd055",
+      "context": "Compute mixed-precision attention with FP16 inputs and probabilities, FP32 accumulation, and FP16 output.",
+      "definition_sha256": "54e1bcb03cc3c2a6fd8ccb54c1b667c0cfad07f93cafa939f40915ec2f65fc9d",
+      "contract_sha256": "0750a4e7c9dce4c7186ee5757e10fb6d1e93ed962789b41ff6cbc05389fa3cb5",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "0fd10917e0dacb3039c7d89b1ac48f713b4b8fefbba646af072f7dc5ec5fd9a5"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-native-a3"
+    },
+    {
+      "case_id": "amd056",
+      "family": "numerical_contract",
+      "mechanism": "amd056",
+      "context": "Compute attention with additive bias using online softmax; return output and logsumexp.",
+      "definition_sha256": "bba32186eb63743412745e16ca3e321c8d30c210a31b17b410a7ae37c6223a85",
+      "contract_sha256": "9d727ba92732b263232c913a6497097333588b090e38d431dff3b91e845b1716",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "53999adc864a309c129fdf2c808cf287d72b5efe4b986b4e325587c36099cf4b"
+        },
+        "faulty": {
+          "passed": 5,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "df584182e9ed568a5665034b5c78233d16637068df0f983490ae4ad567e7c074"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "53999adc864a309c129fdf2c808cf287d72b5efe4b986b4e325587c36099cf4b"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd057",
+      "family": "tail_and_shape_masks",
+      "mechanism": "amd057",
+      "context": "Compute dynamic row scales and signed INT8 quantization from FP16 or BF16 input.",
+      "definition_sha256": "dff71a3a52945f842df2abcc705133143fad14d94594cb3b121db8d1c98671d8",
+      "contract_sha256": "a83dcaa424d59177190ab2f856f042982f7d857a746d7aaf80155b7dc180f399",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e939333ba8aa04547a150273ffac56a46f4d23f864d94b1f144f45abba78d536"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-native-a3"
+    },
+    {
+      "case_id": "amd058",
+      "family": "numerical_contract",
+      "mechanism": "amd058",
+      "context": "Compute model-sensitive RMSNorm with a BF16 normalized intermediate and FP32 gamma product.",
+      "definition_sha256": "9824c1e35ef6616ea6fa79e860843420312a13170878ff449cbffb67aad5738a",
+      "contract_sha256": "6d47ae4453800667fc188f6d3520ca2d8ac5685ac1a09dc3b0fe45ac1f94c7bc",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "88e268c5e1307cb7ff5701dba387aec2b140a232c4e764660d1110681f16beae"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "32a750ef78d25eee9d4ff30d9317fff1b4ac075c3128536afc520a7af84ff7e2"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "88e268c5e1307cb7ff5701dba387aec2b140a232c4e764660d1110681f16beae"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd059",
+      "family": "split_partitioning",
+      "mechanism": "amd059",
+      "context": "Compute grouped BF16 GEMMs with FP32 accumulation and a FP32 residual epilogue.",
+      "definition_sha256": "d910b0383236b0bca4948ab0895eaded128f0e26609c8791b009da659df8f95d",
+      "contract_sha256": "4d16184163896b7acd2f4d3c3c503d15875e9f07fe340ed42dc90876f3f1bcb9",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea"
+        },
+        "faulty": {
+          "passed": 5,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "6f18c4423c20f56d23825b4c3a4d7530b9e82c3311d5f0819416e68fe33d948f"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-native-a2"
+    },
+    {
+      "case_id": "amd060",
+      "family": "amd_buffer_addressing",
+      "mechanism": "amd060",
+      "context": "Add a residual, apply RMSNorm and gamma, then pack two signed four-bit integers per byte.",
+      "definition_sha256": "03ca82a883e9616378b4f5a3d12339022c2e747ff50671ba966a51b2a5834be7",
+      "contract_sha256": "ee728a727cbb7032ebd598ed212ec1c510b42e94e33830c7c3ce15674fde9307",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "0d31817add9a73007b1671d37d82f044095fba5450d07fd25bf9557d26f85855"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "937bf0c728ba670b1d46428ba4ae33ac726199b0d494ac9661df973c771b7b81"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "0d31817add9a73007b1671d37d82f044095fba5450d07fd25bf9557d26f85855"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd061",
+      "family": "tensor_layout",
+      "mechanism": "amd061",
+      "context": "Reorder grouped query vectors and scales, then sum scaled groups in head-major order.",
+      "definition_sha256": "4d84b93a72135c8f114705dfec2ba1dfb53484c84d27959ca87438b77abc7c1b",
+      "contract_sha256": "a00e1a63441e677700997eb948a66d61606f67e1ec192d725513f9e0fb1fb012",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e05aca652a52e8d86c7efaf8501303a045d2ef8687b582bacbf87b6794c44c3b"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5bb250ece100fe95750ec63a6b5377e6f17dc5ed90bbcd88ce6f74ee8602e6a8"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e05aca652a52e8d86c7efaf8501303a045d2ef8687b582bacbf87b6794c44c3b"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd062",
+      "family": "tail_and_shape_masks",
+      "mechanism": "amd062",
+      "context": "Compute row normalization from split first and second moments.",
+      "definition_sha256": "4ba139397cca4f80dd3da2925bd207db3ae70762e42cade692ff360ef56f450b",
+      "contract_sha256": "381c5ab8f4477ac723c223295f169c6cdb6bf2d9562872f788f78b6a61054b01",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "8f07692e798d8bf92fdb576e064c23128f9ea1c53710e3ab17bde6ee7fb6ecda"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "dd6ed8f44bb70e2a8f5d10a05c8e4e07cfdedb375f22302e05cc21dd74f218c7"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "8f07692e798d8bf92fdb576e064c23128f9ea1c53710e3ab17bde6ee7fb6ecda"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd063",
+      "family": "wave_collectives",
+      "mechanism": "amd063",
+      "context": "Compute one integer dot product per row with one- or multi-wave block reductions.",
+      "definition_sha256": "5c800b6cb71bdc9f9d101bf4c068ff5b73acf006bcda25ac8c07a0837d254e09",
+      "contract_sha256": "2b417fa8620c8cad9773a89bd885e8815691445910bb28396b9df47947d259f0",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "f756946a52e500c1cf81e5aca68aa57b69fc23b7a25137bbac06c422457ee3b8"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "f0be5efd8fb8f934d0e823437cce137177931349b5bbb3fd0158a3b02681b0f0"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "f756946a52e500c1cf81e5aca68aa57b69fc23b7a25137bbac06c422457ee3b8"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd064",
+      "family": "tensor_layout",
+      "mechanism": "amd064",
+      "context": "Compute GEMM with blockwise activation scales through direct or materialized dequantization.",
+      "definition_sha256": "09e570f79027c7c0a31d3f0b808d1ee8b47d336713d06086f81f1334290edf30",
+      "contract_sha256": "65b8b4369d42393fc457b07558ad717e3c916611fbcb61b3f4cc18bdb62eaf25",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "8bfd71bf834b073610e140eb246a227c57f78b047608c8d9815f5fcc746402fc"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "4b025a8a190ae6b2504295e0dea84ebcca87cf443232e04a0a4ed09e1f61f8a0"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "8bfd71bf834b073610e140eb246a227c57f78b047608c8d9815f5fcc746402fc"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd065",
+      "family": "amd_buffer_addressing",
+      "mechanism": "amd065",
+      "context": "Compute attention over keys stored with a potentially large physical row stride.",
+      "definition_sha256": "c05c007223c1da75a668d4386ef62504025d002afb6772fa55af2afc7ed7024c",
+      "contract_sha256": "e62448d0d170069a8b302ca267d725ba95deee20bf4e4c9510104aca191f81d7",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "860ad9deeb6456c073a1614d841f62de7b020fe2075b06c548a1a23411421986"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a4"
+    },
+    {
+      "case_id": "amd066",
+      "family": "split_partitioning",
+      "mechanism": "amd066",
+      "context": "Compute split-K GEMM followed by elementwise multiply and residual addition.",
+      "definition_sha256": "1e670172ee9d74040a04e3858b6882ce3708449cbf9112ac0ea88a873761936b",
+      "contract_sha256": "57e9b3d709d9e0b6bb57f5ea3c95d41fea6d0ccf64148071048bbcb66067ba94",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "24d29f081e97a697baaf08a5787fe4a181dd422521c2a778ac3e8865165e5f7c"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "67ee2d6a9d23746a27569bdf5613dc7e68ed7e75a155b1cd23447a35c67ba06d"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "24d29f081e97a697baaf08a5787fe4a181dd422521c2a778ac3e8865165e5f7c"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd067",
+      "family": "route_metadata",
+      "mechanism": "amd067",
+      "context": "Build stable expert counts, tile-aligned segment ends, and route-to-sorted-row mappings.",
+      "definition_sha256": "0bc470883b06aaaa7bc12aa520d9869c54355fa4a1c614e28967039f238e9da9",
+      "contract_sha256": "942be30eebd21c340c597f98f48122420ef13e14700368953052609610de0a08",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "54cb9a2f8e263adebb3826a821e9058b7bbd8e0b1e8de686130b95e926a6da85"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c0e16dddcb343d6b78c318b376e29630bb6af144cfa1ea5141c5b07a36196e50"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "54cb9a2f8e263adebb3826a821e9058b7bbd8e0b1e8de686130b95e926a6da85"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd068",
+      "family": "workspace_lifetime",
+      "mechanism": "amd068",
+      "context": "Return indices of the largest K unsigned-byte keys in each segment.",
+      "definition_sha256": "af553b89c0fee4a7ac198ed39cff3135778699ce87ee6608d687817403b55997",
+      "contract_sha256": "2022e2be29b3350c39dbbb1bcaecfa90dff09f6305a81f7c4ff874f12fcff571",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "9ae0a66c6a197c461a2d7e82117bd7def19dd03ac9cf1f22f8e0a6d04ca2e87d"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "04192e87159c266043a8867ed8263c67a1f96e8c6aa9ad4cc59ea0913113eda0"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "9ae0a66c6a197c461a2d7e82117bd7def19dd03ac9cf1f22f8e0a6d04ca2e87d"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd069",
+      "family": "tensor_layout",
+      "mechanism": "amd069",
+      "context": "Compute full attention gradients dQ, dK, dV using saved O and a separately strided dO.",
+      "definition_sha256": "8ff0720500157ad6d8ea1c73f00d7bfa704452025bf4e8c67d7d7ed3ee0d59cc",
+      "contract_sha256": "c4d35cc55c50a6501980f35514fb9d2a02671ad164a0e9b335f97dcac2f323bf",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "81373c295a88c7d2f7dd16c709cb237e6e5fb68dbae766de20e08afb8ccdaef0"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "2de4d40d3d85093b638e297a6d315b0814819650d20cc8b67bfb2b43cd34caf7"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "81373c295a88c7d2f7dd16c709cb237e6e5fb68dbae766de20e08afb8ccdaef0"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd070",
+      "family": "tensor_layout",
+      "mechanism": "amd070",
+      "context": "Compute paged attention for contiguous, interleaved K/V, or padded page layouts.",
+      "definition_sha256": "f2ca52decb7a9e64f5da0932ed265797f1fe33beaa91c32255b715b6911993d6",
+      "contract_sha256": "bb4fb2f88bf0fcf8fdce398fc2f4b2bfe1d03cd2b2c918a03d4afa98954a6a2a",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c0cb9e7d4b0d54832c96536736b81ee508b3497504125e77fa2cf6281bc173e4"
+        },
+        "faulty": {
+          "passed": 3,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "b9a50cba415f992d9144d2cfe8d6d222ae10cb1b9780dd5064c9ddef32d3ceda"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "c0cb9e7d4b0d54832c96536736b81ee508b3497504125e77fa2cf6281bc173e4"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd071",
+      "family": "split_partitioning",
+      "mechanism": "amd071",
+      "context": "Compute split-KV attention output and logsumexp, including empty partitions.",
+      "definition_sha256": "6a1405341ca95a08d5cd63908d088fa9956f640ae61469185f6a87787b8aa10a",
+      "contract_sha256": "254e2cbde63299d732dde9a2b16ef8781982bf2fafa08d8d80e2a3744e018707",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "279e16287c2cc376258bdfc26d1024048601b5393f5cfcfd0692b6b8c08d76d8"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "710dfcf4e25e37f1a28d0099092240a68b0a4a81bcd6c23f196fb2408e84b5e3"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "279e16287c2cc376258bdfc26d1024048601b5393f5cfcfd0692b6b8c08d76d8"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a2"
+    },
+    {
+      "case_id": "amd072",
+      "family": "route_metadata",
+      "mechanism": "amd072",
+      "context": "Sort weighted expert routes, compute expert outputs, and scatter-sum them back to tokens.",
+      "definition_sha256": "71dc5b2361e5690da6ccb17504b91eca62cccc2ee312a047bcdb7d02e5cef43c",
+      "contract_sha256": "1e649f872926016fa0037683e66afeb40c97634d17426c40f2ec98d502668709",
+      "variants": {
+        "healthy": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5e3734e31cf9a7850e00bb5056ee503d7d5daac46edccfe3781ebefc3178277d"
+        },
+        "faulty": {
+          "passed": 4,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "fffb6b7d353d77863a57a89640372d5468fbef159719a0f00cc8ab6b9c148369"
+        },
+        "restored": {
+          "passed": 10,
+          "total": 10,
+          "operator_invocations": 50,
+          "expected_behavior": true,
+          "status": "executed",
+          "source_sha256": "5e3734e31cf9a7850e00bb5056ee503d7d5daac46edccfe3781ebefc3178277d"
+        }
+      },
+      "admitted": true,
+      "validation_run": "mi250-queue-a4"
+    }
+  ],
+  "operator_invocations": 3600,
+  "total_attempted_operator_invocations": 4800,
+  "validation_runs": {
+    "mi250-queue-a2": "/home/shijyang/amd-kernel-debug-bench/corpus-native/validation/mi250-queue-a2/summary.json",
+    "mi250-queue-a3": "/home/shijyang/amd-kernel-debug-bench/corpus-native/validation/mi250-queue-a3/summary.json",
+    "mi250-queue-a4": "/home/shijyang/amd-kernel-debug-bench/corpus-native/validation/mi250-queue-a4/summary.json",
+    "mi250-native-a1": "/home/shijyang/amd-kernel-debug-bench/corpus-native/validation/mi250-native-a1/summary.json",
+    "mi250-native-a2": "/home/shijyang/amd-kernel-debug-bench/corpus-native/validation/mi250-native-a2/summary.json",
+    "mi250-native-a3": "/home/shijyang/amd-kernel-debug-bench/corpus-native/validation/mi250-native-a3/summary.json"
+  },
+  "environments": {
+    "mi250-queue-a2": {
+      "utc": "2026-11-12T19:53:38.805601+00:00",
+      "gpu": "AMD Instinct MI250X/MI250",
+      "arch": "gfx90a",
+      "torch": "2.9.1+rocm7.2.0.git7e1940d4",
+      "hip": "7.2.26015-fc0010cf6a",
+      "python": "3.10.12 (main, Jan  8 2026, 06:52:19) [GCC 11.4.0]",
+      "visible_devices": 1,
+      "sources": {
+        "bench.py": "1cca1f79864d8d1ba0192d452f4b45024da5c21293f16f55364a4c0e0d01b458",
+        "cases.py": "3eb49402d0c2144addc7c54be00bb4c38ff7ed3a34f0a2bbd77ac8856f530ddb",
+        "expanded_cases.py": "d22abb45b45704acc5664a08906f112e6f3996611a64b21380572477517b6711",
+        "case_data.py": "13e4d42c393852ce06d656fd3d8ce41a9f2bc10f19f95a7d46fcb153f3be12e7",
+        "bridge.hip.cpp": "3468fe5e7d66f555339a804eb6faf51dcb5a33a21fd9f7103670dc58cd0eeb27",
+        "operator_cases.py": "10755d2d3081c8726308d96db2c4808b4455fd2485b93a28882957091602f00b",
+        "operator_data.py": "e78007db767d5a796d65712296d5c867172d4c9a3ad38756e75644fa516cdd53",
+        "operator_runtime.py": "bd18114d83a8e9b842ffd9d25aa524e8a9acc875b0b8e9bf078fefae66a730da",
+        "queue_cases.py": "24d033094c42394070950294fe876473fd23ba25b028f810d0b6004f1f4e2056",
+        "queue_data.py": "502c5692f27e773ebcdf759e9e426317867deffde1ecf3cc3079dffda539fc3e"
+      }
+    },
+    "mi250-queue-a3": {
+      "utc": "2026-11-12T20:02:10.769186+00:00",
+      "gpu": "AMD Instinct MI250X/MI250",
+      "arch": "gfx90a",
+      "torch": "2.9.1+rocm7.2.0.git7e1940d4",
+      "hip": "7.2.26015-fc0010cf6a",
+      "python": "3.10.12 (main, Jan  8 2026, 06:52:19) [GCC 11.4.0]",
+      "visible_devices": 1,
+      "sources": {
+        "bench.py": "1cca1f79864d8d1ba0192d452f4b45024da5c21293f16f55364a4c0e0d01b458",
+        "cases.py": "3eb49402d0c2144addc7c54be00bb4c38ff7ed3a34f0a2bbd77ac8856f530ddb",
+        "expanded_cases.py": "d22abb45b45704acc5664a08906f112e6f3996611a64b21380572477517b6711",
+        "case_data.py": "13e4d42c393852ce06d656fd3d8ce41a9f2bc10f19f95a7d46fcb153f3be12e7",
+        "bridge.hip.cpp": "3468fe5e7d66f555339a804eb6faf51dcb5a33a21fd9f7103670dc58cd0eeb27",
+        "operator_cases.py": "10755d2d3081c8726308d96db2c4808b4455fd2485b93a28882957091602f00b",
+        "operator_data.py": "e78007db767d5a796d65712296d5c867172d4c9a3ad38756e75644fa516cdd53",
+        "operator_runtime.py": "bd18114d83a8e9b842ffd9d25aa524e8a9acc875b0b8e9bf078fefae66a730da",
+        "queue_cases.py": "24d033094c42394070950294fe876473fd23ba25b028f810d0b6004f1f4e2056",
+        "queue_data.py": "502c5692f27e773ebcdf759e9e426317867deffde1ecf3cc3079dffda539fc3e"
+      }
+    },
+    "mi250-queue-a4": {
+      "utc": "2026-11-12T20:12:59.753925+00:00",
+      "gpu": "AMD Instinct MI250X/MI250",
+      "arch": "gfx90a",
+      "torch": "2.9.1+rocm7.2.0.git7e1940d4",
+      "hip": "7.2.26015-fc0010cf6a",
+      "python": "3.10.12 (main, Jan  8 2026, 06:52:19) [GCC 11.4.0]",
+      "visible_devices": 1,
+      "sources": {
+        "bench.py": "1cca1f79864d8d1ba0192d452f4b45024da5c21293f16f55364a4c0e0d01b458",
+        "cases.py": "3eb49402d0c2144addc7c54be00bb4c38ff7ed3a34f0a2bbd77ac8856f530ddb",
+        "expanded_cases.py": "d22abb45b45704acc5664a08906f112e6f3996611a64b21380572477517b6711",
+        "case_data.py": "13e4d42c393852ce06d656fd3d8ce41a9f2bc10f19f95a7d46fcb153f3be12e7",
+        "bridge.hip.cpp": "3468fe5e7d66f555339a804eb6faf51dcb5a33a21fd9f7103670dc58cd0eeb27",
+        "operator_cases.py": "10755d2d3081c8726308d96db2c4808b4455fd2485b93a28882957091602f00b",
+        "operator_data.py": "e78007db767d5a796d65712296d5c867172d4c9a3ad38756e75644fa516cdd53",
+        "operator_runtime.py": "bd18114d83a8e9b842ffd9d25aa524e8a9acc875b0b8e9bf078fefae66a730da",
+        "queue_cases.py": "4fba68c536feb389ac66ea66f30ad7f1f1e07db0c58d1dc13b821ad6838e586f",
+        "queue_data.py": "502c5692f27e773ebcdf759e9e426317867deffde1ecf3cc3079dffda539fc3e"
+      }
+    },
+    "mi250-native-a1": {
+      "utc": "2026-11-12T22:03:33.934789+00:00",
+      "gpu": "AMD Instinct MI250X/MI250",
+      "arch": "gfx90a",
+      "torch": "2.9.1+rocm7.2.0.git7e1940d4",
+      "hip": "7.2.26015-fc0010cf6a",
+      "python": "3.10.12 (main, Jan  8 2026, 06:52:19) [GCC 11.4.0]",
+      "visible_devices": 1,
+      "sources": {
+        "bench.py": "c9135e2000582904be7bf6c2c8e8327ffaae132c796a775b817c20acfc7d0d4d",
+        "cases.py": "bd8a99a7b148c210d06a30a7eb2bd07e0422c82be4ab9e30551564f93304c8a1",
+        "expanded_cases.py": "d22abb45b45704acc5664a08906f112e6f3996611a64b21380572477517b6711",
+        "case_data.py": "13e4d42c393852ce06d656fd3d8ce41a9f2bc10f19f95a7d46fcb153f3be12e7",
+        "bridge.hip.cpp": "3468fe5e7d66f555339a804eb6faf51dcb5a33a21fd9f7103670dc58cd0eeb27",
+        "operator_cases.py": "10755d2d3081c8726308d96db2c4808b4455fd2485b93a28882957091602f00b",
+        "operator_data.py": "e78007db767d5a796d65712296d5c867172d4c9a3ad38756e75644fa516cdd53",
+        "operator_runtime.py": "bd18114d83a8e9b842ffd9d25aa524e8a9acc875b0b8e9bf078fefae66a730da",
+        "queue_cases.py": "4fba68c536feb389ac66ea66f30ad7f1f1e07db0c58d1dc13b821ad6838e586f",
+        "queue_data.py": "502c5692f27e773ebcdf759e9e426317867deffde1ecf3cc3079dffda539fc3e",
+        "native_cases.py": "f3cc62077003c60d7212491d71de8e4c2d4bb5cc96f11bd1863cebb670f761db",
+        "native_data.py": "1f1a6bd01f6ed3067108902560e4428f6a0e32e9eeb20fd1281dad5f9d3cfd4b",
+        "native_runtime.py": "cc00be0e3172edbf15af5afa86164fbe75e3e03de31004928525ac6d51d825b1"
+      }
+    },
+    "mi250-native-a2": {
+      "utc": "2026-11-12T22:08:12.391918+00:00",
+      "gpu": "AMD Instinct MI250X/MI250",
+      "arch": "gfx90a",
+      "torch": "2.9.1+rocm7.2.0.git7e1940d4",
+      "hip": "7.2.26015-fc0010cf6a",
+      "python": "3.10.12 (main, Jan  8 2026, 06:52:19) [GCC 11.4.0]",
+      "visible_devices": 1,
+      "sources": {
+        "bench.py": "c9135e2000582904be7bf6c2c8e8327ffaae132c796a775b817c20acfc7d0d4d",
+        "cases.py": "bd8a99a7b148c210d06a30a7eb2bd07e0422c82be4ab9e30551564f93304c8a1",
+        "expanded_cases.py": "d22abb45b45704acc5664a08906f112e6f3996611a64b21380572477517b6711",
+        "case_data.py": "13e4d42c393852ce06d656fd3d8ce41a9f2bc10f19f95a7d46fcb153f3be12e7",
+        "bridge.hip.cpp": "3468fe5e7d66f555339a804eb6faf51dcb5a33a21fd9f7103670dc58cd0eeb27",
+        "operator_cases.py": "10755d2d3081c8726308d96db2c4808b4455fd2485b93a28882957091602f00b",
+        "operator_data.py": "e78007db767d5a796d65712296d5c867172d4c9a3ad38756e75644fa516cdd53",
+        "operator_runtime.py": "bd18114d83a8e9b842ffd9d25aa524e8a9acc875b0b8e9bf078fefae66a730da",
+        "queue_cases.py": "4fba68c536feb389ac66ea66f30ad7f1f1e07db0c58d1dc13b821ad6838e586f",
+        "queue_data.py": "502c5692f27e773ebcdf759e9e426317867deffde1ecf3cc3079dffda539fc3e",
+        "native_cases.py": "f3cc62077003c60d7212491d71de8e4c2d4bb5cc96f11bd1863cebb670f761db",
+        "native_data.py": "1f1a6bd01f6ed3067108902560e4428f6a0e32e9eeb20fd1281dad5f9d3cfd4b",
+        "native_runtime.py": "cc00be0e3172edbf15af5afa86164fbe75e3e03de31004928525ac6d51d825b1"
+      }
+    },
+    "mi250-native-a3": {
+      "utc": "2026-11-12T22:13:21.963621+00:00",
+      "gpu": "AMD Instinct MI250X/MI250",
+      "arch": "gfx90a",
+      "torch": "2.9.1+rocm7.2.0.git7e1940d4",
+      "hip": "7.2.26015-fc0010cf6a",
+      "python": "3.10.12 (main, Jan  8 2026, 06:52:19) [GCC 11.4.0]",
+      "visible_devices": 1,
+      "sources": {
+        "bench.py": "c9135e2000582904be7bf6c2c8e8327ffaae132c796a775b817c20acfc7d0d4d",
+        "cases.py": "bd8a99a7b148c210d06a30a7eb2bd07e0422c82be4ab9e30551564f93304c8a1",
+        "expanded_cases.py": "d22abb45b45704acc5664a08906f112e6f3996611a64b21380572477517b6711",
+        "case_data.py": "13e4d42c393852ce06d656fd3d8ce41a9f2bc10f19f95a7d46fcb153f3be12e7",
+        "bridge.hip.cpp": "3468fe5e7d66f555339a804eb6faf51dcb5a33a21fd9f7103670dc58cd0eeb27",
+        "operator_cases.py": "10755d2d3081c8726308d96db2c4808b4455fd2485b93a28882957091602f00b",
+        "operator_data.py": "e78007db767d5a796d65712296d5c867172d4c9a3ad38756e75644fa516cdd53",
+        "operator_runtime.py": "bd18114d83a8e9b842ffd9d25aa524e8a9acc875b0b8e9bf078fefae66a730da",
+        "queue_cases.py": "4fba68c536feb389ac66ea66f30ad7f1f1e07db0c58d1dc13b821ad6838e586f",
+        "queue_data.py": "502c5692f27e773ebcdf759e9e426317867deffde1ecf3cc3079dffda539fc3e",
+        "native_cases.py": "8522fdd85173386952bfc6dcac706e269ae5c81af672df8532d91144eef55b2e",
+        "native_data.py": "1f1a6bd01f6ed3067108902560e4428f6a0e32e9eeb20fd1281dad5f9d3cfd4b",
+        "native_runtime.py": "cc00be0e3172edbf15af5afa86164fbe75e3e03de31004928525ac6d51d825b1"
+      }
+    }
+  },
+  "package_hashes": {
+    "amd049": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "5e0342809ea15769a7153edda8bd894030b7989c293690b49389bde88cb907f2",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "a4f97712e08b377e3cd99725b93f9a1b6ecc5f863058d6723f2b5a38de3048df",
+      "kernel.hip": "2bf96be4473f61779416a4d70e444ae166dc786497c4d47bf70dbc5514c23ee7"
+    },
+    "amd050": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "e405a38f6e1a96b7e95aef0903b26e4402097f83469c3d273171e3da0e76e838",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "b426015cdca1a133b4da04b515e32f8cb2844661121eae82dcaf3b69791376cb",
+      "kernel.hip": "21208eed18b96c2f3e96d9ac85f10f414d4675df4b173d3c7f8a3bb1531d8079"
+    },
+    "amd051": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "736a3a55f7f4096056501235fb09be9c94614277450a3ea8a64ae0c7d415295f",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "d88f1a9ba5668bd59d01c8bd8e0965f98c6f7e6768cb5e48b3b9ec9608717945",
+      "kernel.hip": "129a4607e6a687a775334f42d226cd7c8a93c5c475dfe6cbfbca5954223063e3"
+    },
+    "amd052": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "39ec2c286cbf86b5e6152d4b7f8ea01cca425413450f1ca8fabf3c5c65bd7454",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "4dcc0a260027656b7d928c0d1c87c42f5e4af84929fc1af69b82742f2b7e41ec",
+      "kernel.hip": "10b63f44bf82566125d983f7b406101d022808a0ca4b958552e109edcd930980"
+    },
+    "amd053": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "e6f1dd0e145631aaad5d4e58842bb6b0c561805fb3365171091306c15bab6b62",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "2ed15e233ac347dd6237408eb905fe466e9ce48c7a5ba843c1bcf266ea64c686",
+      "kernel.hip": "c55bc7a452080182fe380f6e0302561fd20cca00cb5b63d6f189ab43d629ccb8"
+    },
+    "amd054": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "446743a01be92dbfc2b71447816443e831df4b1012018db1c1ba119b787f60e6",
+      "device.json": "64dd5465b45761e236b43c9b40f82678184193cd798b760fa56e5c30d28599c1",
+      "failure.json": "9ca71536d9a1da8d2919a3d96855e19c3213dbd29ea560c00437651f0bafad71",
+      "kernel.hip": "4dc024d61855aa36ce2d66db9f87c87e78c417af211279d7b5ada688c052e51f"
+    },
+    "amd055": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "0750a4e7c9dce4c7186ee5757e10fb6d1e93ed962789b41ff6cbc05389fa3cb5",
+      "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+      "failure.json": "acda7206a9910470e7f9cb69cb4899bea06bac2fbfb22df7e6622edce9410b72",
+      "kernel.hip": "0fd10917e0dacb3039c7d89b1ac48f713b4b8fefbba646af072f7dc5ec5fd9a5"
+    },
+    "amd056": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "9d727ba92732b263232c913a6497097333588b090e38d431dff3b91e845b1716",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "f8832886edd80025bd58c79fc50191d66a643189f4449afb5bb01fd54bdae677",
+      "kernel.hip": "df584182e9ed568a5665034b5c78233d16637068df0f983490ae4ad567e7c074"
+    },
+    "amd057": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "a83dcaa424d59177190ab2f856f042982f7d857a746d7aaf80155b7dc180f399",
+      "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+      "failure.json": "c95cbb31c3065f9e64462476ff6dc1aaea9eef9ba97ae052d52855709a449300",
+      "kernel.hip": "e939333ba8aa04547a150273ffac56a46f4d23f864d94b1f144f45abba78d536"
+    },
+    "amd058": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "6d47ae4453800667fc188f6d3520ca2d8ac5685ac1a09dc3b0fe45ac1f94c7bc",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "e8f26983d45cce7b21ef1829647353bdc58444d8ded8ceb9a136b6572238ce30",
+      "kernel.hip": "32a750ef78d25eee9d4ff30d9317fff1b4ac075c3128536afc520a7af84ff7e2"
+    },
+    "amd059": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "4d16184163896b7acd2f4d3c3c503d15875e9f07fe340ed42dc90876f3f1bcb9",
+      "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+      "failure.json": "9a92531c2854e34773310841a281c8b82684582cd7f3b01bcd47265f91dd1115",
+      "kernel.hip": "6f18c4423c20f56d23825b4c3a4d7530b9e82c3311d5f0819416e68fe33d948f"
+    },
+    "amd060": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "ee728a727cbb7032ebd598ed212ec1c510b42e94e33830c7c3ce15674fde9307",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "ec6a713a3982efada838fcf6d1f44638f6179c3f5dec2e72619a359b704c331e",
+      "kernel.hip": "937bf0c728ba670b1d46428ba4ae33ac726199b0d494ac9661df973c771b7b81"
+    },
+    "amd061": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "a00e1a63441e677700997eb948a66d61606f67e1ec192d725513f9e0fb1fb012",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "c04b7a0c2081b65458581b93710f618731a772a20e2c0c5cde15c5969e480c41",
+      "kernel.hip": "5bb250ece100fe95750ec63a6b5377e6f17dc5ed90bbcd88ce6f74ee8602e6a8"
+    },
+    "amd062": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "381c5ab8f4477ac723c223295f169c6cdb6bf2d9562872f788f78b6a61054b01",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "9002b260cd05f8d793f8331cbae0a4caae0afde2922c56ac95bbfa229cb019e7",
+      "kernel.hip": "dd6ed8f44bb70e2a8f5d10a05c8e4e07cfdedb375f22302e05cc21dd74f218c7"
+    },
+    "amd063": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "2b417fa8620c8cad9773a89bd885e8815691445910bb28396b9df47947d259f0",
+      "device.json": "64dd5465b45761e236b43c9b40f82678184193cd798b760fa56e5c30d28599c1",
+      "failure.json": "fbd9f1ef987d0d231f04f4456b2b8017373dd2be708a9a358afe2f7fedd6c8fc",
+      "kernel.hip": "f0be5efd8fb8f934d0e823437cce137177931349b5bbb3fd0158a3b02681b0f0"
+    },
+    "amd064": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "65b8b4369d42393fc457b07558ad717e3c916611fbcb61b3f4cc18bdb62eaf25",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "9e9799632d669932dc9c2b8e54341c27cdee74819757cbdf30641898f8c24ae4",
+      "kernel.hip": "4b025a8a190ae6b2504295e0dea84ebcca87cf443232e04a0a4ed09e1f61f8a0"
+    },
+    "amd065": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "e62448d0d170069a8b302ca267d725ba95deee20bf4e4c9510104aca191f81d7",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "4358401c2de4c4369f8d586e645dca900b0d7c6ca410cd3b2cf0b14aef730d80",
+      "kernel.hip": "860ad9deeb6456c073a1614d841f62de7b020fe2075b06c548a1a23411421986"
+    },
+    "amd066": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "57e9b3d709d9e0b6bb57f5ea3c95d41fea6d0ccf64148071048bbcb66067ba94",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "d57c0ad3979631334ffae0a798bae413f6d46be230429585954d226f1b99ee11",
+      "kernel.hip": "67ee2d6a9d23746a27569bdf5613dc7e68ed7e75a155b1cd23447a35c67ba06d"
+    },
+    "amd067": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "942be30eebd21c340c597f98f48122420ef13e14700368953052609610de0a08",
+      "device.json": "64dd5465b45761e236b43c9b40f82678184193cd798b760fa56e5c30d28599c1",
+      "failure.json": "70d9dea46add21510372b35d193f9bb695dbdf30a8fabc8506fbcdf0251bed80",
+      "kernel.hip": "c0e16dddcb343d6b78c318b376e29630bb6af144cfa1ea5141c5b07a36196e50"
+    },
+    "amd068": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "2022e2be29b3350c39dbbb1bcaecfa90dff09f6305a81f7c4ff874f12fcff571",
+      "device.json": "64dd5465b45761e236b43c9b40f82678184193cd798b760fa56e5c30d28599c1",
+      "failure.json": "0a36249ae6006239705916106c36bb312ff13a4542a057ff6be6bc2ae972eea0",
+      "kernel.hip": "04192e87159c266043a8867ed8263c67a1f96e8c6aa9ad4cc59ea0913113eda0"
+    },
+    "amd069": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "c4d35cc55c50a6501980f35514fb9d2a02671ad164a0e9b335f97dcac2f323bf",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "0029352bb86817b77e50850afde7070951768b16e99d8adea43f26f498099bb2",
+      "kernel.hip": "2de4d40d3d85093b638e297a6d315b0814819650d20cc8b67bfb2b43cd34caf7"
+    },
+    "amd070": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "bb4fb2f88bf0fcf8fdce398fc2f4b2bfe1d03cd2b2c918a03d4afa98954a6a2a",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "fc467f3b2a1ab4799cd90f151b6c19d1d829cb67f082545dbbb724ca7adf4e8a",
+      "kernel.hip": "b9a50cba415f992d9144d2cfe8d6d222ae10cb1b9780dd5064c9ddef32d3ceda"
+    },
+    "amd071": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "254e2cbde63299d732dde9a2b16ef8781982bf2fafa08d8d80e2a3744e018707",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "b53887133fe1906e43662bb80e7819a672137369d13765432d9513390a16bb65",
+      "kernel.hip": "710dfcf4e25e37f1a28d0099092240a68b0a4a81bcd6c23f196fb2408e84b5e3"
+    },
+    "amd072": {
+      "TASK.md": "6d8326f8a4ceed63a465b2b0070f0d62acbf4f901d66e7ce6574e116b64bc886",
+      "contract.json": "1e649f872926016fa0037683e66afeb40c97634d17426c40f2ec98d502668709",
+      "device.json": "34f8729d864035b5c203e19d9f6f0669856fc4478ff0d1bd34636d290c82552f",
+      "failure.json": "3ff2c221de647606d71eb57cb47d4141e592f708044a276c805e3ecc6a3bb18c",
+      "kernel.hip": "fffb6b7d353d77863a57a89640372d5468fbef159719a0f00cc8ab6b9c148369"
+    }
+  },
+  "llm_evaluation_performed": false,
+  "repair_scope": "L1: local semantic repair; L2: operator repair; L3: repair across stages or interfaces.",
+  "model_performance": "Measured separately from repair-scope classification."
+}

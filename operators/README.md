@@ -2,7 +2,7 @@
 
 This guide records the original six-task delivery. The current operator set has
 24 tasks, including [18 queue implementations](QUEUE.md). Use
-`packages/mi250-queue/` for the current evaluator; the original packages and
+`packages/mi250-native/` for the current evaluator; the original packages and
 evidence below remain reproducible with their archived source snapshots.
 
 Six source-grounded tasks extend the original 48 compact kernels. Each task
@@ -10,7 +10,7 @@ contains an editable HIP file with the operator's host invocation and device
 kernels, an operation contract, visible failures, and device metadata. The
 existing model repair loop and remote worker support these tasks.
 
-| Task | Operation | Source mechanism | Proposed tier |
+| Task | Operation | Source mechanism | Repair scope |
 |---|---|---|---|
 | amd049 | Split-K GEMM with alpha/beta | Partition planning disagrees with whole-tile reads | L3 |
 | amd050 | FP64 GEMM with packed output | Epilogue scales only one member of a packed pair | L2 |
@@ -19,8 +19,8 @@ existing model repair loop and remote worker support these tasks.
 | amd053 | BF16 weighted reduction | Zeroing and cast decisions disagree with the selected output type | L2 |
 | amd054 | Scan plus base offsets | hipCUB/rocPRIM receives misaligned caller-owned scratch | L3 |
 
-These tiers are hypotheses. GPU validation establishes the injected failure and
-known repair; it does not establish LLM difficulty. No new model success rate is
+These levels classify repair scope. GPU validation establishes the injected failure and
+known repair; model performance is measured separately. No new model success rate is
 reported for this cohort. The packed-output task is deliberately a bounded L2
 candidate; the cohort is not six equally difficult problems.
 

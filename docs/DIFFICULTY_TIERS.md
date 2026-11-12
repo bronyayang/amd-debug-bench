@@ -1,13 +1,14 @@
-# Three difficulty tiers
+# Three repair-scope levels
 
 The existing 48 tasks form **Level 1: isolated mechanism repairs**. The first
 three-task model pilot was easy for most models; it did not establish that all
 48 tasks are equally easy. Keep its results and definitions unchanged.
 
-The current runnable benchmark has **48 L1, 12 proposed L2, and 12 proposed L3
+The current runnable benchmark has **48 L1, 12 L2, and 12 L3
 tasks: 72 total**. The 24 operator tasks are validated on MI250: the
 [first six](../operators/README.md) plus [18 from the preserved queue](../operators/QUEUE.md).
-Their model difficulty remains unmeasured.
+Three of those operators now have [native-precision implementations](../operators/NATIVE.md).
+Model performance within these levels remains unmeasured.
 
 The earlier [expanded PR catalog](../research/amd-prs-expanded-20261111/README.md)
 contains **31 candidate designs: 13 proposed L2 and 18 proposed L3**, selected
@@ -21,8 +22,8 @@ of independent production root-cause families.
 | Level | Runnable and GPU-validated | Earlier candidate designs still pending | Implementation target |
 |---|---:|---:|---:|
 | L1 | 48 | — | 48 |
-| L2 (proposed) | 12 | 3 | At least 12 — reached |
-| L3 (proposed) | 12 | 10 | At least 12 — reached |
+| L2 | 12 | 3 | At least 12 — reached |
+| L3 | 12 | 10 | At least 12 — reached |
 
 The 72-task implementation target is reached. Each new queue task has four
 visible and six hidden configurations, checked with five repetitions of healthy,
@@ -80,9 +81,9 @@ provide the stronger AMD-specific component.
 ## Harness capabilities and remaining extensions
 
 The Level 1 evaluator retains contiguous int32 tensors and fixed row launches.
-The new operator backend supports variable shapes, float64/int32 arrays,
+The operator backends support variable shapes, FP16/BF16/FP32/FP64/int32 arrays,
 editable host invocation and multiple device kernels in one `kernel.hip`,
-queried workspace with guards, and repeated checks for intermittent faults.
+mixed output fields, queried workspace with guards, and repeated checks for intermittent faults.
 It supports all 24 operator tasks without reducing them to the old row ABI.
 
 Current support and remaining work:
@@ -118,7 +119,9 @@ to count a correct implementation as a functional repair, and separately
 measure its runtime against the healthy implementation. This makes a slow
 rewrite visible without inventing a rule that only the author's patch passes.
 
-Difficulty labels describe the intended reasoning burden. They become supported
-by evidence only after model evaluation. If a proposed Level 3 case is still
-solved immediately, report that result and revise the next benchmark version;
-do not silently change the case or discard its successful runs.
+We categorize tasks into three levels based on repair scope and evaluate model
+performance separately within each level. An L3 task solved on the first attempt
+remains L3. Neither patch length nor model success determines category membership.
+Model experiments can test whether broader repair scope tends to be harder; they
+are not required to assign a scope label. Never discard successful runs to make a
+category appear harder.

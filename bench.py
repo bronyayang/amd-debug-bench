@@ -34,6 +34,7 @@ def write_json(path, value):
 SOURCE_FILES = ['bench.py', 'cases.py', 'expanded_cases.py', 'case_data.py', 'bridge.hip.cpp']
 SOURCE_FILES += ['operator_cases.py', 'operator_data.py', 'operator_runtime.py']
 SOURCE_FILES += ['queue_cases.py', 'queue_data.py']
+SOURCE_FILES += ['native_cases.py', 'native_data.py', 'native_runtime.py']
 
 
 def definition_digest(cid):
@@ -231,9 +232,10 @@ def worker(args):
     library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
     lib = ctypes.CDLL(str(library.resolve()))
     if CASES[args.case].get('backend') == 'operator':
-        from operator_runtime import configure_library, execute_test as execute_operator
-        configure_library(lib)
-        tests = [execute_operator(torch, lib, args.case, CASES[args.case], test, f'{subset}-{i+1:02d}', args.repeats)
+        import importlib
+        runtime = importlib.import_module(CASES[args.case].get('runtime_module', 'operator_runtime'))
+        runtime.configure_library(lib)
+        tests = [runtime.execute_test(torch, lib, args.case, CASES[args.case], test, f'{subset}-{i+1:02d}', args.repeats)
                  for subset in (['visible', 'heldout'] if args.split == 'all' else [args.split])
                  for i,test in enumerate(CASES[args.case][subset])]
         write_json(args.output, {'case_id':args.case,'source_sha256':digest(args.candidate),

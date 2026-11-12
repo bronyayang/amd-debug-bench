@@ -1,11 +1,16 @@
 # Queue operator tasks
 
+The current packages are in `packages/mi250-native/`. amd055, amd057 and amd059
+have [native-precision revisions](NATIVE.md) under the same IDs. The earlier
+`corpus-queue/` and `packages/mi250-queue/` preserve their original FP64 versions;
+reproduce those historical versions with their archived sources.
+
 Eighteen authored HIP tasks implement entries from the preserved research queue.
 For each task, the contract defines the complete mathematical operation and
 physical storage. Only `kernel.hip` is editable. The operator ABI exposes the
 workspace size query and the host launcher, including all device stages.
 
-| Task | Queue ID | Proposed tier | Operation |
+| Task | Queue ID | Repair scope | Operation |
 |---|---|---|---|
 | amd055 | L2-01 | L2 | Compute softmax(Q K^T / sqrt(D)) V. |
 | amd056 | L2-02 | L2 | Compute attention with additive bias using online softmax; return output and logsumexp. |
@@ -26,7 +31,7 @@ workspace size query and the host launcher, including all device stages.
 | amd071 | L3-17 | L3 | Compute split-KV attention output and logsumexp, including empty partitions. |
 | amd072 | L3-18 | L3 | Sort weighted expert routes, compute expert outputs, and scatter-sum them back to tokens. |
 
-These tier labels remain provisional until model repair experiments. The tasks
+These levels classify repair scope independently of model success. The tasks
 have four visible and six hidden configurations each; repeated configurations
 are tests, not additional benchmark tasks. Source scopes and adaptations are
 in [the implementation record](../research/queue-implementation-20261112/README.md)

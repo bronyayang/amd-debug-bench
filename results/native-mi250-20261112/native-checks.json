@@ -1,0 +1,111 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "name": "amd055-healthy-visible",
+      "case_id": "amd055",
+      "split": "visible",
+      "expected_pass": true,
+      "passed": true,
+      "invocations": 4
+    },
+    {
+      "name": "amd055-faulty-visible",
+      "case_id": "amd055",
+      "split": "visible",
+      "expected_pass": false,
+      "passed": false,
+      "invocations": 4
+    },
+    {
+      "name": "amd057-healthy-visible",
+      "case_id": "amd057",
+      "split": "visible",
+      "expected_pass": true,
+      "passed": true,
+      "invocations": 4
+    },
+    {
+      "name": "amd057-faulty-visible",
+      "case_id": "amd057",
+      "split": "visible",
+      "expected_pass": false,
+      "passed": false,
+      "invocations": 4
+    },
+    {
+      "name": "amd059-healthy-visible",
+      "case_id": "amd059",
+      "split": "visible",
+      "expected_pass": true,
+      "passed": true,
+      "invocations": 4
+    },
+    {
+      "name": "amd059-faulty-visible",
+      "case_id": "amd059",
+      "split": "visible",
+      "expected_pass": false,
+      "passed": false,
+      "invocations": 4
+    },
+    {
+      "name": "attention-capped-visible",
+      "case_id": "amd055",
+      "split": "visible",
+      "expected_pass": true,
+      "passed": true,
+      "invocations": 4
+    },
+    {
+      "name": "attention-capped-final",
+      "case_id": "amd055",
+      "split": "all",
+      "expected_pass": false,
+      "passed": false,
+      "invocations": 10
+    },
+    {
+      "name": "attention-alternative-mask",
+      "case_id": "amd055",
+      "split": "all",
+      "expected_pass": true,
+      "passed": true,
+      "invocations": 10
+    },
+    {
+      "name": "quantization-discard-tail",
+      "case_id": "amd057",
+      "split": "all",
+      "expected_pass": false,
+      "passed": false,
+      "invocations": 10
+    },
+    {
+      "name": "gemm-round-output-to-bf16",
+      "case_id": "amd059",
+      "split": "all",
+      "expected_pass": false,
+      "passed": false,
+      "invocations": 10
+    },
+    {
+      "name": "legacy-integer",
+      "case_id": "amd001",
+      "split": "visible",
+      "expected_pass": true,
+      "passed": true,
+      "invocations": 4
+    },
+    {
+      "name": "legacy-operator",
+      "case_id": "amd056",
+      "split": "visible",
+      "expected_pass": true,
+      "passed": true,
+      "invocations": 4
+    }
+  ],
+  "invocations": 76,
+  "llm_evaluation_performed": false
+}

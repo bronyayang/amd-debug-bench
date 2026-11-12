@@ -1,0 +1,25 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "FP32 output: abs(actual-reference) <= 0.0002 + 0.0001*abs(reference). NaNs never pass.",
+  "case_id": "amd059",
+  "operation": "Compute grouped BF16 GEMMs with FP32 accumulation and a FP32 residual epilogue.",
+  "parameters": [
+    "groups",
+    "M",
+    "N",
+    "base K0",
+    "K1",
+    "K0 tile",
+    "additional K0 for odd groups"
+  ],
+  "tensors": "Group g has K=(base K0+(g%2)*delta)*K1. x concatenates row-major BF16 A_g[M,K]; y concatenates BF16 B_g[K,N]; z and out are FP32 [groups,M,N]. out_g=A_g B_g+z_g. K0 is positive and <= tile0 or an exact multiple of tile0; K1 in {1,2,4,8}; tile0*K1 is a positive multiple of 16 and <= 128. All supported groups must compute correctly.",
+  "dtype": "mixed",
+  "workspace": "256-byte aligned, with unspecified contents; size queried from candidate."
+}

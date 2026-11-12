@@ -1,0 +1,145 @@
+{
+  "family": "tail_and_shape_masks",
+  "mechanism": "amd055",
+  "context": "Compute mixed-precision attention with FP16 inputs and probabilities, FP32 accumulation, and FP16 output.",
+  "explanation": "The score-mask descriptor is initialized from output width instead of the key extent; retain both GEMMs and normalization.",
+  "mutation": {
+    "before": "mask{keys.rows}",
+    "after": "mask{output.cols}",
+    "source_offset": 809
+  },
+  "visible": [
+    {
+      "params": [
+        17,
+        33,
+        32,
+        16
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        16,
+        32,
+        32,
+        32
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        33,
+        65,
+        48,
+        17
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        15,
+        17,
+        33
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        31,
+        97,
+        64,
+        32
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        19,
+        129,
+        80,
+        47
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        17,
+        16,
+        1
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        32,
+        64,
+        64,
+        64
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        7,
+        31,
+        33,
+        65
+      ],
+      "seed": 105,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        47,
+        113,
+        96,
+        19
+      ],
+      "seed": 106,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

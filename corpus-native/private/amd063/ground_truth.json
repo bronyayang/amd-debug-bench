@@ -1,0 +1,135 @@
+{
+  "family": "wave_collectives",
+  "mechanism": "amd063",
+  "context": "Compute one integer dot product per row with one- or multi-wave block reductions.",
+  "explanation": "DPP row shifts leave invalid/incomplete low-lane intermediates where row rotations preserve participants; errors reach both wave and block reduction stages.",
+  "mutation": {
+    "before": "value+=__builtin_amdgcn_mov_dpp(value,0x124,0xf,0xf,true);\n    value+=__builtin_amdgcn_mov_dpp(value,0x128,0xf,0xf,true);",
+    "after": "value+=__builtin_amdgcn_mov_dpp(value,0x114,0xf,0xf,true);\n    value+=__builtin_amdgcn_mov_dpp(value,0x118,0xf,0xf,true);",
+    "source_offset": 180
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        137,
+        128
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        31,
+        16
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        255,
+        256
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        67,
+        32
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        7,
+        513,
+        512
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        63,
+        64
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        1031,
+        1024
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        129,
+        32
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        257,
+        128
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        9,
+        47,
+        16
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "case_id": "amd055",
+      "url": "https://github.com/ROCm/composable_kernel/pull/3564",
+      "source_head_sha": "5d9c0bffd23e97f614e9470c6de143c9eef35ed2",
+      "patch": "research/native-implementation-20261112/amd055.patch",
+      "patch_sha256": "636f74944646a977e35cbc297a10c12f3344785725a86a0782ea5b1bbbefd302",
+      "original_archive": "research/queue-implementation-20261112/source-records.json.gz",
+      "original_archive_sha256": "808b30d1fb5f235163eafb0cce617d9099635d611ecc6f39672152a08ab71d9c"
+    },
+    {
+      "case_id": "amd057",
+      "url": "https://github.com/ROCm/aiter/pull/6677",
+      "source_head_sha": "b00869300d96d4c7baabe000a520bbdbaf51c11f",
+      "patch": "research/native-implementation-20261112/amd057.patch",
+      "patch_sha256": "4a6972d151c25cced5ffe4dd200069f1bb54afed88f1f16b9ad6bbb853ecf1a1",
+      "original_archive": "research/queue-implementation-20261112/source-records.json.gz",
+      "original_archive_sha256": "808b30d1fb5f235163eafb0cce617d9099635d611ecc6f39672152a08ab71d9c"
+    },
+    {
+      "case_id": "amd059",
+      "url": "https://github.com/ROCm/composable_kernel/pull/3466",
+      "source_head_sha": "162f1c242d2a4435dab20187cdac99115fba964a",
+      "patch": "research/native-implementation-20261112/amd059.patch",
+      "patch_sha256": "2d66373adfcaec55be7f523b73060eec793cc55676a46883dd30595e2273d3b4",
+      "original_archive": "research/queue-implementation-20261112/source-records.json.gz",
+      "original_archive_sha256": "808b30d1fb5f235163eafb0cce617d9099635d611ecc6f39672152a08ab71d9c"
+    }
+  ],
+  "mfma_reference": {
+    "repository": "ROCm/composable_kernel",
+    "head": "5d0303378ff1c32be770c123df5febf19a767f9c",
+    "path": "include/ck_tile/ops/gemm/warp/warp_gemm_attribute_mfma_impl.hpp",
+    "source_sha256": "966432b19ca043b4d4dad40d974111113bacf68ff22d55023b155d2936cc7a08",
+    "ranges": [
+      [
+        518,
+        577
+      ],
+      [
+        867,
+        945
+      ]
+    ],
+    "scope": "Reference for operand and accumulator lane layout. Kernels are authored adaptations."
+  }
+}

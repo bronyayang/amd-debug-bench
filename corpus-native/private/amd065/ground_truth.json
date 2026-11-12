@@ -1,0 +1,145 @@
+{
+  "family": "amd_buffer_addressing",
+  "mechanism": "amd065",
+  "context": "Compute attention over keys stored with a potentially large physical row stride.",
+  "explanation": "Buffer-path eligibility uses element count instead of physical span; large strided keys exceed the 31-bit descriptor range and their raw loads return zero.",
+  "mutation": {
+    "before": "const int64_t span=(p[1]-1)*p[3]+p[2]*8;",
+    "after": "const int64_t span=p[1]*p[2]*8;",
+    "source_offset": 1635
+  },
+  "visible": [
+    {
+      "params": [
+        2,
+        3,
+        4,
+        1073741840
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        5,
+        4,
+        64
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        2,
+        3,
+        2147483656
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        2,
+        5,
+        128
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        3,
+        4,
+        3,
+        715827896
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        3,
+        7,
+        1073741888
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        2,
+        4,
+        2147483616
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        7,
+        2,
+        32
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        2,
+        6,
+        2147483704
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        3,
+        5,
+        80
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

@@ -6,6 +6,8 @@ corpus-operators/cache/
 corpus-operators/validation/
 corpus-queue/cache/
 corpus-queue/validation/
+corpus-native/cache/
+corpus-native/validation/
 *.so
 *.pyc
 remote-runs/
@@ -14,3 +16,5 @@ results/gateway-pilot-*/
 **/evaluator-cache/
 .env
 *.local.json
+run-records/
+results/native-mi250-20261112/collected/

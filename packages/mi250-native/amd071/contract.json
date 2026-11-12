@@ -1,0 +1,22 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "Per element: abs(actual-reference) <= 1e-10 + 1e-10*abs(reference). NaNs never pass; infinities pass only where the reference has the same infinity.",
+  "case_id": "amd071",
+  "operation": "Compute split-KV attention output and logsumexp, including empty partitions.",
+  "parameters": [
+    "M",
+    "N positive",
+    "D <= 63",
+    "requested splits positive"
+  ],
+  "tensors": "x=Q[M,D], y=K[N,D], z=V[N,D], contiguous float64. out[M,D+1] stores softmax(QK^T/sqrt(D))V then logsumexp per row. The split count may exceed N. Scratch is unspecified on entry.",
+  "dtype": "float64",
+  "workspace": "Arbitrary byte alignment for amd054; 256-byte aligned otherwise. Size is queried from the candidate."
+}

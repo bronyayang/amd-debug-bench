@@ -6,14 +6,19 @@ harness, and an empirical analysis of model repairs. This repository contains
 tasks, plus the GPU evaluator, LLM repair loop, and Gateway model screening.
 The Overleaf proposal is maintained separately.
 
-**Current tier breakdown: 48 L1, 12 proposed L2, 12 proposed L3.**
-The [current 24 operator packages](packages/mi250-queue) include **18 newly
+**Current repair-scope breakdown: 48 L1, 12 L2, 12 L3.**
+The [current 24 operator packages](packages/mi250-native) include **18
 implemented tasks from the preserved candidate queue**, covering attention,
 quantization, grouped GEMM, DPP reductions, real buffer loads above 2 GiB, routing,
-top-k and attention gradients. Selected MI250 evidence contains **3,600 operator
-invocations**. See the [new task guide](operators/QUEUE.md) and
-[validation evidence](results/queue-mi250-20261112/README.md).
-L2/L3 labels are provisional; their model difficulty has not been measured.
+top-k and attention gradients. **Three existing tasks now use native FP16/BF16,
+MFMA matrix instructions, vector memory accesses, and mixed output storage.**
+See the [native implementation guide](operators/NATIVE.md) and
+[current validation evidence](results/native-mi250-20261112/README.md).
+Levels describe repair scope; model performance within L2/L3 remains unmeasured.
+
+The earlier [24-task queue delivery](results/queue-mi250-20261112/README.md)
+preserves the previous FP64 versions. These revisions replace the same three
+task IDs; they do not increase the benchmark count.
 
 The [first six-task delivery](results/operators-mi250-20261112/README.md) and
 its original packages remain as historical artifacts. Reproduce those with
@@ -73,8 +78,10 @@ source simply reverses a recorded mutation and is a known-correct control.
   original operator definitions, scalar references, variable-shaped execution,
   source provenance, and delivery/audit tools.
 - `queue_cases.py`, `queue_data.py`: 18 queue implementations and independent
-  mathematical references. `corpus-queue/` contains all 24 operators with current
-  definitions; `packages/mi250-queue/` contains the agent-facing packages.
+  mathematical references. `native_cases.py`, `native_data.py`, and
+  `native_runtime.py` upgrade three of these with native precision and mixed
+  storage. `corpus-native/` contains all 24 current operators;
+  `packages/mi250-native/` contains their agent-facing packages.
   Private directories and research/provenance files contain answers.
 - `case_data.py`: independent scalar Python input generators and references for
   expanded cases. The original six use their existing Torch CPU references.
@@ -178,7 +185,8 @@ The earlier 40-case MI355X run admitted 36 cases over 3,186 executions. Its four
 rejected cases exposed construction errors, which are documented and corrected;
 the evidence is preserved.
 
-The model harness has 30 passing local tests and an MI250 integration check.
+The local suite has 63 passing tests, with MI250 integration checks for both
+the original and native operator paths.
 The Gateway pilot recorded 176 successful repairs across 185 completed model-task
 runs, with API failures and unattempted tasks kept separate. Earlier API-format
 failures and the corrected C++ fence-parser defect remain in the evidence.

@@ -1,0 +1,145 @@
+{
+  "family": "route_metadata",
+  "mechanism": "amd072",
+  "context": "Sort weighted expert routes, compute expert outputs, and scatter-sum them back to tokens.",
+  "explanation": "Sorting skips zero-weight routes without initializing their reverse indices; scatter reads old valid indices and adds unrelated weighted projections.",
+  "mutation": {
+    "before": "    for(int i=0;i<count;++i) reverse[i]=-1;\n",
+    "after": "",
+    "source_offset": 267
+  },
+  "visible": [
+    {
+      "params": [
+        5,
+        7,
+        4,
+        9
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "zero_routes",
+      "workspace_offset": 0,
+      "workspace_poison": 0
+    },
+    {
+      "params": [
+        3,
+        5,
+        3,
+        7
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 0
+    },
+    {
+      "params": [
+        7,
+        3,
+        6,
+        5
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "zero_routes",
+      "workspace_offset": 0,
+      "workspace_poison": 0
+    },
+    {
+      "params": [
+        2,
+        4,
+        2,
+        3
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "zero_routes",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        11,
+        5,
+        4,
+        13
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "zero_routes",
+      "workspace_offset": 0,
+      "workspace_poison": 0
+    },
+    {
+      "params": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "zero_routes",
+      "workspace_offset": 0,
+      "workspace_poison": 0
+    },
+    {
+      "params": [
+        17,
+        11,
+        8,
+        3
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "zero_routes",
+      "workspace_offset": 0,
+      "workspace_poison": 0
+    },
+    {
+      "params": [
+        4,
+        7,
+        5,
+        11
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 0
+    },
+    {
+      "params": [
+        3,
+        3,
+        6,
+        5
+      ],
+      "seed": 105,
+      "faulty_should_fail": false,
+      "pattern": "zero_routes",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        9,
+        4,
+        4,
+        9
+      ],
+      "seed": 106,
+      "faulty_should_fail": true,
+      "pattern": "zero_routes",
+      "workspace_offset": 0,
+      "workspace_poison": 0
+    }
+  ]
+}

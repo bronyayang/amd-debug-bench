@@ -1,0 +1,27 @@
+
+
+============================ ROCm System Management Interface ============================
+=================================== % time GPU is busy ===================================
+GPU[0]		: GPU use (%): 0
+GPU[0]		: GFX Activity: 1562897004
+GPU[1]		: GPU use (%): 0
+GPU[1]		: GFX Activity: 1269867926
+GPU[2]		: GPU use (%): 0
+GPU[2]		: GFX Activity: 1494243805
+GPU[3]		: GPU use (%): 0
+GPU[3]		: GFX Activity: 1450394707
+GPU[4]		: GPU use (%): 0
+GPU[4]		: GFX Activity: 2172650621
+GPU[5]		: GPU use (%): 0
+GPU[5]		: GFX Activity: 2731803714
+GPU[6]		: GPU use (%): 0
+GPU[6]		: GFX Activity: 1844507646
+GPU[7]		: GPU use (%): 0
+GPU[7]		: GFX Activity: 3102646061
+==========================================================================================
+===================================== KFD Processes ======================================
+No KFD PIDs currently running
+==========================================================================================
+================================== End of ROCm SMI Log ===================================
+node-exporter.service Up 13 days
+tremez-grpo Up 3 days

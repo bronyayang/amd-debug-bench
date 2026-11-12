@@ -1,0 +1,22 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "INT8 outputs must match exactly. FP32 scales: abs(error) <= 1e-8 + 1e-6*abs(reference). NaNs never pass.",
+  "case_id": "amd057",
+  "operation": "Compute dynamic row scales and signed INT8 quantization from FP16 or BF16 input.",
+  "parameters": [
+    "rows",
+    "logical columns",
+    "physical row stride in elements, multiple of 8 and >= ceil(cols/8)*8",
+    "input format: 0=FP16, 1=BF16"
+  ],
+  "tensors": "x uses the selected 16-bit format, physical [rows,stride]; only columns [0,cols) are logical. y=one unused FP32; z=one unused int32. out is a byte allocation: signed INT8 q[rows,cols] at byte 0, then FP32 scales[rows] at byte align_up(rows*cols,4). scale=FP32(max(abs(logical row))/127), or 1 for a zero row. q=clamp(round_nearest_even(FP32(x/scale)),-127,127). Padding is nonlogical.",
+  "dtype": "mixed",
+  "workspace": "256-byte aligned, with unspecified contents; size queried from candidate."
+}

@@ -45,7 +45,9 @@ def package(root, runs, destination, output):
             'validation_runs':{run:str(root/'validation'/run/'summary.json') for run in runs},
             'environments':{run:s['environment'] for run,s in summaries.items()},
             'package_hashes':{cid:{p.name:bench.digest(p) for p in sorted((destination/cid).iterdir())} for cid in selected},
-            'llm_evaluation_performed':False,'difficulty':'Proposed L2/L3; not measured.'}
+            'llm_evaluation_performed':False,
+            'repair_scope':'L1: local semantic repair; L2: operator repair; L3: repair across stages or interfaces.',
+            'model_performance':'Measured separately from repair-scope classification.'}
     bench.write_json(output,report)
     print(json.dumps({'packaged':len(entries),'destination':str(destination),
                       'operator_invocations':report['operator_invocations']}))

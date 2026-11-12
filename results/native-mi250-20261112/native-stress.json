@@ -1,0 +1,1519 @@
+{
+  "status": "pass",
+  "tests": [
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          16,
+          63,
+          16,
+          32
+        ],
+        "seed": 10000,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          16,
+          65,
+          7,
+          16
+        ],
+        "seed": 10001,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          32,
+          31,
+          15,
+          33
+        ],
+        "seed": 10002,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          16,
+          16,
+          33,
+          32
+        ],
+        "seed": 10003,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          32,
+          1,
+          63,
+          17
+        ],
+        "seed": 10004,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          7,
+          63,
+          129,
+          16
+        ],
+        "seed": 10005,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          7,
+          31,
+          129,
+          63
+        ],
+        "seed": 10006,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          1,
+          7,
+          65,
+          31
+        ],
+        "seed": 10007,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          16,
+          32,
+          32,
+          17
+        ],
+        "seed": 10008,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          1,
+          1,
+          32,
+          17
+        ],
+        "seed": 10009,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          15,
+          32,
+          7,
+          16
+        ],
+        "seed": 10010,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          7,
+          31,
+          65,
+          32
+        ],
+        "seed": 10011,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          17,
+          16,
+          17,
+          16
+        ],
+        "seed": 10012,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          15,
+          97,
+          1,
+          7
+        ],
+        "seed": 10013,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          16,
+          65,
+          33,
+          33
+        ],
+        "seed": 10014,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          33,
+          97,
+          1,
+          32
+        ],
+        "seed": 10015,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          15,
+          17,
+          97,
+          7
+        ],
+        "seed": 10016,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          7,
+          32,
+          15,
+          33
+        ],
+        "seed": 10017,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          15,
+          16,
+          97,
+          33
+        ],
+        "seed": 10018,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          15,
+          63,
+          15,
+          7
+        ],
+        "seed": 10019,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          7,
+          63,
+          97,
+          15
+        ],
+        "seed": 10020,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          1,
+          16,
+          31,
+          17
+        ],
+        "seed": 10021,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          33,
+          31,
+          15,
+          32
+        ],
+        "seed": 10022,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd055",
+      "test": {
+        "params": [
+          1,
+          33,
+          16,
+          16
+        ],
+        "seed": 10023,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "seed": 10000,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          2,
+          7,
+          16,
+          1
+        ],
+        "seed": 10001,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          1,
+          8,
+          24,
+          0
+        ],
+        "seed": 10002,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          3,
+          9,
+          16,
+          1
+        ],
+        "seed": 10003,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          4,
+          63,
+          72,
+          0
+        ],
+        "seed": 10004,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          4,
+          64,
+          80,
+          1
+        ],
+        "seed": 10005,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          3,
+          127,
+          128,
+          0
+        ],
+        "seed": 10006,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          3,
+          255,
+          264,
+          1
+        ],
+        "seed": 10007,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          4,
+          2048,
+          2064,
+          0
+        ],
+        "seed": 10008,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          1,
+          2049,
+          2056,
+          1
+        ],
+        "seed": 10009,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          1,
+          4099,
+          4112,
+          0
+        ],
+        "seed": 10010,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          4,
+          8193,
+          8216,
+          1
+        ],
+        "seed": 10011,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          2,
+          1,
+          8,
+          0
+        ],
+        "seed": 10012,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          1,
+          7,
+          16,
+          1
+        ],
+        "seed": 10013,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          2,
+          8,
+          24,
+          0
+        ],
+        "seed": 10014,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          3,
+          9,
+          16,
+          1
+        ],
+        "seed": 10015,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          4,
+          63,
+          72,
+          0
+        ],
+        "seed": 10016,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          3,
+          64,
+          80,
+          1
+        ],
+        "seed": 10017,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          3,
+          127,
+          128,
+          0
+        ],
+        "seed": 10018,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          3,
+          255,
+          264,
+          1
+        ],
+        "seed": 10019,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          3,
+          2048,
+          2064,
+          0
+        ],
+        "seed": 10020,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          2,
+          2049,
+          2056,
+          1
+        ],
+        "seed": 10021,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          1,
+          4099,
+          4112,
+          0
+        ],
+        "seed": 10022,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd057",
+      "test": {
+        "params": [
+          4,
+          8193,
+          8216,
+          1
+        ],
+        "seed": 10023,
+        "faulty_should_fail": false,
+        "pattern": "zero",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          1,
+          19,
+          24,
+          4,
+          8,
+          0
+        ],
+        "seed": 10000,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          17,
+          19,
+          16,
+          4,
+          8,
+          8
+        ],
+        "seed": 10001,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          16,
+          33,
+          16,
+          4,
+          16,
+          32
+        ],
+        "seed": 10002,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          31,
+          1,
+          16,
+          4,
+          16,
+          0
+        ],
+        "seed": 10003,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          1,
+          19,
+          16,
+          4,
+          16,
+          32
+        ],
+        "seed": 10004,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          7,
+          19,
+          1,
+          8,
+          16,
+          0
+        ],
+        "seed": 10005,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          7,
+          33,
+          4,
+          8,
+          2,
+          4
+        ],
+        "seed": 10006,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          2,
+          16,
+          15,
+          32,
+          2,
+          16,
+          0
+        ],
+        "seed": 10007,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          17,
+          1,
+          1,
+          8,
+          2,
+          0
+        ],
+        "seed": 10008,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          7,
+          16,
+          4,
+          8,
+          2,
+          4
+        ],
+        "seed": 10009,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          7,
+          15,
+          48,
+          4,
+          16,
+          0
+        ],
+        "seed": 10010,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          2,
+          7,
+          16,
+          1,
+          1,
+          32,
+          0
+        ],
+        "seed": 10011,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          2,
+          31,
+          15,
+          8,
+          4,
+          8,
+          8
+        ],
+        "seed": 10012,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          7,
+          15,
+          32,
+          2,
+          64,
+          0
+        ],
+        "seed": 10013,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          17,
+          16,
+          16,
+          8,
+          8,
+          16
+        ],
+        "seed": 10014,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          17,
+          16,
+          1,
+          1,
+          16,
+          0
+        ],
+        "seed": 10015,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          1,
+          33,
+          64,
+          1,
+          64,
+          0
+        ],
+        "seed": 10016,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          2,
+          31,
+          15,
+          1,
+          1,
+          64,
+          0
+        ],
+        "seed": 10017,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          1,
+          1,
+          32,
+          4,
+          32,
+          0
+        ],
+        "seed": 10018,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          1,
+          7,
+          15,
+          24,
+          8,
+          8,
+          0
+        ],
+        "seed": 10019,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          17,
+          15,
+          2,
+          8,
+          2,
+          2
+        ],
+        "seed": 10020,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          7,
+          15,
+          2,
+          4,
+          4,
+          0
+        ],
+        "seed": 10021,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          3,
+          17,
+          19,
+          256,
+          1,
+          128,
+          256
+        ],
+        "seed": 10022,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    },
+    {
+      "case_id": "amd059",
+      "test": {
+        "params": [
+          2,
+          17,
+          1,
+          32,
+          2,
+          16,
+          32
+        ],
+        "seed": 10023,
+        "faulty_should_fail": false,
+        "pattern": "mixed",
+        "workspace_offset": 0,
+        "workspace_poison": 255
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea",
+      "passed": true,
+      "stable": true,
+      "invocations": 3
+    }
+  ],
+  "invocations": 216,
+  "llm_evaluation_performed": false
+}

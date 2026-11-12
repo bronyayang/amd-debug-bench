@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "case_id": "amd055",
+      "validation_run": "mi250-native-a3",
+      "healthy_restored_passed": 100,
+      "faulty_failures": 30,
+      "max_healthy_absolute_error": {
+        "attention": 3.0517578125e-05
+      },
+      "source_sha256": "5f4fa37b3c15716166cc10b622297b62c5c7c6ae6fb539a8d93d1afe1b049642"
+    },
+    {
+      "case_id": "amd057",
+      "validation_run": "mi250-native-a3",
+      "healthy_restored_passed": 100,
+      "faulty_failures": 35,
+      "max_healthy_absolute_error": {
+        "quantized": 0,
+        "scales": 0
+      },
+      "source_sha256": "ca51eb39a48652ddb72106253d1ef567e3c12e6a7ad5ba7aaa0dfc796be9f1ff"
+    },
+    {
+      "case_id": "amd059",
+      "validation_run": "mi250-native-a2",
+      "healthy_restored_passed": 100,
+      "faulty_failures": 25,
+      "max_healthy_absolute_error": {
+        "gemm": 5.7220458984375e-06
+      },
+      "source_sha256": "161f00ac9535554319904e2c2f833e594096f0e2752735f34bf54e0ece16baea"
+    }
+  ],
+  "operator_invocations": 450,
+  "healthy_restored_passed": 300,
+  "faulty_failures": 90,
+  "benchmark_tasks": 72,
+  "upgraded_tasks": 3,
+  "additional_tasks": 0,
+  "llm_evaluation_performed": false
+}

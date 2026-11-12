@@ -139,3 +139,6 @@ CASES.update(OPERATOR_CASES)
 
 from queue_cases import QUEUE_CASES
 CASES.update(QUEUE_CASES)
+
+from native_cases import NATIVE_CASES
+CASES.update(NATIVE_CASES)

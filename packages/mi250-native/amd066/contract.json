@@ -1,0 +1,23 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "Exact equality for the supplied exactly representable dyadic inputs; finite output required. General operation semantics are specified below.",
+  "case_id": "amd066",
+  "operation": "Compute split-K GEMM followed by elementwise multiply and residual addition.",
+  "parameters": [
+    "M",
+    "N",
+    "K",
+    "K tile",
+    "requested splits"
+  ],
+  "tensors": "physical_K=(ceil(K/tile)+requested_splits)*tile. x=A[M,physical_K] with logical columns <K; y=B[physical_K,N] with logical rows <K; z concatenates add[M,N], mul[M,N]. out=(A[:,:K] @ B[:K,:])*mul+add. Physical padding is accessible but excluded from the operation.",
+  "dtype": "float64",
+  "workspace": "Arbitrary byte alignment for amd054; 256-byte aligned otherwise. Size is queried from the candidate."
+}

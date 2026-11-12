@@ -1,0 +1,1679 @@
+{
+  "case_id": "amd057",
+  "tests": [
+    {
+      "test_id": "visible-01",
+      "shape": [
+        [
+          3,
+          127
+        ],
+        [
+          3
+        ]
+      ],
+      "params": [
+        3,
+        127,
+        128,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 768,
+        "y": 4,
+        "z": 4
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float32",
+        "z": "torch.int32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            3,
+            127
+          ],
+          "byte_offset": 0
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            3
+          ],
+          "byte_offset": 384,
+          "tolerance": {
+            "atol": 1e-08,
+            "rtol": 1e-06
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.9140625,
+          0.86865234375,
+          0.65966796875,
+          -0.6123046875,
+          -0.01141357421875,
+          -0.126220703125,
+          0.37890625,
+          0.7216796875,
+          -1.015625,
+          -1.1787109375,
+          0.83935546875,
+          -0.1680908203125,
+          0.65576171875,
+          -1.2451171875,
+          -0.136474609375,
+          0.5537109375,
+          -0.67822265625,
+          1.11328125,
+          1.00390625,
+          -1.173828125,
+          -1.1865234375,
+          0.103515625,
+          1.09765625,
+          -0.296875
+        ],
+        "y": [
+          0.0
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": {
+        "x": "eb09ab56243b34f9d58d01bfaa6a7153bca7088392d5d2d52a997530bd586edd",
+        "y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "z": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "reference_sha256": {
+        "quantized": "0842bee860bd5895df34dc086a14a52e9b18e063a7187bdb817eced7610fdf9c",
+        "scales": "49745e7763ee06ec5d9b4b077035f9541d3903fa4c813cf13af5d9fcd261168c"
+      },
+      "passed": false,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 382,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -2,
+              "expected": -93
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 2,
+              "expected": 89
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": 1,
+              "expected": 67
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": -1,
+              "expected": -62
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 0,
+              "expected": -1
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": 0,
+              "expected": -13
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": 1,
+              "expected": 39
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 1,
+              "expected": 74
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                127
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": false,
+              "max_abs_error": 0.4943021023645997,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "25486c13ec6fb0a163571137b557f0030a64b1b0e81d6d4afce00ffb93009961"
+        },
+        {
+          "repeat": 2,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 382,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -2,
+              "expected": -93
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 2,
+              "expected": 89
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": 1,
+              "expected": 67
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": -1,
+              "expected": -62
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 0,
+              "expected": -1
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": 0,
+              "expected": -13
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": 1,
+              "expected": 39
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 1,
+              "expected": 74
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                127
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": false,
+              "max_abs_error": 0.4943021023645997,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "25486c13ec6fb0a163571137b557f0030a64b1b0e81d6d4afce00ffb93009961"
+        },
+        {
+          "repeat": 3,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 382,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -2,
+              "expected": -93
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 2,
+              "expected": 89
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": 1,
+              "expected": 67
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": -1,
+              "expected": -62
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 0,
+              "expected": -1
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": 0,
+              "expected": -13
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": 1,
+              "expected": 39
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 1,
+              "expected": 74
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                127
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": false,
+              "max_abs_error": 0.4943021023645997,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "25486c13ec6fb0a163571137b557f0030a64b1b0e81d6d4afce00ffb93009961"
+        },
+        {
+          "repeat": 4,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 382,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -2,
+              "expected": -93
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 2,
+              "expected": 89
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": 1,
+              "expected": 67
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": -1,
+              "expected": -62
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 0,
+              "expected": -1
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": 0,
+              "expected": -13
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": 1,
+              "expected": 39
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 1,
+              "expected": 74
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                127
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": false,
+              "max_abs_error": 0.4943021023645997,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "25486c13ec6fb0a163571137b557f0030a64b1b0e81d6d4afce00ffb93009961"
+        },
+        {
+          "repeat": 5,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 382,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -2,
+              "expected": -93
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 2,
+              "expected": 89
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": 1,
+              "expected": 67
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": -1,
+              "expected": -62
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 0,
+              "expected": -1
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": 0,
+              "expected": -13
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": 1,
+              "expected": 39
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 1,
+              "expected": 74
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                127
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": false,
+              "max_abs_error": 0.4943021023645997,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "25486c13ec6fb0a163571137b557f0030a64b1b0e81d6d4afce00ffb93009961"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-02",
+      "shape": [
+        [
+          2,
+          256
+        ],
+        [
+          2
+        ]
+      ],
+      "params": [
+        2,
+        256,
+        256,
+        1
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 1024,
+        "y": 4,
+        "z": 4
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.float32",
+        "z": "torch.int32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            2,
+            256
+          ],
+          "byte_offset": 0
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            2
+          ],
+          "byte_offset": 512,
+          "tolerance": {
+            "atol": 1e-08,
+            "rtol": 1e-06
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          1.140625,
+          1.1171875,
+          -1.109375,
+          -1.0390625,
+          0.83984375,
+          0.58984375,
+          0.423828125,
+          -0.48046875,
+          0.265625,
+          0.267578125,
+          0.203125,
+          -0.85546875,
+          -0.1728515625,
+          -0.265625,
+          0.55859375,
+          1.234375,
+          1.125,
+          0.1103515625,
+          -0.1376953125,
+          -0.578125,
+          -1.1640625,
+          -1.1796875,
+          -0.087890625,
+          -0.453125
+        ],
+        "y": [
+          0.0
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": {
+        "x": "bf74bba7daa8e02ddbf4533a0c658fbf791f7d905f13b67841306e47d4069ad5",
+        "y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "z": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "reference_sha256": {
+        "quantized": "661c2819be6a990f78f1a1e4c5740f1fc270632cf189f9c3230e40a2019074fc",
+        "scales": "2ab53669fca259f37480a93803ee0e58ac770ce1eaa5a084c8505b23b7f418a5"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                256
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "a469c57e5587cb4f21518ea82ae58300ddca6fd76c57a3744607c00fbc2e24ec"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                256
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "a469c57e5587cb4f21518ea82ae58300ddca6fd76c57a3744607c00fbc2e24ec"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                256
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "a469c57e5587cb4f21518ea82ae58300ddca6fd76c57a3744607c00fbc2e24ec"
+        },
+        {
+          "repeat": 4,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                256
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "a469c57e5587cb4f21518ea82ae58300ddca6fd76c57a3744607c00fbc2e24ec"
+        },
+        {
+          "repeat": 5,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                256
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "a469c57e5587cb4f21518ea82ae58300ddca6fd76c57a3744607c00fbc2e24ec"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-03",
+      "shape": [
+        [
+          5,
+          513
+        ],
+        [
+          5
+        ]
+      ],
+      "params": [
+        5,
+        513,
+        520,
+        1
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 5200,
+        "y": 4,
+        "z": 4
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.float32",
+        "z": "torch.int32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            5,
+            513
+          ],
+          "byte_offset": 0
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            5
+          ],
+          "byte_offset": 2568,
+          "tolerance": {
+            "atol": 1e-08,
+            "rtol": 1e-06
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.65625,
+          0.1103515625,
+          -0.32421875,
+          0.259765625,
+          0.314453125,
+          -1.0859375,
+          -1.21875,
+          0.84375,
+          -0.6015625,
+          -0.6640625,
+          1.2421875,
+          -0.07421875,
+          0.83984375,
+          -0.05908203125,
+          0.34765625,
+          -0.875,
+          0.337890625,
+          0.921875,
+          0.057861328125,
+          0.6015625,
+          0.427734375,
+          -1.09375,
+          0.64453125,
+          0.2275390625
+        ],
+        "y": [
+          0.0
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": {
+        "x": "07788524ba5dbea651e3dd014486c67755e7b6ccd2e06dece24099a2cd3b8ba2",
+        "y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "z": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "reference_sha256": {
+        "quantized": "0ddee15bdecc0825b4e50f36e2b8c30cc8a23b3fd9b50f03c0cc1b0df079d98e",
+        "scales": "745533fa2911c335a0949086e112ba34211ddcfa0174b658fb4e7ee5b0d57a11"
+      },
+      "passed": false,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 2562,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -1,
+              "expected": -67
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 0,
+              "expected": 11
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": -1,
+              "expected": -33
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": 1,
+              "expected": 26
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 1,
+              "expected": 32
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": -2,
+              "expected": -110
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": -2,
+              "expected": -124
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 2,
+              "expected": 86
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                5,
+                513
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": false,
+              "max_abs_error": 0.4941560020670295,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "ea86a2690162b8d50bc9fdb5a0851da40a1f5df1197d23a8f7e09c3f2d6a4e87"
+        },
+        {
+          "repeat": 2,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 2562,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -1,
+              "expected": -67
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 0,
+              "expected": 11
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": -1,
+              "expected": -33
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": 1,
+              "expected": 26
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 1,
+              "expected": 32
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": -2,
+              "expected": -110
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": -2,
+              "expected": -124
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 2,
+              "expected": 86
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                5,
+                513
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": false,
+              "max_abs_error": 0.4941560020670295,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "ea86a2690162b8d50bc9fdb5a0851da40a1f5df1197d23a8f7e09c3f2d6a4e87"
+        },
+        {
+          "repeat": 3,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 2562,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -1,
+              "expected": -67
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 0,
+              "expected": 11
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": -1,
+              "expected": -33
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": 1,
+              "expected": 26
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 1,
+              "expected": 32
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": -2,
+              "expected": -110
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": -2,
+              "expected": -124
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 2,
+              "expected": 86
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                5,
+                513
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": false,
+              "max_abs_error": 0.4941560020670295,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "ea86a2690162b8d50bc9fdb5a0851da40a1f5df1197d23a8f7e09c3f2d6a4e87"
+        },
+        {
+          "repeat": 4,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 2562,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -1,
+              "expected": -67
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 0,
+              "expected": 11
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": -1,
+              "expected": -33
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": 1,
+              "expected": 26
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 1,
+              "expected": 32
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": -2,
+              "expected": -110
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": -2,
+              "expected": -124
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 2,
+              "expected": 86
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                5,
+                513
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": false,
+              "max_abs_error": 0.4941560020670295,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "ea86a2690162b8d50bc9fdb5a0851da40a1f5df1197d23a8f7e09c3f2d6a4e87"
+        },
+        {
+          "repeat": 5,
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 2562,
+          "first_mismatches": [
+            {
+              "output": "quantized",
+              "index": 0,
+              "actual": -1,
+              "expected": -67
+            },
+            {
+              "output": "quantized",
+              "index": 1,
+              "actual": 0,
+              "expected": 11
+            },
+            {
+              "output": "quantized",
+              "index": 2,
+              "actual": -1,
+              "expected": -33
+            },
+            {
+              "output": "quantized",
+              "index": 3,
+              "actual": 1,
+              "expected": 26
+            },
+            {
+              "output": "quantized",
+              "index": 4,
+              "actual": 1,
+              "expected": 32
+            },
+            {
+              "output": "quantized",
+              "index": 5,
+              "actual": -2,
+              "expected": -110
+            },
+            {
+              "output": "quantized",
+              "index": 6,
+              "actual": -2,
+              "expected": -124
+            },
+            {
+              "output": "quantized",
+              "index": 7,
+              "actual": 2,
+              "expected": 86
+            }
+          ],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                5,
+                513
+              ],
+              "passed": false,
+              "max_abs_error": 125.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": false,
+              "max_abs_error": 0.4941560020670295,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "ea86a2690162b8d50bc9fdb5a0851da40a1f5df1197d23a8f7e09c3f2d6a4e87"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-04",
+      "shape": [
+        [
+          1,
+          64
+        ],
+        [
+          1
+        ]
+      ],
+      "params": [
+        1,
+        64,
+        72,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 144,
+        "y": 4,
+        "z": 4
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float32",
+        "z": "torch.int32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            1,
+            64
+          ],
+          "byte_offset": 0
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            1
+          ],
+          "byte_offset": 64,
+          "tolerance": {
+            "atol": 1e-08,
+            "rtol": 1e-06
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.65966796875,
+          -0.9921875,
+          -0.259765625,
+          -0.86279296875,
+          -1.083984375,
+          -0.2459716796875,
+          1.044921875,
+          0.7509765625,
+          0.6630859375,
+          -0.6953125,
+          0.0916748046875,
+          -0.55810546875,
+          -0.818359375,
+          -0.984375,
+          -0.7138671875,
+          1.068359375,
+          0.822265625,
+          0.7666015625,
+          0.7509765625,
+          -0.7666015625,
+          -0.475341796875,
+          0.3173828125,
+          0.57958984375,
+          0.88671875
+        ],
+        "y": [
+          0.0
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": {
+        "x": "b7e36a7dc55d89c65794766205539254d38c105d3f039a5e848a6f53d6a66d27",
+        "y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "z": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "reference_sha256": {
+        "quantized": "0137e526794507d535fcb003ce050fd9dcadf445f80607653c4dd3c915f87f88",
+        "scales": "ec0cb9bf6451a6ce791ea77c214558be398baddafcf90f4d3a6b8767c9e9f473"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "59f46d5971e5f238b35fba71698698d68ff2464b7df5414a7fcaf65bc3ae052f"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "59f46d5971e5f238b35fba71698698d68ff2464b7df5414a7fcaf65bc3ae052f"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "59f46d5971e5f238b35fba71698698d68ff2464b7df5414a7fcaf65bc3ae052f"
+        },
+        {
+          "repeat": 4,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "59f46d5971e5f238b35fba71698698d68ff2464b7df5414a7fcaf65bc3ae052f"
+        },
+        {
+          "repeat": 5,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {}
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1e-08,
+                "rtol": 1e-06
+              }
+            }
+          ],
+          "output_sha256": "59f46d5971e5f238b35fba71698698d68ff2464b7df5414a7fcaf65bc3ae052f"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "family": "numerical_contract",
+  "mechanism": "amd056",
+  "context": "Compute attention with additive bias using online softmax; return output and logsumexp.",
+  "explanation": "Final normalization protects explicit masks but misses rows suppressed solely by additive bias.",
+  "mutation": {
+    "before": "p.explicit_mask || p.elementwise_bias",
+    "after": "p.explicit_mask",
+    "source_offset": 1263
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        9,
+        4,
+        3,
+        4,
+        0,
+        1
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "masked",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        8,
+        3,
+        5,
+        4,
+        0,
+        1
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        7,
+        2,
+        4,
+        3,
+        1,
+        1
+      ],
+      "seed": 3,
+      "faulty_should_fail": false,
+      "pattern": "masked",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        13,
+        5,
+        2,
+        8,
+        0,
+        1
+      ],
+      "seed": 4,
+      "faulty_should_fail": true,
+      "pattern": "masked",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        7,
+        17,
+        3,
+        6,
+        5,
+        0,
+        1
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "masked",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "masked",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        31,
+        8,
+        7,
+        16,
+        0,
+        1
+      ],
+      "seed": 103,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        5,
+        7,
+        4,
+        2,
+        1,
+        1
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "masked",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        6,
+        19,
+        5,
+        9,
+        6,
+        0,
+        1
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "masked",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        16,
+        4,
+        3,
+        8,
+        0,
+        0
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}
