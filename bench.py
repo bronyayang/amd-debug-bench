@@ -32,25 +32,31 @@ def write_json(path, value):
 
 
 SOURCE_FILES = ['bench.py', 'cases.py', 'expanded_cases.py', 'case_data.py', 'bridge.hip.cpp']
+SOURCE_FILES += ['operator_cases.py', 'operator_data.py', 'operator_runtime.py']
 
 
 def definition_digest(cid):
     payload = json.dumps(CASES[cid], sort_keys=True) + digest(HERE/'case_data.py')
+    if CASES[cid].get('backend') == 'operator':
+        payload += digest(HERE/'operator_data.py') + digest(HERE/'operator_runtime.py')
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
-def inventory():
-    return {'candidate_cases': len(CASES),
-            'mechanism_groups': dict(sorted(Counter(s['family'] for s in CASES.values()).items())),
-            'mutation_mechanisms': len({s['mechanism'] for s in CASES.values()}),
-            'kernel_contexts': len({s['context'] for s in CASES.values()}),
+def inventory(selected=None):
+    specs = [CASES[cid] for cid in (selected if selected is not None else CASES)]
+    return {'candidate_cases': len(specs),
+            'mechanism_groups': dict(sorted(Counter(s['family'] for s in specs).items())),
+            'mutation_mechanisms': len({s['mechanism'] for s in specs}),
+            'kernel_contexts': len({s['context'] for s in specs}),
             'note': 'Candidates are not GPU-admitted cases. Related mechanisms and repeated contexts are explicitly retained.'}
 
 
-def build(root, refresh=False):
+def build(root, refresh=False, selected=None):
     root.mkdir(parents=True, exist_ok=refresh)
     manifest = []
     for cid, spec in CASES.items():
+        if selected is not None and cid not in selected:
+            continue
         old, new = spec['mutation']
         assert spec['source'].count(old) == 1
         offset = spec['source'].index(old)
@@ -64,7 +70,7 @@ def build(root, refresh=False):
         public = root / 'tasks' / cid
         public.mkdir(parents=True, exist_ok=refresh)
         (public / 'kernel.hip').write_text(faulty)
-        write_json(public / 'contract.json', {
+        write_json(public / 'contract.json', spec.get('contract') or {
             'case_id': cid, 'operation': spec['operation'], 'aux_contract': spec['aux_contract'],
             'shape': f'[rows, {spec["row_width"]}]', 'dtype': 'int32', 'layout': 'contiguous',
             'signature': 'candidate_kernel(const int32_t* x, const int32_t* aux, int32_t* out, int n)',
@@ -88,8 +94,8 @@ def build(root, refresh=False):
                          'faulty_sha256':digest(public/'kernel.hip'),
                          'contract_sha256':digest(public/'contract.json'),
                          'status':'candidate_pending_gpu_validation'})
-    write_json(root/'manifest.json', {'inventory':inventory(), 'cases':manifest})
-    print(json.dumps({'built': str(root), **inventory()}), flush=True)
+    write_json(root/'manifest.json', {'inventory':inventory(selected), 'cases':manifest})
+    print(json.dumps({'built': str(root), **inventory(selected)}), flush=True)
 
 
 def gpu():
@@ -108,6 +114,7 @@ def compile_candidate(candidate, cache, arch, cid):
     hipcc = shutil.which('hipcc') or '/opt/rocm/bin/hipcc'
     compiler = subprocess.check_output([hipcc, '--version'], text=True, stderr=subprocess.STDOUT)
     row_width = CASES[cid]['row_width']
+    operator = CASES[cid].get('backend') == 'operator'
     key = hashlib.sha256((digest(candidate) + digest(HERE/'bridge.hip.cpp') + arch + compiler + '-O2' + str(row_width)).encode()).hexdigest()
     folder = cache / key
     folder.mkdir(parents=True, exist_ok=True)
@@ -116,7 +123,7 @@ def compile_candidate(candidate, cache, arch, cid):
         shutil.copy2(candidate, folder/'kernel.hip')
         shutil.copy2(HERE/'bridge.hip.cpp', folder/'bridge.hip.cpp')
         command = [hipcc, '-O2', '-std=c++17', '-shared', '-fPIC', f'--offload-arch={arch}', f'-DBENCH_ROW_WIDTH={row_width}',
-                   str(folder/'bridge.hip.cpp'), '-o', str(library)]
+                   str(folder/('kernel.hip' if operator else 'bridge.hip.cpp')), '-o', str(library)]
         started = time.monotonic()
         try:
             proc = subprocess.run(command, capture_output=True, text=True, timeout=90)
@@ -220,6 +227,16 @@ def worker(args):
     arch = gpu()
     library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
     lib = ctypes.CDLL(str(library.resolve()))
+    if CASES[args.case].get('backend') == 'operator':
+        from operator_runtime import configure_library, execute_test as execute_operator
+        configure_library(lib)
+        tests = [execute_operator(torch, lib, args.case, CASES[args.case], test, f'{subset}-{i+1:02d}', args.repeats)
+                 for subset in (['visible', 'heldout'] if args.split == 'all' else [args.split])
+                 for i,test in enumerate(CASES[args.case][subset])]
+        write_json(args.output, {'case_id':args.case,'source_sha256':digest(args.candidate),
+                                'library_sha256':digest(library),'compiler':compiler,'arch':arch,
+                                'wave_size':64,'tests':tests,'status':'executed'})
+        return
     lib.bench_launch.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p]
     lib.bench_launch.restype = ctypes.c_int
     lib.bench_wave_size.restype = ctypes.c_int
@@ -263,7 +280,7 @@ def run_isolated(root, cid, candidate, output, split, repeats):
 def validate(args):
     arch = gpu()
     props = torch.cuda.get_device_properties(0)
-    selected = select_cases(args.cases)
+    selected = select_root_cases(args.root, args.cases)
     verify_definitions(args.root, selected)
     report_dir = args.root/'validation'/args.run
     report_dir.mkdir(parents=True, exist_ok=False)
@@ -290,16 +307,20 @@ def validate(args):
                 for result, config in zip(report['tests'], configs):
                     expected = not config['faulty_should_fail'] if variant == 'faulty' else True
                     integrity = all(t['checks']['output_guards'] and t['checks']['inputs_unchanged']
+                                    and t['checks'].get('workspace_guards', True)
                                     for t in result['trials'])
-                    checks.append(result['stable'] and result['passed'] == expected and integrity)
+                    if variant == 'faulty' and spec.get('intermittent') and not expected:
+                        checks.append(any(not t['checks']['exact_output'] for t in result['trials']) and integrity)
+                    else:
+                        checks.append(result['stable'] and result['passed'] == expected and integrity)
                 stats = {'passed': sum(t['passed'] for t in report['tests']), 'total': len(report['tests']),
-                         'kernel_executions': sum(len(t['trials']) for t in report['tests']),
+                         ('operator_invocations' if spec.get('backend') == 'operator' else 'kernel_executions'): sum(len(t['trials']) for t in report['tests']),
                          'expected_behavior': len(report['tests']) == len(checks) == len(configs) and all(checks),
                          'status': 'executed', 'source_sha256': digest(candidate)}
                 if variant == 'faulty':
                     visible = [t for t in report['tests'] if t['test_id'].startswith('visible-')]
                     write_json(report_dir/cid/'failure.json', {'case_id': cid, 'tests': visible})
-                    write_json(report_dir/cid/'device.json', {'gpu': props.name, 'arch': arch, 'wave_size': 64, 'dtype': 'int32'})
+                    write_json(report_dir/cid/'device.json', {'gpu': props.name, 'arch': arch, 'wave_size': 64, 'dtype': spec.get('dtype', 'int32')})
             else:
                 stats = {'status': report['status'], 'expected_behavior': False}
             item['variants'][variant] = stats
@@ -310,9 +331,10 @@ def validate(args):
                'all_admitted': all(c['admitted'] for c in cases), 'mutations': len(cases),
                'mechanism_groups': sorted({c['family'] for c in cases}), 'llm_evaluation_performed': False,
                'admitted_count': sum(c['admitted'] for c in cases),
+               'operator_invocations': sum(v.get('operator_invocations', 0) for c in cases for v in c['variants'].values()),
                'kernel_executions': sum(v.get('kernel_executions', 0) for c in cases for v in c['variants'].values())}
     write_json(report_dir/'summary.json', summary)
-    print(json.dumps({'all_admitted': summary['all_admitted'], 'kernel_executions': summary['kernel_executions']}), flush=True)
+    print(json.dumps({k:summary[k] for k in ('all_admitted','kernel_executions','operator_invocations')}), flush=True)
     return 0 if summary['all_admitted'] else 1
 
 
@@ -347,6 +369,13 @@ def select_cases(value):
     return selected
 
 
+def select_root_cases(root, value):
+    if value:
+        return select_cases(value)
+    ids = [c['case_id'] for c in json.loads((root/'manifest.json').read_text())['cases']]
+    return select_cases(','.join(ids))
+
+
 def verify_definitions(root, selected):
     manifest = {c['case_id']: c for c in json.loads((root/'manifest.json').read_text())['cases']}
     for cid in selected:
@@ -361,7 +390,7 @@ def verify_definitions(root, selected):
 
 
 def compile_corpus(args):
-    selected = select_cases(args.cases)
+    selected = select_root_cases(args.root, args.cases)
     verify_definitions(args.root,selected)
     reports=[]
     for cid in selected:
@@ -383,6 +412,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('build'); p.add_argument('--root', type=Path, required=True)
+    p.add_argument('--cases', help='Build only these comma-separated case IDs.')
     p.add_argument('--refresh', action='store_true', help='Regenerate sources while preserving previous validation evidence.')
     sub.add_parser('inventory')
     p = sub.add_parser('compile')
@@ -405,7 +435,10 @@ def main():
         parser.error('--repeats must be positive')
     if hasattr(args, 'run') and not re.fullmatch(r'[a-zA-Z0-9_-]+', args.run):
         parser.error('--run must be a simple identifier')
-    if args.command == 'build': build(args.root,args.refresh)
+    if args.command == 'build':
+        # Preserve the established 48-task default; operators use explicit --cases.
+        selected = select_cases(args.cases) if args.cases else [cid for cid,s in CASES.items() if s.get('backend') != 'operator']
+        build(args.root,args.refresh,selected)
     elif args.command == 'inventory': print(json.dumps(inventory(),indent=2))
     elif args.command == 'compile': return compile_corpus(args)
     elif args.command == 'validate': return validate(args)

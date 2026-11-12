@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "case_id": "amd054",
+      "variant": "healthy",
+      "passed": true,
+      "trials": 20
+    },
+    {
+      "case_id": "amd054",
+      "variant": "faulty",
+      "passed": false,
+      "trials": 20
+    },
+    {
+      "case_id": "amd001",
+      "variant": "healthy",
+      "passed": true,
+      "trials": 4
+    }
+  ],
+  "llm_evaluation_performed": false
+}

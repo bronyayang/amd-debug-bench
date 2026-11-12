@@ -2,6 +2,8 @@ __pycache__/
 corpus/cache/
 corpus-expanded/cache/
 corpus-expanded/validation/
+corpus-operators/cache/
+corpus-operators/validation/
 *.so
 *.pyc
 remote-runs/

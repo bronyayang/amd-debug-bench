@@ -1,0 +1,92 @@
+{
+  "candidate_cases": 6,
+  "mechanism_groups": {
+    "operator_dispatch": 1,
+    "operator_epilogue": 1,
+    "operator_partitioning": 1,
+    "operator_pipeline": 1,
+    "operator_scheduling": 1,
+    "operator_workspace": 1
+  },
+  "mutation_mechanisms": 6,
+  "kernel_contexts": 6,
+  "note": "Candidates are not GPU-admitted cases. Related mechanisms and repeated contexts are explicitly retained.",
+  "source_audit_passed": true,
+  "cases": [
+    {
+      "case_id": "amd049",
+      "family": "operator_partitioning",
+      "mechanism": "amd049",
+      "context": "Compute C_out = alpha * (A @ B) + beta * C with configurable split-K execution.",
+      "row_width": 0,
+      "source_audit_passed": true,
+      "gpu_admitted": true,
+      "definition_sha256": "8a167701003ec02fd5dec147819e2e62e2ff75ad86005a362f9d6b2045d2067c",
+      "visible_tests": 4,
+      "heldout_tests": 6
+    },
+    {
+      "case_id": "amd050",
+      "family": "operator_epilogue",
+      "mechanism": "amd050",
+      "context": "Compute alpha * (A @ B) + beta * C for configurable matrix storage and output packing.",
+      "row_width": 0,
+      "source_audit_passed": true,
+      "gpu_admitted": true,
+      "definition_sha256": "7c88f119c31011a340b9000c414ba3c0e0244de37276f8c02e57f0da5618b8c0",
+      "visible_tests": 4,
+      "heldout_tests": 6
+    },
+    {
+      "case_id": "amd051",
+      "family": "operator_scheduling",
+      "mechanism": "amd051",
+      "context": "Compute the routing-weighted sum of expert linear projections.",
+      "row_width": 0,
+      "source_audit_passed": true,
+      "gpu_admitted": true,
+      "definition_sha256": "a933ea05f8206b2a26eda1ad096774673a21d226c18f4140fea46e24c1574217",
+      "visible_tests": 4,
+      "heldout_tests": 6
+    },
+    {
+      "case_id": "amd052",
+      "family": "operator_pipeline",
+      "mechanism": "amd052",
+      "context": "Compute a two-stage gated projection with a padded intermediate width.",
+      "row_width": 0,
+      "source_audit_passed": true,
+      "gpu_admitted": true,
+      "definition_sha256": "e868e0b0ff62a09bee5ad3cc094a42e75a8387d59b15bcf2d786b4e467adcb07",
+      "visible_tests": 4,
+      "heldout_tests": 6
+    },
+    {
+      "case_id": "amd053",
+      "family": "operator_dispatch",
+      "mechanism": "amd053",
+      "context": "Compute rowwise weighted sums and return values rounded once to BF16.",
+      "row_width": 0,
+      "source_audit_passed": true,
+      "gpu_admitted": true,
+      "definition_sha256": "e065a705415905b85bddc77a461dd625021814792867433c6184d239f6bd4fb0",
+      "visible_tests": 4,
+      "heldout_tests": 6
+    },
+    {
+      "case_id": "amd054",
+      "family": "operator_workspace",
+      "mechanism": "amd054",
+      "context": "Compute exclusive prefix sums plus per-element base offsets using caller-owned scratch.",
+      "row_width": 0,
+      "source_audit_passed": true,
+      "gpu_admitted": true,
+      "definition_sha256": "b1c234eb66a2eafc3af2131d778578c658903f0d5962b820526b37e2b8fa7690",
+      "visible_tests": 4,
+      "heldout_tests": 6
+    }
+  ],
+  "gpu_admitted_count": 6,
+  "gpu_validation_source": "results/operators-mi250-20261112/cohort.json",
+  "llm_evaluation_performed": false
+}

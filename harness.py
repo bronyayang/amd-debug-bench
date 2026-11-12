@@ -14,9 +14,9 @@ import bench
 from model_client import ChatClient, ModelError
 
 PACKAGE_FILES = ('TASK.md', 'contract.json', 'device.json', 'kernel.hip', 'failure.json')
-SYSTEM_PROMPT = '''You are repairing one AMD HIP kernel. Follow the supplied operation contract.
+SYSTEM_PROMPT = '''You are repairing one AMD HIP task. Follow the supplied operation contract.
 Return the complete corrected kernel.hip in one fenced C++ code block. You may
-briefly explain the bug before the block. Preserve the kernel signature and GPU
+briefly explain the bug before the block. Preserve the exported signatures and GPU
 implementation. Do not hard-code answers, change tests, read external files, or
 use a host-side reference implementation. You receive compiler and test feedback
 after each proposed patch. The final patch is also checked on additional inputs
@@ -60,7 +60,8 @@ def extract_kernel(content):
         raise ValueError('The patch must contain candidate_kernel and be under 128 KB.')
     # Keep includes within the HIP/standard headers used for these compact tasks.
     allowed = {'hip/hip_runtime.h', 'hip/hip_runtime_api.h', 'stdint.h', 'cstdint',
-               'limits.h', 'climits', 'stddef.h', 'cstddef', 'math.h', 'cmath', 'limits'}
+               'limits.h', 'climits', 'stddef.h', 'cstddef', 'math.h', 'cmath', 'limits',
+               'hipcub/hipcub.hpp'}
     for line in source.splitlines():
         if re.match(r'\s*#\s*include', line):
             match = re.fullmatch(r'\s*#\s*include\s*<([^>]+)>\s*(?://.*)?', line)
@@ -79,7 +80,9 @@ def passed(report, cid, split):
         return False
     return all(t.get('passed') is True and t.get('stable') is True and t.get('trials')
                and all(r.get('passed') is True and all(r.get('checks', {}).get(k) is True
-                       for k in ('exact_output', 'output_guards', 'inputs_unchanged'))
+                       for k in (('exact_output', 'output_guards', 'inputs_unchanged', 'workspace_guards')
+                                 if bench.CASES[cid].get('backend') == 'operator'
+                                 else ('exact_output', 'output_guards', 'inputs_unchanged')))
                        for r in t['trials']) for t in tests)
 
 
@@ -103,7 +106,8 @@ class Evaluator:
         self.root = root
 
     def __call__(self, cid, candidate, output, split):
-        return bench.run_isolated(self.root, cid, candidate, output, split, 1)
+        repeats = 5 if bench.CASES[cid].get('intermittent') else 1
+        return bench.run_isolated(self.root, cid, candidate, output, split, repeats)
 
 
 def run_episode(cid, files, note, client, evaluate, output, max_attempts=3,
@@ -212,7 +216,7 @@ def main():
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--packages', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--cases', help='Comma-separated case IDs; default: all 48.')
+    parser.add_argument('--cases', help='Comma-separated case IDs. Select IDs present in --root.')
     parser.add_argument('--conditions', default='baseline,reference')
     parser.add_argument('--reference', type=Path, default=bench.HERE/'amd_reference.md')
     parser.add_argument('--repetitions', type=int, default=2)
@@ -235,7 +239,7 @@ def main():
     conditions = args.conditions.split(',')
     if len(set(conditions)) != len(conditions) or not set(conditions) <= {'baseline', 'reference'}:
         parser.error('Conditions must be baseline, reference, or baseline,reference.')
-    selected = bench.select_cases(args.cases)
+    selected = bench.select_root_cases(args.root, args.cases)
     bench.verify_definitions(args.root, selected)
     arch = bench.gpu()
     tasks = {cid: load_task(args.packages, cid) for cid in selected}

@@ -1,0 +1,90 @@
+{
+  "inventory": {
+    "candidate_cases": 6,
+    "mechanism_groups": {
+      "operator_dispatch": 1,
+      "operator_epilogue": 1,
+      "operator_partitioning": 1,
+      "operator_pipeline": 1,
+      "operator_scheduling": 1,
+      "operator_workspace": 1
+    },
+    "mutation_mechanisms": 6,
+    "kernel_contexts": 6,
+    "note": "Candidates are not GPU-admitted cases. Related mechanisms and repeated contexts are explicitly retained."
+  },
+  "cases": [
+    {
+      "case_id": "amd049",
+      "family": "operator_partitioning",
+      "mechanism": "amd049",
+      "context": "Compute C_out = alpha * (A @ B) + beta * C with configurable split-K execution.",
+      "row_width": 0,
+      "definition_sha256": "8a167701003ec02fd5dec147819e2e62e2ff75ad86005a362f9d6b2045d2067c",
+      "healthy_sha256": "5f53c657cc79e24371e9b974e096f552c2be55338639cd83f2e36bf8417eccc6",
+      "faulty_sha256": "2bf96be4473f61779416a4d70e444ae166dc786497c4d47bf70dbc5514c23ee7",
+      "contract_sha256": "5e0342809ea15769a7153edda8bd894030b7989c293690b49389bde88cb907f2",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "amd050",
+      "family": "operator_epilogue",
+      "mechanism": "amd050",
+      "context": "Compute alpha * (A @ B) + beta * C for configurable matrix storage and output packing.",
+      "row_width": 0,
+      "definition_sha256": "7c88f119c31011a340b9000c414ba3c0e0244de37276f8c02e57f0da5618b8c0",
+      "healthy_sha256": "188b4df4dec312df372c5a987ca48e3e9c1a01b6880f0e8d6285ea4ff2c983c3",
+      "faulty_sha256": "21208eed18b96c2f3e96d9ac85f10f414d4675df4b173d3c7f8a3bb1531d8079",
+      "contract_sha256": "e405a38f6e1a96b7e95aef0903b26e4402097f83469c3d273171e3da0e76e838",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "amd051",
+      "family": "operator_scheduling",
+      "mechanism": "amd051",
+      "context": "Compute the routing-weighted sum of expert linear projections.",
+      "row_width": 0,
+      "definition_sha256": "a933ea05f8206b2a26eda1ad096774673a21d226c18f4140fea46e24c1574217",
+      "healthy_sha256": "717d7e09ccb97946fa69a2552a4ec22afb7840f428b1bf748f3792eeece48c0d",
+      "faulty_sha256": "129a4607e6a687a775334f42d226cd7c8a93c5c475dfe6cbfbca5954223063e3",
+      "contract_sha256": "736a3a55f7f4096056501235fb09be9c94614277450a3ea8a64ae0c7d415295f",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "amd052",
+      "family": "operator_pipeline",
+      "mechanism": "amd052",
+      "context": "Compute a two-stage gated projection with a padded intermediate width.",
+      "row_width": 0,
+      "definition_sha256": "e868e0b0ff62a09bee5ad3cc094a42e75a8387d59b15bcf2d786b4e467adcb07",
+      "healthy_sha256": "5bf4363b1f1127481f1f036008a43ff2e8f198fedeffe9a45c49172fa1ca449c",
+      "faulty_sha256": "10b63f44bf82566125d983f7b406101d022808a0ca4b958552e109edcd930980",
+      "contract_sha256": "39ec2c286cbf86b5e6152d4b7f8ea01cca425413450f1ca8fabf3c5c65bd7454",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "amd053",
+      "family": "operator_dispatch",
+      "mechanism": "amd053",
+      "context": "Compute rowwise weighted sums and return values rounded once to BF16.",
+      "row_width": 0,
+      "definition_sha256": "e065a705415905b85bddc77a461dd625021814792867433c6184d239f6bd4fb0",
+      "healthy_sha256": "dfef4f5c686bc2f5cdb0fa76a8e7019b29f6ef66737643e6c7848161b383240c",
+      "faulty_sha256": "c55bc7a452080182fe380f6e0302561fd20cca00cb5b63d6f189ab43d629ccb8",
+      "contract_sha256": "e6f1dd0e145631aaad5d4e58842bb6b0c561805fb3365171091306c15bab6b62",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "amd054",
+      "family": "operator_workspace",
+      "mechanism": "amd054",
+      "context": "Compute exclusive prefix sums plus per-element base offsets using caller-owned scratch.",
+      "row_width": 0,
+      "definition_sha256": "b1c234eb66a2eafc3af2131d778578c658903f0d5962b820526b37e2b8fa7690",
+      "healthy_sha256": "e1921731748d2c4948caa4723ecf9c519c965923747fb0f3f667ce003299f7cf",
+      "faulty_sha256": "4dc024d61855aa36ce2d66db9f87c87e78c417af211279d7b5ada688c052e51f",
+      "contract_sha256": "446743a01be92dbfc2b71447816443e831df4b1012018db1c1ba119b787f60e6",
+      "status": "candidate_pending_gpu_validation"
+    }
+  ]
+}

@@ -25,7 +25,8 @@ def main():
     candidate = folder/'kernel.hip'
     candidate.write_text(source)
     # A separate cache per request avoids compilation races between models.
-    report = bench.run_isolated(folder, cid, candidate, folder/'report.json', split, 1)
+    repeats = 5 if bench.CASES[cid].get('intermittent') else 1
+    report = bench.run_isolated(folder, cid, candidate, folder/'report.json', split, repeats)
     report['remote_evidence'] = str(folder)
     print(json.dumps(report), flush=True)
 

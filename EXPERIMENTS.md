@@ -59,3 +59,14 @@ reproduced kernel correctness fault.
 | Collection failures and recovery | Snapshot `collection-history.json`; local resumable cache | Fixed Boolean-query limits, transient search failures, GraphQL payload failures and non-UTF-8 patch handling. Completed metadata and long discussion pagination. |
 | REST quota exhaustion | Snapshot collection status | Patch downloader paused at 0/5,000 requests; 9,877 main-archive PR diff slots and further inline-review requests remain pending. No background collector remains. |
 | Local regression and artifact checks | Ten collector tests plus existing suite; `archive-audit.json` | 40 local tests pass; archive hashes, exact diff hashes, unique source identities, query coverage and captured discussion counts verified. |
+
+
+## Operator tasks — 2026-11-12
+
+| Start UTC | Experiment | Evidence | Outcome |
+|---|---|---|---|
+| 18:57:53 | MI250 operator cohort a1, six candidates, five repeats | `results/operators-mi250-20261112/evidence.tar.gz`, `source-a1.tar.gz` | 900 invocations. Five cases matched expectations. amd052 rejected because two proposed triggering shapes still covered the full padded intermediate. |
+| 19:03:11 | Correct amd052 padded test widths; retain original attempt | a2 in the same evidence archive; `source-a2-update.tar.gz` | 150 invocations, all expected behaviors matched. Healthy and restored passed 50/50 each. |
+| 19:06:02 | Validate final amd051/054 sources after removing unused mutation artifacts | a3 in the same archive; `source-a3-update.tar.gz` | 300 invocations, both admitted. Actual hipCUB/rocPRIM scan failed all 30 misaligned calls with changing error counts; all working/restored calls passed. |
+| After a3 | Remote repair-interface integration | `results/operators-mi250-20261112/integration/` | Healthy/faulty scan scored correctly over 20 invocations each. Original amd001 healthy passed four launches. No model calls. |
+| Delivery | Package six final tasks using their exact passing runs; audit and local tests | `packages/mi250-operators/`, cohort and audit JSONs, `local-tests.txt` | 900 selected validation invocations; 1,350 including preserved construction attempts. 49 local tests pass. Proposed L2/L3 difficulty remains unmeasured. |

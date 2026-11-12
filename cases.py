@@ -133,3 +133,6 @@ for _cid, _spec in CASES.items():
     if 'data' in _spec:
         for _test in _spec['heldout']:
             _test['seed'] += 100
+
+from operator_cases import OPERATOR_CASES
+CASES.update(OPERATOR_CASES)

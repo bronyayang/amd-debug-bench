@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "case_id": "amd049",
+      "url": "https://github.com/ROCm/aiter/pull/7637",
+      "scope": "HIP adaptation",
+      "captured_head": "e5eea03a6bb56303a58fe2f4d58590e855715d6a",
+      "captured_base": "45e71e04b86722087626216b16c05faa401850ce",
+      "merge_commit": null,
+      "record_sha256": "6219389353e18d230b669f704c561b7ebc2d3c644a24b1fa082347866061419d",
+      "archive": "research/amd-bugs-unpruned-20261111/ROCm--aiter.jsonl.gz",
+      "diff_sha256": "4e004e688fa793f134022496139a2151b0442d781f97cbb21730361eaa1fd588",
+      "note": "Captured PR comparison endpoints are provenance, not a claim that both complete upstream revisions were reproduced."
+    },
+    {
+      "case_id": "amd050",
+      "url": "https://github.com/ROCm/hipBLASLt/pull/1626",
+      "scope": "HIP adaptation",
+      "captured_head": "e2f75c9f3706da68f0477de5688d6cfb21143fe6",
+      "captured_base": "c7dd1806ac5a99db97fe21cca0f17f5e5eb5a400",
+      "merge_commit": {
+        "oid": "f7c39ab7ed77cd23e78a24808e33eb3c1d779cda"
+      },
+      "record_sha256": "c85ebe28539f4844fa8140eff6a42803c6acc777571e6d56fb405c32b4a7c3a0",
+      "archive": "research/amd-bugs-unpruned-20261111/ROCm--hipBLASLt.jsonl.gz",
+      "diff_sha256": null,
+      "note": "Captured PR comparison endpoints are provenance, not a claim that both complete upstream revisions were reproduced."
+    },
+    {
+      "case_id": "amd051",
+      "url": "https://github.com/ROCm/aiter/pull/7567",
+      "scope": "HIP arithmetic/routing adaptation; MI250 does not have the source eight-XCD topology",
+      "captured_head": "89a29425717c8fbb5f9b1b7bd0e45204fc9f8b12",
+      "captured_base": "9c119bb654c76d8de720348c47660301350773cd",
+      "merge_commit": null,
+      "record_sha256": "85507d5254f23a9fcc06903d3e8d73d146e5296f9e0d6b5deb4358cd9bf52ad7",
+      "archive": "research/amd-bugs-unpruned-20261111/ROCm--aiter.jsonl.gz",
+      "diff_sha256": "4ebeaa4faab5a7835548ceb5d272c3f753a4858be3edb13b141fbe113c7f0fad",
+      "note": "Captured PR comparison endpoints are provenance, not a claim that both complete upstream revisions were reproduced."
+    },
+    {
+      "case_id": "amd052",
+      "url": "https://github.com/ROCm/aiter/pull/6598",
+      "scope": "HIP producer/consumer coverage adaptation using FP64 and ReLU; not a native FP8/MX or full MoE reproduction",
+      "captured_head": "2d263b60f736741bc357646ce7cdf6279db7e10c",
+      "captured_base": "16979d75774f00e5e8905bcf5f2216230093e441",
+      "merge_commit": null,
+      "record_sha256": "35f021542246f72530fd15e80fc346289589311a51c70219058a3f6915c79316",
+      "archive": "research/amd-bugs-unpruned-20261111/ROCm--aiter.jsonl.gz",
+      "diff_sha256": "0fcecb7a5f4f7742fdcdba4f4425c5d63fc6a9caf41b7822a9e173135e32c54a",
+      "note": "Captured PR comparison endpoints are provenance, not a claim that both complete upstream revisions were reproduced."
+    },
+    {
+      "case_id": "amd053",
+      "url": "https://github.com/ROCm/MIOpen/pull/3440",
+      "scope": "HIP invocation/type adaptation; reduced weighted reduction, not full MIOpen convolution",
+      "captured_head": "8fb020976ebdfb9112cd0237bab695d53aab0d73",
+      "captured_base": "9b4cf56919c85aae26a3eb9206b16dd9506c171b",
+      "merge_commit": null,
+      "record_sha256": "7346d25d2d08c032917b6e6c72c7869f6a226292b436068d14e3c7599a60da14",
+      "archive": "research/amd-bugs-unpruned-20261111/ROCm--MIOpen.jsonl.gz",
+      "diff_sha256": null,
+      "note": "Captured PR comparison endpoints are provenance, not a claim that both complete upstream revisions were reproduced."
+    },
+    {
+      "case_id": "amd054",
+      "url": "https://github.com/ROCm/rocm-libraries/issues/8263",
+      "scope": "hipCUB/rocPRIM runtime reproducer wrapped as a caller-owned workspace task; backend version is essential",
+      "captured_head": null,
+      "captured_base": null,
+      "merge_commit": null,
+      "record_sha256": "35103b1377da73b8554594df5cba531ebc5d2f0d5d8f5625e84a35984b94b84b",
+      "archive": "research/amd-bugs-unpruned-20261111/ROCm--rocm-libraries.jsonl.gz",
+      "diff_sha256": null,
+      "note": "Captured PR comparison endpoints are provenance, not a claim that both complete upstream revisions were reproduced."
+    }
+  ]
+}

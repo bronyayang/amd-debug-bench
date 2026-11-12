@@ -1,5 +1,35 @@
 # Findings and proposal validation
 
+## Six operator tasks delivered — 2026-11-12
+
+- `operators/README.md` and `packages/mi250-operators/` describe the first six
+  source-grounded operator tasks, amd049–amd054. Five are HIP adaptations;
+  amd054 exercises the installed hipCUB/rocPRIM scan. Proposed L2/L3 difficulty
+  is unmeasured. No new LLM or performance result is claimed.
+- All six final tasks passed MI250/gfx90a validation on c20-23. Each has four
+  visible and six held-out configurations, five repeats, and three variants:
+  900 operator invocations in the selected evidence. Healthy/restored passed
+  600/600; faulty behavior matched all expected triggering/benign conditions.
+- The actual scan backend failed 30/30 final misaligned invocations, with
+  47,360–588,800 incorrect elements and changing error locations/counts. All
+  healthy/restored configurations passed, including the same caller offsets.
+  The image and 384 hipCUB/rocPRIM header hashes are recorded for reproduction.
+- amd052 initially had two purported failing shapes that rounded up to full
+  producer coverage. That definition was rejected. Corrected padded widths
+  expose the omitted tail; both original and corrected evidence are retained.
+  Finite stale scratch with zero padding weights is a deliberate passing case;
+  NaN scratch exposes the same unwritten tail numerically.
+- Final task packaging removed unused-variable artifacts from two mutations
+  and revalidated those exact files. Total construction validation was 1,350
+  operator invocations. Remote-interface checks separately verified a healthy
+  and faulty scan (20 invocations each) and an original kernel (four launches).
+- The model scorer checks workspace guards for operator submissions, and
+  both local/remote repair evaluators repeat the scan tests five times. The
+  original 48 task definitions still match their existing corpus manifest.
+- Evidence and per-task run mapping are in `results/operators-mi250-20261112/`.
+  The local suite passes 49 tests. No GPU driver, package, or allocator setting
+  was changed; the benchmark container used one visible GCD and bounded memory.
+
 ## Approved project: MI250 and repair harness — 2026-11-10
 
 - The saved node-access inventory was used without repeating Conductor discovery.

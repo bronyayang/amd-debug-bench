@@ -1,0 +1,7 @@
+{
+  "container": "amd-debug-operators-20261112",
+  "removed": true,
+  "stdout": "amd-debug-operators-20261112",
+  "workspace_retained": "/mnt/groupstorage/primus-safe-k8s/shijyang/amd-debug-operators-20261112",
+  "note": "Only this task container was removed; evidence and caches remain in the isolated workspace."
+}

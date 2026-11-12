@@ -1,7 +1,10 @@
 # Running the benchmark and repair harness
 
-The project has three parts: 48 broken AMD kernels, a program that lets a model
-try to fix them, and reports measuring the results.
+The project has three parts: broken AMD kernels/operators, a program that lets
+a model try to fix them, and reports measuring the results. The original cohort
+has 48 compact kernels. Six new operator tasks have their own
+[running and validation guide](../operators/README.md). The commands below
+continue to use the original cohort unless operator IDs and paths are supplied.
 
 ## Requirements
 

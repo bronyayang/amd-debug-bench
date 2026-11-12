@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "task_packages": 6,
+  "package_files": 30,
+  "selected_operator_invocations_verified": 900,
+  "faulty_failing_invocations": 165,
+  "original_definitions_unchanged": 48,
+  "remote_integration": "pass",
+  "archive_sha256": {
+    "evidence.tar.gz": "87723928bd73aff97f1c56a108ec4cdd8a5d0353a6350ab5d052ed6f1b1494c0",
+    "source-a1.tar.gz": "9174d35bfc320dc97567675830d7243cfc1ce5c37e44fd87b713fd7b4aa4c5c8",
+    "source-a2-update.tar.gz": "a7d0d943a9a0261fe14cb9b8680dd9eeaebc3972449155d3161193825ee260cd",
+    "source-a3-update.tar.gz": "0cd78ca5bbcf102d48d683f70088f132eea2b2ee633cff9a25c3c981caf0e089",
+    "tasks-mi250.tar.gz": "f707123078d1ce3273682a0548296d56342fba73ba929a723f101a43f79d6faa"
+  },
+  "llm_evaluation_performed": false
+}

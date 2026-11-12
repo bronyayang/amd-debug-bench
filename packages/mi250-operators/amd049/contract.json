@@ -1,0 +1,25 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "Exact equality for the supplied exactly representable dyadic inputs; finite output required. General operation semantics are specified below.",
+  "case_id": "amd049",
+  "operation": "Compute C_out = alpha * (A @ B) + beta * C with configurable split-K execution.",
+  "parameters": [
+    "M",
+    "N",
+    "K",
+    "K tile in {8,16,32,64,256}",
+    "requested splits >= 1",
+    "4*alpha",
+    "4*beta"
+  ],
+  "tensors": "x=A[M,K], y=B[K,N], z=C[M,N], out[M,N]; row-major float64. Dimensions are positive.",
+  "dtype": "float64",
+  "workspace": "Arbitrary byte alignment for amd054; 256-byte aligned otherwise. Size is queried from the candidate."
+}

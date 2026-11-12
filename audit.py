@@ -7,10 +7,12 @@ from pathlib import Path
 
 from bench import CASES, definition_digest, digest, inventory, verify_definitions, write_json
 from case_data import make_inputs
+from operator_data import make_operator_inputs
 
 
 def audit(root, output, validation=None):
-    verify_definitions(root,list(CASES))
+    selected = [c['case_id'] for c in json.loads((root/'manifest.json').read_text())['cases']]
+    verify_definitions(root,selected)
     admitted = {}
     if validation:
         summary=json.loads(validation.read_text())
@@ -18,6 +20,7 @@ def audit(root, output, validation=None):
                   if c['admitted'] and c.get('definition_sha256')==definition_digest(c['case_id'])}
     result=[]
     for cid,s in CASES.items():
+        if cid not in selected: continue
         old,new=s['mutation']
         assert old != new and s['source'].count(old)==1,cid
         healthy=(root/'private'/cid/'healthy'/'kernel.hip').read_text()
@@ -31,6 +34,13 @@ def audit(root, output, validation=None):
             assert any(t['faulty_should_fail'] for t in s[split]),cid
             assert any(not t['faulty_should_fail'] for t in s[split]),cid
             for cfg in s[split]:
+                if s.get('backend') == 'operator':
+                    data=make_operator_inputs(cid,cfg)
+                    assert len(data[3]) > 0,cid
+                    fingerprint=hashlib.sha256(json.dumps([cfg['params'],data[:3]]).encode()).hexdigest()
+                    if split=='visible': fingerprints['visible'].add(fingerprint)
+                    elif cfg['faulty_should_fail']: fingerprints['heldout_triggers'].add(fingerprint)
+                    continue
                 if 'data' not in s: continue  # Legacy Torch references are checked on the GPU worker.
                 x,aux,ref=make_inputs(s,cfg)
                 assert len(x)==len(aux)==len(ref)==cfg['groups'],cid
@@ -46,12 +56,12 @@ def audit(root, output, validation=None):
                        'gpu_admitted':cid in admitted,
                        'definition_sha256':definition_digest(cid),
                        'visible_tests':len(s['visible']),'heldout_tests':len(s['heldout'])})
-    report={**inventory(),'source_audit_passed':True,'cases':result,
+    report={**inventory(selected),'source_audit_passed':True,'cases':result,
             'gpu_admitted_count':len(admitted),'gpu_validation_source':str(validation) if validation else None,
             'llm_evaluation_performed':False}
     write_json(output,report)
     lines=['# AMD fault catalog','',
-           f'{len(CASES)} synthetic task candidates; {len(admitted)} admitted by the supplied GPU run.',
+           f'{len(selected)} task candidates; {len(admitted)} admitted by the supplied GPU run.',
            'Groups and named mechanisms can be related; kernel-context labels do not imply independent operators.',
            'Seeds, launch repetitions, and hardware placements are test conditions, not additional faults.','',
            '| ID | Group | Mutation mechanism | Kernel context | GPU status |',
