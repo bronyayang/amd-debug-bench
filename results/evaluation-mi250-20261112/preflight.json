@@ -1,0 +1,32 @@
+[
+  {
+    "gpu": 0,
+    "case_id": "amd065",
+    "passed": true
+  },
+  {
+    "gpu": 1,
+    "case_id": "amd001",
+    "passed": true
+  },
+  {
+    "gpu": 2,
+    "case_id": "amd001",
+    "passed": true
+  },
+  {
+    "gpu": 3,
+    "case_id": "amd001",
+    "passed": true
+  },
+  {
+    "gpu": 4,
+    "case_id": "amd001",
+    "passed": true
+  },
+  {
+    "gpu": 5,
+    "case_id": "amd001",
+    "passed": true
+  }
+]
