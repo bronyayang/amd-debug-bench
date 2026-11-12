@@ -1,0 +1,6 @@
+{
+  "gpu": "AMD Instinct MI250X/MI250",
+  "arch": "gfx90a",
+  "wave_size": 64,
+  "dtype": "float64"
+}

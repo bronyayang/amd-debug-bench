@@ -281,3 +281,18 @@ GPU run is separate evidence and does not validate these native HIP kernels.
   are checked separately in `archive-audit.json`.
 - No new GPU task or model result is added by this research pass. The runnable
   corpus remains 48 tasks; the earlier 31-source-candidate shortlist is retained.
+
+## November 12: preserved queue implemented on MI250
+
+Eighteen entries from the original 31-design queue are now runnable tasks:
+10 proposed L2 and 8 proposed L3. Together with the earlier six operators, this
+reaches 48 L1 / 12 proposed L2 / 12 proposed L3. The original 48 definitions
+still match their recorded hashes. Thirteen historical designs remain pending.
+
+The new cohort demonstrates actual gfx90a DPP failures, attention over physical
+key spans above 2 GiB, packed-byte workspace overruns, attention gradient stride
+errors, and other operator/pipeline faults. Source-derived HIP adaptations are
+explicitly distinguished from complete upstream-library reproductions. Known
+restoration succeeds; LLM difficulty and repaired performance are still unmeasured.
+See `results/queue-mi250-20261112/README.md` and `operators/QUEUE.md` for the exact
+scope, recorded attempts, source mapping and final package evidence.

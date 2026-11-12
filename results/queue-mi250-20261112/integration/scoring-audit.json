@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "source_hashes_verified": true,
+  "local_harness_scoring_verified": true,
+  "operator_invocations": 56,
+  "legacy_kernel_executions": 4,
+  "llm_evaluation_performed": false
+}

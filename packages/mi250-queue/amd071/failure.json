@@ -1,0 +1,1002 @@
+{
+  "case_id": "amd071",
+  "tests": [
+    {
+      "test_id": "visible-01",
+      "shape": [
+        3,
+        5
+      ],
+      "params": [
+        3,
+        3,
+        4,
+        8
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 960,
+      "physical_input_bytes": {
+        "x": 96,
+        "y": 96,
+        "z": 96
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "passed": false,
+      "stable": true,
+      "trials": [
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 15,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": -0.553488577789466
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 0.7247133232024467
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": -0.17351155791477424
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.7771518024089166
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 1.545523898788614
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.6795652896434332
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": 0.7467910185527277
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.7312725708860501
+            }
+          ],
+          "output_sha256": "9088fee917e5a748c2f0b4f5458c1cbdabbd696291c69be6e605bae0ef779e8f"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 15,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": -0.553488577789466
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 0.7247133232024467
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": -0.17351155791477424
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.7771518024089166
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 1.545523898788614
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.6795652896434332
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": 0.7467910185527277
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.7312725708860501
+            }
+          ],
+          "output_sha256": "9088fee917e5a748c2f0b4f5458c1cbdabbd696291c69be6e605bae0ef779e8f"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 15,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": -0.553488577789466
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 0.7247133232024467
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": -0.17351155791477424
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.7771518024089166
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 1.545523898788614
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.6795652896434332
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": 0.7467910185527277
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.7312725708860501
+            }
+          ],
+          "output_sha256": "9088fee917e5a748c2f0b4f5458c1cbdabbd696291c69be6e605bae0ef779e8f"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 15,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": -0.553488577789466
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 0.7247133232024467
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": -0.17351155791477424
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.7771518024089166
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 1.545523898788614
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.6795652896434332
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": 0.7467910185527277
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.7312725708860501
+            }
+          ],
+          "output_sha256": "9088fee917e5a748c2f0b4f5458c1cbdabbd696291c69be6e605bae0ef779e8f"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 15,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": -0.553488577789466
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 0.7247133232024467
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": -0.17351155791477424
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.7771518024089166
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 1.545523898788614
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.6795652896434332
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": 0.7467910185527277
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.7312725708860501
+            }
+          ],
+          "output_sha256": "9088fee917e5a748c2f0b4f5458c1cbdabbd696291c69be6e605bae0ef779e8f"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.625,
+          1.125,
+          -0.875,
+          -0.125,
+          -0.75,
+          0.75,
+          0.625,
+          0.75,
+          0.375,
+          -0.375,
+          -0.75,
+          0.75
+        ],
+        "y": [
+          -1.125,
+          0.375,
+          0.5,
+          -1.125,
+          0.625,
+          -0.125,
+          -0.25,
+          1.125,
+          -0.75,
+          0.125,
+          -1.125,
+          -1.125
+        ],
+        "z": [
+          -1.125,
+          1.0,
+          -1.125,
+          0.375,
+          -0.375,
+          0.5,
+          -1.125,
+          0.875,
+          -0.25,
+          0.625,
+          0.75,
+          1.0
+        ]
+      },
+      "input_sha256": [
+        "0dcd0dcccd0c0bdd95bae7351ba8975eb7990a2f9f14cd6ead06feaf337d710c",
+        "03816d3394535e56034e2eae6791fdd78ef1e8e180359e79a9ef1204126db337",
+        "03d5f48de95676272836eddbe36d6fc3cf260247198a2e845a3179c33602915c"
+      ],
+      "reference_sha256": "443624cc1b97edb48c58560269eb3356c9d0c75963162e8ccee638b4722c80b0"
+    },
+    {
+      "test_id": "visible-02",
+      "shape": [
+        2,
+        6
+      ],
+      "params": [
+        2,
+        16,
+        5,
+        4
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 384,
+      "physical_input_bytes": {
+        "x": 80,
+        "y": 640,
+        "z": 640
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "7490f83df33a0277cef7555079fcf913eb87a1f3a0e0063ff2b7c7e2a83d17c6"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "7490f83df33a0277cef7555079fcf913eb87a1f3a0e0063ff2b7c7e2a83d17c6"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "7490f83df33a0277cef7555079fcf913eb87a1f3a0e0063ff2b7c7e2a83d17c6"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "7490f83df33a0277cef7555079fcf913eb87a1f3a0e0063ff2b7c7e2a83d17c6"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "7490f83df33a0277cef7555079fcf913eb87a1f3a0e0063ff2b7c7e2a83d17c6"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -1.0,
+          -0.875,
+          -0.875,
+          0.25,
+          -0.5,
+          0.0,
+          -0.125,
+          -0.375,
+          -1.0,
+          1.125
+        ],
+        "y": [
+          -0.5,
+          0.5,
+          0.375,
+          0.875,
+          0.25,
+          1.0,
+          0.625,
+          0.875,
+          -0.125,
+          -1.0,
+          -1.125,
+          0.25,
+          0.625,
+          0.125,
+          0.375,
+          0.5,
+          0.875,
+          -0.5,
+          1.0,
+          -0.5,
+          -0.25,
+          -0.25,
+          -1.125,
+          -0.5
+        ],
+        "z": [
+          -0.375,
+          -0.75,
+          -1.0,
+          1.125,
+          -1.0,
+          -0.125,
+          1.125,
+          -0.25,
+          -0.75,
+          0.875,
+          -0.625,
+          -0.125,
+          -0.25,
+          -0.375,
+          -1.0,
+          0.5,
+          -1.0,
+          -1.0,
+          0.25,
+          0.25,
+          -0.5,
+          -0.25,
+          -1.125,
+          -0.875
+        ]
+      },
+      "input_sha256": [
+        "afc754c525aea0fbe582eb17eae628075445ca3f987347683f6e57a35ebd0c6b",
+        "e50873e4d58516e983ca9747615810e3b17d832aab12e59d98272f2f458e49ab",
+        "1e1f1e56ee184b7fde965d13d085df843fff7b2740d7a975a950768f00f2d5b4"
+      ],
+      "reference_sha256": "d3fd543ce96bd022192d4b46169915ad92c5a2123f8ff14f30b660f36bb4560e"
+    },
+    {
+      "test_id": "visible-03",
+      "shape": [
+        1,
+        8
+      ],
+      "params": [
+        1,
+        1,
+        7,
+        4
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 256,
+      "physical_input_bytes": {
+        "x": 56,
+        "y": 56,
+        "z": 56
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "passed": false,
+      "stable": true,
+      "trials": [
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 8,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 0.375
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.625
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": -0.25
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.21851071095845948
+            }
+          ],
+          "output_sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 8,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 0.375
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.625
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": -0.25
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.21851071095845948
+            }
+          ],
+          "output_sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 8,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 0.375
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.625
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": -0.25
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.21851071095845948
+            }
+          ],
+          "output_sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 8,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 0.375
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.625
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": -0.25
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.21851071095845948
+            }
+          ],
+          "output_sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 8,
+          "first_mismatches": [
+            {
+              "index": 0,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 1,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 2,
+              "actual": "NaN",
+              "expected": 1.0
+            },
+            {
+              "index": 3,
+              "actual": "NaN",
+              "expected": 0.75
+            },
+            {
+              "index": 4,
+              "actual": "NaN",
+              "expected": 0.375
+            },
+            {
+              "index": 5,
+              "actual": "NaN",
+              "expected": -0.625
+            },
+            {
+              "index": 6,
+              "actual": "NaN",
+              "expected": -0.25
+            },
+            {
+              "index": 7,
+              "actual": "NaN",
+              "expected": -0.21851071095845948
+            }
+          ],
+          "output_sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.25,
+          1.125,
+          1.0,
+          -0.625,
+          0.25,
+          0.75,
+          1.125
+        ],
+        "y": [
+          -0.875,
+          -1.125,
+          0.75,
+          -0.125,
+          1.0,
+          -0.25,
+          -0.375
+        ],
+        "z": [
+          0.75,
+          1.0,
+          1.0,
+          0.75,
+          0.375,
+          -0.625,
+          -0.25
+        ]
+      },
+      "input_sha256": [
+        "a35b20113623b48dc89922b30986b903a6d7ef7f523e7f8a47dd3935eb19c96d",
+        "4493aef80b98fde2d9654028ac79475484bc3c7d80526f21d4ff2636a79cd8f8",
+        "334a1590ddce01bd62bc0b4efc52ae8eeaeb07e7f7d13cdf6a123b4f32ba7130"
+      ],
+      "reference_sha256": "b37f0d6653ee97a0d0750febd29a60f7d27e689b04c13e0879046f43fdd4da60"
+    },
+    {
+      "test_id": "visible-04",
+      "shape": [
+        4,
+        4
+      ],
+      "params": [
+        4,
+        17,
+        3,
+        3
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 384,
+      "physical_input_bytes": {
+        "x": 96,
+        "y": 408,
+        "z": 408
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "299d2eced66e75d98a1680ef0fd29b1b8f40964241f7f765a6e487bef10d941f"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "299d2eced66e75d98a1680ef0fd29b1b8f40964241f7f765a6e487bef10d941f"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "299d2eced66e75d98a1680ef0fd29b1b8f40964241f7f765a6e487bef10d941f"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "299d2eced66e75d98a1680ef0fd29b1b8f40964241f7f765a6e487bef10d941f"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "299d2eced66e75d98a1680ef0fd29b1b8f40964241f7f765a6e487bef10d941f"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.25,
+          0.0,
+          -0.75,
+          0.375,
+          0.75,
+          -0.625,
+          -0.875,
+          -0.875,
+          -1.125,
+          0.375,
+          1.0,
+          0.0
+        ],
+        "y": [
+          -1.0,
+          -0.25,
+          0.875,
+          1.0,
+          0.25,
+          -0.125,
+          -0.5,
+          -0.75,
+          -0.125,
+          -0.375,
+          -1.125,
+          -0.125,
+          -0.125,
+          -0.375,
+          -0.5,
+          0.0,
+          0.0,
+          0.25,
+          -0.875,
+          0.125,
+          0.375,
+          0.875,
+          -0.25,
+          -0.5
+        ],
+        "z": [
+          1.0,
+          0.75,
+          0.125,
+          -0.625,
+          -0.375,
+          -0.875,
+          0.5,
+          -0.375,
+          0.625,
+          -0.125,
+          -0.5,
+          0.25,
+          0.5,
+          1.125,
+          0.125,
+          1.0,
+          -0.375,
+          0.125,
+          -0.75,
+          -1.0,
+          -0.25,
+          -0.125,
+          1.125,
+          -0.25
+        ]
+      },
+      "input_sha256": [
+        "45db6558e4ad563c73955b3a5f92c6720774ea794419bf97b6fc8368028ae7e1",
+        "ae62d67c520bd6a29886e7d6f85ec1143ee845f50b5adb915b6fdf9373ffb5bc",
+        "b92dee3c81fb6c192b3ed46982c32eeb069bfb2831552b24800c4ae432f3aa9a"
+      ],
+      "reference_sha256": "3a479a1c607323c9fee540cf54b7c8071599f2a95564e76697edc2a416407e69"
+    }
+  ]
+}

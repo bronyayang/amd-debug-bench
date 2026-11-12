@@ -1,0 +1,155 @@
+{
+  "family": "operator_dispatch",
+  "mechanism": "amd053",
+  "context": "Compute rowwise weighted sums and return values rounded once to BF16.",
+  "explanation": "The invoker reuses an unconditional zeroing flag as the casting decision. Direct BF16 results are overwritten from an unused FP32 workspace.",
+  "mutation": {
+    "before": "const bool need_cast = solver.accumulation;",
+    "after": "const bool need_cast = need_set_zero;",
+    "source_offset": 2047
+  },
+  "visible": [
+    {
+      "params": [
+        17,
+        11,
+        1,
+        0,
+        1
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        129,
+        13,
+        3,
+        0,
+        1
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        33,
+        7,
+        1,
+        1,
+        2
+      ],
+      "seed": 3,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        65,
+        9,
+        1,
+        1,
+        1
+      ],
+      "seed": 4,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        1,
+        17,
+        1,
+        0,
+        3
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        257,
+        31,
+        5,
+        1,
+        1
+      ],
+      "seed": 102,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        7,
+        3,
+        1,
+        1,
+        4
+      ],
+      "seed": 103,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        35,
+        37,
+        1,
+        0,
+        1
+      ],
+      "seed": 104,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        63,
+        19,
+        2,
+        0,
+        2
+      ],
+      "seed": 105,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        65,
+        1,
+        1,
+        1
+      ],
+      "seed": 106,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

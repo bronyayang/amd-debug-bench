@@ -1,0 +1,114 @@
+{
+  "status": "pass",
+  "cases": [
+    {
+      "case_id": "amd055",
+      "source_url": "https://github.com/ROCm/composable_kernel/pull/3564",
+      "head_sha": "5d9c0bffd23e97f614e9470c6de143c9eef35ed2",
+      "healthy_sha256": "840b437a8be03eaea100008e396d36b8f829441b46c79397c607cc444ff4376d"
+    },
+    {
+      "case_id": "amd056",
+      "source_url": "https://github.com/ROCm/composable_kernel/pull/3326",
+      "head_sha": "fd1d686ed4e50b71007ab401ce0ba7be9ed52812",
+      "healthy_sha256": "53999adc864a309c129fdf2c808cf287d72b5efe4b986b4e325587c36099cf4b"
+    },
+    {
+      "case_id": "amd057",
+      "source_url": "https://github.com/ROCm/aiter/pull/6677",
+      "head_sha": "b00869300d96d4c7baabe000a520bbdbaf51c11f",
+      "healthy_sha256": "8f2489ee6ad97616c2b9f96574ba8d466d6a14167f1a3f16c0a85dd163fdcea4"
+    },
+    {
+      "case_id": "amd058",
+      "source_url": "https://github.com/ROCm/composable_kernel/pull/3681",
+      "head_sha": "4b7fc4eed5aba1ffe02b50811ce03f039c746164",
+      "healthy_sha256": "88e268c5e1307cb7ff5701dba387aec2b140a232c4e764660d1110681f16beae"
+    },
+    {
+      "case_id": "amd059",
+      "source_url": "https://github.com/ROCm/composable_kernel/pull/3466",
+      "head_sha": "162f1c242d2a4435dab20187cdac99115fba964a",
+      "healthy_sha256": "fa097885263508b1bcf08a57446217d499ade03b4850aa7efcb4f2dfd99ec6bb"
+    },
+    {
+      "case_id": "amd060",
+      "source_url": "https://github.com/ROCm/aiter/pull/4467",
+      "head_sha": "5b1597fc8ef4f16245a43a12aad28e0d8bad4e4b",
+      "healthy_sha256": "0d31817add9a73007b1671d37d82f044095fba5450d07fd25bf9557d26f85855"
+    },
+    {
+      "case_id": "amd061",
+      "source_url": "https://github.com/ROCm/aiter/pull/1631",
+      "head_sha": "fb1ffa86dd53c10c8a844fc180ce6c4a33d4d171",
+      "healthy_sha256": "e05aca652a52e8d86c7efaf8501303a045d2ef8687b582bacbf87b6794c44c3b"
+    },
+    {
+      "case_id": "amd062",
+      "source_url": "https://github.com/ROCm/aiter/pull/3278",
+      "head_sha": "c7d769b1b179401a63791c355260748f820afcae",
+      "healthy_sha256": "8f07692e798d8bf92fdb576e064c23128f9ea1c53710e3ab17bde6ee7fb6ecda"
+    },
+    {
+      "case_id": "amd063",
+      "source_url": "https://github.com/ROCm/rocPRIM/pull/660",
+      "head_sha": "03c4b534f1dc9edeb12bcacf3eb88846fc6e5e1b",
+      "healthy_sha256": "f756946a52e500c1cf81e5aca68aa57b69fc23b7a25137bbac06c422457ee3b8"
+    },
+    {
+      "case_id": "amd064",
+      "source_url": "https://github.com/ROCm/aiter/pull/4406",
+      "head_sha": "1dbf724ca7079be3e1da172a13d7948d135363d3",
+      "healthy_sha256": "8bfd71bf834b073610e140eb246a227c57f78b047608c8d9815f5fcc746402fc"
+    },
+    {
+      "case_id": "amd065",
+      "source_url": "https://github.com/ROCm/aiter/pull/6661",
+      "head_sha": "76bc0db8f99909496c1d6b88feea894534c1a1f1",
+      "healthy_sha256": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026"
+    },
+    {
+      "case_id": "amd066",
+      "source_url": "https://github.com/ROCm/aiter/pull/6854",
+      "head_sha": "648201be204102e4b61ae3ba4de844fdcb4e158e",
+      "healthy_sha256": "24d29f081e97a697baaf08a5787fe4a181dd422521c2a778ac3e8865165e5f7c"
+    },
+    {
+      "case_id": "amd067",
+      "source_url": "https://github.com/ROCm/aiter/pull/7365",
+      "head_sha": "30f0c097bdab172d2ce3608ea1f0ba97d25e8ca7",
+      "healthy_sha256": "54cb9a2f8e263adebb3826a821e9058b7bbd8e0b1e8de686130b95e926a6da85"
+    },
+    {
+      "case_id": "amd068",
+      "source_url": "https://github.com/ROCm/rocm-libraries/pull/14673",
+      "head_sha": "fc3e37d5a501055dce1ecaec79487bb5f996b62f",
+      "healthy_sha256": "9ae0a66c6a197c461a2d7e82117bd7def19dd03ac9cf1f22f8e0a6d04ca2e87d"
+    },
+    {
+      "case_id": "amd069",
+      "source_url": "https://github.com/ROCm/aiter/pull/2808",
+      "head_sha": "15065457e412cbbe1cf250aaf74bb2964fbee804",
+      "healthy_sha256": "81373c295a88c7d2f7dd16c709cb237e6e5fb68dbae766de20e08afb8ccdaef0"
+    },
+    {
+      "case_id": "amd070",
+      "source_url": "https://github.com/ROCm/aiter/pull/3498",
+      "head_sha": "757b16205753fd7714c37101d2ddfb2985c07dd9",
+      "healthy_sha256": "c0cb9e7d4b0d54832c96536736b81ee508b3497504125e77fa2cf6281bc173e4"
+    },
+    {
+      "case_id": "amd071",
+      "source_url": "https://github.com/ROCm/aiter/pull/3641",
+      "head_sha": "8930d24d02a255dd81f87b8d9ddb0a8933c00fc5",
+      "healthy_sha256": "279e16287c2cc376258bdfc26d1024048601b5393f5cfcfd0692b6b8c08d76d8"
+    },
+    {
+      "case_id": "amd072",
+      "source_url": "https://github.com/ROCm/aiter/pull/6467",
+      "head_sha": "c775637dae5c9756597f189020257292b8505d7f",
+      "healthy_sha256": "5e3734e31cf9a7850e00bb5056ee503d7d5daac46edccfe3781ebefc3178277d"
+    }
+  ],
+  "verified_archived_source_records": 18
+}

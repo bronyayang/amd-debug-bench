@@ -1,0 +1,145 @@
+{
+  "family": "tail_and_shape_masks",
+  "mechanism": "amd057",
+  "context": "Compute dynamic row scales and signed INT8 quantization using round-to-nearest-even.",
+  "explanation": "The final input vector includes nonlogical storage and changes the dynamic scale used by every output.",
+  "mutation": {
+    "before": "double value=col<p.cols ? x[row*p.stride+col] : 0;",
+    "after": "double value=x[row*p.stride+col];",
+    "source_offset": 467
+  },
+  "visible": [
+    {
+      "params": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        8,
+        8,
+        4
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        17,
+        20,
+        4
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        6,
+        8,
+        2
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        7,
+        33,
+        40,
+        8
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        65,
+        68,
+        4
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        16,
+        20,
+        4
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        31,
+        32,
+        8
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        64,
+        64,
+        8
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

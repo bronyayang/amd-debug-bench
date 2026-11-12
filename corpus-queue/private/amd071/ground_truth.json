@@ -1,0 +1,145 @@
+{
+  "family": "split_partitioning",
+  "mechanism": "amd071",
+  "context": "Compute split-KV attention output and logsumexp, including empty partitions.",
+  "explanation": "The producer leaves empty floor-partition slots untouched; the merge reads them as valid normalized values and LSE.",
+  "mutation": {
+    "before": "const int first = p.n<p.splits ? p.splits-1 : 0;",
+    "after": "const int first = 0;",
+    "source_offset": 1006
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        3,
+        4,
+        8
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        16,
+        5,
+        4
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        1,
+        7,
+        4
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        17,
+        3,
+        3
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        7,
+        5,
+        6,
+        16
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        2,
+        9,
+        32
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        31,
+        5,
+        8
+      ],
+      "seed": 103,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        7,
+        4,
+        8
+      ],
+      "seed": 104,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        19,
+        7,
+        1
+      ],
+      "seed": 105,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        3,
+        11,
+        5
+      ],
+      "seed": 106,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

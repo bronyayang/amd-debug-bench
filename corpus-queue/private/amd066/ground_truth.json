@@ -1,0 +1,155 @@
+{
+  "family": "split_partitioning",
+  "mechanism": "amd066",
+  "context": "Compute split-K GEMM followed by elementwise multiply and residual addition.",
+  "explanation": "The last split consumes full tiles past the logical K endpoint; nonlogical products pollute the partials passed to the fused epilogue.",
+  "mutation": {
+    "before": "if(q<p.k) value+=",
+    "after": "if(q<p.physical) value+=",
+    "source_offset": 525
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        5,
+        1792,
+        128,
+        3
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        7,
+        64,
+        16,
+        4
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        3,
+        37,
+        16,
+        3
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        9,
+        96,
+        16,
+        3
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        2,
+        11,
+        1792,
+        128,
+        6
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        7,
+        2,
+        65,
+        32,
+        4
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        7,
+        128,
+        16,
+        4
+      ],
+      "seed": 103,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        5,
+        7,
+        16,
+        20
+      ],
+      "seed": 104,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        3,
+        777,
+        64,
+        5
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        9,
+        256,
+        32,
+        4
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

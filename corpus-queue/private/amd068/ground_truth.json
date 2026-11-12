@@ -1,0 +1,145 @@
+{
+  "family": "workspace_lifetime",
+  "mechanism": "amd068",
+  "context": "Return indices of the largest K unsigned-byte keys in each segment.",
+  "explanation": "Final radix selection scans stale bins from the prior pass instead of its smaller active histogram, giving an invalid pivot and incomplete output.",
+  "mutation": {
+    "before": "const int pivot_bins = active;",
+    "after": "const int pivot_bins = capacity;",
+    "source_offset": 781
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        257,
+        17,
+        7
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        128,
+        9,
+        8
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        193,
+        31,
+        6
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        255,
+        7,
+        4
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        7,
+        513,
+        33,
+        7
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        97,
+        13,
+        6
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        1023,
+        65,
+        7
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        65,
+        11,
+        8
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        129,
+        1,
+        7
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        333,
+        27,
+        4
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Linux smci250-ccs-aus-c20-23 5.15.0-70-generic #77-Ubuntu SMP Tue Mar 21 14:02:37 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux

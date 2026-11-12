@@ -70,3 +70,13 @@ reproduced kernel correctness fault.
 | 19:06:02 | Validate final amd051/054 sources after removing unused mutation artifacts | a3 in the same archive; `source-a3-update.tar.gz` | 300 invocations, both admitted. Actual hipCUB/rocPRIM scan failed all 30 misaligned calls with changing error counts; all working/restored calls passed. |
 | After a3 | Remote repair-interface integration | `results/operators-mi250-20261112/integration/` | Healthy/faulty scan scored correctly over 20 invocations each. Original amd001 healthy passed four launches. No model calls. |
 | Delivery | Package six final tasks using their exact passing runs; audit and local tests | `packages/mi250-operators/`, cohort and audit JSONs, `local-tests.txt` | 900 selected validation invocations; 1,350 including preserved construction attempts. 49 local tests pass. Proposed L2/L3 difficulty remains unmeasured. |
+
+## MI250 queue expansion — November 12
+
+`results/queue-mi250-20261112/` preserves source snapshots and a1–a4 records.
+a1 exposed an evaluator regression before operator invocation. a2 validated all
+24 operators (3,600 invocations); a3 rechecked the final amd059 source (150);
+a4 rechecked final amd065/072 packages after removing accidental repair clues
+(300). Selected final evidence has 3,600 invocations; all attempted construction
+runs total 4,050. Remote protocol checks add 56 operator invocations and four
+legacy kernel executions. No LLM API or performance runs were performed.

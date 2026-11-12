@@ -1,0 +1,135 @@
+{
+  "family": "numerical_contract",
+  "mechanism": "amd058",
+  "context": "Compute model-sensitive RMSNorm with a BF16 normalized intermediate and FP32 gamma product.",
+  "explanation": "A redundant BF16 conversion after gamma multiplication loses representable FP32 output values.",
+  "mutation": {
+    "before": "out[i]=product;",
+    "after": "out[i]=round_bf16(product);",
+    "source_offset": 818
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        17,
+        1
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        8,
+        4
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "unit",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        31,
+        2
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        64,
+        1
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "unit",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        7,
+        65,
+        1
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        9,
+        16
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        3,
+        1
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        128,
+        4
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "unit",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        9,
+        33,
+        2
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        5,
+        1
+      ],
+      "seed": 106,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

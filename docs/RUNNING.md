@@ -2,8 +2,8 @@
 
 The project has three parts: broken AMD kernels/operators, a program that lets
 a model try to fix them, and reports measuring the results. The original cohort
-has 48 compact kernels. Six new operator tasks have their own
-[running and validation guide](../operators/README.md). The commands below
+has 48 compact kernels. The current 24 operator tasks have a separate
+[running and validation guide](../operators/QUEUE.md). The commands below
 continue to use the original cohort unless operator IDs and paths are supplied.
 
 ## Requirements
@@ -36,6 +36,11 @@ exported task contain the broken source, intended operation, visible failure
 examples, instructions, and device information.
 
 The committed `packages/mi250/` already contains the 48 tasks validated on MI250.
+`packages/mi250-queue/` contains all 24 current operator packages (12 proposed L2,
+12 proposed L3). Use `--root corpus-queue --packages packages/mi250-queue` for
+those tasks and select their IDs explicitly. The large-stride task needs at least
+12 GiB of free GPU memory for the guarded validation path. The operator image and
+installed backend header hashes are in `results/queue-mi250-20261112/`.
 The full validation record can be restored with:
 
 ```bash

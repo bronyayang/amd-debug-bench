@@ -4,6 +4,8 @@ corpus-expanded/cache/
 corpus-expanded/validation/
 corpus-operators/cache/
 corpus-operators/validation/
+corpus-queue/cache/
+corpus-queue/validation/
 *.so
 *.pyc
 remote-runs/

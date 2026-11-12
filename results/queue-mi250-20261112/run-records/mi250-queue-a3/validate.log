@@ -1,0 +1,4 @@
+{"case_id": "amd059", "variant": "healthy", "passed": 10, "total": 10, "operator_invocations": 50, "expected_behavior": true, "status": "executed", "source_sha256": "fa097885263508b1bcf08a57446217d499ade03b4850aa7efcb4f2dfd99ec6bb"}
+{"case_id": "amd059", "variant": "faulty", "passed": 5, "total": 10, "operator_invocations": 50, "expected_behavior": true, "status": "executed", "source_sha256": "c59c3303ee248889c2e4cfb667ffc9581cb5895d10411084a5dce8392d94358b"}
+{"case_id": "amd059", "variant": "restored", "passed": 10, "total": 10, "operator_invocations": 50, "expected_behavior": true, "status": "executed", "source_sha256": "fa097885263508b1bcf08a57446217d499ade03b4850aa7efcb4f2dfd99ec6bb"}
+{"all_admitted": true, "kernel_executions": 0, "operator_invocations": 150}

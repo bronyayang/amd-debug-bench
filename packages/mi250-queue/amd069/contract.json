@@ -1,0 +1,26 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "Per element: abs(actual-reference) <= 1e-09 + 1e-09*abs(reference). NaNs never pass; infinities pass only where the reference has the same infinity.",
+  "case_id": "amd069",
+  "operation": "Compute full attention gradients dQ, dK, dV using saved O and a separately strided dO.",
+  "parameters": [
+    "M",
+    "N",
+    "D",
+    "V",
+    "O row stride",
+    "O column stride",
+    "dO row stride",
+    "dO column stride"
+  ],
+  "tensors": "x concatenates row-major Q[M,D], K[N,D], V[N,V]. y=O[M,V] and z=dO[M,V] use independent positive strides. O=softmax(Q K^T/sqrt(D)) V. out concatenates contiguous dQ[M,D], dK[N,D], dV[N,V] for loss=sum(O*dO). Padding is nonlogical.",
+  "dtype": "float64",
+  "workspace": "Arbitrary byte alignment for amd054; 256-byte aligned otherwise. Size is queried from the candidate."
+}

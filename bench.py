@@ -33,12 +33,15 @@ def write_json(path, value):
 
 SOURCE_FILES = ['bench.py', 'cases.py', 'expanded_cases.py', 'case_data.py', 'bridge.hip.cpp']
 SOURCE_FILES += ['operator_cases.py', 'operator_data.py', 'operator_runtime.py']
+SOURCE_FILES += ['queue_cases.py', 'queue_data.py']
 
 
 def definition_digest(cid):
     payload = json.dumps(CASES[cid], sort_keys=True) + digest(HERE/'case_data.py')
     if CASES[cid].get('backend') == 'operator':
         payload += digest(HERE/'operator_data.py') + digest(HERE/'operator_runtime.py')
+        for name in CASES[cid].get('reference_files', []):
+            payload += digest(HERE/name)
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
@@ -306,11 +309,12 @@ def validate(args):
                 configs = spec['visible']+spec['heldout']
                 for result, config in zip(report['tests'], configs):
                     expected = not config['faulty_should_fail'] if variant == 'faulty' else True
-                    integrity = all(t['checks']['output_guards'] and t['checks']['inputs_unchanged']
-                                    and t['checks'].get('workspace_guards', True)
+                    allowed = set(spec.get('expected_fault_checks', [])) if variant == 'faulty' and not expected else set()
+                    integrity = all(all(t['checks'].get(k, True) for k in
+                                        ('output_guards','inputs_unchanged','workspace_guards') if k not in allowed)
                                     for t in result['trials'])
                     if variant == 'faulty' and spec.get('intermittent') and not expected:
-                        checks.append(any(not t['checks']['exact_output'] for t in result['trials']) and integrity)
+                        checks.append(any(not t['passed'] for t in result['trials']) and integrity)
                     else:
                         checks.append(result['stable'] and result['passed'] == expected and integrity)
                 stats = {'passed': sum(t['passed'] for t in report['tests']), 'total': len(report['tests']),

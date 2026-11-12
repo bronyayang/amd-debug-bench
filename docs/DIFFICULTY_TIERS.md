@@ -4,28 +4,30 @@ The existing 48 tasks form **Level 1: isolated mechanism repairs**. The first
 three-task model pilot was easy for most models; it did not establish that all
 48 tasks are equally easy. Keep its results and definitions unchanged.
 
-The current runnable benchmark has **48 L1, 2 proposed L2, and 4 proposed L3
-tasks: 54 total**. The six [operator tasks](../operators/README.md) are validated
-on MI250; their model difficulty remains unmeasured.
+The current runnable benchmark has **48 L1, 12 proposed L2, and 12 proposed L3
+tasks: 72 total**. The 24 operator tasks are validated on MI250: the
+[first six](../operators/README.md) plus [18 from the preserved queue](../operators/QUEUE.md).
+Their model difficulty remains unmeasured.
 
 The earlier [expanded PR catalog](../research/amd-prs-expanded-20261111/README.md)
 contains **31 candidate designs: 13 proposed L2 and 18 proposed L3**, selected
 from 64 reviewed PR records. This includes the original six candidates below.
-That research snapshot has been preserved. Its 31 designs have not yet been
-implemented as benchmark tasks. The six delivered operator tasks use different
-source records from the later research; they are not completion of the older
-31-candidate queue. Related mechanisms may still overlap.
+That research snapshot has been preserved. Eighteen of its designs are now
+implemented and validated: ten L2 and eight L3. The original six operator tasks
+use different source records from the later research. Thirteen older designs
+remain pending. Related mechanisms still overlap; task count is not a count
+of independent production root-cause families.
 
 | Level | Runnable and GPU-validated | Earlier candidate designs still pending | Implementation target |
 |---|---:|---:|---:|
 | L1 | 48 | — | 48 |
-| L2 (proposed) | 2 | 13 | At least 12 |
-| L3 (proposed) | 4 | 18 | At least 12 |
+| L2 (proposed) | 12 | 3 | At least 12 — reached |
+| L3 (proposed) | 12 | 10 | At least 12 — reached |
 
-The implementation target remains at least 72 total tasks. Reaching it requires
-**10 additional L2 and 8 additional L3 tasks** beyond the first delivery.
-Candidate counts are not runnable task counts or guarantees of independent
-fault families. The first six-task delivery is an intermediate checkpoint.
+The 72-task implementation target is reached. Each new queue task has four
+visible and six hidden configurations, checked with five repetitions of healthy,
+faulty and restored sources. See the [validation record](../results/queue-mi250-20261112/README.md).
+Candidate counts are not runnable task counts or guarantees of model difficulty.
 
 | Level | What the model must do | Example |
 |---|---|---|
@@ -44,22 +46,22 @@ add quantization tails, grouped-GEMM loop units, packed-output bounds, DPP
 reductions, scale descriptors, uneven split-K, MoE route metadata, segmented
 top-k state, backward-attention strides, and empty attention splits.
 
-Start with the single-GPU operator and multi-stage numerical cases. Large-address
-loads/stores and cooperative fragments follow. Rare races, allocator lifetime,
-graph replay, and multi-GPU synchronization need separate reproduction effort.
+The implemented subset includes single-GPU operators, multiple-stage numerical
+cases, actual DPP operations and a >2 GiB strided-key buffer-load case. Cooperative
+fragments, rare races, allocator lifetime, graph replay, and multi-GPU
+synchronization remain extensions needing separate reproduction effort.
 The catalog distinguishes direct AMD semantics from general bugs in AMD libraries,
 and exact upstream paths from proposed HIP adaptations for MI250.
 
-A useful target is at least 12 validated tasks per harder tier: 72 total with the
-existing 48. The current candidate pool supports working toward that target,
-with further discovery if candidates fail extraction. It is not a claim that
-72 tasks exist or that every candidate will be difficult for models.
+The target of 12 validated tasks per harder tier has been met. Measure model
+repair performance before claiming that these tasks achieve the intended
+difficulty. Keep the remaining designs and all validation attempts available.
 
 ## Original six extraction candidates
 
-These are six source-derived candidates, not six ready benchmark cases. Start
-with the source-available fixes below, reproduce each mechanism, then decide
-whether the reduced task preserves its difficulty.
+The table below preserves the original six source-derived designs. CK #3564,
+CK #3326 and AITER #6661 are now represented by amd055, amd056 and amd065.
+The other three remain candidates.
 
 | Proposed level | Source | Preserve in the task | Inputs that matter |
 |---|---|---|---|
@@ -81,17 +83,15 @@ The Level 1 evaluator retains contiguous int32 tensors and fixed row launches.
 The new operator backend supports variable shapes, float64/int32 arrays,
 editable host invocation and multiple device kernels in one `kernel.hip`,
 queried workspace with guards, and repeated checks for intermittent faults.
-It supports the six delivered tasks without reducing them to the old row ABI.
+It supports all 24 operator tasks without reducing them to the old row ABI.
 
-Add capabilities only as an extracted case needs them:
+Current support and remaining work:
 
-1. Multiple outputs such as attention output and LSE, and per-operation
-   floating-point comparison rules for the softmax cases. Current operator
-   references use exactly representable inputs and exact comparison.
-2. Strided views, generated large inputs, and a small editable wrapper/helper
-   file for the buffer-path selection case. Keep the evaluator and reference
-   outside the editable task files. A small integer-only address simulation
-   does not reproduce a large-address GPU bug.
+1. Attention output/LSE and dQ/dK/dV are now represented by explicitly described
+   output slices, with per-operation floating-point comparison rules.
+2. Strided storage and real GPU allocations above 2 GiB are now supported.
+   The evaluator and reference remain outside editable task files. The large
+   address task executes actual raw-buffer and global loads.
 3. Fault-specific stress configurations for further synchronization cases.
    Intermittent-fault validation is already supported: it records varying
    output hashes and requires an observed failure for each declared triggering

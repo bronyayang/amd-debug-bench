@@ -56,8 +56,11 @@ def extract_kernel(content):
     if len(blocks) != 1:
         raise ValueError('Return exactly one fenced C++ block containing the full kernel.')
     source = blocks[0].strip() + '\n'
-    if len(source.encode()) > 128_000 or not re.search(r'\bcandidate_kernel\s*\(', source):
-        raise ValueError('The patch must contain candidate_kernel and be under 128 KB.')
+    legacy = re.search(r'\bcandidate_kernel\s*\(', source)
+    operator = (re.search(r'\bbench_launch\s*\(', source)
+                and re.search(r'\bbench_workspace_bytes\s*\(', source))
+    if len(source.encode()) > 128_000 or not (legacy or operator):
+        raise ValueError('The patch must contain the task kernel or operator ABI and be under 128 KB.')
     # Keep includes within the HIP/standard headers used for these compact tasks.
     allowed = {'hip/hip_runtime.h', 'hip/hip_runtime_api.h', 'stdint.h', 'cstdint',
                'limits.h', 'climits', 'stddef.h', 'cstddef', 'math.h', 'cmath', 'limits',

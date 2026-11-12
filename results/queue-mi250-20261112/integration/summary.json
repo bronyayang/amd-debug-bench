@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "case_id": "amd001",
+      "variant": "healthy",
+      "passed": true,
+      "trials": 4
+    },
+    {
+      "case_id": "amd055",
+      "variant": "healthy",
+      "passed": true,
+      "trials": 4
+    },
+    {
+      "case_id": "amd055",
+      "variant": "faulty",
+      "passed": false,
+      "trials": 4
+    },
+    {
+      "case_id": "amd060",
+      "variant": "healthy",
+      "passed": true,
+      "trials": 20
+    },
+    {
+      "case_id": "amd060",
+      "variant": "faulty",
+      "passed": false,
+      "trials": 20
+    },
+    {
+      "case_id": "amd065",
+      "variant": "healthy",
+      "passed": true,
+      "trials": 4
+    },
+    {
+      "case_id": "amd065",
+      "variant": "faulty",
+      "passed": false,
+      "trials": 4
+    }
+  ],
+  "llm_evaluation_performed": false
+}

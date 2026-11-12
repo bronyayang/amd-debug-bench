@@ -1,0 +1,135 @@
+{
+  "family": "route_metadata",
+  "mechanism": "amd067",
+  "context": "Build stable expert counts, tile-aligned segment ends, and route-to-sorted-row mappings.",
+  "explanation": "Invalid routes increment neighboring LDS header/suffix slots, then remapping turns them into active rows and shifts valid expert starts.",
+  "mutation": {
+    "before": "if(e>=0 && e<p.experts) {\n                int slot",
+    "after": "if(e>=-1 && e<=p.experts) {\n                int slot",
+    "source_offset": 576
+  },
+  "visible": [
+    {
+      "params": [
+        17,
+        5,
+        4
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "dropped",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        16,
+        4,
+        4
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        33,
+        7,
+        8
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "dropped",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        7,
+        3,
+        2
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        65,
+        11,
+        16
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "dropped",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        2,
+        4
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "dropped",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        129,
+        16,
+        8
+      ],
+      "seed": 103,
+      "faulty_should_fail": true,
+      "pattern": "dropped",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        31,
+        8,
+        4
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        11,
+        1,
+        8
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "dropped",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        19,
+        5,
+        16
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

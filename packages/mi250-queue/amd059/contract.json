@@ -1,0 +1,25 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "Exact equality for the supplied exactly representable dyadic inputs; finite output required. General operation semantics are specified below.",
+  "case_id": "amd059",
+  "operation": "Compute a group of GEMMs with a residual epilogue and configurable K0/K1 tiling.",
+  "parameters": [
+    "groups",
+    "M",
+    "N",
+    "base K0",
+    "K1",
+    "K0 tile",
+    "additional K0 for odd groups"
+  ],
+  "tensors": "Group g has K=(base K0+(g%2)*delta)*K1. x concatenates row-major A_g[M,K]; y concatenates B_g[K,N]; z and out [groups,M,N]. out_g=A_g B_g+z_g. K0 is <= K0 tile or an exact multiple of it. Groups may span the main-loop threshold; all supported groups must compute correctly.",
+  "dtype": "float64",
+  "workspace": "Arbitrary byte alignment for amd054; 256-byte aligned otherwise. Size is queried from the candidate."
+}

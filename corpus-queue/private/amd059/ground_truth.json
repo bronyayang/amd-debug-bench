@@ -1,0 +1,175 @@
+{
+  "family": "split_partitioning",
+  "mechanism": "amd059",
+  "context": "Compute a group of GEMMs with a residual epilogue and configurable K0/K1 tiling.",
+  "explanation": "Main-loop specialization takes the product K0*K1 where its threshold expects K0, causing the short pipeline to consume a tile twice.",
+  "mutation": {
+    "before": "const bool has_main = k0 > p.tile0;",
+    "after": "const bool has_main = k0*p.k1 > p.tile0;",
+    "source_offset": 542
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        3,
+        5,
+        4,
+        4,
+        4,
+        4
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        2,
+        7,
+        8,
+        4,
+        4,
+        4
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        5,
+        3,
+        2,
+        8,
+        4,
+        2
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        2,
+        4,
+        4,
+        1,
+        4,
+        4
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        5,
+        1,
+        9,
+        4,
+        2,
+        4,
+        8
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        7,
+        2,
+        1,
+        8,
+        4,
+        3
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        3,
+        11,
+        8,
+        8,
+        4,
+        8
+      ],
+      "seed": 103,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        5,
+        5,
+        2,
+        1,
+        4,
+        2
+      ],
+      "seed": 104,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        9,
+        3,
+        8,
+        2,
+        8,
+        8
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        3,
+        7,
+        16,
+        4,
+        8,
+        0
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

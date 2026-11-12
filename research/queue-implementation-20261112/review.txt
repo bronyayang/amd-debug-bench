@@ -1,0 +1,2204 @@
+
+## L2-01 Fused attention mask uses the output descriptor
+## Proposed changes
+
+This change is needed for MIGraphX
+
+c0_matrix_mask was being constructed with the wrong value, which lead to incorrect softmax calculation for anything but non-square inputs.
+
+## Checklist
+
+Please put an `x` into the boxes that apply. You can also fill these out after creating the PR. If you're not sure, please don't hesitate to ask.
+
+- [ ] I have added tests relevant to the introduced functionality, and the unit tests are passing locally
+- [ ] I have added the test to REGRESSION_TESTS list defined at the top of CMakeLists.txt in tests/CMakeLists.txt, **IF** the test takes more than 30 seconds to run.
+- [ ] I have added inline documentation which enables the maintainers with understanding the motivation
+- [ ] I have removed the stale documentation which is no longer relevant after this pull request
+- [ ] (If this change is user-facing) I have added release notes which provide the end users with a brief summary of the improvement from this pull request
+- [x] I have run `clang-format` on all changed files
+- [ ] Any dependent changes have been merged
+
+
+
+PATCH CHANGES
+@@ -1059,7 +1059,7 @@ struct DeviceBatchedGemmSoftmaxGemm_Xdl_CShuffle
+-              c0_matrix_mask{c.GetLength(I1)},
++              c0_matrix_mask{b.GetLength(I0)},
+
+## L2-02 Fully bias-masked online softmax rows
+This commit addresses numerical stability issues in the BlockFmhaPipelineQRKSVS pipeline when bias has -inf masking values:
+
+
+## Proposed changes
+
+1. Explicitly handle the case where the accumulated exponential sum (l) is zero. In this case, the LSE is now correctly set to negative infinity, preventing log(0) errors.
+2. Extend the zero-check protection in the normalization step to cover the ELEMENTWISE_BIAS case, preventing potential division by zero.
+
+## Checklist
+
+Please put an `x` into the boxes that apply. You can also fill these out after creating the PR. If you're not sure, please don't hesitate to ask.
+
+- [x] I have added tests relevant to the introduced functionality, and the unit tests are passing locally
+- [ ] I have added the test to REGRESSION_TESTS list defined at the top of CMakeLists.txt in tests/CMakeLists.txt, **IF** the test takes more than 30 seconds to run.
+- [ ] I have added inline documentation which enables the maintainers with understanding the motivation
+- [ ] I have removed the stale documentation which is no longer relevant after this pull request
+- [ ] (If this change is user-facing) I have added release notes which provide the end users with a brief summary of the improvement from this pull request
+- [ ] I have run `clang-format` on all changed files
+- [ ] Any dependent changes have been merged
+
+## Discussion
+
+If this is a relatively large or complex change, feel free to start a discussion by explaining why you chose the solution you did and what alternatives you considered
+
+
+
+PATCH CHANGES
+@@ -655,26 +655,35 @@ struct BlockFmhaPipelineQRKSVS
+-#if CK_TILE_FMHA_FWD_FAST_EXP2
+-                if constexpr(BiasEnum == BlockAttentionBiasEnum::ELEMENTWISE_BIAS ||
+-                             BiasEnum == BlockAttentionBiasEnum::ALIBI)
++                // In the masked biased case, the entire row can be suppressed and the accumulated
++                // softmax denominator becomes zero; treat it as log(0) = -inf to avoid NaNs.
++                if(l_[i_idx] == 0.0f)
+-                    lse(i_idx) = m_[i_idx] / C_LOG2E + log(l_[i_idx]);
++                    lse(i_idx) = -numeric<LSEDataType>::infinity();
+-                    if constexpr(kHasLogitsSoftCap)
++#if CK_TILE_FMHA_FWD_FAST_EXP2
++                    if constexpr(BiasEnum == BlockAttentionBiasEnum::ELEMENTWISE_BIAS ||
++                                 BiasEnum == BlockAttentionBiasEnum::ALIBI)
+-                        lse(i_idx) = m_[i_idx] * scale_s / C_LOG2E + log(l_[i_idx]);
++                        if constexpr(kHasLogitsSoftCap)
++                        {
++                            lse(i_idx) = m_[i_idx] / C_LOG2E + log(l_[i_idx]);
++                        }
++                        else
++                        {
++                            lse(i_idx) = m_[i_idx] * scale_s / C_LOG2E + log(l_[i_idx]);
++                        }
+-                }
+-                lse(i_idx) = m_[i_idx] + log(l_[i_idx]);
++                    lse(i_idx) = m_[i_idx] + log(l_[i_idx]);
++                }
+@@ -686,7 +695,10 @@ struct BlockFmhaPipelineQRKSVS
+-                if constexpr(FmhaMask::IsMasking)
++                // When bias carries -inf masks the denominator can be zero; guard the normalization
++                // so we do not divide by zero after a fully masked row.
++                if constexpr(FmhaMask::IsMasking ||
++                             BiasEnum == BlockAttentionBiasEnum::ELEMENTWISE_BIAS)
+
+## L2-04 Quantization vector tails contaminate the scale
+## Motivation
+
+Fixes #6647. `dynamic_per_tensor_quant` and `static_per_tensor_quant` round a logical row up to a four-byte vector. When the width is not a multiple of four, the kernel writes up to three bytes past the logical output. For odd BF16/FP16 widths, the dynamic scale reduction also reads input storage past the logical tensor, so the scale (and every quantized value) can depend on whatever follows the tensor in memory.
+
+Minimal reproduction on MI308X (gfx942), one row: width 2 writes past the end of the output in both dynamic and static mode while the scale and the logical output stay correct; width 3 with `10000` stored after the input returns a dynamic scale of `41.6` (BF16 → FP8) or `78.6` (BF16 → int8) instead of `1.0`. Divisible-by-four widths are unaffected.
+
+Numerical behavior for divisible-by-four widths, per-token and FP4 paths, the FP8 saturation and int8 conversion policy, and NaN/Inf or zero-scale handling are unchanged. No model or accuracy evaluation is included because the fix only changes which bytes the tail reads and writes; in-range results for divisible-by-four widths are unchanged.
+
+#6648 by @akshatvishu is related but does not overlap: its partial-reduction path requires a width divisible by four, so non-divisible widths still take the fallback path this PR fixes. The two changes touch different code paths.
+
+## Technical Details
+
+The host selects separate aligned or tail kernels using `cols % 4`. Aligned kernels use the unchecked helpers with the base's direct vector load/store expressions. Tail kernels use the checked helpers: complete vectors keep the existing buffer operations and double-buffer loop; the last partial vector loads only valid elements, zero-fills the remaining register lanes, converts through the existing `scaled_cast`, and stores only valid output bytes. Launch counts and buffer allocations are unchanged. Only `csrc/kernels/quant_kernels.cu` changes in the kernel source.
+
+## Test Plan
+
+At review request, the dedicated tail op_test was removed from this PR to keep standard CI focused; it was run locally (pytest; 176 cases): BF16/FP16 input × FP8/int8 output × dynamic/static × rows 1/3 × widths 1, 2, 3, 4, 5, 7, 17, 33, 4097, 4099, 4100. Each case runs twice on the same logical input, once with zeros and once with a poison value stored after the tensor, and writes into a guarded output buffer. The test requires untouched guard bytes and input storage, scale and output that do not depend on the storage after the tensor, and agreement with a Torch reference.
+
+For the initial revision (`b719398`), a standalone paired harness (not part of this PR) ran 672 calls per arm on one MI308X GPU against base `599a01c`: BF16/FP16 × FP8/int8 × dynamic/static × zero/poison suffix, widths 1–8193 including 4097–4100 and 8193, rows 1/3/512, with output and scale guards and a logical-input-only oracle.
+
+## Test Result
+
+MI308X (gfx942), ROCm 7.2.3, PyTorch 2.13.0:
+
+- Local tail op_test (not included): base `599a01c` has
+
+PATCH CHANGES
+@@ -669,7 +669,7 @@ __global__ void initializeScale(float *d_data, int size, float value)
+-template <typename DTYPE_I, typename DTYPE_O, int thread_data_size = 16>
++template <typename DTYPE_I, typename DTYPE_O, int thread_data_size = 16, bool check_tail = false>
+@@ -689,6 +689,24 @@ __device__ std::tuple<float, DTYPE_I*> data_to_per_row_scale(const DTYPE_I* __re
++    // Only the per-tensor non-dword-aligned path needs scalar row-tail loads.
++    auto load_vec = [&](size_t index) {
++        if constexpr(check_tail)
++        {
++            const size_t offset = index * vec_size_i;
++            if(offset + vec_size_i > static_cast<size_t>(cols))
++            {
++                vec_i tail{};
++#pragma unroll
++                for(int j = 0; j < vec_size_i; ++j)
++                    if(offset + j < static_cast<size_t>(cols))
++                        tail[j] = ptr_i[offset + j];
++                return tail;
++            }
++        }
++        return load_vector_nbytes<DTYPE_I, vec_size_i, load_chunk_bytes>(buffer_i, index * vec_size_i);
++    };
++
+@@ -698,7 +716,10 @@ __device__ std::tuple<float, DTYPE_I*> data_to_per_row_scale(const DTYPE_I* __re
+-        vec_cur = load_vector_nbytes<DTYPE_I, vec_size_i, load_chunk_bytes>(buffer_i, vec_idx * vec_size_i);
++        if constexpr(check_tail)
++            vec_cur = load_vec(vec_idx);
++        else
++            vec_cur = load_vector_nbytes<DTYPE_I, vec_size_i, load_chunk_bytes>(buffer_i, vec_idx * vec_size_i);
+@@ -707,7 +728,10 @@ __device__ std::tuple<float, DTYPE_I*> data_to_per_row_scale(const DTYPE_I* __re
+-            vec_nxt = load_vector_nbytes<DTYPE_I, vec_size_i, load_chunk_bytes>(buffer_i, vec_idx * vec_size_i);
++            if constexpr(check_tail)
++                vec_nxt = load_vec(vec_idx);
++            else
++                vec_nxt = load_vector_nbytes<DTYPE_I, vec_size_i, load_chunk_bytes>(buffer_i, vec_idx * vec_size_i);
+@@ -758,6 +782,20 @@ data_to_scale_kernel(float* __restrict__ scale, const DTYPE_I* __restrict__ inpu
++__global__ void
++data_to_scale_tail_kernel(float* __restrict__ scale,
++                          const DTYPE_I* __restrict__ input,
++                          const int cols)
++{
++    auto res        = data_to_per_row_scale<DTYPE_I, DTYPE_O, 0, true>(input, cols);
++    float row_scale = std::get<0>(res);
++    if(threadIdx.x == 0)
++    {
++        atomicMaxFloat(scale, row_scale);
++    }
++}
++
++template <typename DTYPE_I, typename DTYPE_O, bool check_tail = false>
+@@ -787,6 +825,45 @@ __device__ void scaled_quant_impl(DTYPE_O* __restrict__ out,
++    // Only the per-tensor non-dword-aligned path needs scalar row-tail loads.
++    auto load_vec = [&](size_t index) {
++        if constexpr(check_tail)
++        {
++            const size_t offset = index * vec_size_i;
++            if(offset + vec_size_i > static_cast<size_t>(cols))
++            {
++                vec_i tail{};
++#pragma unroll
++                for(int j = 0; j < vec_size_i; ++j)
++                    if(offset + j < static_cast<size_t>(cols))
++                        tail[j] = ptr_i[offset + j];
++                return tail;
++            }
++        }
++        return load_vector_nbytes<DTYPE_I, vec_size_i, 16>(buffer_i, index * vec_size_i);
++    };
++
++    auto store_vec = [&](const vec_i& vec, size_t index) {
++        if constexpr(check_tail)
++        {
++            static_assert(std::is_same_v<DTYPE_O, opus::fp8_t> ||
++                          std::is_same_v<DTYPE_O, opus::i8_t>);
++            const size_t offset = index * vec_size_i;
++            if(offset + vec_size_i > static_cast<size_t>(cols))
++            {
++                // Keep the same FP8 saturation and int8 conversion as store_vector.
++                const auto converted = scaled_cast<DTYPE_O>(vec, inverted_scale);
++#pragma unroll
++                for(int j = 0; j < vec_size_i; ++j)
++                    if(offset + j < static_cast<size_t>(cols))
++                        ptr_o[offset + j] = converted[j];
++                return;
++            }
++        }
++        store_vector<DTYPE_STORE, DTYPE_I, vec_size_i, RT, false, WARP_SIZE, 1, DTYPE_O>(
++            buffer_o, vec, index * vec_size_o, inverted_scale);
++    };
++
+@@ -799,19 +876,33 @@ __device__ void scaled_quant_impl(DTYPE_O* __restrict__ out,
+-        vec_cur = load_vector_nbytes<DTYPE_I, vec_size_i, 16>(buffer_i, vec_idx * vec_size_i);
++        if constexpr(check_tail)
++            vec_cur = load_vec(vec_idx);
++        else
++            vec_cur = load_vector_nbytes<DTYPE_I, vec_size_i, 16>(buffer_i, vec_idx * vec_size_i);
+-        vec_nxt = load_vector_nbytes<DTYPE_I, vec_size_i, 16>(buffer_i, vec_idx * vec_size_i);
+-        store_vector<DTYPE_STORE, DTYPE_I, vec_size_i, RT, false, WARP_SIZE, 1, DTYPE_O>(buffer_o, vec_cur, (vec_idx - vec_stride) * vec_size_o, inverted_scale);
++        if constexpr(check_tail)
++            vec_nxt = load_vec(vec_idx);
++        else
++            vec_nxt = load_vector_nbytes<DTYPE_I, vec_size_i, 16>(buffer_i, vec_idx * vec_size_i);
++        if constexpr(check_tail)
++            store_vec(vec_cur, vec_idx - vec_stride);
++        else
++            store_vector<DTYPE_STORE, DTYPE_I, vec_size_i, RT, false, WARP_SIZE, 1, DTYPE_O>(
++                buffer_o, vec_cur, (vec_idx - vec_stride) * vec_size_o, inverted_scale);
+-        store_vector<DTYPE_STORE, DTYPE_I, vec_size_i, RT, false, WARP_SIZE, 1, DTYPE_O>(buffer_o, vec_cur, (vec_idx - vec_stride) * vec_size_o, inverted_scale);
++        if constexpr(check_tail)
++            store_vec(vec_cur, vec_idx - vec_stride);
++        else
++            store_vector<DTYPE_STORE, DTYPE_I, vec_size_i, RT, false, WARP_SIZE, 1, DTYPE_O>(
++                buffer_o, vec_cur, (vec_idx - vec_stride) * vec_size_o, inverted_scale);
+@@ -862,6 +953,15 @@ __global__ void scaled_quant_kernel(DTYPE_O* __restrict__ out,
++template <typename DTYPE_I, typename DTYPE_O>
++__global__ void scaled_quant_tail_kernel(DTYPE_O* __restrict__ out,
++                                         const DTYPE_I* __restrict__ input,
++                                         const float* __restrict__ scale,
++                                         const int cols)
++{
++    scaled_quant_impl<DTYPE_I, DTYPE_O, true>(out, input, scale, cols);
++}
++
+@@ -1105,22 +1205,36 @@ void static_per_tensor_quant(aiter_tensor_t& out,         // [..., d]
+-            aiter::scaled_quant_kernel<<<grid, block, 0, stream>>>(
+-                reinterpret_cast<opus::fp8_t*>(out.data_ptr()),
+-                reinterpret_cast<input_dtype*>(input.data_ptr()),
+-                reinterpret_cast<float*>(scale.data_ptr()),
+-                cols);
++            if(cols % 4 == 0)
++                aiter::scaled_quant_kernel<<<grid, block, 0, stream>>>(
++                    reinterpret_cast<opus::fp8_t*>(out.data_ptr()),
++                    reinterpret_cast<input_dtype*>(input.data_ptr()),
++                    reinterpret_cast<float*>(scale.data_ptr()),
++                    cols);
++            else
++                aiter::scaled_quant_tail_kernel<<<grid, block, 0, stream>>>(
++                    reinterpret_cast<opus::fp8_t*>(out.data_ptr()),
++                    reinterpret_cast<input_dtype*>(input.data_ptr()),
++                    reinterpret_cast<float*>(scale.data_ptr()),
++                    cols);
+-            aiter::scaled_quant_kernel<<<grid, block, 0, stream>>>(
+-                reinterpret_cast<opus::i8_t*>(out.data_ptr()),
+-                reinterpret_cast<input_dtype*>(input.data_ptr()),
+-                reinterpret_cast<float*>(scale.data_ptr()),
+-                cols);
++            if(cols % 4 == 0)
++                aiter::scaled_quant_kernel<<<grid, block, 0, stream>>>(
++                    reinterpret_cast<opus::i8_t*>(out.data_ptr()),
++                    reinterpret_cast<input_dtype*>(input.data_ptr()),
++                    reinterpret_cast<float*>(scale.data_ptr()),
++                    cols);
++            else
++                aiter::scaled_quant_tail_kernel<<<grid, block, 0, stream>>>(
++                    reinterpret_cast<opus::i8_t*>(out.data_ptr()),
++                    reinterpret_cast<input_dtype*>(input.data_ptr()),
++                    reinterpret_cast<float*>(scale.data_ptr()),
++                    cols);
+@@ -1181,13 +1295,26 @@ void dynamic_per_tensor_quant(aiter_tensor_t& out,         // [..., d]
+-            aiter::data_to_scale_kernel<input_dtype, opus::fp8_t><<<grid, block, 0, stream>>>(
+-                reinterpret_cast<float*>(scale.data_ptr()), reinterpret_cast<input_dtype*>(input.data_ptr()), cols);
+-            aiter::scaled_quant_kernel<<<grid, block, 0, stream>>>(
+-                reinterpret_cast<opus::fp8_t*>(out.data_ptr()),
+-                reinterpret_cast<input_dtype*>(input.data_ptr()),
+-                reinterpret_cast<float*>(scale.data_ptr()),
+-                cols);
++            if(cols % 4 == 0)
++            {
++                aiter::data_to_scale_kernel<input_dtype, opus::fp8_t><<<grid, block, 0, stream>>>(
++                    reinterpret_cast<float*>(scale.data_ptr()), reinterpret_cast<input_dtype*>(input.data_ptr()), cols);
++                aiter::scaled_quant_kernel<<<grid, block, 0, stream>>>(
++                    reinterpret_cast<opus::fp8_t*>(out.data_ptr()),
++                    reinterpret_cast<input_dtype*>(input.data_ptr()),
++                    reinterpret_cast<float*>(scale.data_ptr()),
++                    cols);
++            }
++            else
++            {
++                aiter::data_to_scale_tail_kernel<input_dtype, opus::fp8_t><<<grid, block, 0, stream>>>(
++                    reinterpret_cast<float*>(scale.data_ptr()), reinterpret_cast<input_dtype*>(input.data_ptr()), cols);
++                aiter::scaled_quant_tail_kernel<<<grid, block, 0, stream>>>(
++                    reinterpret_cast<opus::fp8_t*>(out.data_ptr()),
++                    reinterpret_cast<input_dtype*>(input.data_ptr()),
++                    reinterpret_cast<float*>(scale.data_ptr()),
++                    cols);
++            }
+@@ -1196,13 +1323,26 @@ void dynamic_per_tensor_quant(aiter_tensor_t& out,         // [..., d]
+-            aiter::data_to_scale_kernel<input_dtype, opus::i8_t><<<grid, block, 0, stream>>>(
+-                reinterpret_cast<float*>(scale.data_ptr()), reinterpret_cast<input_dtype*>(input.data_ptr()), cols);
+-            aiter::scaled_quant_kernel<<<grid, block, 0, stream>>>(
+-                reinterpret_cast<opus::i8_t*>(out.data_ptr()),
+-                reinterpret_cast<input_dtype*>(input.data_ptr()),
+-                reinterpret_cast<float*>(scale.data_ptr()),
+-                cols);
++            if(cols % 4 == 0)
++            {
++                aiter::data_to_scale_kernel<input_dtype, opus::i8_t><<<grid, block, 0, stream>>>(
++                    reinterpret_cast<float*>(scale.data_ptr()), reinterpret_cast<input_dtype*>(input.data_ptr()), cols);
++                aiter::scaled_quant_kernel<<<grid, block, 0, stream>>>(
++                    reinterpret_cast<opus::i8_t*>(out.data_ptr()),
++                    reinterpret_cast<input_dtype*>(input.data_ptr()),
++                    reinterpret_cast<float*>(scale.data_ptr()),
++                    cols);
++            }
++            else
++            {
++                aiter::data_to_scale_tail_kernel<input_dtype, opus::i8_t><<<grid, block, 0, stream>>>(
++                    reinterpret_cast<float*>(scale.data_ptr()), reinterpret_cast<input_dtype*>(input.data_ptr()), cols);
++                aiter::scaled_quant_tail_kernel<<<grid, block, 0, stream>>>(
++                    reinterpret_cast<opus::i8_t*>(out.data_ptr()),
++                    reinterpret_cast<input_dtype*>(input.data_ptr()),
++                    reinterpret_cast<float*>(scale.data_ptr()),
++                    cols);
++            }
+@@ -3085,4 +3225,4 @@ void mxfp4_moe_sort_hip(
+-} // namespace aiter
++} // namespace aiter
+
+## L2-05 RMSNorm rounds once too often
+## Proposed changes
+
+[Source](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3/modeling_qwen3.py#L58)
+Remove redundant casting in model sensitive rmsnorm to align HuggingFace implementation.
+
+
+## Checklist
+
+Please put an `x` into the boxes that apply. You can also fill these out after creating the PR. If you're not sure, please don't hesitate to ask.
+
+- [x] I have added tests relevant to the introduced functionality, and the unit tests are passing locally
+- [x] I have added the test to REGRESSION_TESTS list defined at the top of CMakeLists.txt in tests/CMakeLists.txt, **IF** the test takes more than 30 seconds to run.
+- [ ] I have added inline documentation which enables the maintainers with understanding the motivation
+- [ ] I have removed the stale documentation which is no longer relevant after this pull request
+- [ ] (If this change is user-facing) I have added release notes which provide the end users with a brief summary of the improvement from this pull request
+- [x] I have run `clang-format` on all changed files
+- [x] Any dependent changes have been merged
+
+PATCH CHANGES
+@@ -181,12 +181,10 @@ struct Rmsnorm2dFwdPipelineModelSensitiveT5Pass
+-                const auto tmp0 =
+-                    float_to_bf16<bf16_rounding_mode::standard>(acc[idx] * inv_rms_[i_idx]);
+-                const auto tmp1 = float_to_bf16<bf16_rounding_mode::standard>(
+-                    type_convert<ComputeDataType>(tmp0) * gamma_);
+-                const auto rmsn_ = type_convert<ComputeDataType>(tmp1);
+-                rmsn(idx)        = rmsn_;
++                const auto tmp      = acc[idx] * inv_rms_[i_idx];
++                const auto tmp_bf16 = float_to_bf16<bf16_rounding_mode::standard>(tmp);
++                const auto rmsn_    = type_convert<ComputeDataType>(tmp_bf16) * gamma_;
++                rmsn(idx)           = rmsn_;
+
+## L2-06 Grouped GEMM main-loop length uses the wrong units
+## Proposed changes
+
+The two stage grouped gemm kernel passed `K0*K1` to the gridwise gemm's `CalculateHasMainK0BlockLoop` function, which expects to only take `K0`. This fixed numerical issues due to running the loop one more time than correct for shapes in the `profile_grouped_gemm.sh` test.
+
+This led to some cases where runtime errors were thrown due to some gemms in the group having a k0block_loop and others not having it. This check was added to `IsSupportedArgument` since it's better to gracefully decline to run than to run and throw errors.
+
+## Checklist
+
+Please put an `x` into the boxes that apply. You can also fill these out after creating the PR. If you're not sure, please don't hesitate to ask.
+
+- [ ] I have added tests relevant to the introduced functionality, and the unit tests are passing locally
+- [ ] I have added the test to REGRESSION_TESTS list defined at the top of CMakeLists.txt in tests/CMakeLists.txt, **IF** the test takes more than 30 seconds to run.
+- [ ] I have added inline documentation which enables the maintainers with understanding the motivation
+- [ ] I have removed the stale documentation which is no longer relevant after this pull request
+- [ ] (If this change is user-facing) I have added release notes which provide the end users with a brief summary of the improvement from this pull request
+- [ ] I have run `clang-format` on all changed files
+- [ ] Any dependent changes have been merged
+
+## Discussion
+
+If this is a relatively large or complex change, feel free to start a discussion by explaining why you chose the solution you did and what alternatives you considered
+
+
+
+PATCH CHANGES
+@@ -3,6 +3,7 @@
++#include <ios>
+@@ -677,8 +678,7 @@ struct DeviceGroupedGemmMultipleDSplitKXdlCShuffleTwoStage
+-                    a_grid_desc_kbatch_ak0_m_ak1.GetLength(I1) *
+-                    a_grid_desc_kbatch_ak0_m_ak1.GetLength(I3));
++                    a_grid_desc_kbatch_ak0_m_ak1.GetLength(I1));
+@@ -709,8 +709,7 @@ struct DeviceGroupedGemmMultipleDSplitKXdlCShuffleTwoStage
+-                                                       a_grid_desc_kbatch_ak0_m_ak1.GetLength(I1) *
+-                                                       a_grid_desc_kbatch_ak0_m_ak1.GetLength(I3));
++                                                       a_grid_desc_kbatch_ak0_m_ak1.GetLength(I1));
+@@ -848,21 +847,47 @@ struct DeviceGroupedGemmMultipleDSplitKXdlCShuffleTwoStage
+-        // TODO: Fix this.
+-        // Error appears in `script/profiler_grouped_gemm.sh grouped_gemm 1 0 1 1 0 0`
+-        if(std::is_same<ALayout, tensor_layout::gemm::RowMajor>::value &&
+-           std::is_same<BLayout, tensor_layout::gemm::RowMajor>::value &&
+-           std::is_same<ELayout, tensor_layout::gemm::RowMajor>::value &&
+-           getGemmSpecializationString(GemmSpec) == "MNKPadding" && arg.K_BATCH > 2)
++        // Check if all groups have compatible HasMainLoop values
++        if(!arg.gemm_kernel_args_.empty())
+-            if(ck::EnvIsEnabled(CK_ENV(CK_LOGGING)))
++            const auto& first_arg = arg.gemm_kernel_args_[0].karg_;
++            const auto first_desc =
++                GridwiseGemm64::MakeAGridDescriptor_KBatch_K0_M_K1(first_arg.M,
++                                                                   first_arg.MPadded,
++                                                                   first_arg.K,
++                                                                   first_arg.StrideA,
++                                                                   first_arg.k_batch,
++                                                                   first_arg.K0Padded,
++                                                                   first_arg.KPadded);
++            const bool first_has_main_loop =
++                GridwiseGemm64::CalculateHasMainK0BlockLoop(first_desc.GetLength(I1));
++
++            for(std::size_t i = 1; i < arg.gemm_kernel_args_.size(); ++i)
+-                std::cout
+-                    << "All RowMajor layout with MNKPadding specialization and KBatch > 2 is not "
+-                       "supported for all possible shapes!"
+-                    << std::endl;
++                const auto& gemm_arg = arg.gemm_kernel_args_[i].karg_;
++                const auto desc =
++                    GridwiseGemm64::MakeAGridDescriptor_KBatch_K0_M_K1(gemm_arg.M,
++                                                                       gemm_arg.MPadded,
++                                                                       gemm_arg.K,
++                                                                       gemm_arg.StrideA,
++                                                                       gemm_arg.k_batch,
++                                                                       gemm_arg.K0Padded,
++                                                                       gemm_arg.KPadded);
++                const bool has_main_loop =
++                    GridwiseGemm64::CalculateHasMainK0BlockLoop(desc.GetLength(I1));
++
++                if(first_has_main_loop != has_main_loop)
++                {
++                    if(ck::EnvIsEnabled(CK_ENV(CK_LOGGING)))
++                    {
++                        std::cout << std::boolalpha
++                                  << "Not all groups have compatible HasMainLoop values! "
++                                  << "Group 0: " << first_has_main_loop << ", Group " << i << ": "
++                                  << has_main_loop << std::endl;
++                    }
++                    return false;
++                }
+-            return false;
+
+## L2-07 Fused RMSNorm quantization bounds packed FP4 as bytes
+Use packed-byte row bounds for fused FP4 RMSNorm quantization and add a guard-row regression test to prevent cross-row writes.
+
+## Motivation
+
+<!-- Explain the purpose of this PR and the goals it aims to achieve. -->
+
+## Technical Details
+
+<!-- Explain the changes along with any relevant GitHub links. -->
+
+## Test Plan
+
+<!-- Explain any relevant testing done to verify this PR. -->
+
+## Test Result
+
+<!-- Briefly summarize test outcomes. -->
+
+## Submission Checklist
+
+- [ ] Look over the contributing guidelines at https://github.com/ROCm/ROCm/blob/develop/CONTRIBUTING.md#pull-requests.
+
+
+PATCH CHANGES
+@@ -64,7 +64,12 @@ __global__ void add_rmsnorm_quant_kernel(
+-        const int oob_o = (n + ooba_o - 1) / ooba_o * ooba_o;
++        // opus::fp4_t occupies one byte as a standalone C++ type, while the output
++        // packs two logical FP4 values per byte. Bound stores to the packed row so
++        // threads beyond n cannot write into the following row.
++        const int oob_o = std::is_same_v<DTYPE_O, opus::fp4_t>
++                            ? (n + 1) / 2
++                            : (n + ooba_o - 1) / ooba_o * ooba_o;
+@@ -17,6 +17,8 @@
++_FP4_OUTPUT_GUARD_VALUE = 0xA5
++
+@@ -142,6 +144,7 @@ def run_hip(
++    output_guard = None
+@@ -161,7 +164,12 @@ def run_hip(
+-            output = torch.empty((input.shape[0], input.shape[1] // 2), dtype=q_dtype)
++            output_storage = torch.empty(
++                (input.shape[0] + 1, input.shape[1] // 2), dtype=q_dtype
++            )
++            output = output_storage[:-1]
++            output_guard = output_storage[-1:].view(torch.uint8)
++            output_guard.fill_(_FP4_OUTPUT_GUARD_VALUE)
+@@ -173,7 +181,7 @@ def run_hip(
+-    return output, residual_out, scale, None
++    return output, residual_out, scale, output_guard
+@@ -250,9 +258,17 @@ def calculateTensorsSize(*args):
+-        (c, res_c, yscale_c, _), avg_c = run_hip(
++        (c, res_c, yscale_c, output_guard), avg_c = run_hip(
++        if output_guard is not None:
++            changed_bytes = torch.count_nonzero(
++                output_guard != _FP4_OUTPUT_GUARD_VALUE
++            ).item()
++            assert changed_bytes == 0, (
++                f"{'add_' if add_residual else ''}rmsnorm_quant wrote "
++                f"{changed_bytes} bytes past an FP4 output row"
++            )
+@@ -317,7 +333,7 @@ def calculateTensorsSize(*args):
+-        default=[1024, 2048, 4096, 8192],
++        default=[1024, 2048, 3584, 4096, 8192],
+
+## L2-08 Transpose and packing ignore actual tensor strides
+## Motivation
+
+The current implementation of `transpose_query_gluon` and `transpose_output_gluon` kernels assumes that input and output tensors are always contiguous in memory. Stride calculations are hardcoded based on tensor dimensions (e.g., `num_kv_heads * query_group_size * head_size`), which fails when tensors are non-contiguous (e.g., after slicing, transposing, or view operations). This PR fixes the stride calculation to support non-contiguous tensors by using actual tensor strides via `tensor.stride()`.
+
+## Technical Details
+
+1. **Modified stride calculations in `transpose_query_gluon`**:
+   - Replaced hardcoded stride calculations with actual tensor strides using `query.stride(0)`, `query.stride(1)`, etc.
+   - Input strides are now derived from actual tensor layout: `stride_input_batch = query_sequence_length * query_stride_0`
+   - Output strides use `query_gluon.stride(0)` and `query_gluon.stride(1)` directly
+   - Applied the same fix to query_scale tensor strides
+
+2. **Modified stride calculations in `transpose_output_gluon`**:
+   - Input strides now use `output_gluon.stride(0)` and `output_gluon.stride(1)`
+   - Output strides use `output.stride(0)` and `output.stride(1)` directly
+
+3. **Updated AOT (Ahead-of-Time) compilation versions**:
+   - Applied the same stride calculation fixes to `transpose_query_gluon_aot` and `transpose_output_gluon_aot` in `transpose_query_output_gluon_aot.py`
+
+## Test Plan
+
+- Extended test configurations in `test_transpose_query_output_gluon.py` to cover more parameter combinations:
+  - Added tests with `include_scale=True` for float16, bfloat16, and float8_e4m3fnuz dtypes
+  - Added tests with different seq_len values (1, 2, 3, 4)
+  - Added tests with different batch_size values (1, 64, 128, 16384)
+  - Added tests with different num_kv_heads values (1, 4)
+
+## Test Result
+
+All test configurations pass, verifying that:
+- Transpose operations produce correct results for both contiguous and non-contiguous tensors
+- Scale tensor transposition works correctly when `include_scale=True`
+- Both JIT and AOT kernel versions produce consistent results
+- Various dtype combinations (float16, bfloat16, float8_e4m3fnuz) work correctly
+
+## Submission Checklist
+
+- [x] Code changes follow the existing coding style
+- [x] Updated stride calculations to use actual tensor strides
+- [x] Applied changes consistently across JIT and AOT implementations
+- [x] Added comprehensive test cases covering edge cases
+- [x] All existing and new tests pass
+- [x] No breaking changes to the public API
+
+PATCH CHANGES
+@@ -175,22 +175,22 @@ def transpose_query_gluon(
+-    # Calculate strides for input tensors based on actual 3D shape
+-    # But we interpret them as 5D: [batch_size, seq_len, num_kv_heads, query_group_size, head_size]
+-    # Actual memory layout: [batch*seq, num_kv_heads*query_group_size, head_size]
+-    stride_input_batch = (
+-        query_sequence_length * num_kv_heads * query_group_size * head_size
+-    )
+-    stride_input_seq = num_kv_heads * query_group_size * head_size
+-    stride_input_head = query_group_size * head_size
+-    stride_input_group = head_size
+-
+-    # Calculate strides for output tensors (3D)
++    # Calculate strides for input tensors using actual tensor strides
++    # Input query shape: [batch_size * seq_len, num_kv_heads * query_group_size, head_size]
++    # We interpret it as 5D: [batch_size, seq_len, num_kv_heads, query_group_size, head_size]
++    # Use actual tensor strides to support non-contiguous tensors
++    query_stride_0 = query.stride(0)  # stride for dim 0 (batch*seq dimension)
++    query_stride_1 = query.stride(1)  # stride for dim 1 (num_heads dimension)
++
++    stride_input_batch = query_sequence_length * query_stride_0  # skip seq_len rows
++    stride_input_seq = query_stride_0  # skip 1 row
++    stride_input_head = query_group_size * query_stride_1  # skip query_group_size heads
++    stride_input_group = query_stride_1  # skip 1 head
++
++    # Calculate strides for output tensors using actual tensor strides
+-    stride_output_batch = (
+-        num_kv_heads * query_sequence_length * query_group_size * head_size
+-    )
+-    stride_output_merged = head_size
++    stride_output_batch = query_gluon.stride(0)
++    stride_output_merged = query_gluon.stride(1)
+@@ -232,20 +232,20 @@ def transpose_query_gluon(
+-            # Calculate strides for query_scale with last_dim = 1
++            # Calculate strides for query_scale using actual tensor strides
+-            stride_input_batch_scale = (
+-                query_sequence_length * num_kv_heads * query_group_size * 1
+-            )
+-            stride_input_seq_scale = num_kv_heads * query_group_size * 1
+-            stride_input_head_scale = query_group_size * 1
+-            stride_input_group_scale = 1
++            query_scale_stride_0 = query_scale.stride(0)  # stride for dim 0
++            query_scale_stride_1 = query_scale.stride(1)  # stride for dim 1
++            stride_input_batch_scale = query_sequence_length * query_scale_stride_0
++            stride_input_seq_scale = query_scale_stride_0
++            stride_input_head_scale = query_group_size * query_scale_stride_1
++            stride_input_group_scale = query_scale_stride_1
++
++            # Output strides using actual tensor strides
+-            stride_output_batch_scale = (
+-                num_kv_heads * query_sequence_length * query_group_size * 1
+-            )
+-            stride_output_merged_scale = 1
++            stride_output_batch_scale = query_scale_gluon.stride(0)
++            stride_output_merged_scale = query_scale_gluon.stride(1)
+@@ -427,20 +427,24 @@ def transpose_output_gluon(
+-    # Calculate strides for input tensors
++    # Calculate strides for input tensors using actual tensor strides
++    # Input output_gluon shape: [batch_size, num_kv_heads * query_sequence_length * query_group_size, head_size]
+-    stride_input_batch = (
+-        num_kv_heads * query_sequence_length * query_group_size * head_size
++    # Merged dimension is organized as: kv_head * (seq_len * group_size) + seq * group_size + group
++    output_gluon_stride_0 = output_gluon.stride(0)  # stride for batch dimension
++    output_gluon_stride_1 = output_gluon.stride(1)  # stride for merged dimension
++
++    stride_input_batch = output_gluon_stride_0
++    stride_input_kv_head = (
++        query_sequence_length * query_group_size * output_gluon_stride_1
+-    stride_input_kv_head = query_sequence_length * query_group_size * head_size
+-    stride_input_seq = query_group_size * head_size
+-    stride_input_group = head_size
++    stride_input_seq = query_group_size * output_gluon_stride_1
++    stride_input_group = output_gluon_stride_1
+-    # Calculate strides for output tensors
++    # Calculate strides for output tensors using actual tensor strides
+-    num_query_heads = num_kv_heads * query_group_size
+-    stride_output_batch_seq = num_query_heads * head_size
+-    stride_output_merged = head_size
++    stride_output_batch_seq = output.stride(0)
++    stride_output_merged = output.stride(1)
+@@ -2800,10 +2804,9 @@ def pa_decode_gluon(
+-    # Transpose output from [num_seqs, num_kv_heads, query_length, query_group_size, head_size]
+-    # back to [num_seqs * query_length, num_query_heads, head_size]
+-    # Only needed when query_length > 1
++        # Transpose output from [num_seqs, num_kv_heads, query_length, query_group_size, head_size]
++        # back to [num_seqs * query_length, num_query_heads, head_size]
+@@ -255,14 +255,21 @@ def transpose_query_gluon_aot(
+-    # Calculate strides
+-    stride_input_batch = seq_len * num_query_heads * last_dim
+-    stride_input_seq = num_query_heads * last_dim
+-    stride_input_head = query_group_size * last_dim
+-    stride_input_group = last_dim
+-
+-    stride_output_batch = num_kv_heads * seq_len * query_group_size * last_dim
+-    stride_output_merged = last_dim
++    # Calculate strides using actual tensor strides to support non-contiguous tensors
++    # Input shape: [batch_size * seq_len, num_kv_heads * query_group_size, last_dim]
++    # Interpreted as 5D: [batch_size, seq_len, num_kv_heads, query_group_size, last_dim]
++    input_stride_0 = input_tensor.stride(0)  # stride for dim 0 (batch*seq dimension)
++    input_stride_1 = input_tensor.stride(1)  # stride for dim 1 (num_heads dimension)
++
++    stride_input_batch = seq_len * input_stride_0  # skip seq_len rows
++    stride_input_seq = input_stride_0  # skip 1 row
++    stride_input_head = query_group_size * input_stride_1  # skip query_group_size heads
++    stride_input_group = input_stride_1  # skip 1 head
++
++    # Output strides using actual tensor strides
++    # Output shape: [batch_size, num_kv_heads * seq_len * query_group_size, last_dim]
++    stride_output_batch = output_tensor.stride(0)
++    stride_output_merged = output_tensor.stride(1)
+@@ -312,16 +319,20 @@ def transpose_query_gluon_aot(
+-        # Calculate strides for query_scale with last_dim = 1
++        # Calculate strides for query_scale using actual tensor strides
+-        stride_input_batch_scale = seq_len * num_kv_heads * query_group_size * 1
+-        stride_input_seq_scale = num_kv_heads * query_group_size * 1
+-        stride_input_head_scale = query_group_size * 1
+-        stride_input_group_scale = 1
++        input_scale_stride_0 = input_scale.stride(0)  # stride for dim 0
++        input_scale_stride_1 = input_scale.stride(1)  # stride for dim 1
++
++        stride_input_batch_scale = seq_len * input_scale_stride_0
++        stride_input_seq_scale = input_scale_stride_0
++        stride_input_head_scale = query_group_size * input_scale_stride_1
++        stride_input_group_scale = input_scale_stride_1
++        # Output strides using actual tensor strides
+-        stride_output_batch_scale = num_kv_heads * seq_len * query_group_size * 1
+-        stride_output_merged_scale = 1
++        stride_output_batch_scale = output_scale.stride(0)
++        stride_output_merged_scale = output_scale.stride(1)
+@@ -574,17 +585,22 @@ def transpose_output_gluon_aot(
+-    # Calculate strides for input tensor
++    # Calculate strides for input tensor using actual tensor strides
++    # Input shape: [batch_size, num_kv_heads * seq_len * query_group_size, last_dim]
+-    stride_input_batch = num_kv_heads * seq_len * query_group_size * last_dim
+-    stride_input_kv_head = seq_len * query_group_size * last_dim
+-    stride_input_seq = query_group_size * last_dim
+-    stride_input_group = last_dim
++    # Merged dimension is organized as: kv_head * (seq_len * group_size) + seq * group_size + group
++    input_stride_0 = input_tensor.stride(0)  # stride for batch dimension
++    input_stride_1 = input_tensor.stride(1)  # stride for merged dimension
++
++    stride_input_batch = input_stride_0
++    stride_input_kv_head = seq_len * query_group_size * input_stride_1
++    stride_input_seq = query_group_size * input_stride_1
++    stride_input_group = input_stride_1
+-    # Calculate strides for output tensor
++    # Calculate strides for output tensor using actual tensor strides
+-    stride_output_batch_seq = num_query_heads * last_dim
+-    stride_output_merged = last_dim
++    stride_output_batch_seq = output_tensor.stride(0)
++    stride_output_merged = output_tensor.stride(1)
+@@ -803,10 +803,25 @@ def run_transpose_query_gluon_vs_triton_test(
++        (128, 4, 4, 16, 128, torch.float16, True, True),
++        (128, 4, 4, 16, 128, torch.bfloat16, True, True),
++        (128, 2, 4, 16, 128, torch.bfloat16, True, True),
++        (128, 2, 1, 16, 128, torch.bfloat16, True, True),
++        (128, 2, 4, 16, 128, torch.bfloat16, False, True),
++        (128, 2, 1, 16, 128, torch.bfloat16, False, True),
+-        (128, 4, 4, 16, 128, torch.float8_e4m3fnuz, False, True),
++        (128, 3, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (128, 2, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (128, 1, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (64, 4, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (64, 3, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (64, 2, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (64, 1, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (1, 4, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (1, 1, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
++        (16384, 4, 4, 16, 128, torch.float8_e4m3fnuz, True, True),
+
+## L2-09 mHC squared-accumulator reduction reads padded splits
+## Motivation
+
+
+When running the fused mHC post/pre split-K path, we will hit a GPU memory access fault. The issue happens when `KSPLIT_POW2 > ACTUAL_KSPLIT`: the kernel creates padded split-K lanes, but the `acc_sq` load in the post/res branches did not mask out those padded lanes.
+As a result, the kernel may read invalid split-K partials from `acc_sq`, which can lead to a GPU memory access fault.
+
+
+## Technical Details
+
+ Applies the split-K mask to those acc_sq loads as well:
+```
+mask=ks_mask[:, None] & m_mask_post_res[None, :]
+```
+
+## Test Plan
+
+<!-- Explain any relevant testing done to verify this PR. -->
+
+## Test Result
+
+<!-- Briefly summarize test outcomes. -->
+
+## Submission Checklist
+
+- [ ] Look over the contributing guidelines at https://github.com/ROCm/ROCm/blob/develop/CONTRIBUTING.md#pull-requests.
+
+
+PATCH CHANGES
+@@ -1161,7 +1161,7 @@ def _mhc_post_pre_reduce_apply_kernel(
+-            mask=m_mask_post_res,
++            mask=ks_mask[:, None] & m_mask_post_res[None, :],
+@@ -1203,7 +1203,7 @@ def _mhc_post_pre_reduce_apply_kernel(
+-            mask=m_mask_post_res,
++            mask=ks_mask[:, None] & m_mask_post_res[None, :],
+
+## L2-10 DPP block reduction consumes invalid lane values
+1. **Fix intra-warp reduction**. By using rotations instead of shifts in [warp_reduce_dpp.hpp](https://github.com/ROCm/rocPRIM/blob/develop/rocprim/include/rocprim/warp/detail/warp_reduce_dpp.hpp#L66-L75) we make sure that no registers are left with invalid values. We thus substitute the `dpp_ctrl` values of `0x114` and `0x118` for `0x124` and `0x128`, respectively.
+2. **Fix inter-warp reduction**. After performing the intra-warp reduction, a second round of reduction is done to reduce the warps' results. In this case, we still may have some threads reading invalid values because currently there is divergence in this reduction (only the first `warps_no_` threads will participate in the final reduction). So potentially many threads will be disabled and then the dpp instruction will resort to what `bound_ctrl` dictates just like described before. Thus, to ensure that all threads read and write valid values, we remove this divergence from [block_reduce_warp_reduce.hpp](https://github.com/ROCm/rocPRIM/blob/develop/rocprim/include/rocprim/block/detail/block_reduce_warp_reduce.hpp#L193).
+3. Additionally, to prevent the same segfaults happening when the  `BlockSize` used is less than the hardware warp size, we added a fallback to the `warp_shuffle` in that case.
+
+PATCH CHANGES
+@@ -38,6 +38,7 @@ Full documentation for rocPRIM is available at [https://rocm.docs.amd.com/projec
++* Fixed the warp-level reduction `rocprim::warp_reduce.reduce` DPP implementation to avoid undefined intermediate values during the reduction.
+@@ -190,14 +190,15 @@ class block_reduce_warp_reduce
+-            if(flat_tid < warps_no_)
++            if(warp_id == 0)
+-                auto warp_partial = storage_.warp_partials[lane_id];
++                auto warp_partial = storage_.warp_partials[lane_id % warps_no_];
+-                warp_reduce<!warps_no_is_pow_of_two_, warp_reduce_output_type>(
+-                    warp_partial, output, warps_no_, reduce_op
+-                );
++                warp_reduce<!warps_no_is_pow_of_two_, warp_reduce_output_type>(warp_partial,
++                                                                               output,
++                                                                               warps_no_,
++                                                                               reduce_op);
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2017-2023 Advanced Micro Devices, Inc. All rights reserved.
++// Copyright (c) 2017-2024 Advanced Micro Devices, Inc. All rights reserved.
+@@ -49,7 +49,7 @@ class warp_reduce_dpp
+-    void reduce(T input, T& output, BinaryFunction reduce_op)
++    void reduce_impl(T input, T& output, BinaryFunction reduce_op, std::false_type)
+@@ -65,13 +65,17 @@ class warp_reduce_dpp
+-            // row_shr:4
+-            output = reduce_op(warp_move_dpp<T, 0x114>(output), output);
++            // row_ror:4
++            // Use rotation instead of shift to avoid leaving invalid values in the destination
++            // registers (asume warp size of at least hardware warp-size)
++            output = reduce_op(warp_move_dpp<T, 0x124>(output), output);
+-            // row_shr:8
+-            output = reduce_op(warp_move_dpp<T, 0x118>(output), output);
++            // row_ror:8
++            // Use rotation instead of shift to avoid leaving invalid values in the destination
++            // registers (asume warp size of at least hardware warp-size)
++            output = reduce_op(warp_move_dpp<T, 0x128>(output), output);
+@@ -97,6 +101,23 @@ class warp_reduce_dpp
++    template<class BinaryFunction>
++    ROCPRIM_DEVICE ROCPRIM_INLINE
++    void reduce_impl(T input, T& output, BinaryFunction reduce_op, std::true_type)
++    {
++        warp_reduce_shuffle<T, WarpSize, UseAllReduce>().reduce(input, output, reduce_op);
++    }
++
++    template<class BinaryFunction>
++    ROCPRIM_DEVICE ROCPRIM_INLINE
++    void reduce(T input, T& output, BinaryFunction reduce_op)
++    {
++        reduce_impl(input,
++                    output,
++                    reduce_op,
++                    std::integral_constant<bool, (WarpSize < ::rocprim::device_warp_size())>{});
++    }
++
+
+## L2-12 Blockscale GEMM wrapper misidentifies scale layout
+## Summary
+
+- Correctly dispatch both flattened-transpose and strided-transpose `x_scale` layouts.
+- Prevent out-of-bounds scale reads that caused NaNs and GPU memory-access faults.
+- On gfx950 with Triton `<3.7`, cap preshuffle configs at two pipeline stages to avoid `TritonAMDGPUConvertToBufferOps` failures.
+- Preserve existing routing, tile sizes, split-K configs, and benchmark measurements.
+
+AITER-pinned Triton 3.7+ keeps its existing three-stage tuned configs unchanged.
+
+## Regression Test
+
+The existing benchmark path remains unchanged. An additional unmeasured public-API call validates the strided scale representation against the Torch reference.
+
+## Validation
+
+- Triton 3.6 routed shapes for `(2048,7168)`, `(7168,4096)`, and `(7168,16384)`: pass.
+- Flattened and strided scale layouts match bitwise on Triton 3.7.
+- CUDA graph capture plus 10 replays pass for:
+  - `M=32,N=2048,K=7168`
+  - `M=144,N=8192,K=1536`
+- DeepSeek-V3.2 E2E: pass.
+- DeepSeek-V4-Pro E2E: pass after prewarming an unrelated CKTile cold-JIT module.
+
+No CK/ASM fallback or CSV routing changes.
+
+Addresses #4323.
+
+PATCH CHANGES
+@@ -988,6 +988,7 @@ def gemm_a8w8_blockscale_bpreshuffle(
++            is_x_scale_tranposed=x_scale.stride(0) != 1,
+@@ -1015,6 +1016,7 @@ def gemm_a8w8_blockscale_bpreshuffle(
++            is_x_scale_tranposed=x_scale.stride(0) != 1,
+@@ -6,6 +6,7 @@
++from packaging.version import Version
+@@ -25,6 +26,7 @@
++_TRITON_VERSION = Version(triton.__version__)
+@@ -305,6 +307,16 @@ def gemm_a8w8_blockscale_preshuffle(
++    # Triton 3.6 fails TritonAMDGPUConvertToBufferOps for gfx950 preshuffle
++    # configs with three pipeline stages. Keep the tuned tile and split-K.
++    if (
++        backend == "triton"
++        and get_arch() == "gfx950"
++        and _TRITON_VERSION < Version("3.7.0")
++        and config.get("num_stages", 1) > 2
++    ):
++        config["num_stages"] = 2
++
+@@ -116,6 +116,17 @@ def test_gemm(dtype, m, n, k, ck_preshuffle=True, use_flydsl=False):
++    if ck_preshuffle:
++        x_scale_strided = x_scale.transpose(0, 1).contiguous().transpose(0, 1)
++        b_strided = aiter.gemm_a8w8_blockscale_bpreshuffle(
++            x, gemm_weight, x_scale_strided, w_scale, dtype
++        )
++        checkAllclose(
++            a,
++            b_strided,
++            msg="ck strided x_scale",
++            catastrophic_check=True,
++        )
+
+## L3-06 Padded query programs overwrite another split result
+## Summary
+
+This PR masks the padding rows of `kernel_unified_attention_3d`. Split-KV prefill then gives the same output on each run.
+
+## Motivation
+
+The 3D kernel gives different outputs from run to run for some head ratios. The difference is approximately 1e-3. In vLLM, this caused Granite 4.0-H prefix-cache restores to differ from a local prefix hit on gfx942 (vllm-project/vllm#64656). The bug is also in v0.1.27 and v0.1.28.
+
+#5935 fixed a related write when `NUM_SEGMENTS_PER_SEQ == 1`. It does not fix this write.
+
+## Changes
+
+Technical details:
+
+- With 3 query heads for each KV head, `BLOCK_M` is 16 and `BLOCK_Q` is 5. Each program has one padding row.
+- The padding row maps to the first token of the next q block. `query_mask_0` only checks `query_pos < cur_batch_query_len`, so it does not mask this row.
+- Thus two programs store `segm_max` and `segm_expsum` for the same token and segment.
+- For a segment past the causal limit of the token, one program stores `(M=0, L=0)`. The other program stores `(M=-inf, L=1)`. Both values are correct, but the last store wins.
+- `reduce_segments` rescales by the maximum of `segm_max`. Thus the order of the stores changes the rounding of the output.
+
+The fix:
+
+- `unified_attention.py`: the 3D kernel also masks rows where `offs_m // num_queries_per_kv >= BLOCK_Q`. Only the program that owns a token loads and stores it.
+- `test_unified_attention.py`: add `test_triton_unified_attn_3d_padded_query_rows_deterministic`. The test runs split-KV prefill 20 times with 12 query heads and 4 KV heads. The outputs must be bitwise equal.
+
+## Performance (if applicable)
+
+The benchmark uses `triton.testing.do_bench` and the Triton backend. Each call uses the 3D path. Each value is the best of two alternating runs.
+
+| Hardware | Workload/configuration | Before | After | Change |
+|----------|------------------------|--------|-------|--------|
+| MI300X | heads 12/4, D 64, ctx 896, q 448 | 125.3 us | 125.1 us | -0.2% |
+| MI300X | heads 12/4, D 64, ctx 3584, q 512 | 131.0 us | 131.9 us | +0.7% |
+| MI300X | heads 12/4, D 64, ctx 896, q 448, 2 seqs | 127.7 us | 126.0 us | -1.4% |
+| MI300X | heads 32/8, D 128, ctx 896, q 448 | 123.6 us | 123.6 us | 0.0% |
+| MI300X | heads 64/8, D 128, ctx 3584, q 512 | 238.6 us | 237.9 us | -0.3% |
+
+All changes are in the run-to-run noise.
+
+## Testing
+
+- [x] Unit tests added or updated
+- [x] Performance benchmarks run
+- [ ] Tested on MI250X
+- [x] Tested on MI300X
+
+Test plan:
+
+1. Run the new test before and after the fix.
+2. Run the other unified attention tests after the fix.
+3. Run the vLLM test that found the bug, with this fix on v0.1.27.
+
+Test results on MI300X (gfx942):
+
+```
+pytest op_tests/triton_tests/attention/test_unified_attention.py -k padded_query_rows_deterministic
+before: 2 failed (3 of 3 runs)
+after:  2 passed (10 of 10 runs)
+
+pytest op_tests/triton_tests/attention/test_unified_attention.py -k "not deterministic"
+after:  1128 passed, 3721 skipped
+
+vLLM test_mori_token_e2e.py::test_hy
+
+PATCH CHANGES
+@@ -721,7 +721,10 @@ def kernel_unified_attention_3d(
+-    query_mask_0 = query_pos < cur_batch_query_len
++    # Rows past BLOCK_Q tokens belong to the next q block, which stores them.
++    query_mask_0 = (query_pos < cur_batch_query_len) & (
++        offs_m // num_queries_per_kv < BLOCK_Q
++    )
+@@ -826,6 +826,67 @@ def test_triton_unified_attn_qq_bias_padded_query_rows(
++@pytest.mark.parametrize("seq_lens", [[(448, 1344)], [(400, 1200)]])
++@torch.inference_mode()
++def test_triton_unified_attn_3d_padded_query_rows_deterministic(
++    seq_lens: list[tuple[int, int]],
++) -> None:
++    """Split-KV prefill gives the same output on each run. With 3 query heads
++    for each KV head, BLOCK_M has rows past BLOCK_Q tokens. These rows must not
++    store the segment stats of the next q block."""
++    (
++        query,
++        _key_cache_orig,
++        _value_cache_orig,
++        key_cache,
++        value_cache,
++        _sinks,
++        output,
++        cu_query_lens,
++        kv_lens,
++        max_query_len,
++        max_kv_len,
++        scale,
++        window_size,
++        block_tables,
++        *_,
++    ) = generate_data(
++        seq_lens=seq_lens,
++        num_blocks=64,
++        block_size=64,
++        head_size=64,
++        num_heads=(12, 4),
++        device="cuda",
++    )
++
++    def run() -> torch.Tensor:
++        out = torch.empty_like(output)
++        unified_attention(
++            q=query,
++            k=key_cache,
++            v=value_cache,
++            out=out,
++            cu_seqlens_q=cu_query_lens,
++            seqused_k=kv_lens,
++            max_seqlen_q=max_query_len,
++            max_seqlen_k=max_kv_len,
++            softmax_scale=scale,
++            causal=True,
++            window_size=window_size,
++            block_table=block_tables,
++            softcap=0,
++            q_descale=None,
++            k_descale=None,
++            v_descale=None,
++            backend="triton",
++        )
++        return out
++
++    expected = run()
++    for _ in range(20):
++        assert torch.equal(run(), expected)
++
++
+
+## L3-07 Uneven split-K GEMM breaks producer and reducer agreement
+## Motivation
+
+When the split-K size does not divide the K blocks evenly, the last split runs past K. Then `split_cat` and `preshuffle_split_cat` give wrong results, and `mul_add` reads past the end of its inputs.
+
+## Technical Details
+
+- `split_cat`, `preshuffle_split_cat` and `mul_add` use `compute_splitk_params` to set the split boundaries, so each split starts on a K block boundary.
+- The last split stops at K.
+- `mul_add` fills masked fp8 loads with `0.0`. Triton cannot cast the integer `0` to fp8, so the kernel did not compile when `EVEN_K` was false.
+
+## Test Plan
+
+The tests add uneven split-K cases at K=1792 for `mul_add`, `split_cat` and `preshuffle_split_cat`. They set `NUM_KSPLIT`, because the tuned configs do not give an uneven split for these kernels.
+
+```
+pytest op_tests/triton_tests/gemm/fused/test_fused_gemm_a8w8_blockscale_mul_add.py \
+          op_tests/triton_tests/gemm/fused/test_fused_gemm_a8w8_blockscale_split_cat.py
+```
+
+## Test Result
+
+On gfx942 (Triton 3.8.0, ROCm 7.2, torch 2.10.0), all tests pass: 642 in `mul_add` and 12 in `split_cat`, including the new tests in this PR.
+
+PATCH CHANGES
+@@ -159,7 +159,9 @@ def _fused_gemm_a8w8_blockscale_mul_add_kernel(
+-        for k in range(pid_k * num_k_iter, (pid_k + 1) * num_k_iter):
++        # The last split can run past K, so stop at the last K block
++        k_end = tl.minimum((pid_k + 1) * num_k_iter, tl.cdiv(K, BLOCK_SIZE_K))
++        for k in range(pid_k * num_k_iter, k_end):
+@@ -167,12 +169,12 @@ def _fused_gemm_a8w8_blockscale_mul_add_kernel(
+-                    a_ptrs, mask=offs_k[None, :] < K - k * BLOCK_SIZE_K, other=0
++                    a_ptrs, mask=offs_k[None, :] < K - k * BLOCK_SIZE_K, other=0.0
+-                    other=0,
++                    other=0.0,
+@@ -299,7 +301,7 @@ def _fused_gemm_a8w8_blockscale_mul_add_reduce_kernel(
+-        c = tl.load(c_in_ptrs, mask=offs_k[:, None, None] < ACTUAL_KSPLIT)
++        c = tl.load(c_in_ptrs, mask=offs_k[:, None, None] < ACTUAL_KSPLIT, other=0.0)
+@@ -157,7 +157,9 @@ def _fused_gemm_a8w8_blockscale_split_cat(
+-        for k in range(pid_k * num_k_iter, (pid_k + 1) * num_k_iter):
++        # The last split can run past K, so stop at the last K block
++        k_end = tl.minimum((pid_k + 1) * num_k_iter, tl.cdiv(K, BLOCK_SIZE_K))
++        for k in range(pid_k * num_k_iter, k_end):
+@@ -411,7 +413,9 @@ def _fused_gemm_a8w8_blockscale_preshuffle_split_cat(
+-        for k in range(pid_k * num_k_iter, (pid_k + 1) * num_k_iter):
++        # The last split can run past K, so stop at the last K block
++        k_end = tl.minimum((pid_k + 1) * num_k_iter, tl.cdiv(K, BLOCK_SIZE_K))
++        for k in range(pid_k * num_k_iter, k_end):
+@@ -139,9 +139,8 @@ def fused_gemm_a8w8_blockscale_mul_add(
+-    config["SPLITK_BLOCK_SIZE"] = triton.cdiv(
+-        K, config["NUM_KSPLIT"]
+-    )  # How big each split_k partition is
++    compute_splitk_params(config, K)
++
+@@ -151,8 +150,6 @@ def fused_gemm_a8w8_blockscale_mul_add(
+-    compute_splitk_params(config, K)
+-
+@@ -10,6 +10,7 @@
++from aiter.ops.triton.utils.gemm_config_utils import compute_splitk_params
+@@ -81,9 +82,8 @@ def fused_gemm_a8w8_blockscale_split_cat(
+-    config["SPLITK_BLOCK_SIZE"] = triton.cdiv(
+-        K, config["NUM_KSPLIT"]
+-    )  # How big each split_k partition is
++    compute_splitk_params(config, K)
++
+@@ -93,15 +93,6 @@ def fused_gemm_a8w8_blockscale_split_cat(
+-    # If block size is greater than split k size, shrink the block size
+-    if config["BLOCK_SIZE_K"] > config["SPLITK_BLOCK_SIZE"]:
+-        config["BLOCK_SIZE_K"] = triton.next_power_of_2(config["SPLITK_BLOCK_SIZE"])
+-        if config["BLOCK_SIZE_K"] > config["SPLITK_BLOCK_SIZE"]:
+-            config["BLOCK_SIZE_K"] = config["BLOCK_SIZE_K"] // 4
+-    config["BLOCK_SIZE_K"] = max(
+-        config["BLOCK_SIZE_K"], 16
+-    )  # minimum block size is 16 for perf
+-
+@@ -277,9 +268,8 @@ def fused_gemm_a8w8_blockscale_preshuffle_split_cat(
+-    config["SPLITK_BLOCK_SIZE"] = triton.cdiv(
+-        K, config["NUM_KSPLIT"]
+-    )  # How big each split_k partition is
++    compute_splitk_params(config, K)
++
+@@ -289,15 +279,6 @@ def fused_gemm_a8w8_blockscale_preshuffle_split_cat(
+-    # If block size is greater than split k size, shrink the block size
+-    if config["BLOCK_SIZE_K"] > config["SPLITK_BLOCK_SIZE"]:
+-        config["BLOCK_SIZE_K"] = triton.next_power_of_2(config["SPLITK_BLOCK_SIZE"])
+-        if config["BLOCK_SIZE_K"] > config["SPLITK_BLOCK_SIZE"]:
+-            config["BLOCK_SIZE_K"] = config["BLOCK_SIZE_K"] // 4
+-    config["BLOCK_SIZE_K"] = max(
+-        config["BLOCK_SIZE_K"], 16
+-    )  # minimum block size is 16 for perf
+-
+@@ -3,6 +3,9 @@
++from aiter.ops.triton._triton_kernels.gemm.fused.fused_gemm_a8w8_blockscale_mul_add import (
++    _get_config,
++)
+@@ -118,3 +121,26 @@ def test_fused_gemm_a8w8_blockscale_mul_add(
++
++
++@pytest.mark.parametrize("num_ksplit", [3, 6])
++def test_fused_gemm_a8w8_blockscale_mul_add_uneven_splitk(num_ksplit):
++    # K=1792 has 14 K blocks. compute_splitk_params rounds 3 splits to 5 blocks
++    # each and 6 splits to 5 splits of 3 blocks, so the last split runs past K.
++    M, N, K, dtype = 32, 7168, 1792, torch.bfloat16
++    x, w, _, x_scales, _, w_scales, _ = generate_gemm_a8w8_blockscale_inputs(
++        M, N, K, 128, 128, dtype
++    )
++    _, a, b = generate_fused_mul_add_inputs(
++        [M, N], (torch.Tensor, False), (torch.Tensor, False), dtype
++    )
++    config = {**_get_config(M, N, K)[0], "NUM_KSPLIT": num_ksplit}
++
++    torch_out = run_torch_fused_mul_add(
++        run_torch_gemm_a8w8_blockscale(x, w, x_scales, w_scales, torch.float32), a, b
++    ).to(dtype)
++    triton_out = fused_gemm_a8w8_blockscale_mul_add(
++        x, w, x_scales, w_scales, a, b, dtype, config=config
++    )
++
++    torch.testing.assert_close(torch_out, triton_out, atol=0.1, rtol=0.1)
+@@ -6,6 +6,9 @@
++from aiter.ops.triton._triton_kernels.gemm.fused.fused_gemm_a8w8_blockscale_split_cat import (
++    _get_config,
++)
+@@ -218,3 +221,38 @@ def test_fused_gemm_a8w8_blockscale_split_cat(dtype, M, N, K, D, S3, layout, imp
++
++
++@pytest.mark.parametrize("num_ksplit", [3, 6])
++@pytest.mark.parametrize("shuffle", [False, True])
++def test_fused_gemm_a8w8_blockscale_split_cat_uneven_splitk(num_ksplit, shuffle):
++    # K=1792 has 14 K blocks. compute_splitk_params rounds 3 splits to 5 blocks
++    # each and 6 splits to 5 splits of 3 blocks, so the last split runs past K.
++    M, N, K, D, S3 = 32, 1280, 1792, 16, 64
++    S1 = S2 = N // D // 2
++    x, w, w_triton, y, x_scale, x_scale_triton, w_scale = (
++        generate_fused_gemm_a8w8_blockscale_split_cat_inputs(
++            M, N, K, S3, *block_shape, shuffle=shuffle
++        )
++    )
++    config = {**_get_config(M, N, K, shuffle)[0], "NUM_KSPLIT": num_ksplit}
++    impl = (
++        fused_gemm_a8w8_blockscale_preshuffle_split_cat
++        if shuffle
++        else fused_gemm_a8w8_blockscale_split_cat
++    )
++
++    c1_torch, c2_torch = run_torch(x, w, y, x_scale, w_scale, S1, S2, D)
++    c1_triton, c2_triton = impl(
++        x,
++        w_triton,
++        y.expand(M, D, -1),
++        x_scale_triton,
++        w_scale,
++        S1,
++        S2,
++        config=config,
++    )
++
++    torch.testing.assert_close(c1_torch, c1_triton, atol=0.01, rtol=1e-2)
++    torch.testing.assert_close(c2_torch, c2_triton, atol=0.01, rtol=1e-2)
+
+## L3-08 Dropped MoE routes become invalid LDS and scatter indices
+## Summary
+
+Make the fused TP route kernel `moe_route_psum_fused` drop routes to expert `-1` (pad rows), the same way the split-kernel route already does. Without this, pad routes corrupt the per-expert counter and produce out-of-range rows, which fault the GPU in the route kernel or in the stage-1 quant scatter that consumes its output.
+
+## Motivation
+
+For small pure-TP batches (`token_num * topk <= 2048`, `E <= 512`), grouped MoE uses `fused_route_psum_remap`, a single-workgroup kernel that does route, psum and remap in one launch. It uses the raw expert id as an index into its LDS counter. When the router leaves a pad row unrouted, its expert id is `-1`, so the kernel:
+
+1. bumps a counter slot outside the array, and
+2. writes a garbage row into `topids_to_rows`, which Phase D then decodes into an expert index and uses to read `starts[]` out of bounds.
+
+The split-kernel route (`moe_route_maps.py`) already handles this. Such routes get `DROPPED_ROUTE_ROW`, take no slot, and every consumer skips them: psum remap, the stage-1 route-indexed quant scatter, and gather-reduce. The fused kernel never implemented that contract.
+
+We hit this on DeepSeek-V4.1-Flash with pure TP4, DSpark speculative decoding and FULL CUDA graphs on gfx1250 (4x MI455X). It showed up as two different faults from the same cause:
+
+- `moe_route_psum_fused` memory fault while capturing the DSpark draft graph (draft MoE, E=128, topk=3).
+- `moe_fused_quant_preshuffle_routeks_*` memory fault about 20 s into serving (main MoE, E=384, topk=6). This kernel scatters to whatever row the route gives it.
+
+A standalone `fused_route_psum_remap` call with `-1` entries in `topk_ids` reproduces the route-kernel fault.
+
+## Changes
+
+- `aiter/ops/flydsl/kernels/moe_contiguous_psum.py` (`route_psum_fused_kernel`):
+  - **Phase B:** write `DROPPED_ROUTE_ROW` for every route first. Only routes with `0 <= e < E` take an LDS slot and get a real row.
+  - **Phase D:** skip negative rows instead of decoding them.
+- `op_tests/flydsl_tests/test_route_psum_fused.py`: new test for this kernel.
+
+Behaviour for valid expert ids is unchanged: counts, `psum`, `starts` and row placement are identical when no route is `-1`. The extra cost is one compare and one store per route in a single-workgroup launch.
+
+## Test / Validation
+
+**Unit test (gfx1250):** `pytest op_tests/flydsl_tests/test_route_psum_fused.py` gives 30 passed.
+
+- Shapes: main model (E=384, topk=6) and DSpark draft (E=128, topk=3).
+- Token counts across the decode range: 1, 5, 26, 64, 341.
+- Pad fraction: 0%, 50% and 100% of rows set to expert `-1`.
+- Checks: pad routes are `DROPPED_ROUTE_ROW`; `masked_m` equals the per-expert counts of valid routes; `psum` equals the tile-aligned starts plus counts; every valid row lies inside its expert's span, is unique, and is below `contiguous_m`.
+
+No existing test called this kernel directly. The bug is easy to miss: a pad route corrupts LDS silently and only faults when the bad row lands on an unmapped page.
+
+**
+
+PATCH CHANGES
+@@ -659,13 +659,20 @@ def route_psum_fused_kernel(
++        # A route to expert -1, or to an id at or past E, claims no slot and
++        # gets DROPPED_ROUTE_ROW, as in the split-kernel route. The store is in
++        # the else so a valid route is written once.
+-            e = topk_p[route_i32]
+-            ptr = lds_cnt + e
+-            slot = fx.atomic_add(ptr, fx.Int32(1), syncscope="workgroup")
+-            row = fx.Uint32(slot) + fx.Uint32(e) * fx.Uint32(max_m)
+-            rows_p[route_i32] = row
++            e = fx.Int32(topk_p[route_i32])
++            routed = (e >= fx.Int32(0)) & (e < experts)
++            if routed:
++                ptr = lds_cnt + e
++                slot = fx.atomic_add(ptr, fx.Int32(1), syncscope="workgroup")
++                row = fx.Uint32(slot) + fx.Uint32(e) * fx.Uint32(max_m)
++                rows_p[route_i32] = row
++            else:
++                rows_p[route_i32] = fx.Int32(DROPPED_ROUTE_ROW)
+@@ -702,12 +709,14 @@ def route_psum_fused_kernel(
+-            row = fx.Uint32(rows_p[route_i32])
+-            m = fx.Uint32(max_m)
+-            expert = row // m
+-            slot = row - expert * m
+-            start = fx.Uint32(s_p[expert])
+-            rows_p[route_i32] = start + slot
++            row_raw = rows_p[route_i32]
++            if fx.Int32(row_raw) >= 0:
++                row = fx.Uint32(row_raw)
++                m = fx.Uint32(max_m)
++                expert = row // m
++                slot = row - expert * m
++                start = fx.Uint32(s_p[expert])
++                rows_p[route_i32] = start + slot
+@@ -0,0 +1,91 @@
++# SPDX-License-Identifier: MIT
++"""Fused TP route/psum must drop expert -1 pad routes like the split-kernel route."""
++
++import pytest
++import torch
++
++from aiter.jit.utils.chip_info import get_gfx
++from aiter.ops.flydsl.grouped_moe_gfx1250 import (
++    _tdm_align_up,
++    fused_route_psum_remap,
++)
++from aiter.ops.flydsl.kernels.moe_route_maps import DROPPED_ROUTE_ROW
++
++
++@pytest.mark.skipif(
++    not torch.cuda.is_available() or get_gfx() != "gfx1250",
++    reason="Requires gfx1250",
++)
++@pytest.mark.parametrize("experts,topk", [(384, 6), (128, 3)])
++@pytest.mark.parametrize("token_num", [1, 5, 26, 64, 341])
++@pytest.mark.parametrize("pad_frac", [0.0, 0.5, 1.0])
++def test_route_psum_fused_pad_routes(experts, topk, token_num, pad_frac):
++    torch.manual_seed(token_num)
++    align = 64
++    if token_num * topk > 2048:
++        pytest.skip("beyond the fused route's single-workgroup bound")
++    ids = torch.stack([torch.randperm(experts)[:topk] for _ in range(token_num)])
++    n_pad = int(token_num * pad_frac)
++    if n_pad:
++        # The router leaves unrouted pad rows at expert -1.
++        ids[token_num - n_pad :] = -1
++    ids = ids.to("cuda", torch.int32)
++    numel = token_num * topk
++    max_m = max(align, _tdm_align_up(numel, align))
++    contiguous_m = max(align, _tdm_align_up(numel + experts * align - topk, align))
++
++    masked_m, rows, psum = fused_route_psum_remap(ids, experts, max_m, align)
++    torch.cuda.synchronize()
++
++    ids = ids.reshape(-1).cpu().long()
++    rows = rows.reshape(-1).cpu().long()
++    kept = ids >= 0
++    counts = torch.bincount(ids[kept], minlength=experts)
++    starts = torch.cumsum((counts + align - 1) // align * align, 0) - (
++        (counts + align - 1) // align * align
++    )
++
++    assert (rows[~kept] == DROPPED_ROUTE_ROW).all()
++    assert torch.equal(masked_m.cpu().long(), counts)
++    assert torch.equal(psum.cpu().long(), starts + counts)
++    if kept.any():
++        kept_rows = rows[kept]
++        base = starts[ids[kept]]
++        assert ((kept_rows >= base) & (kept_rows < base + counts[ids[kept]])).all()
++        assert kept_rows.unique().numel() == kept_rows.numel()
++        assert int(kept_rows.max()) < contiguous_m
++
++
++@pytest.mark.skipif(
++    not torch.cuda.is_available() or get_gfx() != "gfx1250",
++    reason="Requires gfx1250",
++)
++@pytest.mark.parametrize("experts,topk", [(384, 6), (128, 3)])
++@pytest.mark.parametrize("token_num", [1, 8])
++def test_route_psum_fused_mixed_pad_and_out_of_range(experts, topk, token_num):
++    """One row can mix a valid id, expert -1, and an id >= E."""
++    align = 64
++    pattern = torch.tensor([0, -1, experts, 1, experts + 5, 2], dtype=torch.int32)
++    ids = pattern[:topk].repeat(token_num).reshape(token_num, topk)
++    ids = ids.to("cuda")
++    numel = token_num * topk
++    max_m = max(align, _tdm_align_up(numel, align))
++
++    masked_m, rows, psum = fused_route_psum_remap(ids, experts, max_m, align)
++    torch.cuda.synchronize()
++
++    ids = ids.reshape(-1).cpu().long()
++    rows = rows.reshape(-1).cpu().long()
++    kept = (ids >= 0) & (ids < experts)
++    counts = torch.bincount(ids[kept], minlength=experts)
++    starts = torch.cumsum((counts + align - 1) // align * align, 0) - (
++        (counts + align - 1) // align * align
++    )
++
++    assert (rows[~kept] == DROPPED_ROUTE_ROW).all()
++    assert torch.equal(masked_m.cpu().long(), counts)
++    assert torch.equal(psum.cpu().long(), starts + counts)
++    kept_rows = rows[kept]
++    base = starts[ids[kept]]
++    assert ((kept_rows >= base) & (kept_rows < base + counts[ids[kept]])).all()
++    assert kept_rows.unique().numel() == kept_rows.numel()
+
+## L3-10 Segmented top-k reuses stale bins on its last radix pass
+## Motivation
+
+While auto tuning rocPRIM's device algorithms using the new kernel tuner, a bug was discovered in the segmented top-k algorithm. This PR fixes that.
+The gfx950 configs in #14598 depend on this fix, so this PR should be merged before #14598.
+
+@skip-pr-bot
+
+## Technical Details
+
+The gfx950 tuning added new `topk_air` and `segmented_topk_air` configs. These exposed two bugs: one in the segmented top-k kernel and one in the config generator.
+The config generator bugs are addressed in #15377.
+
+`device_segmented_topk_air.hpp`: `choose_pivot_bin` gives wrong results when `radix_bits` doesn't divide the key width. The tuner searches `RADIX_BITS = [6, 7, 8]`, so the int8/int8 pairs config uses `radix_bits = 7`, which runs as two passes of 7 and 1 bits. The kernel reuses one shared `histogram_t<num_buckets>` for every pass, so `HistogramSize` is always deduced as `num_buckets` (128) instead of the last pass's 2 bins. Bins [2, 128) still hold scanned counts from pass 0, so several threads can pick a "pivot" and race on `K`, `N`, `chosen_bins` and `stopped_at`. A segment then writes too few or too many outputs, and the pairs test fails at `test_device_segmented_topk.cpp:740`.
+The fix adds an `ActualSize` template parameter that is deduced from the array, as `init_histogram` already does, and a `static_assert(HistogramSize <= ActualSize)`. The call site now passes the per-pass size explicitly: `choose_pivot_bin<Iteration, histogram_size>(...)`. A comment documents the difference between `HistogramSize` and `ActualSize`.
+
+Other changes:
+- `device_topk_air.hpp`: renamed `chose_pivot_bin` to `choose_pivot_bin`.
+- `CHANGELOG.md` and `CMakeLists.txt`: added a rocPRIM 5.1.0 entry for the fix and bumped the version to 5.1.0.
+- `CMakeLists.txt`: added `COMMENT`s to the code coverage targets and merged the `coverage` target's `DEPENDS` lines. No functional change.
+- clang-format and trailing whitespace cleanup in `device_segmented_topk_air.hpp` and `device_topk_air.hpp`.
+
+## Test Plan
+
+Local testing and standard CI suite.
+
+## Test Result
+
+Local testing passes. Pending CI run
+
+## Submission Checklist
+
+- [ ] Look over the contributing guidelines at https://github.com/ROCm/TheRock/blob/main/GOVERNANCE.md#pull-requests.
+
+PATCH CHANGES
+@@ -2,6 +2,11 @@
++## rocPRIM 5.1.0 for ROCm 10.3.0
++
++### Resolved Issues
++* Fixed incorrect output in `device_segmented_topk_air.hpp:choose_pivot_bin` when `radix_bits` does not divide the `key` width.
++
+@@ -228,7 +228,7 @@ find_package(hip REQUIRED CONFIG PATHS ${HIP_DIR} ${ROCM_PATH} /opt/rocm)
+-set(VERSION_STRING "5.0.0")
++set(VERSION_STRING "5.1.0")
+@@ -350,6 +350,7 @@ if(BUILD_CODE_COVERAGE AND ROCPRIM_PROJECT_IS_TOP_LEVEL)
++    COMMENT "Running tests to collect code coverage data"
+@@ -376,11 +377,12 @@ if(BUILD_CODE_COVERAGE AND ROCPRIM_PROJECT_IS_TOP_LEVEL)
++    COMMENT "Generating code coverage report"
+-    DEPENDS coverage_analysis
+-    DEPENDS coverage_summary
++    DEPENDS coverage_analysis coverage_summary
++    COMMENT "Running code coverage analysis and report generation"
+@@ -54,23 +54,23 @@ template<unsigned int BlockSize,
+-         class BaseType = device_topk_air_impl<BlockSize,
+-                                                   ItemsPerThread,
+-                                                   RadixBits,
+-                                                   CandidateBufferCoefficient,
+-                                                   ThreadCounterLimit,
+-                                                   SelectMin,
+-                                                   Adaptive,
+-                                                   KeysInputIterator,
+-                                                   KeysOutputIterator,
+-                                                   ValuesInputIterator,
+-                                                   ValuesOutputIterator,
+-                                                   SizeIn,
+-                                                   SizeOut,
+-                                                   Decomposer,
+-                                                   UseThreadCounter,
+-                                                   UseNativeOperator,
+-                                                   KillNegativeZeros>>
++         class BaseType         = device_topk_air_impl<BlockSize,
++                                                       ItemsPerThread,
++                                                       RadixBits,
++                                                       CandidateBufferCoefficient,
++                                                       ThreadCounterLimit,
++                                                       SelectMin,
++                                                       Adaptive,
++                                                       KeysInputIterator,
++                                                       KeysOutputIterator,
++                                                       ValuesInputIterator,
++                                                       ValuesOutputIterator,
++                                                       SizeIn,
++                                                       SizeOut,
++                                                       Decomposer,
++                                                       UseThreadCounter,
++                                                       UseNativeOperator,
++                                                       KillNegativeZeros>>
+@@ -128,8 +128,8 @@ struct device_segmented_topk_air_impl : BaseType
+-    using BaseType::less_last_n_bits;
++    using BaseType::less_last_n_bits;
+@@ -204,15 +204,16 @@ struct device_segmented_topk_air_impl : BaseType
+-            record_to_histogram_fn(BaseType::template  extract_digit_of_cur_iteration<Iteration>(key, decomposer));
++            record_to_histogram_fn(
++                BaseType::template extract_digit_of_cur_iteration<Iteration>(key, decomposer));
+-                                                storage.chosen_bins,
+-                                                load_adaptive,
+-                                                decomposer);
++                                                                   storage.chosen_bins,
++                                                                   load_adaptive,
++                                                                   decomposer);
+@@ -305,14 +306,15 @@ struct device_segmented_topk_air_impl : BaseType
+-                    ::rocprim::detail::atomic_add(&storage.block_local_histogram[thread_digit[i]], thread_counter[i]);
++                    ::rocprim::detail::atomic_add(&storage.block_local_histogram[thread_digit[i]],
++                                                  thread_counter[i]);
+-            auto record_to_histogram_fn
+-                = [&](auto digit) { ::rocprim::detail::atomic_add(&storage.block_local_histogram[digit], 1); };
++            auto record_to_histogram_fn = [&](auto digit)
++            { ::rocprim::detail::atomic_add(&storage.block_local_histogram[digit], 1); };
+@@ -325,56 +327,59 @@ struct device_segmented_topk_air_impl : BaseType
+-
+-    template<unsigned int Iteration, unsigned int HistogramSize, class SharedStorageType>
++    // HistogramSize is the number of valid bins in this iteration while ActualSize is the allocated size of `block_local_histogram`, deduced from the argument.
++template<unsigned int Iteration, unsigned int HistogramSize, unsigned int ActualSize, class SharedStorageType>
+-    choose_pivot_bin(
+-        SharedStorageType& storage,
+-        histogram_t<bins_per_thread> const& thread_bins,
+-        histogram_t<HistogramSize> const& block_local_histogram,
+-        SizeIn N,
+-        SizeOut K,
+-        unsigned int thread_id)
++choose_pivot_bin(
++    SharedStorageType& storage,
++    histogram_t<bins_per_thread> const& thread_bins,
++    histogram_t<ActualSize> const& block_local_histogram,
++    SizeIn N,
++    SizeOut K,
++    unsigned int thread_id)
++{
++
++    static_assert(HistogramSize <= ActualSize,
++                  "HistogramSize is larger than the size of input histogram");
++    ROCPRIM_UNROLL
++    for(std::remove_cv_t<decltype(bins_per_thread)> i = 0; i < bins_per_thread; ++i)
+-        ROCPRIM_UNROLL
+-        for(std::remove_cv_t<decltype(bins_per_thread)> i = 0; i < bins_per_thread; ++i)
++        const auto global_i = i + (thread_id * bins_per_thread);
++        if(global_i >= HistogramSize)
+-            const auto global_i = i + (thread_id * bins_per_thread);
+-            if(global_i >= HistogramSize)
+-            {
+-                break;
+-            }
++            break;
++        }
+-            // A pivot be should satisfy (cur >= K && prev < K)
+-            // The code is writing like this because I don't want to load data from shared memory
+-            // for each item, I want to load prev only when needed.
+-            // cur == block_local_histogram[global_i], using thread_bins because it's faster
+-            const auto cur = thread_bins[i];
+-            if(cur < static_cast<decltype(cur)>(K))
+-            {
+-                continue;
+-            }
++        // A pivot be should satisfy (cur >= K && prev < K)
++        // The code is writing like this because I don't want to load data from shared memory
++        // for each item, I want to load prev only when needed.
++        // cur == block_local_histogram[global_i], using thread_bins because it's faster
++        const auto cur = thread_bins[i];
++        if(cur < static_cast<decltype(cur)>(K))
++        {
++            continue;
++        }
+-            const auto prev = global_i == 0 ? 0 : block_local_histogram[global_i - 1];
+-            if(prev < static_cast<decltype(prev)>(K))
+-            {
+-                // Bin that contains pivot is found
+-                K         = K - prev;
+-                N         = cur - prev;
+-                storage.K = K;
+-                storage.N = N;
+-                storage.chosen_bins.template set<Iteration>(global_i);
+-                storage.stopped_at = static_cast<common_size_t>(K) == static_cast<common_size_t>(N)
+-                                         ? Iteration
+-                                         : num_iterations;
+-                break;
+-            }
++        const auto prev = global_i == 0 ? 0 : block_local_histogram[global_i - 1];
++        if(prev < static_cast<decltype(prev)>(K))
++        {
++            // Bin that contains pivot is found
++            K         = K - prev;
++            N         = cur - prev;
++            storage.K = K;
++            storage.N = N;
++            storage.chosen_bins.template set<Iteration>(global_i);
++            storage.stopped_at = static_cast<common_size_t>(K) == static_cast<common_size_t>(N)
++                                     ? Iteration
++                                     : num_iterations;
++            break;
++}
+-    // TODO: This function is possible to be replaced by block_reduce or segmented_reduce
+-    // But I tried to use segmented_reduce with counting_iteration, it didn't work, so this
+-    // needs to be investigated further.
++// TODO: This function is possible to be replaced by block_reduce or segmented_reduce
++// But I tried to use segmented_reduce with counting_iteration, it didn't work, so this
++// needs to be investigated further.
+@@ -479,8 +484,10 @@ struct device_segmented_topk_air_impl : BaseType
+-                [&](const auto i)
+-                { digits[i] = BaseType::template  extract_digit_of_cur_iteration<i>(key, decomposer); });
++                [&](const auto i) {
++                    digits[i]
++                        = BaseType::template extract_digit_of_cur_iteration<i>(key, decomposer);
++                });
+@@ -488,9 +495,9 @@ struct device_segmented_topk_air_impl : BaseType
+-               && !equal_last_n_bits(storage.chosen_bins.get(last_iteration - 1),
+-                                     digits[last_iteration - 1],
+-                                     bits_per_iteration))
++                    && !equal_last_n_bits(storage.chosen_bins.get(last_iteration - 1),
++                                          digits[last_iteration - 1],
++                                          bits_per_iteration))
+@@ -575,10 +582,10 @@ struct device_segmented_topk_air_impl : BaseType
+-            SizeOut      output_pos; // Initialize at Iteration 0 -> init value 0
+-            SizeOut      last_output_pos; // Initialize at Iteration 0 -> init value 0
++            SizeOut output_pos; // Initialize at Iteration 0 -> init value 0
++            SizeOut last_output_pos; // Initialize at Iteration 0 -> init value 0
+-            unsigned int stopped_at; // Initialize at Iteration 0 -> init value 0
++            unsigned int                    stopped_at; // Initialize at Iteration 0 -> init value 0
+@@ -643,13 +650,14 @@ struct device_segmented_topk_air_impl : BaseType
+-                block_load_direct_blocked(thread_id,
+-                                          storage.block_local_histogram,
+-                                          thread_bins,
+-                                          histogram_size,
+-                                          BaseType::template  extract_digit_of_cur_iteration<Iteration>(
+-                                              key_codec::get_out_of_bounds_key(decomposer),
+-                                              decomposer));
++                block_load_direct_blocked(
++                    thread_id,
++                    storage.block_local_histogram,
++                    thread_bins,
++                    histogram_size,
++                    BaseType::template extract_digit_of_cur_iteration<Iteration>(
++                        key_codec::get_out_of_bounds_key(decomposer),
++                        decomposer));
+@@ -667,12 +675,12 @@ struct device_segmented_topk_air_impl : BaseType
+-                choose_pivot_bin<Iteration>(storage,
+-                                           thread_bins,
+-                                           storage.block_local_histogram,
+-                                           N_this_iteration,
+-                                           K_this_iteration,
+-                                           thread_id);
++                choose_pivot_bin<Iteration, histogram_size>(storage,
++                                                            thread_bins,
++                                                            storage.block_local_histogram,
++                                                            N_this_iteration,
++                                                            K_this_iteration,
++                                                            thread_id);
+@@ -77,7 +77,7 @@ static inline constexpr auto in_range(const SizeIn& size)
+-            < static_cast<common_t>(std::numeric_limits<SizeType>::max());
++           < static_cast<common_t>(std::numeric_limits<SizeType>::max());
+@@ -338,7 +338,7 @@ struct device_topk_air_impl
+-    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE
++    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE
+@@ -365,7 +365,7 @@ struct device_topk_air_impl
+-    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE
++    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE
+@@ -682,7 +682,7 @@ struct device_topk_air_impl
+-    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE static void
++    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE static void
+@@ -784,7 +784,7 @@ struct device_topk_air_impl
+-    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE static void
++    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE static void
+@@ -793,7 +793,7 @@ struct device_topk_air_impl
+-        SizeIn size,
++        SizeIn size,
+@@ -893,8 +893,8 @@ struct device_topk_air_impl
+-    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE static void
+-    chose_pivot_bin(
++    ROCPRIM_DEVICE ROCPRIM_FORCE_INLINE static void
++    choose_pivot_bin(
+@@ -948,8 +948,8 @@ struct device_topk_air_impl
+-    ROCPRIM_LAUNCH_BOUNDS(ROCPRIM_DEFAULT_MAX_BLOCK_SIZE)
+-    static void
++    ROCPRIM_LAUNCH_BOUNDS(ROCPRIM_DEFAULT_MAX_BLOCK_SIZE)
++    static void
+@@ -1115,12 +1115,12 @@ struct device_topk_air_impl
+-            chose_pivot_bin<Iteration>(p_global_storage,
+-                                       thread_bins,
+-                                       storage.block_local_histogram,
+-                                       N_this_iteration,
+-                                       K_this_iteration,
+-                                       thread_id);
++            choose_pivot_bin<Iteration>(p_global_storage,
++                                        thread_bins,
++                                        storage.block_local_histogram,
++                                        N_this_iteration,
++                                        K_this_iteration,
++                                        thread_id);
+@@ -1129,8 +1129,8 @@ struct device_topk_air_impl
+-    ROCPRIM_LAUNCH_BOUNDS(ROCPRIM_DEFAULT_MAX_BLOCK_SIZE)
+-    static void
++    ROCPRIM_LAUNCH_BOUNDS(ROCPRIM_DEFAULT_MAX_BLOCK_SIZE)
++    static void
+
+## L3-11 Attention backward reuses O strides for dO
+## Motivation
+In sink attention kernel, `_bwd_preprocess` computed `delta = rowsum(O * dO)` using only `*o_strides` to address both O and dO, implicitly assuming the two tensors share the same memory layout. When a caller passes a dO whose stride differs from O (e.g. a BSHD-shaped but SBHD-strided dO against a BSHD-contiguous O produced by the forward kernel), the dO load is mis-addressed and `delta` is garbage.
+This propagates into the main backward kernel and corrupts `dQ`, `dK` and `dSink` (via `ds = p * (dp - delta)` and `dsink = -sum(exp(sink-m) * delta)`), while `dV = P^T @ dO` is unaffected because it does not depend on delta and reloads dO with its own strides inside `_bwd_dkdv_inner`.
+
+
+<!-- Explain the purpose of this PR and the goals it aims to achieve. -->
+
+## Technical Details
+
+<!-- Explain the changes along with any relevant GitHub links. -->
+
+Fixed by:
+
+- adding independent `stride_do_b/h/m/k` parameters to `_bwd_preprocess` and addressing dO with them;
+- passing `*do_strides` (already computed in the wrapper) alongside `*o_strides` when launching the preprocess kernel.
+
+## Test Plan
+
+<!-- Explain any relevant testing done to verify this PR. -->
+
+## Test Result
+
+<!-- Briefly summarize test outcomes. -->
+
+## Submission Checklist
+
+- [x] Look over the contributing guidelines at https://github.com/ROCm/ROCm/blob/develop/CONTRIBUTING.md#pull-requests.
+
+
+PATCH CHANGES
+@@ -38,6 +38,10 @@ def _bwd_preprocess(
++    stride_do_b,
++    stride_do_h,
++    stride_do_m,
++    stride_do_k,
+@@ -70,14 +74,22 @@ def _bwd_preprocess(
+-    # Offset O/DO by batch, head and q_start
+-    offs = (
++    # O and DO may have different strides (e.g. BSHD vs SBHD memory layout),
++    # so address each with its own strides.
++    offs_o = (
++    offs_do = (
++        bid * stride_do_b
++        + hid * stride_do_h
++        + q_start * stride_do_m
++        + offs_m[:, None] * stride_do_m
++        + offs_k[None, :] * stride_do_k
++    )
+@@ -87,8 +99,8 @@ def _bwd_preprocess(
+-    o = tl.load(o_ptr + offs, mask=mask, other=0.0)
+-    do = tl.load(do_ptr + offs, mask=mask, other=0.0)
++    o = tl.load(o_ptr + offs_o, mask=mask, other=0.0)
++    do = tl.load(do_ptr + offs_do, mask=mask, other=0.0)
+@@ -43,6 +43,10 @@ def _bwd_preprocess(
++    stride_do_b,
++    stride_do_h,
++    stride_do_m,
++    stride_do_k,
+@@ -75,14 +79,22 @@ def _bwd_preprocess(
+-    # Offset O/DO by batch, head and q_start
+-    offs = (
++    # O and DO may have different strides (e.g. BSHD vs SBHD memory layout),
++    # so address each with its own strides.
++    offs_o = (
++    offs_do = (
++        bid * stride_do_b
++        + hid * stride_do_h
++        + q_start * stride_do_m
++        + offs_m[:, None] * stride_do_m
++        + offs_k[None, :] * stride_do_k
++    )
+@@ -92,8 +104,8 @@ def _bwd_preprocess(
+-    o = tl.load(o_ptr + offs, mask=mask, other=0.0)
+-    do = tl.load(do_ptr + offs, mask=mask, other=0.0)
++    o = tl.load(o_ptr + offs_o, mask=mask, other=0.0)
++    do = tl.load(do_ptr + offs_do, mask=mask, other=0.0)
+@@ -181,6 +181,7 @@ def flash_attn_fused_backward(
++        *do_strides,
+@@ -221,6 +221,7 @@ def flash_attn_onekernel_backward(
++        *do_strides,
+@@ -685,6 +685,78 @@ def test_mha_backward(
++@pytest.mark.parametrize("BATCH", [2, 4])
++@pytest.mark.parametrize("SEQLEN_Q", [256, 512])
++@pytest.mark.parametrize("SEQLEN_K", [256, 512])
++@pytest.mark.parametrize("NUM_Q_HEADS", [32])
++@pytest.mark.parametrize("NUM_K_HEADS", [8])
++@pytest.mark.parametrize("HEAD_SZ", [128])
++@pytest.mark.parametrize("CAUSAL", [False])
++@pytest.mark.parametrize("FUSED", [False, True])
++def test_mha_backward_sbhd_do(
++    BATCH: int,
++    SEQLEN_Q: int,
++    SEQLEN_K: int,
++    NUM_Q_HEADS: int,
++    NUM_K_HEADS: int,
++    HEAD_SZ: int,
++    CAUSAL: bool,
++    FUSED: bool,
++    dtype=torch.float16,
++):
++    """Verify backward correctness when dO has SBHD memory layout (strides differ from O).
++
++    Creates dO as a (seqlen, batch, nheads, headdim) tensor transposed to
++    (batch, seqlen, nheads, headdim), so its strides are different from the
++    contiguous BSHD output tensor. This exercises the independent stride
++    handling for dO in _bwd_preprocess.
++    """
++    torch.cuda.empty_cache()
++    torch.manual_seed(42)
++    if FUSED and CAUSAL:
++        pytest.skip("FUSED+CAUSAL results in NaNs")
++
++    mha_set_use_fused_bwd_kernel(FUSED)
++
++    q = torch.randn(BATCH, SEQLEN_Q, NUM_Q_HEADS, HEAD_SZ, device="cuda", dtype=dtype)
++    k = torch.randn(BATCH, SEQLEN_K, NUM_K_HEADS, HEAD_SZ, device="cuda", dtype=dtype)
++    v = torch.randn(BATCH, SEQLEN_K, NUM_K_HEADS, HEAD_SZ, device="cuda", dtype=dtype)
++    q.requires_grad = True
++    k.requires_grad = True
++    v.requires_grad = True
++
++    # dO in SBHD memory layout: (seqlen, batch, nheads, headdim) viewed as BSHD
++    do_sbhd = torch.randn(
++        SEQLEN_Q, BATCH, NUM_Q_HEADS, HEAD_SZ, device="cuda", dtype=dtype
++    )
++    do = do_sbhd.transpose(0, 1)  # shape is BSHD but strides are SBHD
++    assert not do.is_contiguous(), "dO should be non-contiguous (SBHD strides)"
++
++    # Reference: use contiguous dO for the reference computation
++    do_contig = do.contiguous()
++
++    # Triton forward + backward with SBHD-strided dO
++    with torch.enable_grad():
++        triton_out = flash_attn_func(q, k, v, causal=CAUSAL)
++    triton_dq, triton_dk, triton_dv = torch.autograd.grad(triton_out, (q, k, v), do)
++
++    # Reference forward + backward (with contiguous dO)
++    torch_out, torch_grads, fwd_tol, bwd_tols = _attention_ref_with_tol(
++        q,
++        k,
++        v,
++        do_contig,
++        causal=CAUSAL,
++    )
++    torch_dq, torch_dk, torch_dv = torch_grads
++
++    triton_vals = [triton_out, triton_dq, triton_dk, triton_dv]
++    ref_vals = [torch_out, torch_dq, torch_dk, torch_dv]
++    tols = [fwd_tol] + bwd_tols
++    for tri, ref, (atol, rtol) in zip(triton_vals, ref_vals, tols):
++        torch.testing.assert_close(tri, ref.to(tri.dtype), atol=atol, rtol=rtol)
++
++
+
+## L3-12 Paged attention reconstructs the wrong KV block pitch
+
+attention_forward_decode_triton_impl's split-K kernel computed the paged block base address as `physical_block * BLOCK_SIZE_K * stride_kn`, i.e. it reconstructed the per-block stride as block_size * slot_stride and thus assumed the paged KV cache is contiguous.
+
+This is wrong for callers whose key_cache / value_cache are non-contiguous views of the paged buffer. In particular, vLLM hybrid attention+mamba models store the KV cache block-major with K/V interleaved per block ([num_blocks, 2, block_size, num_kv_heads, head_size]); the attention halves obtained via kv_cache.unbind(0) are non-contiguous with block stride 2 * block_size * num_kv_heads * head_size, i.e. 2x what the kernel assumed. The kernel then reads the wrong block memory (straddling K and V) and produces garbage attention output.
+
+Thread the real block stride (k_cache.stride(0) / v_cache.stride(0)) into the kernel and use it for the K/V block base instead of BLOCK_SIZE_K * stride_kn. This is a no-op for contiguous caches (stride(0) == BLOCK_SIZE_K * stride_kn) and makes the kernel correct for any regular paged layout, contiguous or interleaved.
+
+Validated on an interleaved (stride(0)=8192) paged cache: max abs error vs a brute-force reference dropped from ~6.3 to bf16 noise (~0.09); contiguous caches are unchanged.
+
+Internal ticket:
+ROCM-25540
+
+
+
+PATCH CHANGES
+@@ -332,6 +332,8 @@ def _fwd_kernel_splitK(
++    stride_kb,  # paged K block stride (k_cache.stride(0)); supports non-contiguous cache
++    stride_vb,  # paged V block stride (v_cache.stride(0))
+@@ -377,6 +379,8 @@ def _fwd_kernel_splitK(
++    stride_kb_i64 = tl.cast(stride_kb, tl.int64)
++    stride_vb_i64 = tl.cast(stride_vb, tl.int64)
+@@ -556,13 +560,13 @@ def _fwd_kernel_splitK(
+-                        + physical_block * BLOCK_SIZE_K * stride_kn_i64
++                        + physical_block * stride_kb_i64
+-                        + physical_block * BLOCK_SIZE_K * stride_vn_i64
++                        + physical_block * stride_vb_i64
+@@ -1372,6 +1376,11 @@ def grid(META):
++        # paged KV block strides (real k/v_cache.stride(0)); lets the kernel
++        # index a non-contiguous paged cache instead of assuming the block
++        # stride equals BLOCK_SIZE_K * stride_kn (contiguous-only).
++        stride_kb=(k_cache.stride(0) if use_block_table else 0),
++        stride_vb=(v_cache.stride(0) if use_block_table else 0),
+@@ -174,6 +174,49 @@ def _generate_block_kvcache(
++def _generate_interleaved_block_kvcache(
++    seqlen_k, paged_kv_block_size, batch_size, nheads_k, d, device, dtype
++):
++    """Paged KV cache stored block-major with K and V interleaved per block
++    ([num_blocks, 2, block_size, nheads_k, d]) -- the layout vLLM hybrid
++    attention+mamba models use.
++
++    The per-component K/V caches are *non-contiguous* views of the backing
++    buffer: their block stride is ``2 * block_size * nheads_k * d`` (twice what a
++    contiguous ``[num_blocks, block_size, nheads_k, d]`` cache would have). This
++    is the case the split-K decode kernel must honor by reading the real
++    ``stride(0)`` instead of assuming ``block_size * slot_stride``.
++    """
++    num_blocks = math.ceil(seqlen_k / paged_kv_block_size) * batch_size * 3
++    kv_cache_paged = torch.randn(
++        num_blocks,
++        2,
++        paged_kv_block_size,
++        nheads_k,
++        d,
++        device=device,
++        dtype=dtype,
++    )
++    k_cache_paged = kv_cache_paged[:, 0]  # non-contiguous view, stride(0) = 2*...
++    v_cache_paged = kv_cache_paged[:, 1]
++    block_table = rearrange(
++        torch.randperm(num_blocks, dtype=torch.int32, device=device),
++        "(b nblocks) -> b nblocks",
++        b=batch_size,
++    )
++    k_cache = rearrange(
++        k_cache_paged[block_table.to(dtype=torch.long).flatten()],
++        "(b nblocks) block_size ... -> b (nblocks block_size) ...",
++        b=batch_size,
++    )[:, :seqlen_k]
++    v_cache = rearrange(
++        v_cache_paged[block_table.to(dtype=torch.long).flatten()],
++        "(b nblocks) block_size ... -> b (nblocks block_size) ...",
++        b=batch_size,
++    )[:, :seqlen_k]
++    return k_cache, v_cache, block_table, k_cache_paged, v_cache_paged, num_blocks
++
++
+@@ -347,6 +390,145 @@ def test_flash_attn_kvcache(
++@pytest.mark.parametrize("mha_type", ["mha", "gqa"])
++@pytest.mark.parametrize("causal", [False, True])
++@pytest.mark.parametrize("paged_kv_block_size", [16, 256])
++@pytest.mark.parametrize(
++    "seqlen_q,seqlen_k",
++    [
++        (1, 339),
++        (3, 1024),
++        (17, 156),
++    ],
++)
++@pytest.mark.parametrize("d", [64, 128])
++def test_flash_attn_kvcache_noncontiguous_paged(
++    seqlen_q,
++    seqlen_k,
++    d,
++    paged_kv_block_size,
++    causal,
++    mha_type,
++):
++    """Paged decode against a non-contiguous (K/V-interleaved) paged cache.
++
++    Regression guard for the split-K decode kernel previously hard-coding the
++    paged block stride as ``block_size * slot_stride`` (contiguous-only). With an
++    interleaved ``[num_blocks, 2, block_size, nheads_k, d]`` cache the real block
++    stride is ``2 * block_size * nheads_k * d``; before the fix the kernel read
++    K/V-straddling block memory and produced garbage attention. The dense
++    reference is gathered from the same paged buffer, so this pins correct
++    numerics for any regular paged layout, contiguous or interleaved.
++    """
++    dtype = torch.bfloat16
++    device = "cuda"
++    torch.random.manual_seed(SEED)
++    torch.cuda.manual_seed(SEED)
++    batch_size = 2
++    nheads = 6
++    nheads_k = nheads if mha_type == "mha" else 3
++    assert nheads % nheads_k == 0
++
++    q = torch.randn(batch_size, seqlen_q, nheads, d, device=device, dtype=dtype)
++
++    (
++        k_cache,
++        v_cache,
++        block_table,
++        k_cache_paged,
++        v_cache_paged,
++        num_blocks,
++    ) = _generate_interleaved_block_kvcache(
++        seqlen_k, paged_kv_block_size, batch_size, nheads_k, d, device, dtype
++    )
++
++    # Sanity: the views must really be non-contiguous (block stride == 2x), else
++    # this test would silently degrade to the contiguous case and stop guarding
++    # the fix.
++    assert not k_cache_paged.is_contiguous()
++    assert not v_cache_paged.is_contiguous()
++    assert k_cache_paged.stride(0) == 2 * paged_kv_block_size * nheads_k * d
++
++    cache_seqlens = torch.randint(
++        1, seqlen_k + 1, (batch_size,), dtype=torch.int32, device=device
++    )
++
++    arange = rearrange(torch.arange(seqlen_k, device=device), "s -> 1 s")
++    key_padding_mask = arange < rearrange(cache_seqlens, "b -> b 1")
++
++    k_cache_rep = repeat(k_cache, "b s h d -> b s (h g) d", g=nheads // nheads_k)
++    v_cache_rep = repeat(v_cache, "b s h d -> b s (h g) d", g=nheads // nheads_k)
++
++    out = flash_attn_with_kvcache(
++        q,
++        k_cache_paged,
++        v_cache_paged,
++        cache_seqlens=cache_seqlens,
++        page_table=block_table,
++        causal=causal,
++    )
++    torch.cuda.synchronize()
++    if isinstance(out, tuple):
++        out = out[0]
++    out = out.to(dtype)
++
++    out_ref, _ = attention_ref(
++        q,
++        k_cache_rep,
++        v_cache_rep,
++        None,
++        key_padding_mask,
++        None,
++        0.0,
++        None,
++        causal=causal,
++        window_size=(-1, -1),
++    )
++    out_pt, _ = attention_ref(
++        q,
++        k_cache_rep,
++        v_cache_rep,
++        None,
++        key_padding_mask,
++        None,
++        0.0,
++        None,
++        causal=causal,
++        window_size=(-1, -1),
++        upcast=False,
++        reorder_ops=True,
++    )
++
++    pt_max_diff = (out_pt - out_ref).abs().max().item()
++    our_max_diff = (out - out_ref).abs().max().item()
++    mult = 3
++    assert our_max_diff <= mult * pt_max_diff + 1e-5, (
++        f"Non-contiguous paged output max diff {our_max_diff:.6e} exceeds "
++        f"{mult}x Pytorch baseline diff {pt_max_diff:.6e} + 1e-5"
++    )
++
++    # The exact same data laid out in a *contiguous* paged cache must produce the
++    # same result -- this directly pins the kernel to the real block stride
++    # rather than the contiguous-only assumption.
++    out_contig = flash_attn_with_kvcache(
++        q,
++        k_cache_paged.contiguous(),
++        v_cache_paged.contiguous(),
++        cache_seqlens=cache_seqlens,
++        page_table=block_table,
++        causal=causal,
++    )
++    torch.cuda.synchronize()
++    if isinstance(out_contig, tuple):
++        out_contig = out_contig[0]
++    out_contig = out_contig.to(dtype)
++    contig_diff = (out - out_contig).abs().max().item()
++    assert contig_diff < 1e-5, (
++        f"Non-contiguous vs contiguous paged cache differ by {contig_diff:.6e} "
++        "(> 1e-5): the kernel is not honoring the real paged block stride"
++    )
++
++
+
+## L3-17 Empty attention splits leave unreadable merge scratch
+`mla_decode_gluon` possibly produces inaccurate results when `NUM_KV_SPLITS` exceeds the actual sequence length(`num_iter = 0`).
+
+The changes include
+
+1. In mla kernel: for an empty split, make early return;
+2. In reduce kernel:  guard the log-sum-exp to get zero weight when get -inf lse.
+
+PATCH CHANGES
+@@ -117,6 +117,33 @@ def _mla_decode_gluon(
++    # split-KV: each program covers [split_kv_start, split_kv_end).
++    # OLD: ceil-based per_split. The LAST split could be empty (num_iter=0),
++    # which breaks the unconditional epilogue-2 consume. Kept here as commented
++    # reference; remove in cleanup.
++    # kv_len_per_split = gl.cdiv(cur_batch_seq_len, NUM_KV_SPLITS)
++    # split_kv_start = kv_len_per_split * split_kv_id
++    # split_kv_end = gl.minimum(split_kv_start + kv_len_per_split, cur_batch_seq_len)
++    #
++    # NEW: floor per_split with the last split absorbing the remainder
++    # (remainder = seq mod NUM_KV_SPLITS, in [0, NUM_KV_SPLITS)). Combined with
++    # the wrapper bound min_kv_seq_len >= NUM_KV_SPLITS this guarantees every
++    # split is non-empty (split_len >= floor >= 1, hence num_iter >= 1); bh64
++    # additionally bounds min_kv_seq_len so num_iter >= 3 for its gl.assume.
++    # Trade-off: at seqs just above the wrapper minimum the last CU does up to
++    # ~(floor + NUM_KV_SPLITS - 1)/floor more work than the others.
++    kv_len_per_split = cur_batch_seq_len // NUM_KV_SPLITS
++    split_kv_start = kv_len_per_split * split_kv_id
++    split_kv_end = split_kv_start + kv_len_per_split
++    if split_kv_id == NUM_KV_SPLITS - 1:
++        split_kv_end = cur_batch_seq_len
++    num_iter = gl.cdiv(split_kv_end - split_kv_start, BLOCK_N)
++    start_n = split_kv_start
++
++    # early return with empty kv slice to save compute
++    if split_kv_start >= split_kv_end:
++        return
++
+@@ -325,29 +352,6 @@ def _mla_decode_gluon(
+-    # split-KV: each program covers [split_kv_start, split_kv_end).
+-    # OLD: ceil-based per_split. The LAST split could be empty (num_iter=0),
+-    # which breaks the unconditional epilogue-2 consume. Kept here as commented
+-    # reference; remove in cleanup.
+-    # kv_len_per_split = gl.cdiv(cur_batch_seq_len, NUM_KV_SPLITS)
+-    # split_kv_start = kv_len_per_split * split_kv_id
+-    # split_kv_end = gl.minimum(split_kv_start + kv_len_per_split, cur_batch_seq_len)
+-    #
+-    # NEW: floor per_split with the last split absorbing the remainder
+-    # (remainder = seq mod NUM_KV_SPLITS, in [0, NUM_KV_SPLITS)). Combined with
+-    # the wrapper bound min_kv_seq_len >= NUM_KV_SPLITS this guarantees every
+-    # split is non-empty (split_len >= floor >= 1, hence num_iter >= 1); bh64
+-    # additionally bounds min_kv_seq_len so num_iter >= 3 for its gl.assume.
+-    # Trade-off: at seqs just above the wrapper minimum the last CU does up to
+-    # ~(floor + NUM_KV_SPLITS - 1)/floor more work than the others.
+-    kv_len_per_split = cur_batch_seq_len // NUM_KV_SPLITS
+-    split_kv_start = kv_len_per_split * split_kv_id
+-    split_kv_end = split_kv_start + kv_len_per_split
+-    if split_kv_id == NUM_KV_SPLITS - 1:
+-        split_kv_end = cur_batch_seq_len
+-    num_iter = gl.cdiv(split_kv_end - split_kv_start, BLOCK_N)
+-    start_n = split_kv_start
+-
+@@ -658,6 +662,7 @@ def _mla_softmax_reducev_kernel(
++    B_seq_len,  # same seq_info as the decode kernel to derive empty kv splits
+@@ -671,10 +676,22 @@ def _mla_softmax_reducev_kernel(
++    USE_2D_VIEW: tl.constexpr,
++    # Recompute this batch's seq len exactly as the decode kernel did, so we can
++    # rederive which splits are empty. Stage-1 early-returns on empty splits
++    # (num_iter == 0) and writes nothing, so their logits_buf / mid_lse slots hold
++    # raw, uninitialised memory - they cannot be loaded or reduced.
++    if USE_2D_VIEW:
++        cur_batch_seq_len = tl.load(B_seq_len + cur_batch)
++    else:
++        batch_page_start = tl.load(B_seq_len + cur_batch)
++        cur_batch_seq_len = tl.load(B_seq_len + cur_batch + 1) - batch_page_start
++    kv_len_per_split = cur_batch_seq_len // NUM_KV_SPLITS
++
+@@ -683,23 +700,24 @@ def _mla_softmax_reducev_kernel(
+-    # all splits non-empty (floor-with-remainder-on-last), so merge unconditionally.
+-    for split_kv_id in range(0, NUM_KV_SPLITS):
++    LOOP_START = NUM_KV_SPLITS - 1 if kv_len_per_split == 0 else 0
++    for split_kv_id in range(LOOP_START, NUM_KV_SPLITS):
+-        old_scale = tl.exp(e_max - n_e_max)
++        old_scale = tl.where(e_max == -float("inf"), 0.0, tl.exp(e_max - n_e_max))
+-        exp_logic = tl.exp(logits_1 - n_e_max)
++        exp_logic = tl.where(logits_1 == -float("inf"), 0.0, tl.exp(logits_1 - n_e_max))
++    out = acc / e_sum if e_sum > 0.0 else tl.zeros([HEAD_DIM_CKV], dtype=tl.float32)
+-        acc / e_sum,
++        out,
+@@ -926,6 +944,7 @@ def mla_decode_gluon(
++        seq_info,
+@@ -939,6 +958,7 @@ def mla_decode_gluon(
++        USE_2D_VIEW=use_2d_view,
+
+## L3-18 MoE sorting leaves stale reverse routes for scatter
+## Motivation
+
+<!-- Explain the purpose of this PR and the goals it aims to achieve. -->
+
+Opus sorting can leave `reverse_sorted` entries unwritten when routing repeats an expert with zero weight. The scatter reduction then reads stale allocator contents as sorted row indices, which can cause an illegal GPU memory access.
+
+Initialize all reverse route indices to `-1` on the current HIP stream before sorting. Valid routes overwrite their entries, while unwritten slots retain the sentinel that scatter reduction skips. Remove the redundant Python-side initialization for EP routing.
+
+Validated locally:
+- Reproduced the illegal access before the fix and verified the original tuned scatter kernel passes afterward.
+- Checked shared-expert routing with duplicate zero-weight slots at 256 and 32768 tokens.
+- Verified `torch.compile`, non-default stream execution, CUDA Graph replay with changed routing, and existing Opus sorting checks.
+
+## Technical Details
+
+<!-- Explain the changes along with any relevant GitHub links. -->
+
+## Test Plan
+
+<!-- Explain any relevant testing done to verify this PR. -->
+
+## Test Result
+
+<!-- Briefly summarize test outcomes. -->
+
+## Submission Checklist
+
+- [ ] Look over the contributing guidelines at https://github.com/ROCm/TheRock/blob/main/GOVERNANCE.md#pull-requests.
+
+
+PATCH CHANGES
+@@ -489,14 +489,7 @@ def _moe_sorting_impl(
+-        # The sort writes local routes only; EP leaves remote routes at -1,
+-        # which the scatter reduce skips.
+-        if expert_mask is not None:
+-            aux_reverse_sorted = torch.full(
+-                (M * topk,), -1, dtype=dtypes.i32, device=device
+-            )
+-        else:
+-            aux_reverse_sorted = torch.empty(M * topk, dtype=dtypes.i32, device=device)
++        aux_reverse_sorted = torch.empty(M * topk, dtype=dtypes.i32, device=device)
+@@ -1133,6 +1133,14 @@ struct MoeSortingKernel
++        if(kargs.p_reverse_sorted)
++        {
++            opus::index_t* p_reverse_sorted = static_cast<opus::index_t*>(kargs.p_reverse_sorted);
++            const opus::index_t routes      = kargs.tokens * kargs.topk_mdiv.divisor;
++            for(opus::index_t i = threadIdx.x; i < routes; i += kBlockSize)
++                p_reverse_sorted[i] = -1;
++        }
++
+@@ -1371,6 +1379,22 @@ OPUS_D void moe_buf_set_zero_kernel_2d(void* buf,
++template <opus::index_t kBlockSize>
++OPUS_D void moe_sorting_reverse_sorted_set_invalid(void* p_reverse_sorted,
++                                                   opus::index_t tokens,
++                                                   opus::index_t topk)
++{
++    if(p_reverse_sorted == nullptr)
++        return;
++    opus::index_t* p_buf       = reinterpret_cast<opus::index_t*>(p_reverse_sorted);
++    const opus::index_t routes = tokens * topk;
++    for(opus::index_t i = blockIdx.x * kBlockSize + threadIdx.x; i < routes;
++        i += gridDim.x * kBlockSize)
++    {
++        p_buf[i] = -1;
++    }
++}
++
+@@ -1629,6 +1653,7 @@ struct MoeSortingMultiPhaseKernel_P0_v1
++        void* p_reverse_sorted;
+@@ -1654,6 +1679,7 @@ struct MoeSortingMultiPhaseKernel_P0_v1
++        k.p_reverse_sorted = h.p_reverse_sorted;
+@@ -1670,6 +1696,9 @@ struct MoeSortingMultiPhaseKernel_P0_v1
++        impl::moe_sorting_reverse_sorted_set_invalid<kBlockSize>(
++            kargs.p_reverse_sorted, kargs.tokens, kargs.topk_mdiv.divisor);
++
+@@ -1758,6 +1787,7 @@ struct MoeSortingMultiPhaseKernel_P0_v2
++        void* p_reverse_sorted;
+@@ -1786,6 +1816,7 @@ struct MoeSortingMultiPhaseKernel_P0_v2
++        k.p_reverse_sorted    = h.p_reverse_sorted;
+@@ -1802,6 +1833,9 @@ struct MoeSortingMultiPhaseKernel_P0_v2
++        impl::moe_sorting_reverse_sorted_set_invalid<kBlockSize>(
++            kargs.p_reverse_sorted, kargs.tokens, kargs.topk_mdiv.divisor);
++
+@@ -51,6 +51,14 @@ void moe_sorting_opus_fwd(aiter_tensor_t& topk_ids,
++    if(reverse_sorted.has_value())
++    {
++        auto& reverse = reverse_sorted.value();
++        AITER_CHECK(reverse.dtype() == AITER_DTYPE_i32 && reverse.is_contiguous() &&
++                        reverse.numel() >= static_cast<int64_t>(num_tokens) * topk,
++                    "reverse_sorted must be a contiguous int32 buffer for tokens * topk routes");
++    }
++

@@ -136,3 +136,6 @@ for _cid, _spec in CASES.items():
 
 from operator_cases import OPERATOR_CASES
 CASES.update(OPERATOR_CASES)
+
+from queue_cases import QUEUE_CASES
+CASES.update(QUEUE_CASES)

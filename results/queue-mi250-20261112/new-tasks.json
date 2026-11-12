@@ -1,0 +1,128 @@
+[
+  {
+    "case_id": "amd055",
+    "research_candidate_id": "L2-01",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd056",
+    "research_candidate_id": "L2-02",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd057",
+    "research_candidate_id": "L2-04",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd058",
+    "research_candidate_id": "L2-05",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd059",
+    "research_candidate_id": "L2-06",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a3"
+  },
+  {
+    "case_id": "amd060",
+    "research_candidate_id": "L2-07",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd061",
+    "research_candidate_id": "L2-08",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd062",
+    "research_candidate_id": "L2-09",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd063",
+    "research_candidate_id": "L2-10",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd064",
+    "research_candidate_id": "L2-12",
+    "proposed_tier": "L2",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd065",
+    "research_candidate_id": "L3-01",
+    "proposed_tier": "L3",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a4"
+  },
+  {
+    "case_id": "amd066",
+    "research_candidate_id": "L3-07",
+    "proposed_tier": "L3",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd067",
+    "research_candidate_id": "L3-08",
+    "proposed_tier": "L3",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd068",
+    "research_candidate_id": "L3-10",
+    "proposed_tier": "L3",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd069",
+    "research_candidate_id": "L3-11",
+    "proposed_tier": "L3",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd070",
+    "research_candidate_id": "L3-12",
+    "proposed_tier": "L3",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd071",
+    "research_candidate_id": "L3-17",
+    "proposed_tier": "L3",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a2"
+  },
+  {
+    "case_id": "amd072",
+    "research_candidate_id": "L3-18",
+    "proposed_tier": "L3",
+    "status": "gpu_validated",
+    "validation_run": "mi250-queue-a4"
+  }
+]

@@ -1,0 +1,287 @@
+{
+  "status": "pass",
+  "task_packages": 24,
+  "package_files": 120,
+  "invocations": {
+    "healthy": 1200,
+    "faulty": 1200,
+    "restored": 1200
+  },
+  "total_invocations": 3600,
+  "faulty_failing_invocations": 720,
+  "original_definitions_unchanged": 48,
+  "cases": [
+    {
+      "case_id": "amd049",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 540672
+    },
+    {
+      "case_id": "amd050",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 25,
+      "max_physical_input_bytes": 1296
+    },
+    {
+      "case_id": "amd051",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 23040
+    },
+    {
+      "case_id": "amd052",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 25,
+      "max_physical_input_bytes": 27648
+    },
+    {
+      "case_id": "amd053",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 25,
+      "max_physical_input_bytes": 63736
+    },
+    {
+      "case_id": "amd054",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 4194372
+    },
+    {
+      "case_id": "amd055",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 2376
+    },
+    {
+      "case_id": "amd056",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 25,
+      "max_physical_input_bytes": 3720
+    },
+    {
+      "case_id": "amd057",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 2240
+    },
+    {
+      "case_id": "amd058",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 35,
+      "max_physical_input_bytes": 3640
+    },
+    {
+      "case_id": "amd059",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 25,
+      "max_physical_input_bytes": 33792
+    },
+    {
+      "case_id": "amd060",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 35,
+      "max_physical_input_bytes": 2520
+    },
+    {
+      "case_id": "amd061",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 35,
+      "max_physical_input_bytes": 6480
+    },
+    {
+      "case_id": "amd062",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 3640
+    },
+    {
+      "case_id": "amd063",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 16496
+    },
+    {
+      "case_id": "amd064",
+      "tier": "L2",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 4680
+    },
+    {
+      "case_id": "amd065",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 2147483832
+    },
+    {
+      "case_id": "amd066",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 225280
+    },
+    {
+      "case_id": "amd067",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 516
+    },
+    {
+      "case_id": "amd068",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 14364
+    },
+    {
+      "case_id": "amd069",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 35,
+      "max_physical_input_bytes": 1320
+    },
+    {
+      "case_id": "amd070",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 35,
+      "max_physical_input_bytes": 17280
+    },
+    {
+      "case_id": "amd071",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 1240
+    },
+    {
+      "case_id": "amd072",
+      "tier": "L3",
+      "invocations": {
+        "healthy": 50,
+        "faulty": 50,
+        "restored": 50
+      },
+      "faulty_failures": 30,
+      "max_physical_input_bytes": 2176
+    }
+  ],
+  "archives": {
+    "evidence.tar.gz": "0b22b96b026859aedfd088970a42b046581e5cfe52c2027364cfacfa6ae48372",
+    "source-a1.tar.gz": "1f71019a17cd649ee27daeace634dc8b56e2241c5c6436c047cd9b524d9b721a",
+    "source-a2.tar.gz": "5b60776794ba0cf9453694bbec6387b7e7070749e89ad3beb0af2cb278afbf0e",
+    "source-a3-update.tar.gz": "7510da3fa9b32ffb4113770dff5078d97494efa8fc37d1a0f937359955eb0b22",
+    "tasks-mi250.tar.gz": "6cf6618ed4424c791fedb5ef93db95b36d287fdd655ddd64af1b87f1dee5eb5b"
+  },
+  "llm_evaluation_performed": false
+}

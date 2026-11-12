@@ -1,4 +1,9 @@
-# Operator task cohort
+# First operator task cohort
+
+This guide records the original six-task delivery. The current operator set has
+24 tasks, including [18 queue implementations](QUEUE.md). Use
+`packages/mi250-queue/` for the current evaluator; the original packages and
+evidence below remain reproducible with their archived source snapshots.
 
 Six source-grounded tasks extend the original 48 compact kernels. Each task
 contains an editable HIP file with the operator's host invocation and device

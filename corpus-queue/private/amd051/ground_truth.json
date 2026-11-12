@@ -1,0 +1,155 @@
+{
+  "family": "operator_scheduling",
+  "mechanism": "amd051",
+  "context": "Compute the routing-weighted sum of expert linear projections.",
+  "explanation": "A remainder-blind XCD-style tile remapping duplicates expert/column tiles and omits others. Stage two atomically counts duplicate work.",
+  "mutation": {
+    "before": "    const int remainder = total % groups;\n    return cluster * quotient + (cluster < remainder ? cluster : remainder) + local;",
+    "after": "    return cluster * quotient + local;",
+    "source_offset": 302
+  },
+  "visible": [
+    {
+      "params": [
+        9,
+        18,
+        5,
+        32,
+        8
+      ],
+      "seed": 1,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        8,
+        7,
+        32,
+        8
+      ],
+      "seed": 2,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        3,
+        4,
+        16,
+        8
+      ],
+      "seed": 3,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        7,
+        5,
+        9,
+        19,
+        1
+      ],
+      "seed": 4,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        16,
+        11,
+        3,
+        33,
+        8
+      ],
+      "seed": 101,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        7,
+        11,
+        17,
+        4
+      ],
+      "seed": 102,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        16,
+        4,
+        16,
+        8
+      ],
+      "seed": 103,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        9,
+        7,
+        15,
+        8
+      ],
+      "seed": 104,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        6,
+        5,
+        5,
+        31,
+        3
+      ],
+      "seed": 105,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        4,
+        3,
+        48,
+        4
+      ],
+      "seed": 106,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

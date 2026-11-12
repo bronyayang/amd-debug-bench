@@ -2,16 +2,22 @@
 
 The project builds an AMD-semantics fault-injection benchmark, a debugging
 harness, and an empirical analysis of model repairs. This repository contains
-54 GPU-validated tasks: the original 48 compact kernels and six new operator
+72 GPU-validated tasks: the original 48 compact kernels and 24 operator
 tasks, plus the GPU evaluator, LLM repair loop, and Gateway model screening.
 The Overleaf proposal is maintained separately.
 
-**New operator tasks:** [six runnable packages](packages/mi250-operators),
-covering split-K planning, packed FP64 output, routed tiles, producer/consumer
-coverage, BF16 invocation, and actual hipCUB/rocPRIM scratch corruption on MI250.
-Their selected runs contain **900 operator invocations**. See the
-[task guide](operators/README.md) and [validation evidence](results/operators-mi250-20261112/README.md).
-L2/L3 labels are provisional; model difficulty has not been measured for these six.
+**Current tier breakdown: 48 L1, 12 proposed L2, 12 proposed L3.**
+The [current 24 operator packages](packages/mi250-queue) include **18 newly
+implemented tasks from the preserved candidate queue**, covering attention,
+quantization, grouped GEMM, DPP reductions, real buffer loads above 2 GiB, routing,
+top-k and attention gradients. Selected MI250 evidence contains **3,600 operator
+invocations**. See the [new task guide](operators/QUEUE.md) and
+[validation evidence](results/queue-mi250-20261112/README.md).
+L2/L3 labels are provisional; their model difficulty has not been measured.
+
+The [first six-task delivery](results/operators-mi250-20261112/README.md) and
+its original packages remain as historical artifacts. Reproduce those with
+their pinned source snapshots; the shared evaluator has since changed.
 
 **MI250 and MI355X validation: 48/48 tasks on each GPU, 3,888 executions per
 platform.** See [running instructions](docs/RUNNING.md) for the model harness and
@@ -26,8 +32,9 @@ uses real AMD bug-fix PRs to move from local repairs to complete operators and
 interactions between layouts, addressing, and pipeline stages. The
 [expanded PR investigation](research/amd-prs-expanded-20261111/README.md)
 identifies **31 candidates: 13 for Level 2 and 18 for Level 3**, selected from
-64 reviewed PR records. That shortlist is historical. The six operator tasks
-above are the first implemented cohort from the broader research.
+64 reviewed PR records. That shortlist is historical. **18 of those designs
+are now implemented and validated; 13 remain pending** (3 L2 and 10 L3).
+The first six operator tasks came from separate records in the broader research.
 
 **Unpruned research:** the [broader source archive](research/amd-bugs-unpruned-20261111/README.md)
 retains **14,856 PR/issue records from 11 repositories**, with complete captured
@@ -63,9 +70,12 @@ source simply reverses a recorded mutation and is a known-correct control.
 - `cases.py`, `expanded_cases.py`: private healthy source, one source mutation per
   task, contracts, test configurations, and mechanism/context labels.
 - `operator_cases.py`, `operator_data.py`, `operator_runtime.py`, `operators/`:
-  six operator definitions, scalar references, variable-shaped execution,
-  source provenance, and delivery/audit tools. `corpus-operators/` holds their
-  generated sources and contracts; its private directory contains answers.
+  original operator definitions, scalar references, variable-shaped execution,
+  source provenance, and delivery/audit tools.
+- `queue_cases.py`, `queue_data.py`: 18 queue implementations and independent
+  mathematical references. `corpus-queue/` contains all 24 operators with current
+  definitions; `packages/mi250-queue/` contains the agent-facing packages.
+  Private directories and research/provenance files contain answers.
 - `case_data.py`: independent scalar Python input generators and references for
   expanded cases. The original six use their existing Torch CPU references.
 - `bridge.hip.cpp`: fixed HIP launch bridge supporting 64- and 128-thread rows.

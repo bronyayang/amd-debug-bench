@@ -1,0 +1,22 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "Exact equality for the supplied exactly representable dyadic inputs; finite output required. General operation semantics are specified below.",
+  "case_id": "amd072",
+  "operation": "Sort weighted expert routes, compute expert outputs, and scatter-sum them back to tokens.",
+  "parameters": [
+    "tokens",
+    "experts",
+    "top-K routes per token",
+    "width"
+  ],
+  "tensors": "x[tokens,width], y[experts,width], z concatenates expert IDs[tokens,topK] and routing weights[tokens,topK], all float64. out[t,d]=sum_j weight[t,j]*x[t,d]*y[id[t,j],d]. Duplicate experts and zero-weight routes are legal.",
+  "dtype": "float64",
+  "workspace": "Arbitrary byte alignment for amd054; 256-byte aligned otherwise. Size is queried from the candidate."
+}
