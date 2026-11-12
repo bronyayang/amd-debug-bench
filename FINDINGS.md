@@ -210,3 +210,44 @@ GPU run is separate evidence and does not validate these native HIP kernels.
   reports. `results/CATALOG.md` lists the complete admitted corpus.
 - Admission validates the injected faults and their known corrections. It is
   not an LLM debugging success rate. No model-generated repair has been scored.
+
+## Broad source research — 2026-11-12
+
+- The unpruned research snapshot retains 14,856 PR/issue search records from
+  11 repositories. All 103 search leaves, all record metadata, and all captured
+  issue-comment and PR-review-summary connections completed. These records
+  include irrelevant and uncertain matches for later pruning; they are not
+  14,856 verified AMD bugs.
+- `research/amd-bugs-unpruned-20261111/review-ledger.json` records 50 scoped
+  technical assessments: 44 new to the previous 64-record review and six
+  revisited. Read scope is explicit, including body-only and partial-patch
+  investigations. `DEEP_REVIEW.md` records mechanisms, evaluation implications,
+  hardware requirements, upstream measurements and unresolved evidence.
+- Original commit history resolves AITER #5480's earlier apparent inconsistency.
+  The original fix selects valid per-thread quantization chunks for group size
+  32 in the 4096 < width <= 6144 dispatch band. A later merge obscured the bug
+  in the final PR comparison. The previous catalog remains historical; its
+  uncertainty on this source is superseded by the new original-commit evidence.
+- Newly traced mechanisms include MI250X scratch-alignment scan corruption,
+  incorrect scalar-memory wait counters, packed FP64 epilogue scaling, several
+  distinct LDS reuse/completion edges, MoE producer/consumer coverage, sparse
+  metadata/type erasure, and scale-product overflow before finite outputs.
+  Native support and adaptations are distinguished in `DESIGN_MAP.md`.
+- Source and oracle review found tests that encoded a sparse-compression bug,
+  output tolerances that missed reported corruption, and memory faults whose
+  numerical outputs could remain correct. Six independent CPU reasoning checks
+  demonstrate selected arithmetic/contract pitfalls; no GPU access, race or
+  full upstream operator is reproduced by those checks.
+- The archive contains 2,769 diff responses, 26 file-patch fallbacks and 88
+  follow-up responses. Five diff responses need changed-file-count reconciliation;
+  five have an unavailable-diff record and 9,877 main-archive PR diff slots
+  remain uncollected. REST quota exhaustion paused patch and inline-review
+  downloads. No collector is left running; the cache is resumable.
+- Collection tooling preserves historical excluded records, paginates beyond
+  GitHub's result cap, retries incomplete searches, splits failing metadata
+  batches, preserves non-UTF-8 patch bytes, and leaves rate-limited evidence
+  pending. The full local suite passes 40 tests, including ten collector tests.
+  Archive hashes, query membership, discussion completeness and source identities
+  are checked separately in `archive-audit.json`.
+- No new GPU task or model result is added by this research pass. The runnable
+  corpus remains 48 tasks; the earlier 31-source-candidate shortlist is retained.

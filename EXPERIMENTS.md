@@ -47,3 +47,15 @@ reproduced kernel correctness fault.
 | November 11 MI250 access check | SSH to cached c10-08 destination | Banner-exchange timeout; no GPU workload started. Continued the public-PR investigation locally. |
 | Expanded harder-tier source review, November 11 | `research/amd-prs-expanded-20261111/catalog.json` and `README.md` | 20 additional searches, 44 additional PR records reviewed; 64 records total. Selected 31 candidates (13 L2, 18 L3), including the original six. Actual file lists checked against PR changed-file counts; head/merge/blob SHAs and text-patch hashes recorded. No GPU or model runs. |
 | Final-patch consistency review | Per-source dispositions and per-candidate qualifications in the expanded catalog | Kept compile-only, binary-only, architecture-dependent and unclear sources separate. Did not count AITER #5480/#4014 based solely on their descriptions; #4673 remains a related alternative to #6661. |
+
+## 2026-11-12 unpruned source research
+
+| Work | Evidence | Outcome |
+|---|---|---|
+| Broad public source collection | `research/amd-bugs-unpruned-20261111/manifest.json` and per-repository archives | 14,856 records, 11 repositories, 103 complete search leaves; full captured metadata/discussion connections. No pruning or new GPU tasks. |
+| Technical source reading | `review-ledger.json`, `DEEP_REVIEW.md`, `DESIGN_MAP.md` in the snapshot | 50 scoped assessments; 44 additional source records and six revisits beyond the historical 64. Full and partial reading distinguished. |
+| Original-commit follow-up | AITER #5480 commit history and `5480-original.json` in `followups.jsonl.gz` | Recovered the original quantization dispatch bug obscured by the final branch comparison; supersedes earlier uncertainty without rewriting historical records. |
+| Independent author reasoning | `research/author_checks.py`, snapshot `author-checks.json` | Six CPU checks pass for sparse defaults/packing, scale range, scratch alignment, packed bounds and MoE launch units. No GPU or full-operator proof. |
+| Collection failures and recovery | Snapshot `collection-history.json`; local resumable cache | Fixed Boolean-query limits, transient search failures, GraphQL payload failures and non-UTF-8 patch handling. Completed metadata and long discussion pagination. |
+| REST quota exhaustion | Snapshot collection status | Patch downloader paused at 0/5,000 requests; 9,877 main-archive PR diff slots and further inline-review requests remain pending. No background collector remains. |
+| Local regression and artifact checks | Ten collector tests plus existing suite; `archive-audit.json` | 40 local tests pass; archive hashes, exact diff hashes, unique source identities, query coverage and captured discussion counts verified. |

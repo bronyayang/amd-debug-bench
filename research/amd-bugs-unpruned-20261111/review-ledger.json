@@ -1,0 +1,458 @@
+{
+  "policy": "Manually authored reading ledger. Scope is explicit; partial reading and unresolved findings remain visible. Counts are source records, not bugs, candidates, tasks or independent mechanisms.",
+  "record_count": 50,
+  "records_new_to_prior_64": 44,
+  "records_overlapping_prior_64": 6,
+  "records": [
+    {
+      "repo": "ROCm/aiter",
+      "number": 5480,
+      "url": "https://github.com/ROCm/aiter/pull/5480",
+      "read_scope": "original fix commit and tests",
+      "finding": "Recovered bug obscured by final branch comparison",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 2011,
+      "url": "https://github.com/ROCm/aiter/pull/2011",
+      "read_scope": "all four file patches and discussions",
+      "finding": "Store hazard must be isolated from conversion and dispatch changes",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 4014,
+      "url": "https://github.com/ROCm/aiter/pull/4014",
+      "read_scope": "complete patch and commit message",
+      "finding": "Local-vector cleanup rather than a newly established over-read",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 3078,
+      "url": "https://github.com/ROCm/aiter/pull/3078",
+      "read_scope": "complete patch and available report",
+      "finding": "Paired RoPE vector load width",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 6598,
+      "url": "https://github.com/ROCm/aiter/pull/6598",
+      "read_scope": "complete patch and discussions",
+      "finding": "Producer coverage, units, and actual launch dimensions",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 4315,
+      "url": "https://github.com/ROCm/aiter/pull/4315",
+      "read_scope": "report and relationship to later repair",
+      "finding": "Retained earlier swizzle correction",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 7567,
+      "url": "https://github.com/ROCm/aiter/pull/7567",
+      "read_scope": "all five patches and discussions",
+      "finding": "XCD permutation plus real MoE tile occupancy",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 7637,
+      "url": "https://github.com/ROCm/aiter/pull/7637",
+      "read_scope": "both patches and validation discussion",
+      "finding": "Atomic split ownership and global mask disagree",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 3556,
+      "url": "https://github.com/ROCm/aiter/pull/3556",
+      "read_scope": "report",
+      "finding": "Reference E8M0 conversion is also fallible",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 6724,
+      "url": "https://github.com/ROCm/aiter/issues/6724",
+      "read_scope": "report",
+      "finding": "Reduction label hides atomic output initialization contract",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/aiter",
+      "number": 5418,
+      "url": "https://github.com/ROCm/aiter/issues/5418",
+      "read_scope": "report",
+      "finding": "gfx1250 asynchronous global-to-LDS compiler lead",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "number": 2656,
+      "url": "https://github.com/ROCm/composable_kernel/pull/2656",
+      "read_scope": "all four patches",
+      "finding": "Reduction API removal does not establish a supported sum-of-squares fix",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "number": 3611,
+      "url": "https://github.com/ROCm/composable_kernel/pull/3611",
+      "read_scope": "V2 pipeline patch and metadata",
+      "finding": "Called block-GEMM prefetch contract still needs tracing",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "number": 3759,
+      "url": "https://github.com/ROCm/composable_kernel/pull/3759",
+      "read_scope": "three implementation patches and selected regression sections",
+      "finding": "Sparse defaults, packed type erasure, and metadata convention",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 12594,
+      "url": "https://github.com/ROCm/rocm-libraries/pull/12594",
+      "read_scope": "all four patches including regression",
+      "finding": "Packed BF16 global atomics lose buffer bounds",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 9176,
+      "url": "https://github.com/ROCm/rocm-libraries/pull/9176",
+      "read_scope": "generator and numerical test hunks",
+      "finding": "Native XF32 rounding and register-use scheduling",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 8309,
+      "url": "https://github.com/ROCm/rocm-libraries/pull/8309",
+      "read_scope": "report",
+      "finding": "WMMA bank conflict performance lead",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 11293,
+      "url": "https://github.com/ROCm/rocm-libraries/pull/11293",
+      "read_scope": "implementation and tests plus documentation contract",
+      "finding": "Scratch physical-base alignment in a vendored copy",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 8263,
+      "url": "https://github.com/ROCm/rocm-libraries/issues/8263",
+      "read_scope": "complete report and reproducer",
+      "finding": "MI250X scratch-alignment scan failure",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 13295,
+      "url": "https://github.com/ROCm/rocm-libraries/pull/13295",
+      "read_scope": "complete patches and report",
+      "finding": "Persistent-loop LDS reuse",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 15521,
+      "url": "https://github.com/ROCm/rocm-libraries/pull/15521",
+      "read_scope": "implementation and report with test inventory",
+      "finding": "Drain LDS reads before DirectToLds rendezvous",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 14129,
+      "url": "https://github.com/ROCm/rocm-libraries/issues/14129",
+      "read_scope": "complete report",
+      "finding": "Production gfx950 schedule cause not isolated",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 14819,
+      "url": "https://github.com/ROCm/rocm-libraries/issues/14819",
+      "read_scope": "complete report and reproducer",
+      "finding": "Multi-batch GEMV reduction-buffer reuse",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 13316,
+      "url": "https://github.com/ROCm/rocm-libraries/issues/13316",
+      "read_scope": "report and selected reproducer setup",
+      "finding": "Graph capture retains handle-owned synchronizer",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "number": 14239,
+      "url": "https://github.com/ROCm/rocm-libraries/pull/14239",
+      "read_scope": "complete report and Python helper/loop patches",
+      "finding": "E8M0 product range and single-rounding contract",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "number": 778,
+      "url": "https://github.com/ROCm/rocPRIM/issues/778",
+      "read_scope": "complete report",
+      "finding": "gfx1100 scan scratch alignment; attachments pending",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "number": 89,
+      "url": "https://github.com/ROCm/rocPRIM/pull/89",
+      "read_scope": "complete patch and report",
+      "finding": "Keys-only sort to histogram scratch reuse",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "number": 538,
+      "url": "https://github.com/ROCm/rocPRIM/pull/538",
+      "read_scope": "complete patch and report",
+      "finding": "Merge partition endpoint bounds",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "number": 452,
+      "url": "https://github.com/ROCm/rocPRIM/issues/452",
+      "read_scope": "complete report",
+      "finding": "gfx1036 DPP and macro selection",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 12179,
+      "url": "https://github.com/triton-lang/triton/pull/12179",
+      "read_scope": "complete patch and report",
+      "finding": "Scalar-memory timestamp wait counter",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 12166,
+      "url": "https://github.com/triton-lang/triton/pull/12166",
+      "read_scope": "all seven patches and report",
+      "finding": "Assert print/barrier/trap convergence",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 11696,
+      "url": "https://github.com/triton-lang/triton/issues/11696",
+      "read_scope": "complete report, ISA excerpt, and reproducer",
+      "finding": "Two-cluster pingpong LDS race sensitive to instruction spacing",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 12522,
+      "url": "https://github.com/triton-lang/triton/pull/12522",
+      "read_scope": "lowering, descriptor, header, and GPU-test patches",
+      "finding": "Logical TDM barrier arrivals across redundant warps and chunks",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "triton-lang/triton",
+      "number": 12423,
+      "url": "https://github.com/triton-lang/triton/pull/12423",
+      "read_scope": "scheduler and selected tests plus report",
+      "finding": "Deferred-barrier performance regression",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "number": 501,
+      "url": "https://github.com/ROCm/rocWMMA/pull/501",
+      "read_scope": "all nine patches and report",
+      "finding": "Cooperative fragment extent, lifetime, and layout conversion",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "number": 42,
+      "url": "https://github.com/ROCm/rocWMMA/pull/42",
+      "read_scope": "complete patch",
+      "finding": "Rectangular workgroup indexing in test driver",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "number": 48,
+      "url": "https://github.com/ROCm/rocWMMA/pull/48",
+      "read_scope": "report, file inventory and performance hunk",
+      "finding": "Throughput multiplier, not established BF16 arithmetic bug",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "number": 95,
+      "url": "https://github.com/ROCm/rocWMMA/pull/95",
+      "read_scope": "both patches and report",
+      "finding": "Unsupported DPP operations use identity fallback and are skipped",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "number": 150,
+      "url": "https://github.com/ROCm/rocWMMA/pull/150",
+      "read_scope": "report and DPP/WMMA hunks",
+      "finding": "Other cross-lane driver changes need review",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "number": 517,
+      "url": "https://github.com/ROCm/rocWMMA/pull/517",
+      "read_scope": "report and selected MFMA hunks",
+      "finding": "OCP versus FNUZ wrappers require intrinsic tracing",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/hipCUB",
+      "number": 183,
+      "url": "https://github.com/ROCm/hipCUB/pull/183",
+      "read_scope": "complete patch and report",
+      "finding": "Separate inline load and wait allow dependent compare too early",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/hipCUB",
+      "number": 16,
+      "url": "https://github.com/ROCm/hipCUB/pull/16",
+      "read_scope": "complete patch and report",
+      "finding": "Scan argument forwarding order",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/hipBLASLt",
+      "number": 1626,
+      "url": "https://github.com/ROCm/hipBLASLt/pull/1626",
+      "read_scope": "both patches and report",
+      "finding": "FP64 alpha scaling skips second packed output",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/hipBLASLt",
+      "number": 1801,
+      "url": "https://github.com/ROCm/hipBLASLt/pull/1801",
+      "read_scope": "all five patches and report",
+      "finding": "Sparse metadata VGPR indexing for loads and LDS writes",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/hipBLASLt",
+      "number": 2066,
+      "url": "https://github.com/ROCm/hipBLASLt/pull/2066",
+      "read_scope": "implementation patch and report; test inventory",
+      "finding": "Low-precision G2L reservation versus touched registers",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/hipBLASLt",
+      "number": 1484,
+      "url": "https://github.com/ROCm/hipBLASLt/pull/1484",
+      "read_scope": "complete patch, report and full helper at head",
+      "finding": "Approximate uint division with EXEC-masked corrections",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/MIOpen",
+      "number": 3440,
+      "url": "https://github.com/ROCm/MIOpen/pull/3440",
+      "read_scope": "report and substantive invoker changes",
+      "finding": "Output zeroing conflated with BF16 casting",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/MIOpen",
+      "number": 3867,
+      "url": "https://github.com/ROCm/MIOpen/pull/3867",
+      "read_scope": "report and selected invoker/solver/test hunks",
+      "finding": "Direction-dependent strides and gfx908 workaround",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/MIOpen",
+      "number": 3958,
+      "url": "https://github.com/ROCm/MIOpen/pull/3958",
+      "read_scope": "both patches and report",
+      "finding": "Launch work-size narrowing and solver fallback",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    },
+    {
+      "repo": "ROCm/rocBLAS",
+      "number": 1346,
+      "url": "https://github.com/ROCm/rocBLAS/issues/1346",
+      "read_scope": "main report, log excerpts and device-order comparison",
+      "finding": "Unresolved mixed-architecture module/cache ownership",
+      "notes": "DEEP_REVIEW.md",
+      "gpu_validation_this_pass": false
+    }
+  ]
+}

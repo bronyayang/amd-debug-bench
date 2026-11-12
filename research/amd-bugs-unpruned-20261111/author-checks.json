@@ -1,0 +1,180 @@
+{
+  "kind": "cpu_author_reasoning_checks_not_gpu_validation",
+  "sources": [
+    "https://github.com/ROCm/composable_kernel/pull/3759",
+    "https://github.com/ROCm/rocm-libraries/pull/14239",
+    "https://github.com/ROCm/rocm-libraries/pull/11293",
+    "https://github.com/ROCm/rocm-libraries/pull/12594",
+    "https://github.com/ROCm/aiter/pull/6598"
+  ],
+  "sparse_defaults": {
+    "patterns": 11,
+    "failures": [
+      {
+        "positions": [
+          3
+        ],
+        "expected": 77,
+        "faulty": 112
+      }
+    ],
+    "note": "This scalar extraction proves the position-3 default error. Reported position-2 behavior needs the native sparse instruction contract; it is not established by this scalar model."
+  },
+  "packed_granularity": {
+    "bytes": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "logical_groups": [
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "old_nonzero_bytes": 4,
+    "old_survivor_capacity": 2,
+    "note": "Valid logical 2:4 groups exceed a two-slot byte-level survivor array."
+  },
+  "scale_range": {
+    "witnesses": [
+      {
+        "codes": [
+          192,
+          192
+        ],
+        "mantissa_exponent": -14,
+        "faulty": "inf",
+        "expected": 1.6225927682921336e+32,
+        "expected_power_of_two": 107.0
+      },
+      {
+        "codes": [
+          0,
+          100
+        ],
+        "mantissa_exponent": 15,
+        "faulty": "0.0",
+        "expected": 1.504632769052528e-36,
+        "expected_power_of_two": -119.0
+      }
+    ],
+    "zero_times_overflowed_scale": "nan",
+    "note": "Checks finite output lost by intermediate f32 scale multiplication; does not prove the proposed full IEEE single-rounding repair."
+  },
+  "scratch_alignment": {
+    "alignment": 8,
+    "payload": 64,
+    "queried_bytes": 71,
+    "offsets": [
+      {
+        "residue": 0,
+        "shift": 0,
+        "pointer_only_fix_overrun": 0
+      },
+      {
+        "residue": 1,
+        "shift": 7,
+        "pointer_only_fix_overrun": 7
+      },
+      {
+        "residue": 2,
+        "shift": 6,
+        "pointer_only_fix_overrun": 6
+      },
+      {
+        "residue": 3,
+        "shift": 5,
+        "pointer_only_fix_overrun": 5
+      },
+      {
+        "residue": 4,
+        "shift": 4,
+        "pointer_only_fix_overrun": 4
+      },
+      {
+        "residue": 5,
+        "shift": 3,
+        "pointer_only_fix_overrun": 3
+      },
+      {
+        "residue": 6,
+        "shift": 2,
+        "pointer_only_fix_overrun": 2
+      },
+      {
+        "residue": 7,
+        "shift": 1,
+        "pointer_only_fix_overrun": 1
+      }
+    ],
+    "note": "A physical-base shift also needs size-query headroom; no scan race modeled."
+  },
+  "pair_bounds": {
+    "extent": 6,
+    "offset": 4,
+    "vector_length": 8,
+    "valid_pair_offsets": [
+      0
+    ],
+    "whole_vector_rejection_keeps": [],
+    "first_element_only_admits_straddling_pair": true,
+    "note": "BF16 packed-pair bounds differ from both whole-vector and first-element checks."
+  },
+  "moe_coverage": {
+    "configurations": [
+      {
+        "interleaved": false,
+        "tile_n": 32,
+        "old_written": 608,
+        "fixed_written": 640,
+        "required": 640
+      },
+      {
+        "interleaved": false,
+        "tile_n": 64,
+        "old_written": 640,
+        "fixed_written": 640,
+        "required": 640
+      },
+      {
+        "interleaved": false,
+        "tile_n": 128,
+        "old_written": 640,
+        "fixed_written": 640,
+        "required": 640
+      },
+      {
+        "interleaved": true,
+        "tile_n": 32,
+        "old_written": 608,
+        "fixed_written": 640,
+        "required": 640
+      },
+      {
+        "interleaved": true,
+        "tile_n": 64,
+        "old_written": 608,
+        "fixed_written": 640,
+        "required": 640
+      },
+      {
+        "interleaved": true,
+        "tile_n": 128,
+        "old_written": 640,
+        "fixed_written": 640,
+        "required": 640
+      }
+    ],
+    "note": "Host launch-unit derivation only; no allocator or FP8 execution."
+  }
+}

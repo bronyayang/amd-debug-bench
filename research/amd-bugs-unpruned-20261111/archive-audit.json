@@ -1,0 +1,74 @@
+{
+  "status": "pass",
+  "archives_verified": 12,
+  "records_verified": 14856,
+  "unique_identities": 14856,
+  "coverage_leaves_verified": 103,
+  "diff_hashes_verified": 2769,
+  "review_ledger_records_verified": 50,
+  "incomplete_discussion_connections": 0,
+  "secret_pattern_matches": 0,
+  "qualifications": [
+    {
+      "url": "https://github.com/ROCm/aiter/pull/366",
+      "diff_status": "unavailable",
+      "file_count_matches": null,
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/366\": EOF"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/397",
+      "diff_status": "unavailable",
+      "file_count_matches": null,
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/397\": EOF"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/400",
+      "diff_status": "unavailable",
+      "file_count_matches": null,
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/400\": EOF"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/4690",
+      "diff_status": "available",
+      "file_count_matches": false,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/6237",
+      "diff_status": "available",
+      "file_count_matches": false,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/7556",
+      "diff_status": "available",
+      "file_count_matches": false,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/7767",
+      "diff_status": "available",
+      "file_count_matches": false,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/7823",
+      "diff_status": "available",
+      "file_count_matches": false,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ROCm/rocm-libraries/pull/984",
+      "diff_status": "unavailable",
+      "file_count_matches": null,
+      "error": "gh: Server Error: Sorry, this diff is taking too long to generate. (HTTP 422) {\"message\":\"Server Error: Sorry, this diff is taking too long to generate.\",\"errors\":[{\"resource\":\"PullRequest\",\"field\":\"diff\",\"code\":\"not_available\"}],\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#get-a-pull-request\",\"status\":\"422\"}"
+    },
+    {
+      "url": "https://github.com/ROCm/rocm-libraries/pull/1476",
+      "diff_status": "unavailable",
+      "file_count_matches": null,
+      "error": "gh: Server Error: Sorry, this diff is taking too long to generate. (HTTP 422) {\"message\":\"Server Error: Sorry, this diff is taking too long to generate.\",\"errors\":[{\"resource\":\"PullRequest\",\"field\":\"diff\",\"code\":\"not_available\"}],\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#get-a-pull-request\",\"status\":\"422\"}"
+    }
+  ],
+  "scope": "Archive and collection integrity only; no GPU or model evaluation"
+}

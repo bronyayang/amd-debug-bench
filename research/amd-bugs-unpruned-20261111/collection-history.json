@@ -1,0 +1,278 @@
+{
+  "search": "Complete: 11 repositories, 103 leaf queries; transient reset/timeout and Boolean-limit failures recovered.",
+  "metadata": "Complete after reducing GraphQL first-page size and bisecting failing batches; no final metadata errors.",
+  "discussions": "198 long connections requested in final pass; no errors; no incomplete connections in snapshot.",
+  "rest": "Paused at REST quota exhaustion. No downloader left running. Patch and inline-review collection remains incomplete.",
+  "raw_collection_errors": [
+    {
+      "phase": "metadata",
+      "urls": [
+        "https://github.com/ROCm/rocm-libraries/pull/7349",
+        "https://github.com/ROCm/rocm-libraries/pull/7354",
+        "https://github.com/ROCm/rocm-libraries/pull/7392",
+        "https://github.com/ROCm/rocm-libraries/pull/7395",
+        "https://github.com/ROCm/rocm-libraries/pull/7397",
+        "https://github.com/ROCm/rocm-libraries/pull/7401",
+        "https://github.com/ROCm/rocm-libraries/pull/7406",
+        "https://github.com/ROCm/rocm-libraries/pull/7409",
+        "https://github.com/ROCm/rocm-libraries/pull/7410",
+        "https://github.com/ROCm/rocm-libraries/pull/7411",
+        "https://github.com/ROCm/rocm-libraries/pull/7412",
+        "https://github.com/ROCm/rocm-libraries/pull/7413",
+        "https://github.com/ROCm/rocm-libraries/pull/7414",
+        "https://github.com/ROCm/rocm-libraries/pull/7415",
+        "https://github.com/ROCm/rocm-libraries/pull/7417",
+        "https://github.com/ROCm/rocm-libraries/pull/7418",
+        "https://github.com/ROCm/rocm-libraries/pull/7419",
+        "https://github.com/ROCm/rocm-libraries/pull/7420",
+        "https://github.com/ROCm/rocm-libraries/pull/7421",
+        "https://github.com/ROCm/rocm-libraries/pull/7428",
+        "https://github.com/ROCm/rocm-libraries/pull/7436",
+        "https://github.com/ROCm/rocm-libraries/pull/7437",
+        "https://github.com/ROCm/rocm-libraries/pull/7438",
+        "https://github.com/ROCm/rocm-libraries/pull/7439",
+        "https://github.com/ROCm/rocm-libraries/pull/7445"
+      ],
+      "error": "gh: HTTP 502"
+    },
+    {
+      "phase": "metadata",
+      "urls": [
+        "https://github.com/ROCm/rocm-libraries/pull/8574",
+        "https://github.com/ROCm/rocm-libraries/pull/8575",
+        "https://github.com/ROCm/rocm-libraries/pull/8577",
+        "https://github.com/ROCm/rocm-libraries/pull/8579",
+        "https://github.com/ROCm/rocm-libraries/pull/8581",
+        "https://github.com/ROCm/rocm-libraries/pull/8586",
+        "https://github.com/ROCm/rocm-libraries/pull/8587",
+        "https://github.com/ROCm/rocm-libraries/pull/8591",
+        "https://github.com/ROCm/rocm-libraries/pull/8595",
+        "https://github.com/ROCm/rocm-libraries/pull/8600",
+        "https://github.com/ROCm/rocm-libraries/pull/8603",
+        "https://github.com/ROCm/rocm-libraries/pull/8620",
+        "https://github.com/ROCm/rocm-libraries/pull/8623",
+        "https://github.com/ROCm/rocm-libraries/pull/8630",
+        "https://github.com/ROCm/rocm-libraries/issues/8632",
+        "https://github.com/ROCm/rocm-libraries/pull/8637",
+        "https://github.com/ROCm/rocm-libraries/pull/8639",
+        "https://github.com/ROCm/rocm-libraries/issues/8645",
+        "https://github.com/ROCm/rocm-libraries/pull/8653",
+        "https://github.com/ROCm/rocm-libraries/pull/8662",
+        "https://github.com/ROCm/rocm-libraries/pull/8667",
+        "https://github.com/ROCm/rocm-libraries/pull/8673",
+        "https://github.com/ROCm/rocm-libraries/pull/8677",
+        "https://github.com/ROCm/rocm-libraries/pull/8678",
+        "https://github.com/ROCm/rocm-libraries/pull/8680"
+      ],
+      "error": "gh: HTTP 502"
+    },
+    {
+      "phase": "metadata",
+      "urls": [
+        "https://github.com/ROCm/rocm-libraries/pull/8681",
+        "https://github.com/ROCm/rocm-libraries/pull/8682",
+        "https://github.com/ROCm/rocm-libraries/pull/8683",
+        "https://github.com/ROCm/rocm-libraries/pull/8684",
+        "https://github.com/ROCm/rocm-libraries/pull/8691",
+        "https://github.com/ROCm/rocm-libraries/pull/8698",
+        "https://github.com/ROCm/rocm-libraries/pull/8699",
+        "https://github.com/ROCm/rocm-libraries/pull/8701",
+        "https://github.com/ROCm/rocm-libraries/pull/8706",
+        "https://github.com/ROCm/rocm-libraries/pull/8722",
+        "https://github.com/ROCm/rocm-libraries/pull/8726",
+        "https://github.com/ROCm/rocm-libraries/pull/8732",
+        "https://github.com/ROCm/rocm-libraries/pull/8734",
+        "https://github.com/ROCm/rocm-libraries/pull/8738",
+        "https://github.com/ROCm/rocm-libraries/pull/8745",
+        "https://github.com/ROCm/rocm-libraries/pull/8755",
+        "https://github.com/ROCm/rocm-libraries/pull/8758",
+        "https://github.com/ROCm/rocm-libraries/pull/8760",
+        "https://github.com/ROCm/rocm-libraries/pull/8762",
+        "https://github.com/ROCm/rocm-libraries/pull/8763",
+        "https://github.com/ROCm/rocm-libraries/pull/8772",
+        "https://github.com/ROCm/rocm-libraries/pull/8780",
+        "https://github.com/ROCm/rocm-libraries/pull/8784",
+        "https://github.com/ROCm/rocm-libraries/pull/8793",
+        "https://github.com/ROCm/rocm-libraries/pull/8796"
+      ],
+      "error": "gh: HTTP 502"
+    },
+    {
+      "phase": "metadata",
+      "urls": [
+        "https://github.com/ROCm/rocm-libraries/pull/8797",
+        "https://github.com/ROCm/rocm-libraries/pull/8799",
+        "https://github.com/ROCm/rocm-libraries/pull/8801",
+        "https://github.com/ROCm/rocm-libraries/pull/8802",
+        "https://github.com/ROCm/rocm-libraries/pull/8803",
+        "https://github.com/ROCm/rocm-libraries/pull/8804",
+        "https://github.com/ROCm/rocm-libraries/pull/8821",
+        "https://github.com/ROCm/rocm-libraries/pull/8837",
+        "https://github.com/ROCm/rocm-libraries/pull/8842",
+        "https://github.com/ROCm/rocm-libraries/issues/8847",
+        "https://github.com/ROCm/rocm-libraries/pull/8853",
+        "https://github.com/ROCm/rocm-libraries/pull/8855",
+        "https://github.com/ROCm/rocm-libraries/pull/8862",
+        "https://github.com/ROCm/rocm-libraries/pull/8863",
+        "https://github.com/ROCm/rocm-libraries/pull/8868",
+        "https://github.com/ROCm/rocm-libraries/pull/8877",
+        "https://github.com/ROCm/rocm-libraries/pull/8880",
+        "https://github.com/ROCm/rocm-libraries/pull/8881",
+        "https://github.com/ROCm/rocm-libraries/pull/8885",
+        "https://github.com/ROCm/rocm-libraries/pull/8892",
+        "https://github.com/ROCm/rocm-libraries/pull/8893",
+        "https://github.com/ROCm/rocm-libraries/pull/8896",
+        "https://github.com/ROCm/rocm-libraries/pull/8899",
+        "https://github.com/ROCm/rocm-libraries/pull/8902",
+        "https://github.com/ROCm/rocm-libraries/pull/8903"
+      ],
+      "error": "gh: HTTP 502"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/46",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/17",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/16",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/64",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/18",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/104",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/67",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/150",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/132",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/131",
+      "error": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/157",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/157/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/183",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/183/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/196",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/196/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/227",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/227/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/180",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/180/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/252",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/252/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/288",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/288/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/230",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/230/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/268",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/268/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/300",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/300/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/310",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/310/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/359",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/359/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/343",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/343/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/284",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/284/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/398",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/398/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/409",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/409/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/aiter/pull/411",
+      "error": "Get \"https://api.github.com/repos/ROCm/aiter/pulls/411/comments?per_page=100&page=1\": EOF"
+    },
+    {
+      "phase": "evidence",
+      "url": "https://github.com/ROCm/rocm-libraries/pull/2492",
+      "error": "'utf-8' codec can't decode byte 0xc9 in position 15867: invalid continuation byte"
+    }
+  ],
+  "notes": [
+    "The four historical metadata-batch errors were recovered; raw errors are preserved as history, not current missing metadata.",
+    "Twenty-seven early evidence requests failed on transport/EOF errors; retry remains part of patch collection.",
+    "A Latin-1 patch exposed strict UTF-8 decoding; collector now preserves exact bytes plus a readable view. Its original failed record remains pending retry.",
+    "Complete PR diff responses with changed-file-count mismatches require revision reconciliation."
+  ]
+}

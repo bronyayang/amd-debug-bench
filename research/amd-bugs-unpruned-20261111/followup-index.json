@@ -1,0 +1,354 @@
+[
+  {
+    "name": "2011-inline.json",
+    "source_sha256": "1e2d46604b333bddbd5b831c88707a35e9839120fcfa903703d2fd830c465922"
+  },
+  {
+    "name": "5480-original.json",
+    "source_sha256": "0ab7de35db454dcdf6d7a5f276cdf263b3cd29d0f463a2318e6f9d9639aa13b5"
+  },
+  {
+    "name": "ROCm--MIOpen-3440-files.json",
+    "source_sha256": "4097700aef9a9e9fe79ee69a8a018b9d7ada7dd063a084552e234cc9ecc0c97d"
+  },
+  {
+    "name": "ROCm--MIOpen-3440-pr.json",
+    "source_sha256": "4b175bc03c11c5ba73cf1c8e859fca1e7f584a455750a5bc356ed7256456e817"
+  },
+  {
+    "name": "ROCm--MIOpen-3867-files.json",
+    "source_sha256": "848acc91ea23d46901ed9bbbf83099fe42eec320103042aa4cefb5bc7c4396d9"
+  },
+  {
+    "name": "ROCm--MIOpen-3867-pr.json",
+    "source_sha256": "8fbf4b4646fb7afdcf3be03aeb1be8f8baae3fc52a75fac06b934bfe6f14655d"
+  },
+  {
+    "name": "ROCm--MIOpen-3958-files.json",
+    "source_sha256": "3444acf95b9b5bd6c01e8d2771e0b11b7d8483ef4a591554747c793a6ab2a17b"
+  },
+  {
+    "name": "ROCm--MIOpen-3958-pr.json",
+    "source_sha256": "6733c568188815f90bb160e939b91616f37ad1f39fbe9230dbfd2e83b7f430c0"
+  },
+  {
+    "name": "ROCm--MIOpen-license.json",
+    "source_sha256": "7fdfe5639bed4076b983ae3bf30f4b1547bd1c1f0d909a7a3af2f1e88046a62c"
+  },
+  {
+    "name": "ROCm--aiter-5840-issue.json",
+    "source_sha256": "d66068204745327c78c4b6a944b68c1781b2105264f0c8752959431ab1df3cf5"
+  },
+  {
+    "name": "ROCm--aiter-6598-files.json",
+    "source_sha256": "123f8b5455e4f8bd3c29135aed60b9d929103e608d352e44ec4cf21e191c2bcc"
+  },
+  {
+    "name": "ROCm--aiter-7567-files.json",
+    "source_sha256": "ce34f6fed4b9e65b0d9174c3bfb89050294c023a8419f816d4a12ae96e27fdd7"
+  },
+  {
+    "name": "ROCm--aiter-7637-files.json",
+    "source_sha256": "9385f071b06ce4c5772091b6c97ddacd15c73b98ffa1c4d6c0047f18d2bfbad4"
+  },
+  {
+    "name": "ROCm--aiter-license.json",
+    "source_sha256": "944381f8442e18f54b2f25b1c4e98985d3fef44b28a4c25b602b593d2b22b13d"
+  },
+  {
+    "name": "ROCm--composable_kernel-3759-files.json",
+    "source_sha256": "9ffd43e16314a9debd9a9ee6b6ebf6d643a6ff48451d89cfa0323cf903fdf6a5"
+  },
+  {
+    "name": "ROCm--composable_kernel-license.json",
+    "source_sha256": "7c59aaadd8cbdd832f92cffb17c244d822371dedef2c8ee679a574968d059d1c"
+  },
+  {
+    "name": "ROCm--hipBLASLt-1484-files.json",
+    "source_sha256": "5508e33051cfb63948133a61a07ec29e878bdd727c8d56ffdbfbd6e4ab01e833"
+  },
+  {
+    "name": "ROCm--hipBLASLt-1484-pr.json",
+    "source_sha256": "5a9d9ce09901dd4f454bfe0b1414a7d67588b78d8d5eea3db0807ecd5aa48063"
+  },
+  {
+    "name": "ROCm--hipBLASLt-1626-files.json",
+    "source_sha256": "97d244458531b306e25dc8de018c69cfdec838158492ef186ad8c9a980e2a9ff"
+  },
+  {
+    "name": "ROCm--hipBLASLt-1626-pr.json",
+    "source_sha256": "1fbe5c1233dc1c85b0ccde3f3d390a37b8754b5f39af0c553ba0eea83275ffc9"
+  },
+  {
+    "name": "ROCm--hipBLASLt-1801-files.json",
+    "source_sha256": "87c359e6645247cf2b5334f26a930f6b608f432d1138e6f65753c63e737bc9f4"
+  },
+  {
+    "name": "ROCm--hipBLASLt-1801-pr.json",
+    "source_sha256": "37251302cc73fdf632791ab3f4f22d34888b9110eb6077317b157332ca579278"
+  },
+  {
+    "name": "ROCm--hipBLASLt-2066-files.json",
+    "source_sha256": "d2f47478b084eaa5856c4808bd6ce141f402e30dfca9e8e216c59cee8d442613"
+  },
+  {
+    "name": "ROCm--hipBLASLt-2066-pr.json",
+    "source_sha256": "1b0c6c3715361753022bddbe5fdac39b5d991a36528ee9ccbb13bae4bc44a230"
+  },
+  {
+    "name": "ROCm--hipBLASLt-license.json",
+    "source_sha256": "5525dd82bf1fd1a55c64edcd3eaabecdbdb1d649b2c59a9cf623d2ec46371293"
+  },
+  {
+    "name": "ROCm--hipCUB-16-files.json",
+    "source_sha256": "113999719e9f73bbbccf7b80945dee7bb3bc9f08a4ad0fa89cd9a3b8f930f5af"
+  },
+  {
+    "name": "ROCm--hipCUB-16-pr.json",
+    "source_sha256": "ea66e46e73625c5eccdfaea08016ab3be162fc39c7ec0ac3c9b62c141a0e7f1e"
+  },
+  {
+    "name": "ROCm--hipCUB-183-files.json",
+    "source_sha256": "0926431062a2b537e2feec8fda55b4a11aed4eb2b3dd1851137b72d2fe45fbc4"
+  },
+  {
+    "name": "ROCm--hipCUB-183-pr.json",
+    "source_sha256": "f6977f289b5678205497f450c622acc7224c5bb1e7f1a9281457fa4c1ae09083"
+  },
+  {
+    "name": "ROCm--hipCUB-license.json",
+    "source_sha256": "a2552cae2fe734447bd5bfbe4b09c57f0ad6b57232a7165928d829d86690260a"
+  },
+  {
+    "name": "ROCm--rocBLAS-1346-issue.json",
+    "source_sha256": "0207f245603a738911471e3832bddbe4ff86c268fb65c089b75b34810aae4630"
+  },
+  {
+    "name": "ROCm--rocBLAS-license.json",
+    "source_sha256": "bc5114420eab4b6b13f12923f6f76818989720361ba9238c7ec92b71d16568a8"
+  },
+  {
+    "name": "ROCm--rocPRIM-452-issue.json",
+    "source_sha256": "50b973c09b61d08ea1f8e56bf207f2cfb9a12d94b6c48b6b75637c53c6517982"
+  },
+  {
+    "name": "ROCm--rocPRIM-538-files.json",
+    "source_sha256": "72d257740f9ae6b1fcf22e8513be126dd4ccf0e738f61e96da8c7be678194c1e"
+  },
+  {
+    "name": "ROCm--rocPRIM-538-pr.json",
+    "source_sha256": "694585d0f2b78c91c5d2c76ffaa8f6b334805bbba3889fcdf5ff4a5dd2699693"
+  },
+  {
+    "name": "ROCm--rocPRIM-89-files.json",
+    "source_sha256": "92d797a06210f66cb37ce1af4424c2b4ce2001f625ec127a0b27666d1f9c9ec5"
+  },
+  {
+    "name": "ROCm--rocPRIM-89-pr.json",
+    "source_sha256": "0b87b9d9522b78b610fda49a08e1080e8bc8e72825e30f9c1e69eebd46a69740"
+  },
+  {
+    "name": "ROCm--rocPRIM-license.json",
+    "source_sha256": "ee8521d733a74915b6125503dde4303cb9a733619c2e36dcf3c0ee2b0ad7bad0"
+  },
+  {
+    "name": "ROCm--rocThrust-license.json",
+    "source_sha256": "55a1f15b951206a283a5d92c3d621edc9aa41c09a5f954583e75d138ed2b6a98"
+  },
+  {
+    "name": "ROCm--rocWMMA-150-files.json",
+    "source_sha256": "b6f4ceeaeb087c4b3ddf940824573dab3681ae617865f71e8a581666df4ba083"
+  },
+  {
+    "name": "ROCm--rocWMMA-42-files.json",
+    "source_sha256": "3a1239d27d2261f4f69e187110c7a1891d6d6f07d677cbd87a425c0ea303ae56"
+  },
+  {
+    "name": "ROCm--rocWMMA-48-files.json",
+    "source_sha256": "d716711bce69c4551e10a4b09c551c4f2fda951e18b8fdebeb21a6ed4242e8f1"
+  },
+  {
+    "name": "ROCm--rocWMMA-501-files.json",
+    "source_sha256": "ec552073158726d672f283040b7b7e9f1558b60680f64f05d3448482b5e76eec"
+  },
+  {
+    "name": "ROCm--rocWMMA-517-files.json",
+    "source_sha256": "68a31d5354a227bfa1f81e633e270c274879ca6889783082b25fee60d442ac82"
+  },
+  {
+    "name": "ROCm--rocWMMA-95-files.json",
+    "source_sha256": "9073e64b9bc2ddc3a5180de091785aaba18ebbb3c00c46401cb9d724c63c9a8d"
+  },
+  {
+    "name": "ROCm--rocWMMA-license.json",
+    "source_sha256": "e7263670ff03fce56a85a67322d6969dbbde38ce20217b1d4a48e01a96697f22"
+  },
+  {
+    "name": "ROCm--rocm-libraries-11293-files.json",
+    "source_sha256": "790be28d897bc096a833bf5b3f4cea677d7241ede5fa4233202e415815292367"
+  },
+  {
+    "name": "ROCm--rocm-libraries-11293-pr.json",
+    "source_sha256": "1d0b36f45131133051675d3dd9e4a18b658db72ebdbe2de6ccb844fb6f0629b5"
+  },
+  {
+    "name": "ROCm--rocm-libraries-12594-files.json",
+    "source_sha256": "575f3c25a689a5c341c5fe5e45ca3f1af734395c53cbbc60f3725439ef2e8390"
+  },
+  {
+    "name": "ROCm--rocm-libraries-13295-files.json",
+    "source_sha256": "75dc8d1808c7d7b595043862887f8a9d0d50fe5212581d322692ba697552b331"
+  },
+  {
+    "name": "ROCm--rocm-libraries-13295-pr.json",
+    "source_sha256": "6c9ba4de53370b9a952076ac2281edf1e3008f484944f3fd77121df4c6cf869f"
+  },
+  {
+    "name": "ROCm--rocm-libraries-13316-issue.json",
+    "source_sha256": "ac20d21fc7316f0c7b7800a17ed8304c5d3d3b7a25cb046c3b860cbd31bb969a"
+  },
+  {
+    "name": "ROCm--rocm-libraries-14129-issue.json",
+    "source_sha256": "4267598e7acfe890fd2cdc7860375e704ee466829cc28e451bc5388c1f5f5406"
+  },
+  {
+    "name": "ROCm--rocm-libraries-14239-files.json",
+    "source_sha256": "e48480537d4e57a65d8002ef64b5870a12aceecce1c71656562fd14fb121ea3c"
+  },
+  {
+    "name": "ROCm--rocm-libraries-14239-pr.json",
+    "source_sha256": "5ea8ad6baf6e7536690b209b2c93b96d0b7f06dc3421944198d2725a26356868"
+  },
+  {
+    "name": "ROCm--rocm-libraries-14819-issue.json",
+    "source_sha256": "37b2169beb4b970aca64e360b37fa31e85463ff9d851b24a94d4aff805e25fee"
+  },
+  {
+    "name": "ROCm--rocm-libraries-15521-files.json",
+    "source_sha256": "96bac894c37f7478cd4ca3ed4e5500d84cd58a1fee2661d02665e3abe58572a6"
+  },
+  {
+    "name": "ROCm--rocm-libraries-15521-pr.json",
+    "source_sha256": "96b1eeb06fe1ae62cc51bdd89b589079594a5c4b9b9286b8c1d422be87526694"
+  },
+  {
+    "name": "ROCm--rocm-libraries-8263-issue.json",
+    "source_sha256": "13bb6225e078e5c9b303138e7b1ed7086c21add03c1723a9db4377135db6f375"
+  },
+  {
+    "name": "ROCm--rocm-libraries-9176-files.json",
+    "source_sha256": "92fd6b5f251f173009bcb1081f10c0d74a194113671f36e3490358f40ce03515"
+  },
+  {
+    "name": "aiter-2011-commits.json",
+    "source_sha256": "8309fe9bc76b541cbe66802c5af7eb2b5b13135e342891a7fd5385151508bc9a"
+  },
+  {
+    "name": "aiter-4014-commits.json",
+    "source_sha256": "9b69403471aaeb1c2b24186fbf882a632ea44ca652c1f6ef61ca8c3907b3d5e9"
+  },
+  {
+    "name": "aiter-5480-commits.json",
+    "source_sha256": "ce0fc2bd1d028c6fcd428aee39d9272eff96ea5a816f6d780af6d826b307169d"
+  },
+  {
+    "name": "hipblaslt-1484-math-head.json",
+    "source_sha256": "54fb8e064d66396d8c2ce59064f7f64f87f478464c9970bab90fcf0e66dcec35"
+  },
+  {
+    "name": "llvm--llvm-project-license.json",
+    "source_sha256": "36ffbf3162edb6fcd21c0b982c9a3ee53a38f9fe30e86e23ebcffd0d2a36f0b9"
+  },
+  {
+    "name": "llvm-features.json",
+    "source_sha256": "ff792714e1c2dec7a353c892a17995659cb8a39f3e400cda4009dcb16a1395fe"
+  },
+  {
+    "name": "llvm-hazard-features.json",
+    "source_sha256": "fe8d6e165e962486616db7d408c9afb86651258a383ba212dde34518745b8cee"
+  },
+  {
+    "name": "llvm-hazards.json",
+    "source_sha256": "c295faa14d6377951ee5158d0225d842c9047e0ac8518e802ce2e9a2949f3add"
+  },
+  {
+    "name": "rocm-libraries-composablekernel-license.json",
+    "source_sha256": "e70fd97b3dc582c8e4a794522dd9a0ad815035d91ff3d7251b4eaeee7fd52974"
+  },
+  {
+    "name": "rocm-libraries-hipblaslt-license.json",
+    "source_sha256": "cb61cd41acd2448a7123cb131677e185944c96f086b04e6876d649dbaebba654"
+  },
+  {
+    "name": "rocm-libraries-hipfft-license.json",
+    "source_sha256": "a0be85deb809ab0c8d2712efa50cb676c56bc5814cab96c2d201dbc4b8f44d5a"
+  },
+  {
+    "name": "rocm-libraries-hipsolver-license.json",
+    "source_sha256": "23833da22123292a8d07eb27ae8e02eb5ee640c8dfd5a972090efa32dd1db962"
+  },
+  {
+    "name": "rocm-libraries-hipsparse-license.json",
+    "source_sha256": "4d5479f35ec1227799c6a24fa72bfd780b30044810a626ea67b49b9677406e96"
+  },
+  {
+    "name": "rocm-libraries-hiptensor-license.json",
+    "source_sha256": "f9fb8b078e23b2ff3a490033135b8adb4c3c68e94a00c3cc1733d0bea2912a16"
+  },
+  {
+    "name": "rocm-libraries-rocblas-license.json",
+    "source_sha256": "a227f3a02bdb4104517acb6a2403962969725b7d2d29a286bb06e74b8d7057a4"
+  },
+  {
+    "name": "rocm-libraries-rocfft-license.json",
+    "source_sha256": "1249e84ba7d975a6c2922237631254e7bb029aa17e8a8b14e3403a56c5911b57"
+  },
+  {
+    "name": "rocm-libraries-rocsolver-license.json",
+    "source_sha256": "0126de07b7739ef8073e2d93aa89b1563dc759f675332cbe9482305bec1c8413"
+  },
+  {
+    "name": "rocm-libraries-rocsparse-license.json",
+    "source_sha256": "7a9fe2bcb89e353518c6e07fa1ca5266e83eade54e24a53d56621fb2bcf64cc4"
+  },
+  {
+    "name": "triton-lang--triton-11696-issue.json",
+    "source_sha256": "c8541e5e6726da1e5beb9bb130e1f94e359dfdb423dc1516c8040ccad72a2e67"
+  },
+  {
+    "name": "triton-lang--triton-12166-files.json",
+    "source_sha256": "3347263d92d63619dbaffdf25fa3c6d56fd62d7a83f771547c1b557069b2bdb7"
+  },
+  {
+    "name": "triton-lang--triton-12166-pr.json",
+    "source_sha256": "0a0f115384a4288f26ee2963bb8547e2ad5cb6c84a7e94404ecf1645d1ecfc33"
+  },
+  {
+    "name": "triton-lang--triton-12179-files.json",
+    "source_sha256": "74cca6e424e5adac09e19c74c0821dad48e3631e83b1e0d8493461a654ee8f2c"
+  },
+  {
+    "name": "triton-lang--triton-12179-pr.json",
+    "source_sha256": "cc67cc07ae2be609b6bde999161fcc938e90493758562a406ece779a91750b27"
+  },
+  {
+    "name": "triton-lang--triton-12423-files.json",
+    "source_sha256": "5fe3f61e48335b7a4f65c00fb00fe93d2f73ce9c20562e359c4459f389602c0b"
+  },
+  {
+    "name": "triton-lang--triton-12423-pr.json",
+    "source_sha256": "94af6ac73a51ec7b2a02328dc7da08464038e3055c1aa8cc768a0b68ccabb4e9"
+  },
+  {
+    "name": "triton-lang--triton-12522-files.json",
+    "source_sha256": "33e16b1153e15d1a02f79aae557f64316e0b2ed73c0e5650c97e5413bb775c20"
+  },
+  {
+    "name": "triton-lang--triton-12522-pr.json",
+    "source_sha256": "bbde0391e6d53c9fe15ec27924aa7faae90926e1d1b33ba455fc2148ed5510ea"
+  },
+  {
+    "name": "triton-lang--triton-license.json",
+    "source_sha256": "3e8a732e7840df04f855b966cef7f9cae7cf248f164481f4675754b5447eae2b"
+  }
+]

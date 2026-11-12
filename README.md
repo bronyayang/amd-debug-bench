@@ -21,6 +21,15 @@ identifies **31 candidates: 13 for Level 2 and 18 for Level 3**, selected from
 64 reviewed PR records. These are not yet new GPU-validated tasks; the runnable
 corpus remains 48.
 
+**Unpruned research:** the [broader source archive](research/amd-bugs-unpruned-20261111/README.md)
+retains **14,856 PR/issue records from 11 repositories**, with complete captured
+descriptions, issue comments and PR review summaries. The
+[new technical notes](research/amd-bugs-unpruned-20261111/DEEP_REVIEW.md)
+document **50 scoped source assessments**, 44 beyond the earlier 64-record review,
+and connect failures to triggering inputs, hardware requirements and evaluation
+pitfalls. Patch and inline-review downloads remain incomplete after GitHub's
+REST quota was exhausted. These are research records, not additional tasks.
+
 ## Corpus
 
 The expanded cohort has **48 GPU-validated synthetic HIP tasks**, up from six.

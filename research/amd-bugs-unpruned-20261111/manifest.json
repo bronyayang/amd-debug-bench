@@ -1,0 +1,1564 @@
+{
+  "cutoff": "2026-11-11",
+  "snapshot_written_at": "2026-11-12T18:21:29.204923+00:00",
+  "repositories": [
+    "ROCm/aiter",
+    "ROCm/composable_kernel",
+    "ROCm/rocPRIM",
+    "ROCm/rocWMMA",
+    "ROCm/rocm-libraries",
+    "triton-lang/triton",
+    "ROCm/hipCUB",
+    "ROCm/rocThrust",
+    "ROCm/hipBLASLt",
+    "ROCm/rocBLAS",
+    "ROCm/MIOpen"
+  ],
+  "query_term_groups": [
+    "fix OR bug OR incorrect OR wrong OR crash OR hang",
+    "deadlock OR overflow OR race OR oob OR regression OR correctness",
+    "accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds",
+    "alignment OR barrier OR stride"
+  ],
+  "source": "Public GitHub API using gh",
+  "review_policy": "Retain every discovered record. No pruning, no inferred benchmark admission, no inferred manual or LLM technical review.",
+  "limitations": [
+    "Search terms and the bug label do not identify every bug in a repository.",
+    "Triton queries require explicit AMD/ROCm/gfx text.",
+    "Arbitrary linked issues are not automatically recursively collected; selected original-commit and compiler follow-ups are recorded separately.",
+    "Creation date cutoff does not freeze subsequent edits or PR head movement.",
+    "A complete diff response can contain binary notices or differ from changing PR metadata."
+  ],
+  "coverage": [
+    {
+      "repo": "ROCm/MIOpen",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-12T18:09:32.651919+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/MIOpen (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2026-11-11",
+          "expected": 623,
+          "retrieved_unique": 623,
+          "complete": true,
+          "page_keys": [
+            "f42eb8cdcbbfe61f5d023aaeec0b8e7cd07dd3e8bb344436bc00b291d5785e83",
+            "fac723fd790f22374ad678d7c5e7795132af452e4b23f08c2ad089b39ca0375a",
+            "f47d50b1a12a5adc4214af20e971ac402839403d34cafb133b690183f45299a2",
+            "db232dcf5d8f064d89ef961205dd978246f8a329b01c08988f38e73a817a1f1c",
+            "c697bf7d9c9d13931d57024ffc575ceeaaa5eb1f94dda209af97930b66049e77",
+            "83e78c2c563f956e634057602c281358ec7b1eb999d575520ed90aff022e5435",
+            "103327d05a86873ae03d888ce9029664154289b93b94b3ff3047c06f29f7655e"
+          ]
+        },
+        {
+          "query": "repo:ROCm/MIOpen (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 36,
+          "retrieved_unique": 36,
+          "complete": true,
+          "page_keys": [
+            "60999f5cc663bc43df1e297022b7367deddecae6bb1cac3d5e7312ee1879ab5c"
+          ]
+        },
+        {
+          "query": "repo:ROCm/MIOpen (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 28,
+          "retrieved_unique": 28,
+          "complete": true,
+          "page_keys": [
+            "495957f3c4ea1d9bb4ef7ab53ffeb7db1c43e82f3398aba2e61a57b73052ab27"
+          ]
+        },
+        {
+          "query": "repo:ROCm/MIOpen (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 22,
+          "retrieved_unique": 22,
+          "complete": true,
+          "page_keys": [
+            "f73153e9afab64c13e80ed8f630608f5696b88d408ce0d77af8a8742922380e6"
+          ]
+        },
+        {
+          "query": "repo:ROCm/MIOpen label:bug created:2008-01-01..2026-11-11",
+          "expected": 506,
+          "retrieved_unique": 506,
+          "complete": true,
+          "page_keys": [
+            "e04ae85de9e22f11bfd94ce5e96a5cbda476704c75704c55546f71ac0dfb9913",
+            "b008bfa06a709a1902708c46b76ca1344c7786136abfdff704c3a83062eaff4a",
+            "8b21327498b58272d232892e478aba92d44177993b05aa554e8205c12fa6692c",
+            "101e9e4d991792bb7f1c2f261468e2919aab0612a22763da88dc04ac59fa4fb1",
+            "4897a189bbd98f917e2f98f62aca1510554ea1d8a6bc962b0f0f2825d1ed69f9",
+            "174478899078564da9e70f212c2e1bbecf0b0582dd4ddb26c8d1ec130bcfc80e"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/aiter",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-11T15:25:55.639698+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/aiter (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2017-06-06",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "8fe145be681b41f31b61df288fbc54cf513b1f091a855777aa14e9aaca42f7bf"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2017-06-07..2022-02-23",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "3f46f0156c34ddf8c7ce7d3edea8a973866981902686e503a4d60885fe10754e"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2022-02-24..2024-07-03",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "a83c20a31a938d34faa047a8ae6563cda0d6725142340d9d45bca6de8604a898"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2024-07-04..2025-09-07",
+          "expected": 157,
+          "retrieved_unique": 157,
+          "complete": true,
+          "page_keys": [
+            "9da1bd2c5cb537c63f53102eca7ccc87f42b2bea523768e9663dffb75e0cb388",
+            "77db8ccada4f61769f9a3beb9a3a53210e17a675e6528218ff86009c327b8b4f"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2025-09-08..2026-04-10",
+          "expected": 417,
+          "retrieved_unique": 417,
+          "complete": true,
+          "page_keys": [
+            "8ad26fb66922f9309c344bdec0d382df802a1f22cb04e19833dcb4d19afa985e",
+            "d2c90857305a81cbd582e6dbd300c4cecc735e343e4c980c34f3795cbeab6230",
+            "395d738a2b01146cd63f882efeb2da711f6bcd38649ed798c21f386f0bfeac49",
+            "c1f2839be2e3563cc80b7e9a7a9f1dae764621aeba7f8ff5d3d298bf1b689999",
+            "c8c10cd028326fb19f8e45cf6aac5940877bddcf8c553dc78c7f41e620772c49"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2026-04-11..2026-11-11",
+          "expected": 851,
+          "retrieved_unique": 851,
+          "complete": true,
+          "page_keys": [
+            "10f8d2c00a4788e1c46bab4b676b402494a48a5e858384ced30d182b06353389",
+            "9887d1032b2380437851b3e2ee6bd5144bf6aa33805e58883836d95e24958ef4",
+            "d15ed283de7b3f0405d659c574510cc2d78f157a2ad7ff1c058398d9283354a3",
+            "d103d4913f0484844b390767c0379ea5d2f30c0e2ed5e58d416e46e147fcd287",
+            "d0724407ac0a0b0307d005024e0ef96e179accf63d02b65f259c5196884fb176",
+            "4d6cedfb984bf3011cb515f3335f8bdbfbeca7b51590b501632888d58515de97",
+            "570dbf257a3154ec069a8d8a7b63ff0adc444bdc0e2058854ac20b82549a25fa",
+            "79ca4acda027529b0528b4a8448d4428f8538df9407bdc4763b5a3191b737030",
+            "0753a4cbece0a6e02521eb9c8275a669f074253fbdce0c929c42ecd20e45c69e"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 139,
+          "retrieved_unique": 139,
+          "complete": true,
+          "page_keys": [
+            "668cdce2fc5c3adbc7dc3266ec83defb3c1ecfddc3e00579ecc71d64148644c0",
+            "800f2dd1e3260c1755bea14ec2fb30a5f5c7e21f8cbfbf0bb8ecf45b196b9b8a"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 103,
+          "retrieved_unique": 103,
+          "complete": true,
+          "page_keys": [
+            "544592dc374c898e75f7075fecbdd4f64f3e6c57c4113b848f95170ca9eb9e02",
+            "4c0bc7d2df6f7a7fe9ff194f34e7804b62a65811be25de3b49a994ebb3e52547"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 92,
+          "retrieved_unique": 92,
+          "complete": true,
+          "page_keys": [
+            "92a21f06944e5c8c5112295f68e3e6c85bcba1e0e67bede8fb28c4be6dc215e4"
+          ]
+        },
+        {
+          "query": "repo:ROCm/aiter label:bug created:2008-01-01..2026-11-11",
+          "expected": 51,
+          "retrieved_unique": 51,
+          "complete": true,
+          "page_keys": [
+            "33bf367809a75dcd30492d09abbc2b3ff3ad488cc35906312a4e63b8ccb51901"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-11T15:26:25.079327+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/composable_kernel (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2026-11-11",
+          "expected": 629,
+          "retrieved_unique": 629,
+          "complete": true,
+          "page_keys": [
+            "6e148e5178e6ffb7596ad92046cefd1a24e394c0692187e3ae443a3962dc633c",
+            "bc7a4a362526f012936763c1cb9489419ba15529c6e3bc8bda5518bbed674adb",
+            "8003a8f726f5d8d1e0efbfc05d45bcfc1144119ce3375c7a33306356ebb60212",
+            "8151bc376cad22cca12b8ee3848f48a7180e700ed92967d50682bf387ced81fd",
+            "8e74a0e2de5d952f209aaf28b08b469c8ded75101562bc9f9b052db49bbfe181",
+            "a4b9744e20dbe4c2876608ea6069dd4ff161d8c96ae0b98115e749d22cc0a2b5",
+            "440e3b45dcd9c13a8765fc1004798c6786c3325b18b9ec4ac079ebb9f3332c85"
+          ]
+        },
+        {
+          "query": "repo:ROCm/composable_kernel (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 22,
+          "retrieved_unique": 22,
+          "complete": true,
+          "page_keys": [
+            "90d0ebf8f0a6750ecb879a3d5c34a8a56a63d8d96abaa157ae45dd18bcbe5ada"
+          ]
+        },
+        {
+          "query": "repo:ROCm/composable_kernel (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 14,
+          "retrieved_unique": 14,
+          "complete": true,
+          "page_keys": [
+            "07cfbbc6d78080c62c71735f103c3bf31b3c7ce806005ac97aadf806ee003d9c"
+          ]
+        },
+        {
+          "query": "repo:ROCm/composable_kernel (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 22,
+          "retrieved_unique": 22,
+          "complete": true,
+          "page_keys": [
+            "878b5caf13064c9516010ab963512c969c72c9eae97d733c492a6f559465bb13"
+          ]
+        },
+        {
+          "query": "repo:ROCm/composable_kernel label:bug created:2008-01-01..2026-11-11",
+          "expected": 53,
+          "retrieved_unique": 53,
+          "complete": true,
+          "page_keys": [
+            "ca396abc76d04f59cd3b773cbbe321a4eb17a58f53295fd174eed930dc9849bb"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/hipBLASLt",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-12T18:08:39.816119+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/hipBLASLt (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2026-11-11",
+          "expected": 347,
+          "retrieved_unique": 347,
+          "complete": true,
+          "page_keys": [
+            "be0c7348c7f59b2bdc2bd5fa1ca99a6cb62d96bff075f395a51fdc38a476e786",
+            "b324653d5a09cb5db89250edf2be0df59e50a9e31ccb422976f590d56315c8d4",
+            "e4e253f2d8c2f6302d0bf87964a41dfad25c6ebcaf0bdbedc22b1d61aee38deb",
+            "21d1146b98bfa83036388f40def7edd7dbeeaae24404d2056e8273f52c7274c9"
+          ]
+        },
+        {
+          "query": "repo:ROCm/hipBLASLt (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 26,
+          "retrieved_unique": 26,
+          "complete": true,
+          "page_keys": [
+            "4a25dae3df8f275a0aade5480d5da15d252d156b396e81bbfc6e3f06e96f2145"
+          ]
+        },
+        {
+          "query": "repo:ROCm/hipBLASLt (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 5,
+          "retrieved_unique": 5,
+          "complete": true,
+          "page_keys": [
+            "84ef82b0ba32cc7d1bca83037df6902bbc72e2d00f92272e71a73797d45a682c"
+          ]
+        },
+        {
+          "query": "repo:ROCm/hipBLASLt (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 11,
+          "retrieved_unique": 11,
+          "complete": true,
+          "page_keys": [
+            "60d91994689a2bd638032877545de3ea5423df48e44a801057f397a751ef3ce7"
+          ]
+        },
+        {
+          "query": "repo:ROCm/hipBLASLt label:bug created:2008-01-01..2026-11-11",
+          "expected": 12,
+          "retrieved_unique": 12,
+          "complete": true,
+          "page_keys": [
+            "3869fcce23afd9cec0a308e942cfbd5c6e517b7d9695e5ccd1c01cf804b8d716"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/hipCUB",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-12T18:08:10.628895+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/hipCUB (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2026-11-11",
+          "expected": 46,
+          "retrieved_unique": 46,
+          "complete": true,
+          "page_keys": [
+            "7cb95321aaa7626763695e9b799b05064cbebdd2ea09c707e298c7a5221423a9"
+          ]
+        },
+        {
+          "query": "repo:ROCm/hipCUB (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 2,
+          "retrieved_unique": 2,
+          "complete": true,
+          "page_keys": [
+            "088c3ac53b63248fd24dfab9ea42312b33177e8babaecacb3593ddcd657ffae1"
+          ]
+        },
+        {
+          "query": "repo:ROCm/hipCUB (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 2,
+          "retrieved_unique": 2,
+          "complete": true,
+          "page_keys": [
+            "6fc0fb3adeaec1a7adc73e23ef176f27dae908d78b1d4c94dde264eecfe80ff1"
+          ]
+        },
+        {
+          "query": "repo:ROCm/hipCUB (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "f32ab21f686824f606adb4f89a5bab58fa2599df51af6484b10e6d04cbe38c6e"
+          ]
+        },
+        {
+          "query": "repo:ROCm/hipCUB label:bug created:2008-01-01..2026-11-11",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "8630cfeb157a6d2d68a589210bfa3b1e2211b3333356ab69fe9e3cea53a86372"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/rocBLAS",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-12T18:08:55.255602+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/rocBLAS (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2026-11-11",
+          "expected": 255,
+          "retrieved_unique": 255,
+          "complete": true,
+          "page_keys": [
+            "6a65056ca072c2b6c18fadeb72854736ae0919b843f007d6fd2221381cf9fcc4",
+            "6ed9e180a6b6c36f409f783b8af94c3e82f533fec68d4d1a87fd92721062e8a1",
+            "b4c237c1878030b81484717ca2768be6bad45eda0a5d1aecb38adc3590d3a384"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocBLAS (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 9,
+          "retrieved_unique": 9,
+          "complete": true,
+          "page_keys": [
+            "0d8615702665464c086eeef02775ad88ac39c360ee931ff732424b1c4031a53b"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocBLAS (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 8,
+          "retrieved_unique": 8,
+          "complete": true,
+          "page_keys": [
+            "acb2c9ac59c25234ade3dbd358fef085a2f9ca756b4e314a048db0b5a385a838"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocBLAS (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 22,
+          "retrieved_unique": 22,
+          "complete": true,
+          "page_keys": [
+            "e60a3b544dfc3d34a3353a4ac789bb100c0f148b8ebaa6b5370394d3e9cc8fd3"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocBLAS label:bug created:2008-01-01..2026-11-11",
+          "expected": 3,
+          "retrieved_unique": 3,
+          "complete": true,
+          "page_keys": [
+            "3db2a8566012731ac9ef9b77dd7e12e63a3419e77c7a7158920ea48c589bbd66"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-11T15:26:39.081318+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/rocPRIM (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2026-11-11",
+          "expected": 109,
+          "retrieved_unique": 109,
+          "complete": true,
+          "page_keys": [
+            "3298e111ab08d217ab86a32f5323feafadea943ff79f55512edebac8602075e0",
+            "f8c1f56502c6dba431ac2938b723313b7ef0eeb77e0f61dcd86c5836a6092ce2"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocPRIM (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 7,
+          "retrieved_unique": 7,
+          "complete": true,
+          "page_keys": [
+            "89fd096a649210eebce4f876866ed2f3d8cf347257917be60513dc3752dc92e2"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocPRIM (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 3,
+          "retrieved_unique": 3,
+          "complete": true,
+          "page_keys": [
+            "568f63701366bc7642bc1b7da6f154777584e551d147000cb939c159378d6471"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocPRIM (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 1,
+          "retrieved_unique": 1,
+          "complete": true,
+          "page_keys": [
+            "6cc4ceca49d24bfa920b57d83d0f5a621fe54531924625e24e184cf41634fa76"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocPRIM label:bug created:2008-01-01..2026-11-11",
+          "expected": 2,
+          "retrieved_unique": 2,
+          "complete": true,
+          "page_keys": [
+            "ab61bd6fe8ad0607003ef2e4c8ac27e9e6cd59c0090e5588bb32d6f1a3250e19"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/rocThrust",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-12T18:08:21.689273+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/rocThrust (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2026-11-11",
+          "expected": 48,
+          "retrieved_unique": 48,
+          "complete": true,
+          "page_keys": [
+            "543c5a4428b7016668a8eee7eed620bad1be7f15a1527a66ca46f53d13410f4a"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocThrust (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 2,
+          "retrieved_unique": 2,
+          "complete": true,
+          "page_keys": [
+            "842541d093d0454b4e7ce35f5e5947c5311938cd85ee96087467b75815cfd2d5"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocThrust (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 1,
+          "retrieved_unique": 1,
+          "complete": true,
+          "page_keys": [
+            "75bc043817d48982570aeffd6e179d8d11eed00d096966e837fddf358fca301e"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocThrust (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "9f823b17d02a09778617280401f340ab7078c5c8bb116ae87d17a5b55be07619"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocThrust label:bug created:2008-01-01..2026-11-11",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "a8c2cd4c4220bdf5de07bfde3893d3bbbedefb2ad618286ea85284ec0cd7e8d6"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-11T15:26:49.873908+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/rocWMMA (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2026-11-11",
+          "expected": 53,
+          "retrieved_unique": 53,
+          "complete": true,
+          "page_keys": [
+            "6e01d98b112e960ad73c60c93f3f1ad8101ac48ac49a16339caf26b865ffedfa"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocWMMA (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "2d4bc17ed134696ee6c01194a6de533aa71180700081fd7987e7f03fe11b4194"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocWMMA (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 1,
+          "retrieved_unique": 1,
+          "complete": true,
+          "page_keys": [
+            "e18367f34d9a5d6f5fe958e6640eef0aaa6196090b25570aa2d262eb165ad8ce"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocWMMA (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 1,
+          "retrieved_unique": 1,
+          "complete": true,
+          "page_keys": [
+            "80cb7cc741d76f6d8cc3da6f566fc981728947fd98c3f6a9126e3a0310c93ffa"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocWMMA label:bug created:2008-01-01..2026-11-11",
+          "expected": 10,
+          "retrieved_unique": 10,
+          "complete": true,
+          "page_keys": [
+            "797c2c5732e1e93318a9f080f7f18aad5982dbae901a106322754991df397121"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-11T15:31:07.101670+00:00",
+      "leaves": [
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2008-01-01..2017-06-06",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "a97ec589bc8ab22795f4576b011fd12a4b807c4f775c77bd935aa2ccdf5fd2d4"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2017-06-07..2022-02-23",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "9cb53657be4c8a6a1b7a6ec1361077204e63f7276c3709755ac2bed3ee750970"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2022-02-24..2024-07-03",
+          "expected": 0,
+          "retrieved_unique": 0,
+          "complete": true,
+          "page_keys": [
+            "9d358cc3365e86ab5a2853f33c81813eaa163c68e46260279425f594c797144f"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2024-07-04..2025-09-07",
+          "expected": 167,
+          "retrieved_unique": 167,
+          "complete": true,
+          "page_keys": [
+            "86b8f06a0b5720124b8f02ecc0a8053487dd868506e02028daaf682339576ee7",
+            "8dfe4a7d223b5ca1928ca2480f93b6e025ea50092b5b4c8780659beb15f8c409"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2025-09-08..2026-04-10",
+          "expected": 766,
+          "retrieved_unique": 766,
+          "complete": true,
+          "page_keys": [
+            "08f375b2a71c22747d87220bf29be5d7254359208e3b616ce40856d8ed8cb025",
+            "f57cbbfc3de30fe2ca6f933d5c8acfa2fa596565361aafbcf9e0c4371ea657a9",
+            "5c16b2e62b27fd5d5ed9b3045f2881c15b69cc490ea7b155ef579aefdca2e1c6",
+            "88b6d10141b079942c18dc1f2b4ceb1b284090f5363d0cf79b17ba2cf7692143",
+            "dee784dd8d164c937625cf27ed4ce45041b66db86043edb780ff2946b54cbf9e",
+            "4af68a79f834587addf94c3a532088ad39b9b2b917e4cd8127bb1720f75f4f2a",
+            "6efb54ce67f4bde76473e1245e2e1dd3ce9184a6e43c5180f1b8fe94747c9615",
+            "180298862d905f528efc3a7c666c2a415c0045dd8a44567e6597a5931fa18c98"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2026-04-11..2026-07-27",
+          "expected": 748,
+          "retrieved_unique": 748,
+          "complete": true,
+          "page_keys": [
+            "9cffa523387db400149c94800138761a5f5ea26f7a100045207cacf51a12e78b",
+            "feccfebb97fce2096ba30f2a5d19873c13f7e46a2bab39e6acf32bd435b2d253",
+            "8bd1a8346a6c5bd62f3a6724866a7c5d3ac3048ebfb9f12cd1a78f96afdb193e",
+            "2e1584bb9457ec8411cdcb48c9210523b1175675f522549df480f52daea787bd",
+            "3d850224944056deead5114c908a438e0446211bb1dbf30bcd903cc88ab4299c",
+            "6144641a52723875df8557cb9c6920aaedbf8151fae6a5d88dd124bf5352e2d6",
+            "926367f0295807f308c8ab642cc75022157afb59877b46350de17b707c4249fa",
+            "58d906ebba0f3d37e16d9b4f26f43634e134766f4dc2fdd6e067d96d620a06fd"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2026-07-28..2026-09-19",
+          "expected": 622,
+          "retrieved_unique": 622,
+          "complete": true,
+          "page_keys": [
+            "dceac4c4bfd7664b330a672d29b52a0056de6eae31e2e7953b980d8fe66298c5",
+            "0be407626b9087da4cc1cd5acc943c69302b885b62266dd2fe3205b22928c988",
+            "1e3b1fc2870d631db4aa5d1622ccda5075a4ad4ac63462b4665f51043b67a92f",
+            "16a6b67856a14ce422f84893ba1686ae639d1d527dd0ba5eb7f4c6e6dd448f9c",
+            "5bd27e4aa71e1aca8a9cf10e73649299349629f30cb5f7bb173232df97e438f2",
+            "7c1cbab64addea95aeff989923a9d486362829633cf09664e138f57c0c8f55e7",
+            "67d5aa7ffc603d4ef203532b6700782fae01d41943a6d2e6f163a2b3eeeb7693"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2026-09-20..2026-10-16",
+          "expected": 480,
+          "retrieved_unique": 480,
+          "complete": true,
+          "page_keys": [
+            "1a46141497a9c839ed56414a9aca2a08e1f779b34f87620e84039da9fce85a02",
+            "a7501baca39461f16d1e7dface01734962b2a968611e68e2cd9e4f00559aec50",
+            "bc664946e35856edd8c8917b504f864fb5f15ef106c9c7d65a176608ea444ba4",
+            "6c59e8ad4b1c0521330c961a297dd6dc6d7cff1dcfd9d712eb9655a35efb5891",
+            "81c04b741eac3fefdff4b8b366fc3c5cf22ecb9197e9297348720a8a3c72cea1"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (fix OR bug OR incorrect OR wrong OR crash OR hang) in:title created:2026-10-17..2026-11-11",
+          "expected": 538,
+          "retrieved_unique": 538,
+          "complete": true,
+          "page_keys": [
+            "26d4be2adb11e2cec85a90cae78174d3364588e22ff7614f26ed0fc724419870",
+            "978a336e2ee9b4c185dc8564dd05ede6911923897a34f33bad4ffd82bc588f9e",
+            "a6574f0b03c0f1ed08242cea0020bf9b001407856099eaa8c18aa66da29a06b2",
+            "0316c8d784d56cdf78eb140ca8698e50d4dff76ac6d5f09d8395103a19c00fae",
+            "98049c6c0736db0e50751398453bb3d91cf3be68784cd94e9b26735df83996d0",
+            "cb508db13ef4c540d1987e464955bd04d94a2271dc1615e1a289ec801587d829"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (deadlock OR overflow OR race OR oob OR regression OR correctness) in:title created:2008-01-01..2026-11-11",
+          "expected": 234,
+          "retrieved_unique": 234,
+          "complete": true,
+          "page_keys": [
+            "476469ad24dfda341a64b8bef4bf3c0ca9a89e265ab93137452c32ec83349e13",
+            "bcc0c490c456300ba51173ae99618df3d98b8e30cdf37c8c8c19ca9ff9a9149f",
+            "4c7e917dede0d779563299afc77865494395135ed2423c1610720e15592e31c7"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (accuracy OR nan OR corrupt OR miscompile OR underflow OR bounds) in:title created:2008-01-01..2026-11-11",
+          "expected": 80,
+          "retrieved_unique": 80,
+          "complete": true,
+          "page_keys": [
+            "89d5dda1d9ae77f36fde2527be38e2619ef9fd7ae905ed649912b4a6f7747cff"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries (alignment OR barrier OR stride) in:title created:2008-01-01..2026-11-11",
+          "expected": 184,
+          "retrieved_unique": 184,
+          "complete": true,
+          "page_keys": [
+            "cdde97054f4487a2b3c68ef5392ef2d5a18cf63f6c5c392fb3599839b244d89d",
+            "25c92878b0d187c46d408b7c8e1b7c276b05d16aad394015d5f04ce8edc12014"
+          ]
+        },
+        {
+          "query": "repo:ROCm/rocm-libraries label:bug created:2008-01-01..2026-11-11",
+          "expected": 111,
+          "retrieved_unique": 111,
+          "complete": true,
+          "page_keys": [
+            "7e24f554d2d34abbfbd3a48a40ca7b153b72cf33c4fe6bf41820f92fcb7121aa",
+            "bd3830a09964ec7938a650e8a27efb884c23cb0b364433f89068dd569244057b"
+          ]
+        }
+      ],
+      "complete": true
+    },
+    {
+      "repo": "triton-lang/triton",
+      "cutoff": "2026-11-11",
+      "retrieved_at": "2026-11-12T18:08:00.463897+00:00",
+      "leaves": [
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2008-01-01..2017-06-06",
+          "expected": 6,
+          "retrieved_unique": 6,
+          "complete": true,
+          "page_keys": [
+            "86d0234d5623587503820725d02a126d4177f1a4ac77187b64eb02e375f7a17b"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2017-06-07..2022-02-23",
+          "expected": 98,
+          "retrieved_unique": 98,
+          "complete": true,
+          "page_keys": [
+            "9821251b9db00a1b58262bef8899ca4251e36de7cb14d57403213f0c76e23779"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2022-02-24..2023-04-30",
+          "expected": 346,
+          "retrieved_unique": 346,
+          "complete": true,
+          "page_keys": [
+            "312068810cf4c43e60e9ef61873989b0bfe09d3006aaaf124aad8cd237a75946",
+            "ecd79c4cd268d1d40869589b29ac6aa3c90d313c5044f855ee7196f6936e7761",
+            "e4b493cc52786c7ef6a27162b81c46d4401b3ea01fac75d63b7c66b5dfae913f",
+            "85d062852eef8a74fb93f05e23c8418594e90e4a3b7d1d8dd81de22e33d2069c"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2023-05-01..2024-07-03",
+          "expected": 920,
+          "retrieved_unique": 920,
+          "complete": true,
+          "page_keys": [
+            "bb584b2d71e90f454b8e1ba074d9e2f2abd5582e6ab49583b815d363eb11e9be",
+            "2176f649fa548a3d495bf29ef5198ad253b5de2321c8fc7e36b963c8e8a654a7",
+            "b8d2ab23948f7addd1c83873647e59bbe9e4b2ac7df8c895b34d51e52c7e2429",
+            "acdf7344f78c0ee2531c87ca2e6b694cca5dab4904771025f10b17feebef0831",
+            "808937c8eb484fb91aea2d75c514fb196e3985dd15c87caffa531a682651aced",
+            "62477a6b0a6922436ee94e771eac75dd10b4ac1ab758d4a106353dd1e0deaf4d",
+            "dfdec3fa49e285ebcaae28119d1bc1aab1959f50be0e4e5f43c723eaae84a86c",
+            "3afb403af089c2b73775353b37037140844d476290fc2e404d120b405308fa2e",
+            "4fd6172e3a5516ca693da30213cfab38b90e5b48b8c7f4d991c9932188c7f9f4",
+            "19089ca46f205645642720ab0bded8c500c2f8a64f3e214ad6f4278fadb9ae78"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2024-07-04..2025-02-04",
+          "expected": 774,
+          "retrieved_unique": 774,
+          "complete": true,
+          "page_keys": [
+            "4e87c8bfb5699db4ace203e1e6299625df4bfc99c08ce3986b7872aa094a18ea",
+            "30e59c18ce075303cbaf038aee1159aa6acb98f09f7b6e3366fc83a178d534f7",
+            "718ca32706b850dc2fcf0daeb51b2e292f25d72ca501e4dd812611953cbad7ec",
+            "4ba256869937ff702aa7ca351a2f6bc44aae8f19cb07444a4c6a2d4ab6fe1767",
+            "2cc4005d0dd957abc7cd95bb3e2ba935e6867814c52ed79d78acb112676acba8",
+            "78954f171d292aafdbc28aa61573cc0eccd0cdc2b5e423b705c42af6daf39439",
+            "cb71102f97ac30bcfcb72b137e7378e0db6f993738761f8290d5aba77ca97198",
+            "754dcfba368b5bfeb0604db8711b0352cb45deec0675d57353d86373b4464a7a"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2025-02-05..2025-05-23",
+          "expected": 536,
+          "retrieved_unique": 536,
+          "complete": true,
+          "page_keys": [
+            "4d7cd288b9689741f510411d7a61a6866c85df406820fd44b13beb54a40d3e5d",
+            "c0cfe9e7609e55445c19f7398f35ce4a153f86aefd04ef7ceb86f4d488cbaeeb",
+            "30d11398344fef79b468e9ee3742f2530268930b1660362ad020136a33056ebd",
+            "c9180ab83e1b7bd151c69fa791f53cc5a1b7095c3668e29e568d4517d693b068",
+            "db88d38e99b6535ac6734f12f3ed679c57005e6421216e4e8d481d1719832fc0",
+            "0a48bfbee6b97469aea5b55d8b8ad9bd46ea5f23518398953c9c4e7c52cf0cb2"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2025-05-24..2025-09-07",
+          "expected": 650,
+          "retrieved_unique": 650,
+          "complete": true,
+          "page_keys": [
+            "f2469566e1a7949fc96532a301aeb65be8ec909e0ad8fbf012141d765e38ecec",
+            "1aee2afbd5d58eb5c7c243155ccbf533a066555a49552ea4d2d064fabd358633",
+            "fc2eea9265d2bcaf3c4cad6a7782efb449e9ee9b7b1ace09aa0a786579baf829",
+            "ee2fe642b417686bc064f3349f5b833e62c67f1aae59601b5c1d3336d4d8f62f",
+            "4447d71b36b239efcfec478618ac920032be98b7db4cfbf681c72756694840f4",
+            "03a2604e1f58f8977d15f17755d39b78e5f02e7942a5c50bce18a000effe5d16",
+            "3ea734c7279ca630239340c64d96ac1ebf3bdfe2f93a6ea6a79750ab01862661"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2025-09-08..2025-12-24",
+          "expected": 620,
+          "retrieved_unique": 620,
+          "complete": true,
+          "page_keys": [
+            "e1b11b74d8b3d56bad0f01ca203dc48fa10b64955084712dc57d95b727637c87",
+            "3b983b94ff9e6ff168deed4c950766a585a526317bfa63cabf0715c708b13834",
+            "38f8341d5cdf54ac32549cebc30fb6f6003df8640388e27d4281b3ba3833bb63",
+            "8881d4a0b33523f705b8e143ee88b6df8bc46e60ef7080f8772ca2fb77c0937e",
+            "aa7e17397de8dec33cdbb10a43483f49287ec2fa6a02240cef50e1b85540e233",
+            "b5c1c4080efd53a96adf6dc96637756537a1136583df8737a1d4d2efca44e155",
+            "de4fd17a460b5b33cd456b915207157ffa5fcd974ff114142955356cd4114572"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2025-12-25..2026-04-10",
+          "expected": 545,
+          "retrieved_unique": 545,
+          "complete": true,
+          "page_keys": [
+            "f6b2197a75c027dc16fbd47c99c71083a8ae478024ec56802caa4bb369161298",
+            "aa9342a1e99a3f27193b35dad64f379f09ce5a8e139f900ef410b74d202f0b79",
+            "e7d7890bab5d5403f3ca3c3946359472f0d8cd7e7a4e07069889d98e6a9b82a2",
+            "368d887a4a1477e2335600d56f2b8b9abd50e989ab77331b446beeee5e3127a8",
+            "da31c2f22925f29d9f7977b1469c2fc28d97bd4fd19ef03bbbdaa58e5eec8266",
+            "483d702023c1a7e1c1e18057a7e5e3867c99e875f78e0486e99039592cc75e9b"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2026-04-11..2026-07-27",
+          "expected": 690,
+          "retrieved_unique": 690,
+          "complete": true,
+          "page_keys": [
+            "5845ef67b8461d7edb721746f56c96c3f116387b28b2ab32bd77731534d14292",
+            "84066d30b4565ccfa7643b68807fdff2d6cffdecb04d0ea0701ca81da2819071",
+            "fe090b4cee0eb9ae88c9f1b0c1740f4c9b4f8ab3198564a4c579cdde006290aa",
+            "bd01097f38096259eb7dee79395ab1d35976acc0e029b0e41f810bc7f3b1130b",
+            "96b7f71f71a7ded8beba19a2ddcebac3ce929b6a28f10d753da8d735701198af",
+            "e9e0f32d1e75cf46b1e4d3de42f40e3b028e27af6092c9a9081e144a1a7cddb1",
+            "68e8625d54e84a2f9c7b32b0503cd7d933dc5058f111a10892f59cb6bc7d9259"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2026-07-28..2026-09-19",
+          "expected": 489,
+          "retrieved_unique": 489,
+          "complete": true,
+          "page_keys": [
+            "e07f5b529b23b40c0036194d27b82774c789b6edfa6d1c16430f4a812e4993f0",
+            "9b1e773d865cbc6c5dbdd7f351c828fb580bb0cec3df5679f2b58ef34ff36c18",
+            "71f20450d66bb9f17858a29fbbc8e008fe107299ab6955249fe98c0ecd4fbafd",
+            "7c6bdff9ce765017be612cddf00758f0e28bd7e118fd70e46b9decaa9e27325f",
+            "54a021db791de187be420db0613d940375971d7b8466e915ae25a5923add4156"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (fix OR bug OR incorrect OR wrong) in:title,body created:2026-09-20..2026-11-11",
+          "expected": 587,
+          "retrieved_unique": 587,
+          "complete": true,
+          "page_keys": [
+            "6fa9f834170d52cb70d80343ba2f5cb3684e3a5a281903e0126d836300a303b4",
+            "19a976cdba7df2b65660972185f2cbcc5679239836c61a7cdd91100820715001",
+            "575ea907e4b8caebc836e4f5e0d601fb8d155912df0c7f0f4d49e898f11ffabf",
+            "72c6b158357ad1ccceff942b5839b09b8d78d11fcf582bee2da06d895ca55d73",
+            "8bbe87801a7ebf0ae0cf7fab9b5a7c630c66486f610175e5dca690b09e0ae60a",
+            "ed2f7abcd03d3e8204b23b5bcaa0eda69a7a1d8ce9e96a31c1d6daf884951687"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (crash OR hang OR deadlock OR overflow) in:title,body created:2008-01-01..2017-06-06",
+          "expected": 2,
+          "retrieved_unique": 2,
+          "complete": true,
+          "page_keys": [
+            "19dfd81612207192a1dddff8a6891e3d0dcf23f9fe790bf020b27ebc31b24c18"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (crash OR hang OR deadlock OR overflow) in:title,body created:2017-06-07..2022-02-23",
+          "expected": 18,
+          "retrieved_unique": 18,
+          "complete": true,
+          "page_keys": [
+            "c3ec2ad6718f92b6989dd188e394873993ce59a10d61a2bbfbfd48fc189bc82a"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (crash OR hang OR deadlock OR overflow) in:title,body created:2022-02-24..2024-07-03",
+          "expected": 403,
+          "retrieved_unique": 403,
+          "complete": true,
+          "page_keys": [
+            "22fe9c88e8a982f61077568da0cfd759f995a8355365930a2d20318008b731fb",
+            "81a9b2c0b9f3eff580f5ec36438460f9499c555ff3b904a7efb7d935178b6ddf",
+            "6ecc5f1f896048f85e4823ea834528ddb999767f8c930a94c2ffa8ab7f3f6085",
+            "6eab43099dbcb5610bffa837ac2c7803f84e3d43c0311dd26872e20ee75de9d4",
+            "46845aa8be021984749e3aa802d82968b0438086ca1f5780c3bd7de2ac2dbf17"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (crash OR hang OR deadlock OR overflow) in:title,body created:2024-07-04..2025-09-07",
+          "expected": 865,
+          "retrieved_unique": 865,
+          "complete": true,
+          "page_keys": [
+            "6f471f321ad74772bac5fc512aae0ba8021fcf4a439e6eadaca5883481887066",
+            "7c4ac25324d48687f5cdf0a7989605bab78ee398c23188f48318ca1385bb15c4",
+            "3cdbce151717e992efdccca0e85da57c42af1855a56bb29a2870b7074a5e4748",
+            "958dbf50c6ba04a9f2920ca6ee46a3f47c935be61cdbbdd013039576bdd4ed9e",
+            "0661c195c4e4645eabb42c9ddb98cd99a9b403902c2637cec9f9c4d4acf115c8",
+            "5edbe3ab463f0dcb01b03bf927a4cbbd7872fc9019a0af8e9b106788e5dc709c",
+            "8a48d83fe91331e81189e500d115c119da6efb6c85ab414cc24b19d58f675de4",
+            "3529782a743b215617238d2abedcb8ac90bd950d44c8ff8fa1cdd6669476c3cd",
+            "abb7f6e02e0cb8a74439864183e34878b93c15feb5831d9cf53abfc71b92ca8e"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (crash OR hang OR deadlock OR overflow) in:title,body created:2025-09-08..2026-04-10",
+          "expected": 570,
+          "retrieved_unique": 570,
+          "complete": true,
+          "page_keys": [
+            "e5a447d21a172a50acca708e5c07afdf623b69b747cd889996702caca927d79e",
+            "daaffc41f32a2ee414e763aeee6ba70cd4523c3e4d4d379d31a1f8d973e6ea2d",
+            "5625ed3df4ffabff0e48e8decf86174c9cae22bb63bd69d02277221c28f9e214",
+            "7d9a9828853ce42fecec491e7b6fb9e893dcf4bbdf74196c4af7cff1b4bbeae6",
+            "40916aa55d8fff98c31592261cf66476a7114d3a3da1aea94cbd83880ad4f3a7",
+            "56cea1bdcb53db709497a266a81ec2cec99c57aeeaa1cd218b189694ce32ff2b"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (crash OR hang OR deadlock OR overflow) in:title,body created:2026-04-11..2026-11-11",
+          "expected": 887,
+          "retrieved_unique": 887,
+          "complete": true,
+          "page_keys": [
+            "74e26738ae12cc920a8b6f6e9053740a3e3bc7a816d013cc90d2f529a22ef509",
+            "392d4d3c250169f98aa3180ae67c27b9e669c3599defc37e1c6f83201ac49dcb",
+            "3f176c55a44bfa0743f3f87be8a7e1bf256b275131fb2014f5717856fb4e236e",
+            "2814a4f494b769eee2a2139bb7c10613e52c1528172dd011c000ee647d7f3662",
+            "feedb8be7a89b7b4e07be872b41082fffe69585a98f5ba11660024c74bb698ed",
+            "c22c663f01c53bde7fd55598af5d5662cdc2535295470478a237bbaeb0f0ffc1",
+            "55b4ac2b38d72855124686c723153c50318627665e0772ee7f916195b5c6beba",
+            "8e2d201635dca1755595a7381e35bf0b82a8d4afb4a2fd370742ecc9c1c8991e",
+            "41f7f31f55a3df586d43d7e818ab7da2ef9f4744a34fb859524bb8c5a1f50e84"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (race OR oob OR regression OR correctness) in:title,body created:2008-01-01..2017-06-06",
+          "expected": 4,
+          "retrieved_unique": 4,
+          "complete": true,
+          "page_keys": [
+            "1e9015e701d647385554e1d86c350995d930c34122e27371816c057f6136840d"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (race OR oob OR regression OR correctness) in:title,body created:2017-06-07..2022-02-23",
+          "expected": 13,
+          "retrieved_unique": 13,
+          "complete": true,
+          "page_keys": [
+            "e2899604ef3a9f6cad1e8d87db6cd1b1e442c40fbd130c0a05539cabfac1e608"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (race OR oob OR regression OR correctness) in:title,body created:2022-02-24..2024-07-03",
+          "expected": 340,
+          "retrieved_unique": 340,
+          "complete": true,
+          "page_keys": [
+            "b7280f452a1bca4a93829d9642249e245772853c68073ceeb816640312d87c75",
+            "9389dd2bdeb20a30da841e37d56fb8be7d0120d82026487e2b91a920e2a3af22",
+            "cc65aba8078ff02e8cb3caff915adada9fe2438508616a7305ffd04eacb78e1b",
+            "afaca296d7221c72aa26f990660980e2a4f302f3b92a6cb52858721e37135a1b"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (race OR oob OR regression OR correctness) in:title,body created:2024-07-04..2025-09-07",
+          "expected": 839,
+          "retrieved_unique": 839,
+          "complete": true,
+          "page_keys": [
+            "c220ca07209a6016eb8547d6b648a98d4b39fe9e3b7eca08acfb69ec561a280a",
+            "a35443babe775692572dfd7695224805bb7333f2fc27f519f05454821ee04f69",
+            "485bc90d5c89e428aa6856aa847ee62e87c619279fbcc8347208f5f823f96448",
+            "3652db976a051150b34a26ad764d7a1c44c728bd76140f20782480777d194eed",
+            "efd270426dc6a4cf0b14730e51a96ea9bbb6a51ee2b20ef8c491a49de3461d64",
+            "f47b0374e94b0da6e08e70b08017523a7c4f654e1e84b41d5e69d791a4ee6bf0",
+            "1cadd9a3ce8511d465bdac4694ee542cbb8ac277428d435c019547279f53a1c2",
+            "628356f7a1cf79361961ba56c272e48875ad255baebc74878509446ffb2c76d5",
+            "adb351db9907d468b886a649f9af26c24b96ee714f4ce7e6b80c7bf60569a501"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (race OR oob OR regression OR correctness) in:title,body created:2025-09-08..2026-04-10",
+          "expected": 562,
+          "retrieved_unique": 562,
+          "complete": true,
+          "page_keys": [
+            "5926f3051435c7ec1ec877d47bf795dea04921f1d54ecaf74288d37e7c68e78b",
+            "5b565f410e42808817c8975f1e64aed9b670ca5f5439f7bde449264aae187adf",
+            "84a0c4d443c734436368ff2601a53cdb46fc1bf11ed5829c084bb1224bc4ef56",
+            "255d17d0f9f5957f5d78f8e765076f1e2e01215e5b1d7ddeeae8d9723d8dac12",
+            "99e876b55dc35d71925b0281b0a3ec57c8273292a640ff06d4cf89a23564ea9e",
+            "121b472ac7982cd4fa4f4b4f90bdb72132409641fe5669face31965a955f2970"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (race OR oob OR regression OR correctness) in:title,body created:2026-04-11..2026-07-27",
+          "expected": 397,
+          "retrieved_unique": 397,
+          "complete": true,
+          "page_keys": [
+            "ee4ac1a9ff025bde6dd0abc53a624e415bee4691cf8c1f0cd6116027cfaf2e8a",
+            "8de7b16dcd0d5490033cb9d0a333b9c43a0f1a296299e43ff8f459edf1af11e7",
+            "4af682ce028259d32598b6bb6b6c62287c72727eb59f0915db1f8204b664a587",
+            "1a5a72eac5a05b16982982709960cb9934540c64fde3d1625e653df61ff5da59"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (race OR oob OR regression OR correctness) in:title,body created:2026-07-28..2026-11-11",
+          "expected": 702,
+          "retrieved_unique": 702,
+          "complete": true,
+          "page_keys": [
+            "db7641efeef2a09708f0526e3f88ab28074ed3d424020f1c4427e989617ef609",
+            "bdcc630eccdf97fd0155ac933b0a34022edc1e86309b3aac1052ebb078fa9da7",
+            "ba2fc6933967057f675d8cb623364aad6e64a917db23b8986918aabef280ebae",
+            "9d720b91a9dbce4fc55510647378dff3da2e35b6ea31161bf18078bbf381d127",
+            "7a717c09d0fa541a675895b1c232a07228f3687ca9161466069751d0424250e4",
+            "d49f4ab18e7c7606ad1269e133115778c504ad9147d8f586dab6442e28b2c12e",
+            "b3787895f0ac1a077bee1d3c944fb3acbcf322f12792fbb1b8d32543160aec9a",
+            "b30a3009593260badc137e9d5b45905d3abbc2eafa89b2a0cd0dbbda6d9b59f6"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (accuracy OR nan OR corrupt OR miscompile) in:title,body created:2008-01-01..2017-06-06",
+          "expected": 3,
+          "retrieved_unique": 3,
+          "complete": true,
+          "page_keys": [
+            "5f54c20ba76d2e520b7ec38ebae322e9057e744ddf6996b33c2fa6448db7f1b0"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (accuracy OR nan OR corrupt OR miscompile) in:title,body created:2017-06-07..2022-02-23",
+          "expected": 13,
+          "retrieved_unique": 13,
+          "complete": true,
+          "page_keys": [
+            "634273407ad109104b08027b4f0613cce0ea193d3635363162de743ce7c43cb6"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (accuracy OR nan OR corrupt OR miscompile) in:title,body created:2022-02-24..2024-07-03",
+          "expected": 336,
+          "retrieved_unique": 336,
+          "complete": true,
+          "page_keys": [
+            "c57b8812e7a5b2fe566112761ebcbd179e020e4aac4c5028cde54b40b3fa2555",
+            "10dc485d2ce35f2daff92d5c908b5fe10e5fb6b02a1154951b498eb9758383b5",
+            "c370969f306b75695ed9010a74bcd2d0cd4eb00765b2f1bc894c0bfbd61e9f92",
+            "66fdd0f954712cda36bfd55c8db6c692dd5efc327a35da57e975287b07bc1f51"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (accuracy OR nan OR corrupt OR miscompile) in:title,body created:2024-07-04..2025-09-07",
+          "expected": 823,
+          "retrieved_unique": 823,
+          "complete": true,
+          "page_keys": [
+            "d0172c7f7bfc9066a11b56b02039a3d0cd91e789ced70d17d2845376df3ec693",
+            "4042517471e1eb553ed7d3bcb1dc6e7e5312006261bf78dbfd349171a2f259cb",
+            "00feff94440932adc2aaa7ee9d7762ebb18ccb23e7b6d1d56eebc700cda94156",
+            "466db47a67f558f7c3a67aff1531f56e6af292a667e0200c4fbda2f2c4e13092",
+            "2f8f3959321ea961d53dbdb568a4ae16192be346eb7ff0568b5b1c681eeb06d8",
+            "4ad166df498da02a4feadd9d6fefc3f3af96a192f0404c99adb1ace537e9f0da",
+            "bfabcca9b6d45bbdb8a8be62d0d89a5119d2c0702cedafc23017107974a68609",
+            "d0e7e73e799a6c4dc3411c089458df79b0fbc203c4a38ada65a3543ecd15d415",
+            "4919b81a44025cea0c1589ce616beecec7020388425571648b0f81755f10caae"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (accuracy OR nan OR corrupt OR miscompile) in:title,body created:2025-09-08..2026-04-10",
+          "expected": 518,
+          "retrieved_unique": 518,
+          "complete": true,
+          "page_keys": [
+            "90ea924577024aefb8efcb0b254c3f3261bd518e774203c50f33c03ff6fd0aa8",
+            "42e22dd2a3ecf975fe817aba1600d15da3cbbaf346b13fcba39aebd5856352c6",
+            "062e29e4c76a1038bbf5483c1a4874317204214925b2949cfc01b08b85c6a72d",
+            "fb383492bb0ae858aa35deb2bc60882dacaf8594496e3130f6fdc998f6e0760b",
+            "58e1660173bc1896b0b2e59ee8d38d2ff01d313098d2a78d1d7217d7ce237cc3",
+            "c450dad18f9b67e61a0e528a5569da18ce54adf3a7eca2e33e7475f3a55b665e"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (accuracy OR nan OR corrupt OR miscompile) in:title,body created:2026-04-11..2026-11-11",
+          "expected": 864,
+          "retrieved_unique": 864,
+          "complete": true,
+          "page_keys": [
+            "24b8c670d5454aa255f581fa718bc2d38f06fcd086074ed4bb492c63d6ba0ca5",
+            "add05ae8b5d48fa2d7b6378d3d49e91b2dc999333f2e8fbde11c13667f9d7909",
+            "fd4ebc32fb59f9c9d41cc4ef3b5edd9d8cb17c38579720e68771460976d2740e",
+            "8222ec31d093bcc233d145e9008213f48be7e8f3a39f1595a859250ef1e6ad87",
+            "c05331737c4f5989dd49cb01070c406aa318e11b430be7ceb94b033600fbac71",
+            "529b9985cec3fcb3e2b1d353fe8f9f4a198dab8f96ec7b4f010e53992c03f350",
+            "c7605320fa99cf425505be7804458ce81e4cf199a99aeb0e82ea161469a384df",
+            "fa02d5d2bdfc9bf04695a1fefef230a7995d1d0e949759776834aee1c180ab2d",
+            "337fe6ab7bdb0869a4d12e5d169c0c345a5acf7b1953563bb1224a479c8a8ea6"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (underflow OR bounds OR alignment OR barrier) in:title,body created:2008-01-01..2017-06-06",
+          "expected": 2,
+          "retrieved_unique": 2,
+          "complete": true,
+          "page_keys": [
+            "88c6a271c6b019540a004dea225eea400a7f43a73bb678083055d0a18cefc69b"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (underflow OR bounds OR alignment OR barrier) in:title,body created:2017-06-07..2022-02-23",
+          "expected": 18,
+          "retrieved_unique": 18,
+          "complete": true,
+          "page_keys": [
+            "61b357b3ebf8b5e5840303758be8ca8ca2b8c3309c2e3596987129529fd3942e"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (underflow OR bounds OR alignment OR barrier) in:title,body created:2022-02-24..2024-07-03",
+          "expected": 346,
+          "retrieved_unique": 346,
+          "complete": true,
+          "page_keys": [
+            "b0b43872f6c5b9c4f746d9d38316f6666be56adac274854d9aaa0cdc00b88954",
+            "4a7aa3911db1332e99e0bcd396477e2af74de256ee1d1eb77ad8ec3604ae5a0a",
+            "437be7458b10dd069e4d5f1ce1cfb688c94ab792a07d59f08d7df34d2473547e",
+            "88f0bc6798b25e96f546b6dcccce4fad4227012cdc7a7af63de1aae878d102e5"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (underflow OR bounds OR alignment OR barrier) in:title,body created:2024-07-04..2025-09-07",
+          "expected": 884,
+          "retrieved_unique": 884,
+          "complete": true,
+          "page_keys": [
+            "b9831c07c4ed33a67bcd3ed6a6126ac5216266c77f44bb755b82e6a3b5ce7853",
+            "2efe8662b0bdaf651e9639555ae5d0e808209df2519e95f78dea71697995ffed",
+            "d0ca79da5729070a45270bbd01746a0b7605fe4bd6e4dc9785c53dbf3d652352",
+            "cf8f260b115e2d0306a2a80843e1e80787e24980e6ddd6b286bea163fb2007d6",
+            "e10862fcd0ea974c55ae80cd4b02391feacdbe155b66393d06f94de9ba79f8f6",
+            "6f98c8ae1018b2a21ab7485b293690d62ecb903d1c31f35bd2e890798aae394f",
+            "b6b3ef49ae8794a4b7d89854810003247dafad7c373a1162d2aef32197ca927c",
+            "d8738d1671c7f85d3ae866dd6e72555dc0320653a58091f2ca193ceb62454228",
+            "da9613a9c6c3c92b1e0f0fa7935392b6c9e983a2d5472b56ccdbdf78ca79bb86"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (underflow OR bounds OR alignment OR barrier) in:title,body created:2025-09-08..2026-04-10",
+          "expected": 573,
+          "retrieved_unique": 573,
+          "complete": true,
+          "page_keys": [
+            "5042912b053dc78f18f54667b68fd7fe042601529510a4c2436fcd81224cda08",
+            "9d3862e1818489dc655a53721922d41b105ac964bb8f65037ab15953b05b9599",
+            "3dd3586c43c400f53410c78b370167a9178641a7744a6ef9150e2f89cf5d7e14",
+            "e8863889f1558bd1f470b5d00d4eef285ee84dcb209fb7793686030f04929873",
+            "e439376c0b0a7c04845182b46edc0a0a5e2e64137236278bc17c26a2b3f7bd77",
+            "cf495e28bc639d64527b70d281f073598b34517cf014b42bec7b52a381c5cecf"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (underflow OR bounds OR alignment OR barrier) in:title,body created:2026-04-11..2026-07-27",
+          "expected": 366,
+          "retrieved_unique": 366,
+          "complete": true,
+          "page_keys": [
+            "c3d524cf5b00bc4efb883642556bfee0134e575a9a8ce3538848034fada5c8db",
+            "49283ba01657c9563809765e45e51154f9fd698d91563530ff55f8ef6a8bdc6e",
+            "3765b89c96cdd6d8c9383926e0418c85e9633a3fbff875de245944f4eb219a1a",
+            "bd901d1c4344e43aa367f89003d3e8aaa8900654fcdde35767a341c9e51bd369"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (underflow OR bounds OR alignment OR barrier) in:title,body created:2026-07-28..2026-11-11",
+          "expected": 641,
+          "retrieved_unique": 641,
+          "complete": true,
+          "page_keys": [
+            "d09b2b8d47a315dd39efffb00f0759f564d4cb81101e343adfec556c0c24166e",
+            "c0ff14a74760cb71fe975ddd8c9d6c29050e0edfba6f2185342453a3803cd081",
+            "edaa35ab78da94b4b2ee57f6fa42d2755d36ccbfe2f66dd7d4e628e2c12b4cce",
+            "e87eed9dd03010e3fdd889d4178bbf4dc4b7d4542983fad08cd1f55a5392fc8d",
+            "688bff2513d798d8d0a066d53768457b037914ca1e4a7ab3fd4a63805ad5073e",
+            "9141ce7798fa4da8d66dcda0bdc2790712288b3dc4b7cbf835fe2a5cdbd9dec6",
+            "ed8bd539b81b2e34b7bafe3edc55e8b2e4e308957700ab209a476817173eac78"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) (stride) in:title,body created:2008-01-01..2026-11-11",
+          "expected": 542,
+          "retrieved_unique": 542,
+          "complete": true,
+          "page_keys": [
+            "919bd2d92a24714c32317907b95ff2a5e23eaac1679e0542a3b0f58b61457577",
+            "4caab2458f82089f1394f3e79fdc2503849272e94c977c5ce844dd0a743f0ce1",
+            "48d0a2fe477300706414406ff10ab1c8ad65287908749d767e71c3e48c46e890",
+            "31cb09fe49b33fc703a9dbc8855e96ac88c67b7730ec73ff357fd310634e9ee2",
+            "7e3e7f0d8a1475c970f2527a1c5808fa88a9f076fd76a9cdd12245e00c4e39ca",
+            "02735f20c882b317bcf8de3db0f8542925cae56b1fb25d25e1722b1b1ca2bd20"
+          ]
+        },
+        {
+          "query": "repo:triton-lang/triton (AMD OR ROCm OR gfx) label:bug created:2008-01-01..2026-11-11",
+          "expected": 72,
+          "retrieved_unique": 72,
+          "complete": true,
+          "page_keys": [
+            "c75c0fa2f6d046976f2bf6f56174b6d011ca8d294be5b3af7314d86ec2b4b092"
+          ]
+        }
+      ],
+      "complete": true
+    }
+  ],
+  "per_repository": [
+    {
+      "repo": "ROCm/MIOpen",
+      "records": 979,
+      "pull_requests": 692,
+      "issues": 287,
+      "metadata_collected": 979,
+      "diffs_available": 0,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 692,
+      "file_patch_fallbacks": 0,
+      "inline_review_comments_collected": 0,
+      "inline_review_collections_complete": 0,
+      "comments_collected": 3673,
+      "reviews_collected": 2448,
+      "incomplete_connections": 0,
+      "prior_notes_available": 0
+    },
+    {
+      "repo": "ROCm/aiter",
+      "records": 1612,
+      "pull_requests": 1428,
+      "issues": 184,
+      "metadata_collected": 1612,
+      "diffs_available": 1411,
+      "diff_file_count_mismatches": 5,
+      "diff_unavailable": 3,
+      "diff_not_collected": 1,
+      "file_patch_fallbacks": 13,
+      "inline_review_comments_collected": 2082,
+      "inline_review_collections_complete": 1401,
+      "comments_collected": 2639,
+      "reviews_collected": 2928,
+      "incomplete_connections": 0,
+      "prior_notes_available": 36
+    },
+    {
+      "repo": "ROCm/composable_kernel",
+      "records": 690,
+      "pull_requests": 635,
+      "issues": 55,
+      "metadata_collected": 690,
+      "diffs_available": 630,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 0,
+      "file_patch_fallbacks": 5,
+      "inline_review_comments_collected": 507,
+      "inline_review_collections_complete": 635,
+      "comments_collected": 527,
+      "reviews_collected": 1099,
+      "incomplete_connections": 0,
+      "prior_notes_available": 13
+    },
+    {
+      "repo": "ROCm/hipBLASLt",
+      "records": 368,
+      "pull_requests": 365,
+      "issues": 3,
+      "metadata_collected": 368,
+      "diffs_available": 0,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 365,
+      "file_patch_fallbacks": 0,
+      "inline_review_comments_collected": 0,
+      "inline_review_collections_complete": 0,
+      "comments_collected": 210,
+      "reviews_collected": 838,
+      "incomplete_connections": 0,
+      "prior_notes_available": 0
+    },
+    {
+      "repo": "ROCm/hipCUB",
+      "records": 48,
+      "pull_requests": 48,
+      "issues": 0,
+      "metadata_collected": 48,
+      "diffs_available": 0,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 48,
+      "file_patch_fallbacks": 0,
+      "inline_review_comments_collected": 0,
+      "inline_review_collections_complete": 0,
+      "comments_collected": 22,
+      "reviews_collected": 62,
+      "incomplete_connections": 0,
+      "prior_notes_available": 0
+    },
+    {
+      "repo": "ROCm/rocBLAS",
+      "records": 282,
+      "pull_requests": 235,
+      "issues": 47,
+      "metadata_collected": 282,
+      "diffs_available": 0,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 235,
+      "file_patch_fallbacks": 0,
+      "inline_review_comments_collected": 0,
+      "inline_review_collections_complete": 0,
+      "comments_collected": 487,
+      "reviews_collected": 442,
+      "incomplete_connections": 0,
+      "prior_notes_available": 0
+    },
+    {
+      "repo": "ROCm/rocPRIM",
+      "records": 117,
+      "pull_requests": 107,
+      "issues": 10,
+      "metadata_collected": 117,
+      "diffs_available": 107,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 0,
+      "file_patch_fallbacks": 0,
+      "inline_review_comments_collected": 36,
+      "inline_review_collections_complete": 107,
+      "comments_collected": 150,
+      "reviews_collected": 140,
+      "incomplete_connections": 0,
+      "prior_notes_available": 4
+    },
+    {
+      "repo": "ROCm/rocThrust",
+      "records": 51,
+      "pull_requests": 49,
+      "issues": 2,
+      "metadata_collected": 51,
+      "diffs_available": 0,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 49,
+      "file_patch_fallbacks": 0,
+      "inline_review_comments_collected": 0,
+      "inline_review_collections_complete": 0,
+      "comments_collected": 29,
+      "reviews_collected": 60,
+      "incomplete_connections": 0,
+      "prior_notes_available": 0
+    },
+    {
+      "repo": "ROCm/rocWMMA",
+      "records": 57,
+      "pull_requests": 57,
+      "issues": 0,
+      "metadata_collected": 57,
+      "diffs_available": 57,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 0,
+      "file_patch_fallbacks": 0,
+      "inline_review_comments_collected": 8,
+      "inline_review_collections_complete": 57,
+      "comments_collected": 5,
+      "reviews_collected": 68,
+      "incomplete_connections": 0,
+      "prior_notes_available": 1
+    },
+    {
+      "repo": "ROCm/rocm-libraries",
+      "records": 3602,
+      "pull_requests": 3354,
+      "issues": 248,
+      "metadata_collected": 3602,
+      "diffs_available": 560,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 2,
+      "diff_not_collected": 2784,
+      "file_patch_fallbacks": 8,
+      "inline_review_comments_collected": 839,
+      "inline_review_collections_complete": 564,
+      "comments_collected": 10901,
+      "reviews_collected": 10992,
+      "incomplete_connections": 0,
+      "prior_notes_available": 6
+    },
+    {
+      "repo": "triton-lang/triton",
+      "records": 7050,
+      "pull_requests": 5707,
+      "issues": 1343,
+      "metadata_collected": 7050,
+      "diffs_available": 4,
+      "diff_file_count_mismatches": 0,
+      "diff_unavailable": 0,
+      "diff_not_collected": 5703,
+      "file_patch_fallbacks": 0,
+      "inline_review_comments_collected": 0,
+      "inline_review_collections_complete": 0,
+      "comments_collected": 12004,
+      "reviews_collected": 15980,
+      "incomplete_connections": 0,
+      "prior_notes_available": 4
+    }
+  ],
+  "archives": [
+    {
+      "path": "ROCm--MIOpen.jsonl.gz",
+      "bytes": 1219807,
+      "sha256": "2a255354c5633f8e71b197aba7a0f0597340631f04433b1b61040ff5c845d533"
+    },
+    {
+      "path": "ROCm--aiter.jsonl.gz",
+      "bytes": 12250401,
+      "sha256": "e86342622c5e28b126e8b06a9aeb72c57909f1a9641fdae98d9307b857230eb3"
+    },
+    {
+      "path": "ROCm--composable_kernel.jsonl.gz",
+      "bytes": 5851789,
+      "sha256": "ebdbff6f7e2951850175c402c06fd399c99207f0651ca031c9c69e849671757f"
+    },
+    {
+      "path": "ROCm--hipBLASLt.jsonl.gz",
+      "bytes": 149228,
+      "sha256": "82acda0ce91f8c7569eda605939ff4d599ccc56114a3e6cb1d5b7383715dea35"
+    },
+    {
+      "path": "ROCm--hipCUB.jsonl.gz",
+      "bytes": 17991,
+      "sha256": "b8dbbb8d8047268fa8fcc14dc248a3af265d744db44bd9771412cc6a76a0f8a6"
+    },
+    {
+      "path": "ROCm--rocBLAS.jsonl.gz",
+      "bytes": 372935,
+      "sha256": "f3b48d1d9f51c3418f8601930d2f9055a3d7cbdd9cb277ada4a192ac17483c4f"
+    },
+    {
+      "path": "ROCm--rocPRIM.jsonl.gz",
+      "bytes": 339601,
+      "sha256": "41f7370d3852e91dcf7c27087df786c09090af06118b636180e8fa0be93cc319"
+    },
+    {
+      "path": "ROCm--rocThrust.jsonl.gz",
+      "bytes": 19983,
+      "sha256": "223f78825b761819ab264aa685f054ac4fc362da64f2c55f0afb182266d34ccf"
+    },
+    {
+      "path": "ROCm--rocWMMA.jsonl.gz",
+      "bytes": 191226,
+      "sha256": "67d0df8e018ddefdee0ebc39281142f827071c43c2088e32b8f355ba266e7ca3"
+    },
+    {
+      "path": "ROCm--rocm-libraries.jsonl.gz",
+      "bytes": 17254096,
+      "sha256": "ee181a3ed6f29faa24fb6c73108f5bc5b31827a49f5d691cd64bec1e19c2cd94"
+    },
+    {
+      "path": "triton-lang--triton.jsonl.gz",
+      "bytes": 8015604,
+      "sha256": "8a3f72131e735ea89ef8fe6f483ec41e44c45620f302483bdd1431598eedd168"
+    }
+  ],
+  "followup_archives": [
+    {
+      "path": "followups.jsonl.gz",
+      "records": 88,
+      "bytes": 377200,
+      "sha256": "50e7ae77c0bfcd9e679f05d52b9b310e50a38202718614b3fbdd6352886384cf"
+    }
+  ],
+  "totals": {
+    "records": 14856,
+    "pull_requests": 12677,
+    "issues": 2179,
+    "metadata_collected": 14856,
+    "diffs_available": 2769,
+    "diff_file_count_mismatches": 5,
+    "diff_unavailable": 5,
+    "diff_not_collected": 9877,
+    "file_patch_fallbacks": 26,
+    "inline_review_comments_collected": 3472,
+    "inline_review_collections_complete": 2764,
+    "comments_collected": 30647,
+    "reviews_collected": 35057,
+    "incomplete_connections": 0,
+    "prior_notes_available": 64
+  }
+}
