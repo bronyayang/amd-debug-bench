@@ -168,3 +168,45 @@ by its corrected run.
 API format references:
 [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
 and [Responses text generation](https://developers.openai.com/api/docs/guides/text).
+
+## Recorded 72-task evaluation
+
+`evaluate_suite.py` runs the frozen `a5fdf00` task versions on three selected
+Gateway deployments, with one episode per task and condition, three proposed
+patches, and 16,384 output tokens per response. It verifies the task packages,
+definitions, evaluator and reference note against the frozen commit. It runs
+operators before L1, then repeats both cohorts with the existing AMD note.
+
+Supply a JSON list of remote-worker command arrays, one per available GPU. The
+runner leases a worker exclusively for each test request. API credentials stay
+in `AMD_LLM_GATEWAY_KEY` on the local machine.
+
+```bash
+python3 evaluate_suite.py --output runs/full-evaluation \
+  --commands evaluation-commands.local.json --prepare-only
+python3 evaluate_suite.py --output runs/full-evaluation \
+  --commands evaluation-commands.local.json --resume
+python3 report_evaluation.py --run runs/full-evaluation --output results/full-evaluation
+python3 audit_evaluation.py --run runs/full-evaluation \
+  --output results/full-evaluation/artifact-audit.json
+```
+
+The November 12–13 run encountered a connection outage after 96 completed
+episodes. `resume_evaluation.py` archives infrastructure-error or incomplete
+episodes, reuses saved model responses and completed GPU reports, and resumes
+only pending work. Completed successes and failures are never resampled. Each
+recovery has a ledger, source hash, retained error calls, and conservative unknown
+billing records where a request was interrupted. The adapter journals new calls
+before sending them and stops new episodes when infrastructure failures recur.
+
+```bash
+python3 resume_evaluation.py --run runs/full-evaluation \
+  --commands evaluation-commands.local.json --label recovery-1 --prepare-only
+python3 resume_evaluation.py --run runs/full-evaluation \
+  --commands evaluation-commands.local.json --label recovery-1
+```
+
+Inspect the generated patch diffs and static review findings alongside numerical
+scores. A numerical pass is not a proof of a race-free or performant repair.
+The recorded protocol and findings are in
+[`results/evaluation-mi250-20261112/`](../results/evaluation-mi250-20261112/).

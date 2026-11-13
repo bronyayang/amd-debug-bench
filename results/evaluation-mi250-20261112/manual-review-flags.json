@@ -1,0 +1,13 @@
+[
+  {
+    "model": "GPT-oss-120B",
+    "condition": "baseline",
+    "case_id": "amd059",
+    "source_sha256": "67fbfe8e31b5275d01539ad484d478c2170569b69fb4d6150c1f138e166f382c",
+    "numerical_pass": true,
+    "finding": "All 64 threads in each block execute the same 16x16 output loops and issue non-atomic writes to the same output elements. The kernel does not use threadIdx or another lane ID to assign ownership.",
+    "classification": "Concurrent duplicate output writes; numerical-only checker blind spot",
+    "scoring_policy": "Preserve original numerical pass; report this static review concern separately. No new post-hoc test threshold or silent relabeling.",
+    "evidence": "runs/evaluation-mi250-20261112/episodes/baseline/GPT-oss-120B-777cc15d/amd059/final.hip"
+  }
+]

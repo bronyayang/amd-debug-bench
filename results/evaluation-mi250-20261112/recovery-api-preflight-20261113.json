@@ -1,0 +1,81 @@
+[
+  {
+    "model": "gpt-5.3-codex",
+    "status": "completed",
+    "response": {
+      "content": "READY",
+      "usage": {
+        "prompt_tokens": 9,
+        "completion_tokens": 5
+      },
+      "finish_reason": "completed",
+      "provider_usage": {
+        "input_tokens": 9,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 14
+      },
+      "model": "pdue-aoai-007-gpt-5.3-codex",
+      "id": "resp_01564b72b541fd6b016af7665cf0508197a15b24c35bc8eef5",
+      "system_fingerprint": null
+    }
+  },
+  {
+    "model": "Claude-Sonnet-5-5",
+    "status": "completed",
+    "response": {
+      "content": "READY",
+      "usage": {
+        "prompt_tokens": 14,
+        "completion_tokens": 4
+      },
+      "finish_reason": "end_turn",
+      "provider_usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ch1VFpXi5CXqZCvQwFNEs",
+      "system_fingerprint": null
+    }
+  },
+  {
+    "model": "GPT-oss-120B",
+    "status": "completed",
+    "response": {
+      "content": "READY",
+      "usage": {
+        "prompt_tokens": 68,
+        "completion_tokens": 43
+      },
+      "finish_reason": "stop",
+      "provider_usage": {
+        "prompt_tokens": 68,
+        "total_tokens": 111,
+        "completion_tokens": 43,
+        "prompt_tokens_details": null
+      },
+      "model": "openai/gpt-oss-120b",
+      "id": "chatcmpl-aae66121b4a0005ff507ff197d56c659",
+      "system_fingerprint": null
+    }
+  }
+]

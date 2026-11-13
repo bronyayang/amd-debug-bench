@@ -1,0 +1,43 @@
+{
+  "torch": "2.9.1+rocm7.2.0.git7e1940d4",
+  "hip": "7.2.26015-fc0010cf6a",
+  "devices": [
+    {
+      "slot": 0,
+      "gpu": "_CudaDeviceProperties(name='AMD Instinct MI250X/MI250', major=9, minor=0, gcnArchName='gfx90a:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=104, uuid=38393030-6535-6532-6232-383336333539, pci_bus_id=50, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "free_bytes": 27000832000,
+      "total_bytes": 68702699520
+    },
+    {
+      "slot": 1,
+      "gpu": "_CudaDeviceProperties(name='AMD Instinct MI250X/MI250', major=9, minor=0, gcnArchName='gfx90a:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=104, uuid=39613564-6162-6339-6538-393366363261, pci_bus_id=53, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "free_bytes": 27000832000,
+      "total_bytes": 68702699520
+    },
+    {
+      "slot": 2,
+      "gpu": "_CudaDeviceProperties(name='AMD Instinct MI250X/MI250', major=9, minor=0, gcnArchName='gfx90a:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=104, uuid=64613936-6634-3462-3134-386533353537, pci_bus_id=17, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "free_bytes": 27000832000,
+      "total_bytes": 68702699520
+    },
+    {
+      "slot": 3,
+      "gpu": "_CudaDeviceProperties(name='AMD Instinct MI250X/MI250', major=9, minor=0, gcnArchName='gfx90a:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=104, uuid=33626163-6132-3435-3632-326162633033, pci_bus_id=20, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "free_bytes": 27000832000,
+      "total_bytes": 68702699520
+    },
+    {
+      "slot": 4,
+      "gpu": "_CudaDeviceProperties(name='AMD Instinct MI250X/MI250', major=9, minor=0, gcnArchName='gfx90a:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=104, uuid=35396135-3664-3932-3963-666634646531, pci_bus_id=174, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "free_bytes": 27000832000,
+      "total_bytes": 68702699520
+    },
+    {
+      "slot": 5,
+      "gpu": "_CudaDeviceProperties(name='AMD Instinct MI250X/MI250', major=9, minor=0, gcnArchName='gfx90a:sramecc+:xnack-', total_memory=65520MB, multi_processor_count=104, uuid=64383765-3130-3233-6364-653165623637, pci_bus_id=179, pci_device_id=0, pci_domain_id=0, L2_cache_size=8MB)",
+      "free_bytes": 27000832000,
+      "total_bytes": 68702699520
+    }
+  ],
+  "headers_verified": 384
+}
