@@ -1,0 +1,123 @@
+{
+  "inventory": {
+    "candidate_cases": 9,
+    "mechanism_groups": {
+      "attention": 3,
+      "gemm": 3,
+      "norm": 3
+    },
+    "mutation_mechanisms": 9,
+    "kernel_contexts": 3,
+    "note": "Candidates are not GPU-admitted cases. Related mechanisms and repeated contexts are explicitly retained."
+  },
+  "cases": [
+    {
+      "case_id": "ch001",
+      "family": "attention",
+      "mechanism": "ch001",
+      "context": "Strided masked attention with FP16 probabilities and output, plus FP32 log-sum-exp.",
+      "row_width": 0,
+      "definition_sha256": "5ff6c2a813b46996984d31fe91c701f14e4822f8705c2cee9b4213c10617da4d",
+      "healthy_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a",
+      "faulty_sha256": "9dab3f2985c5b94ced4c6ffd446327827ff79254b4a9af3ec6474723cd11ac7a",
+      "contract_sha256": "cde21195216e147dd61aee3a0763b2c63fe23bc3fb8bacf56e82f48f31741ed8",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "ch002",
+      "family": "attention",
+      "mechanism": "ch002",
+      "context": "Strided masked attention with FP16 probabilities and output, plus FP32 log-sum-exp.",
+      "row_width": 0,
+      "definition_sha256": "123b3f97f319a668bef05a21b02545026d490d904d9493fbf959f02924c61a05",
+      "healthy_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a",
+      "faulty_sha256": "cfe5b49bc460ede7fd08f1b97d5008f89365e4068132ae702a7ab40d8506ef1c",
+      "contract_sha256": "8a09277b644d588774840f20a2af82228a33cad2bf4c499e55daae638f78ea67",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "ch003",
+      "family": "attention",
+      "mechanism": "ch003",
+      "context": "Strided masked attention with FP16 probabilities and output, plus FP32 log-sum-exp.",
+      "row_width": 0,
+      "definition_sha256": "9b2070455324d1629bda0976a06b9b6f4464ea3d76b4104d25dc953bfaf7ac66",
+      "healthy_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a",
+      "faulty_sha256": "c2d8102a7a4082dfca853c9efc2955068db8836f6e101aa3f66e73b8a1ed98ee",
+      "contract_sha256": "b2232d17f73eb94c1e2bc1fb31f0bcf443c2534748b8ef7f4c4e45d5f69f55b4",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "ch004",
+      "family": "gemm",
+      "mechanism": "ch004",
+      "context": "Grouped strided BF16 GEMM with split-K execution and FP32 residual epilogue.",
+      "row_width": 0,
+      "definition_sha256": "883ed43953a1a69f8351a3565a77ba10b4344c4fc03c3986eac1635e5493838c",
+      "healthy_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b",
+      "faulty_sha256": "82e6cc67aca2c0d22fa79734d3055e3087ccf84e2a67f917b54cc58c2fb4b4af",
+      "contract_sha256": "cc6a43cca4fe59d40e0956315e546886a1ef4087ffa60944e00ba8c34560f0ee",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "ch005",
+      "family": "gemm",
+      "mechanism": "ch005",
+      "context": "Grouped strided BF16 GEMM with split-K execution and FP32 residual epilogue.",
+      "row_width": 0,
+      "definition_sha256": "50a871baed4b0dccbc0f80b12a2c4a6ade98978d3098934894c3c6d711815f25",
+      "healthy_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b",
+      "faulty_sha256": "bfb659cf035803ab83fec19768931c694217291c2d2929106387a1e80083295f",
+      "contract_sha256": "94647129be4b0eaf2f4591e00f02d141c7f083c603723c0f7353ebb90ced1a30",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "ch006",
+      "family": "gemm",
+      "mechanism": "ch006",
+      "context": "Grouped strided BF16 GEMM with split-K execution and FP32 residual epilogue.",
+      "row_width": 0,
+      "definition_sha256": "2cecde03c3ddaa517377fe391d207fc8784a3b221b3f26a0e0daa2341b82b777",
+      "healthy_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b",
+      "faulty_sha256": "fcf01f3b7eae6621da2519fa630923f1c18a9fa8a7cc62999673b9008dab6cd2",
+      "contract_sha256": "b41e5bada5ef9e930f19e66e3f2b1c432c10d5fa527f638fe0e8fa5d51d57d24",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "ch007",
+      "family": "norm",
+      "mechanism": "ch007",
+      "context": "Residual layer normalization followed by dynamic INT8 quantization and an FP16 normalized output.",
+      "row_width": 0,
+      "definition_sha256": "3f0460ed285f64e6ead3ecefb610f560dfd0e6a10ccf7a05cf1cc5b24a28d3c2",
+      "healthy_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93",
+      "faulty_sha256": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b",
+      "contract_sha256": "de442e767306f16d40714e89ac6611e3891d44bee050000773cf18be2a78ac9f",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "ch008",
+      "family": "norm",
+      "mechanism": "ch008",
+      "context": "Residual layer normalization followed by dynamic INT8 quantization and an FP16 normalized output.",
+      "row_width": 0,
+      "definition_sha256": "f547c1e326527159616892fe4b383d9fbccc90e4c91949e3b3aa9441fce24649",
+      "healthy_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93",
+      "faulty_sha256": "7a13f754a066ec31be705979cd7e97f5b1fe89c703d8c78f09175cfbd6d3e5d5",
+      "contract_sha256": "7f222aebe28eea73c80c78838f260fd1cff7fb50090298d68cfb7212281eb852",
+      "status": "candidate_pending_gpu_validation"
+    },
+    {
+      "case_id": "ch009",
+      "family": "norm",
+      "mechanism": "ch009",
+      "context": "Residual layer normalization followed by dynamic INT8 quantization and an FP16 normalized output.",
+      "row_width": 0,
+      "definition_sha256": "36ebec1ad57ab6333abd76fd31f7c9853a9e3a42b2530160b5d6dce3778f27e6",
+      "healthy_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93",
+      "faulty_sha256": "c146551c8d68eed1c081edb3e9d425000b810418d46494fa81f4d03f3535d1a0",
+      "contract_sha256": "79e106ad4e5fb2c81de6b8683ea72c603c1c7fda908b1250bef8d31ae686c60f",
+      "status": "candidate_pending_gpu_validation"
+    }
+  ]
+}

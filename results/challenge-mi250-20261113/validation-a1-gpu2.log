@@ -1,0 +1,10 @@
+{"case_id": "ch007", "variant": "healthy", "passed": 14, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"}
+{"case_id": "ch007", "variant": "faulty", "passed": 6, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b"}
+{"case_id": "ch007", "variant": "restored", "passed": 14, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"}
+{"case_id": "ch008", "variant": "healthy", "passed": 14, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"}
+{"case_id": "ch008", "variant": "faulty", "passed": 4, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "7a13f754a066ec31be705979cd7e97f5b1fe89c703d8c78f09175cfbd6d3e5d5"}
+{"case_id": "ch008", "variant": "restored", "passed": 14, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"}
+{"case_id": "ch009", "variant": "healthy", "passed": 14, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"}
+{"case_id": "ch009", "variant": "faulty", "passed": 2, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "c146551c8d68eed1c081edb3e9d425000b810418d46494fa81f4d03f3535d1a0"}
+{"case_id": "ch009", "variant": "restored", "passed": 14, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"}
+{"all_admitted": true, "kernel_executions": 0, "operator_invocations": 378}

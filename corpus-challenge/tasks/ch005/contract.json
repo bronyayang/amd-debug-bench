@@ -1,0 +1,30 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "FP32 abs(error)<=0.0005+0.0002*abs(reference). NaNs never pass.",
+  "operation": "Grouped strided BF16 GEMM with split-K execution and FP32 residual epilogue.",
+  "parameters": [
+    "groups",
+    "M",
+    "N",
+    "base K",
+    "extra K for odd groups",
+    "K tile in {16,32,64}",
+    "requested splits (1..16)",
+    "A transposed (0/1)",
+    "B transposed (0/1)",
+    "physical row padding",
+    "4*alpha",
+    "4*beta"
+  ],
+  "tensors": "Group g has K=baseK+(g%2)*extraK. x concatenates physical BF16 A groups, y concatenates physical BF16 B groups. A is [M,K+pad] or [K,M+pad] when transposed; B is [K,N+pad] or [N,K+pad] when transposed. Only the logical matrices participate. z and out are contiguous FP32 [groups,M,N]. out[g]=alpha*(A_g @ B_g)+beta*z[g]. Dimensions are positive, groups<=8, M,N<=128, K<=512, padding 0..32. Splits are an execution option and must not change the operation, including when some partitions are empty.",
+  "case_id": "ch005",
+  "dtype": "mixed",
+  "workspace": "256-byte aligned; unspecified contents; size queried from candidate."
+}

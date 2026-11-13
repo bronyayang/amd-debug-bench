@@ -1,0 +1,4 @@
+{"case_id": "ch002", "variant": "healthy", "passed": 14, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"}
+{"case_id": "ch002", "variant": "faulty", "passed": 4, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "cfe5b49bc460ede7fd08f1b97d5008f89365e4068132ae702a7ab40d8506ef1c"}
+{"case_id": "ch002", "variant": "restored", "passed": 14, "total": 14, "operator_invocations": 42, "expected_behavior": true, "status": "executed", "source_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"}
+{"all_admitted": true, "kernel_executions": 0, "operator_invocations": 126}

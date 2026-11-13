@@ -1,0 +1,441 @@
+{
+  "tasks": [
+    {
+      "case_id": "ch001",
+      "validation_run": "a1-gpu0",
+      "definition_sha256": "5ff6c2a813b46996984d31fe91c701f14e4822f8705c2cee9b4213c10617da4d",
+      "repair_scope": "L3",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "cde21195216e147dd61aee3a0763b2c63fe23bc3fb8bacf56e82f48f31741ed8",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "2dbedbf24a8b3ea949811d9ac2f4d959c39998f5866c8fc884e86d8e16ce88ba",
+        "kernel.hip": "9dab3f2985c5b94ced4c6ffd446327827ff79254b4a9af3ec6474723cd11ac7a"
+      },
+      "validation": {
+        "case_id": "ch001",
+        "family": "attention",
+        "mechanism": "ch001",
+        "context": "Strided masked attention with FP16 probabilities and output, plus FP32 log-sum-exp.",
+        "definition_sha256": "5ff6c2a813b46996984d31fe91c701f14e4822f8705c2cee9b4213c10617da4d",
+        "contract_sha256": "cde21195216e147dd61aee3a0763b2c63fe23bc3fb8bacf56e82f48f31741ed8",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"
+          },
+          "faulty": {
+            "passed": 2,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "9dab3f2985c5b94ced4c6ffd446327827ff79254b4a9af3ec6474723cd11ac7a"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"
+          }
+        },
+        "admitted": true
+      }
+    },
+    {
+      "case_id": "ch002",
+      "validation_run": "a2-ch002",
+      "definition_sha256": "123b3f97f319a668bef05a21b02545026d490d904d9493fbf959f02924c61a05",
+      "repair_scope": "L3",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "8a09277b644d588774840f20a2af82228a33cad2bf4c499e55daae638f78ea67",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "2a56687c8d0866161d34f3cafdd9a783f8d0fd3edb0bc26f3742e97a25b23bf7",
+        "kernel.hip": "cfe5b49bc460ede7fd08f1b97d5008f89365e4068132ae702a7ab40d8506ef1c"
+      },
+      "validation": {
+        "case_id": "ch002",
+        "family": "attention",
+        "mechanism": "ch002",
+        "context": "Strided masked attention with FP16 probabilities and output, plus FP32 log-sum-exp.",
+        "definition_sha256": "123b3f97f319a668bef05a21b02545026d490d904d9493fbf959f02924c61a05",
+        "contract_sha256": "8a09277b644d588774840f20a2af82228a33cad2bf4c499e55daae638f78ea67",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"
+          },
+          "faulty": {
+            "passed": 4,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "cfe5b49bc460ede7fd08f1b97d5008f89365e4068132ae702a7ab40d8506ef1c"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"
+          }
+        },
+        "admitted": true
+      }
+    },
+    {
+      "case_id": "ch003",
+      "validation_run": "a1-gpu0",
+      "definition_sha256": "9b2070455324d1629bda0976a06b9b6f4464ea3d76b4104d25dc953bfaf7ac66",
+      "repair_scope": "L2",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "b2232d17f73eb94c1e2bc1fb31f0bcf443c2534748b8ef7f4c4e45d5f69f55b4",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "7c0150dc93dc1f8b52b28891c44c18fa3f3b5321006278f3cbcbaa7f1bbbbebe",
+        "kernel.hip": "c2d8102a7a4082dfca853c9efc2955068db8836f6e101aa3f66e73b8a1ed98ee"
+      },
+      "validation": {
+        "case_id": "ch003",
+        "family": "attention",
+        "mechanism": "ch003",
+        "context": "Strided masked attention with FP16 probabilities and output, plus FP32 log-sum-exp.",
+        "definition_sha256": "9b2070455324d1629bda0976a06b9b6f4464ea3d76b4104d25dc953bfaf7ac66",
+        "contract_sha256": "b2232d17f73eb94c1e2bc1fb31f0bcf443c2534748b8ef7f4c4e45d5f69f55b4",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"
+          },
+          "faulty": {
+            "passed": 5,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "c2d8102a7a4082dfca853c9efc2955068db8836f6e101aa3f66e73b8a1ed98ee"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"
+          }
+        },
+        "admitted": true
+      }
+    },
+    {
+      "case_id": "ch004",
+      "validation_run": "a1-gpu1",
+      "definition_sha256": "883ed43953a1a69f8351a3565a77ba10b4344c4fc03c3986eac1635e5493838c",
+      "repair_scope": "L3",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "cc6a43cca4fe59d40e0956315e546886a1ef4087ffa60944e00ba8c34560f0ee",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "3095ae6383a622848dd0438b3b3188235310401b19035d42f39a59e99fd41e23",
+        "kernel.hip": "82e6cc67aca2c0d22fa79734d3055e3087ccf84e2a67f917b54cc58c2fb4b4af"
+      },
+      "validation": {
+        "case_id": "ch004",
+        "family": "gemm",
+        "mechanism": "ch004",
+        "context": "Grouped strided BF16 GEMM with split-K execution and FP32 residual epilogue.",
+        "definition_sha256": "883ed43953a1a69f8351a3565a77ba10b4344c4fc03c3986eac1635e5493838c",
+        "contract_sha256": "cc6a43cca4fe59d40e0956315e546886a1ef4087ffa60944e00ba8c34560f0ee",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b"
+          },
+          "faulty": {
+            "passed": 6,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "82e6cc67aca2c0d22fa79734d3055e3087ccf84e2a67f917b54cc58c2fb4b4af"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b"
+          }
+        },
+        "admitted": true
+      }
+    },
+    {
+      "case_id": "ch005",
+      "validation_run": "a1-gpu1",
+      "definition_sha256": "50a871baed4b0dccbc0f80b12a2c4a6ade98978d3098934894c3c6d711815f25",
+      "repair_scope": "L3",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "94647129be4b0eaf2f4591e00f02d141c7f083c603723c0f7353ebb90ced1a30",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "18529104a30104be225e04de0ad67faef7048d45af46a8d629c8467730ab3ae0",
+        "kernel.hip": "bfb659cf035803ab83fec19768931c694217291c2d2929106387a1e80083295f"
+      },
+      "validation": {
+        "case_id": "ch005",
+        "family": "gemm",
+        "mechanism": "ch005",
+        "context": "Grouped strided BF16 GEMM with split-K execution and FP32 residual epilogue.",
+        "definition_sha256": "50a871baed4b0dccbc0f80b12a2c4a6ade98978d3098934894c3c6d711815f25",
+        "contract_sha256": "94647129be4b0eaf2f4591e00f02d141c7f083c603723c0f7353ebb90ced1a30",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b"
+          },
+          "faulty": {
+            "passed": 5,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "bfb659cf035803ab83fec19768931c694217291c2d2929106387a1e80083295f"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b"
+          }
+        },
+        "admitted": true
+      }
+    },
+    {
+      "case_id": "ch006",
+      "validation_run": "a1-gpu1",
+      "definition_sha256": "2cecde03c3ddaa517377fe391d207fc8784a3b221b3f26a0e0daa2341b82b777",
+      "repair_scope": "L2",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "b41e5bada5ef9e930f19e66e3f2b1c432c10d5fa527f638fe0e8fa5d51d57d24",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "d3c8f84cd40ba43e0f69c512babbf400d82715c7da07fe7a4f56544ac27dadc1",
+        "kernel.hip": "fcf01f3b7eae6621da2519fa630923f1c18a9fa8a7cc62999673b9008dab6cd2"
+      },
+      "validation": {
+        "case_id": "ch006",
+        "family": "gemm",
+        "mechanism": "ch006",
+        "context": "Grouped strided BF16 GEMM with split-K execution and FP32 residual epilogue.",
+        "definition_sha256": "2cecde03c3ddaa517377fe391d207fc8784a3b221b3f26a0e0daa2341b82b777",
+        "contract_sha256": "b41e5bada5ef9e930f19e66e3f2b1c432c10d5fa527f638fe0e8fa5d51d57d24",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b"
+          },
+          "faulty": {
+            "passed": 3,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "fcf01f3b7eae6621da2519fa630923f1c18a9fa8a7cc62999673b9008dab6cd2"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b"
+          }
+        },
+        "admitted": true
+      }
+    },
+    {
+      "case_id": "ch007",
+      "validation_run": "a1-gpu2",
+      "definition_sha256": "3f0460ed285f64e6ead3ecefb610f560dfd0e6a10ccf7a05cf1cc5b24a28d3c2",
+      "repair_scope": "L3",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "de442e767306f16d40714e89ac6611e3891d44bee050000773cf18be2a78ac9f",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "490e83db3d5b2be91dd1aa6a7062af0c8e345d8c0a53827e170b5278c763fcd2",
+        "kernel.hip": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b"
+      },
+      "validation": {
+        "case_id": "ch007",
+        "family": "norm",
+        "mechanism": "ch007",
+        "context": "Residual layer normalization followed by dynamic INT8 quantization and an FP16 normalized output.",
+        "definition_sha256": "3f0460ed285f64e6ead3ecefb610f560dfd0e6a10ccf7a05cf1cc5b24a28d3c2",
+        "contract_sha256": "de442e767306f16d40714e89ac6611e3891d44bee050000773cf18be2a78ac9f",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"
+          },
+          "faulty": {
+            "passed": 6,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"
+          }
+        },
+        "admitted": true
+      }
+    },
+    {
+      "case_id": "ch008",
+      "validation_run": "a1-gpu2",
+      "definition_sha256": "f547c1e326527159616892fe4b383d9fbccc90e4c91949e3b3aa9441fce24649",
+      "repair_scope": "L3",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "7f222aebe28eea73c80c78838f260fd1cff7fb50090298d68cfb7212281eb852",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "763da32fb44bfaefac1c6f2a3923e899c8ba23b32057b07c7cfae317497900fd",
+        "kernel.hip": "7a13f754a066ec31be705979cd7e97f5b1fe89c703d8c78f09175cfbd6d3e5d5"
+      },
+      "validation": {
+        "case_id": "ch008",
+        "family": "norm",
+        "mechanism": "ch008",
+        "context": "Residual layer normalization followed by dynamic INT8 quantization and an FP16 normalized output.",
+        "definition_sha256": "f547c1e326527159616892fe4b383d9fbccc90e4c91949e3b3aa9441fce24649",
+        "contract_sha256": "7f222aebe28eea73c80c78838f260fd1cff7fb50090298d68cfb7212281eb852",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"
+          },
+          "faulty": {
+            "passed": 4,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "7a13f754a066ec31be705979cd7e97f5b1fe89c703d8c78f09175cfbd6d3e5d5"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"
+          }
+        },
+        "admitted": true
+      }
+    },
+    {
+      "case_id": "ch009",
+      "validation_run": "a1-gpu2",
+      "definition_sha256": "36ebec1ad57ab6333abd76fd31f7c9853a9e3a42b2530160b5d6dce3778f27e6",
+      "repair_scope": "L2",
+      "package_sha256": {
+        "TASK.md": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590",
+        "contract.json": "79e106ad4e5fb2c81de6b8683ea72c603c1c7fda908b1250bef8d31ae686c60f",
+        "device.json": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf",
+        "failure.json": "d0f396f19958b57be58da79b06ba1eccde27ae53f714c7f788fc149e4e8ad825",
+        "kernel.hip": "c146551c8d68eed1c081edb3e9d425000b810418d46494fa81f4d03f3535d1a0"
+      },
+      "validation": {
+        "case_id": "ch009",
+        "family": "norm",
+        "mechanism": "ch009",
+        "context": "Residual layer normalization followed by dynamic INT8 quantization and an FP16 normalized output.",
+        "definition_sha256": "36ebec1ad57ab6333abd76fd31f7c9853a9e3a42b2530160b5d6dce3778f27e6",
+        "contract_sha256": "79e106ad4e5fb2c81de6b8683ea72c603c1c7fda908b1250bef8d31ae686c60f",
+        "variants": {
+          "healthy": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"
+          },
+          "faulty": {
+            "passed": 2,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "c146551c8d68eed1c081edb3e9d425000b810418d46494fa81f4d03f3535d1a0"
+          },
+          "restored": {
+            "passed": 14,
+            "total": 14,
+            "operator_invocations": 42,
+            "expected_behavior": true,
+            "status": "executed",
+            "source_sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"
+          }
+        },
+        "admitted": true
+      }
+    }
+  ],
+  "validated_count": 9,
+  "visible_configs_per_task": 4,
+  "hidden_configs_per_task": 10,
+  "trials_per_config": 3,
+  "scored_model_calls_before_freeze": 0
+}

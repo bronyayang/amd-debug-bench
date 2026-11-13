@@ -1,0 +1,28 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "Attention abs(error)<=0.001+0.002*abs(reference); LSE abs(error)<=0.0002+0.0001*abs(reference), with matching -infinity for empty rows. NaNs never pass.",
+  "operation": "Strided masked attention with FP16 probabilities and output, plus FP32 log-sum-exp.",
+  "parameters": [
+    "M",
+    "N",
+    "D",
+    "V",
+    "Q row stride",
+    "K row stride",
+    "value row stride",
+    "causal (0/1)",
+    "left window (0=unbounded)",
+    "absolute position of first query"
+  ],
+  "tensors": "x=FP16 Q[M,qs], y=FP16 K[N,ks], z=FP16 V[N,vs], each physically padded. Only D or V logical columns participate. Logical dimensions are 1..256, strides >= logical widths. score[r,t]=dot(Q[r],K[t])/sqrt(D). For causal=1 accept t<=start+r, and if window>0 also t>start+r-window. For causal=0 accept all keys. Normalize accepted scores, then round probabilities to FP16 before multiplying V. Empty rows produce zero output and LSE=-infinity. out is a byte allocation: FP16 result[M,V] at offset 0; FP32 LSE[M] at align_up(2*M*V,4). Input padding has no semantic meaning.",
+  "case_id": "ch001",
+  "dtype": "mixed",
+  "workspace": "256-byte aligned; unspecified contents; size queried from candidate."
+}

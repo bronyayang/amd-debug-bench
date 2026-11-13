@@ -1,0 +1,1 @@
+Repair the complete kernel.hip pipeline to satisfy contract.json. The supplied failure report describes the original source. The evaluation policy determines whether later execution feedback is available. Final scoring includes additional inputs. Return the complete corrected kernel.hip.

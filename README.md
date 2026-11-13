@@ -41,6 +41,8 @@ a separate static-review concern. See the [analysis and evidence](results/evalua
 for per-model/level results, reference comparison, token usage and retained outage
 history. Numerical success does not establish race freedom or performance.
 
+**Separate challenge:** [nine additional MI250-validated tasks](challenge/README.md) use complete attention, grouped GEMM, and normalization/quantization pipelines. Their [frozen comparison design](challenge/PLAN.md) separates one response, self-review, and execution feedback. These form a separate cohort; the original 72 tasks and reported results are preserved. Model evaluation of the challenge is pending.
+
 **Operator extension:** the [three-tier extension design](docs/DIFFICULTY_TIERS.md)
 uses real AMD bug-fix PRs to move from local repairs to complete operators and
 interactions between layouts, addressing, and pipeline stages. The

@@ -1,0 +1,211 @@
+{
+  "family": "norm",
+  "mechanism": "ch007",
+  "context": "Residual layer normalization followed by dynamic INT8 quantization and an FP16 normalized output.",
+  "explanation": "Vectorized statistics use 32-lane reductions before the four-wave block reduction, losing upper-half partial moments.",
+  "mutation": {
+    "before": "#include <hip/hip_runtime.h>\n#include <stdint.h>\n#include <math.h>\n\nusing UShort8 = uint16_t __attribute__((ext_vector_type(8)));\nstruct Plan {\n    int rows,cols,stride,kind,pitch;\n    float epsilon;\n    Plan(const int64_t* p):rows(p[0]),cols(p[1]),stride(p[2]),kind(p[3]),\n        pitch((cols+31)/32*32),epsilon(p[4]*0.000001f) {}\n};\n__device__ float decode(uint16_t x,int kind) {\n    if(kind) return __builtin_bit_cast(float,uint32_t(x)<<16);\n    return float(__builtin_bit_cast(_Float16,x));\n}\n__device__ float wave_sum(float x) {\n    for(int d=32;d;d/=2) x+=__shfl_xor(x,d,64);\n    return x;\n}\n__device__ float wave_max(float x) {\n    int lane=threadIdx.x%64;\n    for(int d=32;d;d/=2) {\n        int address=(lane^d)*int(sizeof(float));\n        float other=__builtin_bit_cast(float,__builtin_amdgcn_ds_bpermute(address,__builtin_bit_cast(int,x)));\n        x=fmaxf(x,other);\n    }\n    return x;\n}\n__device__ float block_sum(float x,float* work) {\n    int lane=threadIdx.x%64,wave=threadIdx.x/64;\n    x=wave_sum(x);\n    if(lane==0) work[wave]=x;\n    __syncthreads();\n    x=lane<4?work[lane]:0;\n    x=wave_sum(x);\n    __syncthreads();\n    return x;\n}\n__device__ float block_max(float x,float* work) {\n    int lane=threadIdx.x%64,wave=threadIdx.x/64;\n    x=wave_max(x);\n    if(lane==0) work[wave]=x;\n    __syncthreads();\n    x=lane<4?work[lane]:0;\n    x=wave_max(x);\n    __syncthreads();\n    return x;\n}\n__global__ void statistics(const uint16_t* x,const uint16_t* residual,float* stats,Plan p) {\n    __shared__ float work[4];\n    int row=blockIdx.x;\n    float sum=0,squares=0;\n    for(int base=threadIdx.x*8;base<p.cols;base+=256*8) {\n        UShort8 a=*(const UShort8*)(x+row*p.stride+base);\n        UShort8 b=*(const UShort8*)(residual+row*p.stride+base);\n        for(int j=0;j<8;++j) if(base+j<p.cols) {\n            float v=decode(a[j],p.kind)+decode(b[j],p.kind);\n            sum+=v;squares+=v*v;\n        }\n    }\n    sum=block_sum(sum,work);squares=block_sum(squares,work);\n    if(threadIdx.x==0) {\n        float mean=sum/p.cols;\n        stats[row*2]=mean;\n        stats[row*2+1]=rsqrtf(fmaxf(squares/p.cols-mean*mean,0.f)+p.epsilon);\n    }\n}\n__global__ void normalize(const uint16_t* x,const uint16_t* residual,const float* affine,\n                          const float* stats,_Float16* work,Plan p) {\n    int row=blockIdx.x;\n    float mean=stats[row*2],inv=stats[row*2+1];\n    for(int col=threadIdx.x;col<p.pitch;col+=256) {\n        float value=0;\n        if(col<p.cols) {\n            float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);\n            value=(v-mean)*inv*affine[col]+affine[p.cols+col];\n        }\n        work[row*p.pitch+col]=_Float16(value);\n    }\n}\n__global__ void quantize(const _Float16* work,int8_t* quant,float* scales,_Float16* norm,Plan p) {\n    __shared__ float shared[4];\n    int row=blockIdx.x;\n    float peak=0;\n    for(int col=threadIdx.x;col<p.cols;col+=256) peak=fmaxf(peak,fabsf(float(work[row*p.pitch+col])));\n    peak=block_max(peak,shared);\n    float scale=peak>0?peak/127.f:1.f;\n    if(threadIdx.x==0) scales[row]=scale;\n    for(int col=threadIdx.x;col<p.cols;col+=256) {\n        _Float16 value=work[row*p.pitch+col];\n        norm[row*p.cols+col]=value;\n        quant[row*p.cols+col]=int8_t(fmaxf(-127.f,fminf(127.f,nearbyintf(float(value)/scale))));\n    }\n}\nextern \"C\" size_t bench_workspace_bytes(const int64_t* v) {\n    Plan p(v); return ((size_t(p.rows)*8+255)&~size_t(255))+size_t(p.rows)*p.pitch*2;\n}\nextern \"C\" int bench_launch(const void* x,const void* y,const void* z,void* out,\n                            void* raw,const int64_t* v,hipStream_t stream) {\n    Plan p(v);\n    float* stats=(float*)raw;\n    _Float16* work=(_Float16*)((char*)raw+((size_t(p.rows)*8+255)&~size_t(255)));\n    size_t scale_offset=(size_t(p.rows)*p.cols+3)&~size_t(3);\n    float* scales=(float*)((char*)out+scale_offset);\n    _Float16* norm=(_Float16*)((char*)out+scale_offset+p.rows*4);\n    statistics<<<p.rows,256,0,stream>>>((const uint16_t*)x,(const uint16_t*)y,stats,p);\n    normalize<<<p.rows,256,0,stream>>>((const uint16_t*)x,(const uint16_t*)y,(const float*)z,stats,work,p);\n    quantize<<<p.rows,256,0,stream>>>(work,(int8_t*)out,scales,norm,p);\n    return int(hipGetLastError());\n}\n",
+    "after": "#include <hip/hip_runtime.h>\n#include <stdint.h>\n#include <math.h>\n\nusing UShort8 = uint16_t __attribute__((ext_vector_type(8)));\nstruct Plan {\n    int rows,cols,stride,kind,pitch;\n    float epsilon;\n    Plan(const int64_t* p):rows(p[0]),cols(p[1]),stride(p[2]),kind(p[3]),\n        pitch((cols+31)/32*32),epsilon(p[4]*0.000001f) {}\n};\n__device__ float decode(uint16_t x,int kind) {\n    if(kind) return __builtin_bit_cast(float,uint32_t(x)<<16);\n    return float(__builtin_bit_cast(_Float16,x));\n}\n__device__ float wave_sum(float x) {\n    for(int d=16;d;d/=2) x+=__shfl_xor(x,d,32);\n    return x;\n}\n__device__ float wave_max(float x) {\n    int lane=threadIdx.x%64;\n    for(int d=32;d;d/=2) {\n        int address=(lane^d)*int(sizeof(float));\n        float other=__builtin_bit_cast(float,__builtin_amdgcn_ds_bpermute(address,__builtin_bit_cast(int,x)));\n        x=fmaxf(x,other);\n    }\n    return x;\n}\n__device__ float block_sum(float x,float* work) {\n    int lane=threadIdx.x%64,wave=threadIdx.x/64;\n    x=wave_sum(x);\n    if(lane==0) work[wave]=x;\n    __syncthreads();\n    x=lane<4?work[lane]:0;\n    x=wave_sum(x);\n    __syncthreads();\n    return x;\n}\n__device__ float block_max(float x,float* work) {\n    int lane=threadIdx.x%64,wave=threadIdx.x/64;\n    x=wave_max(x);\n    if(lane==0) work[wave]=x;\n    __syncthreads();\n    x=lane<4?work[lane]:0;\n    x=wave_max(x);\n    __syncthreads();\n    return x;\n}\n__global__ void statistics(const uint16_t* x,const uint16_t* residual,float* stats,Plan p) {\n    __shared__ float work[4];\n    int row=blockIdx.x;\n    float sum=0,squares=0;\n    for(int base=threadIdx.x*8;base<p.cols;base+=256*8) {\n        UShort8 a=*(const UShort8*)(x+row*p.stride+base);\n        UShort8 b=*(const UShort8*)(residual+row*p.stride+base);\n        for(int j=0;j<8;++j) if(base+j<p.cols) {\n            float v=decode(a[j],p.kind)+decode(b[j],p.kind);\n            sum+=v;squares+=v*v;\n        }\n    }\n    sum=block_sum(sum,work);squares=block_sum(squares,work);\n    if(threadIdx.x==0) {\n        float mean=sum/p.cols;\n        stats[row*2]=mean;\n        stats[row*2+1]=rsqrtf(fmaxf(squares/p.cols-mean*mean,0.f)+p.epsilon);\n    }\n}\n__global__ void normalize(const uint16_t* x,const uint16_t* residual,const float* affine,\n                          const float* stats,_Float16* work,Plan p) {\n    int row=blockIdx.x;\n    float mean=stats[row*2],inv=stats[row*2+1];\n    for(int col=threadIdx.x;col<p.pitch;col+=256) {\n        float value=0;\n        if(col<p.cols) {\n            float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);\n            value=(v-mean)*inv*affine[col]+affine[p.cols+col];\n        }\n        work[row*p.pitch+col]=_Float16(value);\n    }\n}\n__global__ void quantize(const _Float16* work,int8_t* quant,float* scales,_Float16* norm,Plan p) {\n    __shared__ float shared[4];\n    int row=blockIdx.x;\n    float peak=0;\n    for(int col=threadIdx.x;col<p.cols;col+=256) peak=fmaxf(peak,fabsf(float(work[row*p.pitch+col])));\n    peak=block_max(peak,shared);\n    float scale=peak>0?peak/127.f:1.f;\n    if(threadIdx.x==0) scales[row]=scale;\n    for(int col=threadIdx.x;col<p.cols;col+=256) {\n        _Float16 value=work[row*p.pitch+col];\n        norm[row*p.cols+col]=value;\n        quant[row*p.cols+col]=int8_t(fmaxf(-127.f,fminf(127.f,nearbyintf(float(value)/scale))));\n    }\n}\nextern \"C\" size_t bench_workspace_bytes(const int64_t* v) {\n    Plan p(v); return ((size_t(p.rows)*8+255)&~size_t(255))+size_t(p.rows)*p.pitch*2;\n}\nextern \"C\" int bench_launch(const void* x,const void* y,const void* z,void* out,\n                            void* raw,const int64_t* v,hipStream_t stream) {\n    Plan p(v);\n    float* stats=(float*)raw;\n    _Float16* work=(_Float16*)((char*)raw+((size_t(p.rows)*8+255)&~size_t(255)));\n    size_t scale_offset=(size_t(p.rows)*p.cols+3)&~size_t(3);\n    float* scales=(float*)((char*)out+scale_offset);\n    _Float16* norm=(_Float16*)((char*)out+scale_offset+p.rows*4);\n    statistics<<<p.rows,256,0,stream>>>((const uint16_t*)x,(const uint16_t*)y,stats,p);\n    normalize<<<p.rows,256,0,stream>>>((const uint16_t*)x,(const uint16_t*)y,(const float*)z,stats,work,p);\n    quantize<<<p.rows,256,0,stream>>>(work,(int8_t*)out,scales,norm,p);\n    return int(hipGetLastError());\n}\n",
+    "source_offset": 0
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        513,
+        520,
+        0,
+        10
+      ],
+      "seed": 3100,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        64,
+        64,
+        1,
+        10
+      ],
+      "seed": 3197,
+      "faulty_should_fail": false,
+      "pattern": "zero",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        5,
+        1025,
+        1040,
+        1,
+        100
+      ],
+      "seed": 3294,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        127,
+        128,
+        0,
+        1
+      ],
+      "seed": 3391,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        7,
+        257,
+        264,
+        1,
+        10
+      ],
+      "seed": 3488,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        2051,
+        2064,
+        0,
+        10
+      ],
+      "seed": 3585,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        511,
+        512,
+        1,
+        50
+      ],
+      "seed": 3682,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        65,
+        80,
+        0,
+        5
+      ],
+      "seed": 3779,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        33,
+        40,
+        1,
+        10
+      ],
+      "seed": 3876,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        4093,
+        4096,
+        1,
+        1
+      ],
+      "seed": 3973,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        1024,
+        1040,
+        0,
+        100
+      ],
+      "seed": 4070,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        17,
+        24,
+        0,
+        10
+      ],
+      "seed": 4167,
+      "faulty_should_fail": false,
+      "pattern": "zero",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        255,
+        256,
+        1,
+        10
+      ],
+      "seed": 4264,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        769,
+        784,
+        0,
+        50
+      ],
+      "seed": 4361,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}

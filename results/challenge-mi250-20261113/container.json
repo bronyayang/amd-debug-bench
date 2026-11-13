@@ -1,0 +1,7 @@
+{
+  "id": "eb8753ffd12a7480f8cbf46d107de8ce90a25b3c753dc344537d332543e96c96",
+  "name": "amd-debug-challenge-20261113",
+  "host": "shijyang@smci250-ccs-aus-c20-23.cs-aus.dcgpu",
+  "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/amd-debug-challenge-20261113",
+  "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d"
+}

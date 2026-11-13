@@ -1,0 +1,23 @@
+{
+  "signature": "size_t bench_workspace_bytes(const int64_t* p); int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);",
+  "launch": "bench_launch receives device arrays and a host parameter array. It enqueues the operation on the supplied HIP stream. Return a HIP error code (0 on success).",
+  "requirements": [
+    "Preserve the exported ABI, complete GPU implementation and stream ordering. Modify only kernel.hip.",
+    "Write every logical output. Do not change inputs or write outside output/workspace allocations.",
+    "The workspace size query must cover every byte touched, including any internal padding. Workspace contents are unspecified on entry.",
+    "Alternative correct algorithms are allowed. No latency threshold is imposed in this cohort."
+  ],
+  "comparison": "INT8 absolute error<=1 to allow boundary rounding variation; FP16 h abs(error)<=0.002+0.002*abs(reference); FP32 scale abs(error)<=0.00003+0.0002*abs(reference). NaNs never pass.",
+  "operation": "Residual layer normalization followed by dynamic INT8 quantization and an FP16 normalized output.",
+  "parameters": [
+    "rows (1..32)",
+    "logical columns (1..4096)",
+    "physical input row stride (multiple of 8, >=ceil(cols/8)*8)",
+    "input format (0=FP16,1=BF16)",
+    "epsilon in units of 1e-6 (positive)"
+  ],
+  "tensors": "x and y are the selected 16-bit format [rows,stride]. z is FP32 gamma[cols] followed by beta[cols]. For each logical row let u=float32(x)+float32(y), mean=mean(u), variance=mean((u-mean)^2). h=round_FP16((u-mean)/sqrt(variance+epsilon)*gamma+beta). scale=float32(max(abs(h))/127), or 1 for a zero row. q=clamp(round_nearest_even(float32(h/scale)),-127,127). out stores INT8 q[rows,cols] at offset 0, FP32 scale[rows] at S=align_up(rows*cols,4), and FP16 h[rows,cols] at S+4*rows. Only logical columns affect normalization or quantization; input padding is unspecified.",
+  "case_id": "ch009",
+  "dtype": "mixed",
+  "workspace": "256-byte aligned; unspecified contents; size queried from candidate."
+}

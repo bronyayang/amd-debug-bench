@@ -1,0 +1,309 @@
+{
+  "family": "gemm",
+  "mechanism": "ch006",
+  "context": "Grouped strided BF16 GEMM with split-K execution and FP32 residual epilogue.",
+  "explanation": "MFMA accumulator ownership is interpreted as its transpose before the split-K merge and residual epilogue.",
+  "mutation": {
+    "before": "#include <hip/hip_runtime.h>\n#include <stdint.h>\n\nusing Short4 = short __attribute__((ext_vector_type(4)));\nusing Float4 = float __attribute__((ext_vector_type(4)));\nstruct Plan {\n    int groups,m,n,k0,delta,tile,splits,ta,tb,pad;\n    float alpha,beta;\n    Plan(const int64_t* p):groups(p[0]),m(p[1]),n(p[2]),k0(p[3]),delta(p[4]),\n        tile(p[5]),splits(p[6]),ta(p[7]),tb(p[8]),pad(p[9]),alpha(p[10]/4.f),beta(p[11]/4.f) {}\n};\nstruct Descriptor { int k,as,bs; size_t ao,bo; };\n__device__ Descriptor describe(Plan p,int group) {\n    int k=p.k0+(group%2)*p.delta;\n    Descriptor d{k,(p.ta?p.m:k)+p.pad,(p.tb?k:p.n)+p.pad,0,0};\n    for(int g=0;g<group;++g) {\n        int previous=p.k0+(g%2)*p.delta;\n        d.ao+=size_t(p.ta?previous:p.m)*((p.ta?p.m:previous)+p.pad);\n        d.bo+=size_t(p.tb?p.n:previous)*((p.tb?previous:p.n)+p.pad);\n    }\n    return d;\n}\n__device__ void load(const uint16_t* a,const uint16_t* b,uint16_t* sa,uint16_t* sb,\n                     int r0,int c0,int first,Descriptor d,Plan p) {\n    for(int i=threadIdx.x;i<16*p.tile;i+=64) {\n        int r=i/p.tile,c=i%p.tile;\n        size_t at=p.ta?size_t(first+c)*d.as+r0+r:size_t(r0+r)*d.as+first+c;\n        sa[i]=(r0+r<p.m && first+c<d.k)?a[d.ao+at]:0;\n    }\n    for(int i=threadIdx.x;i<p.tile*16;i+=64) {\n        int r=i/16,c=i%16;\n        size_t at=p.tb?size_t(c0+c)*d.bs+first+r:size_t(first+r)*d.bs+c0+c;\n        sb[r*16+(c^((r&3)*4))]=(first+r<d.k && c0+c<p.n)?b[d.bo+at]:0;\n    }\n}\n__device__ Float4 multiply(const uint16_t* a,const uint16_t* b,int tile,Float4 acc) {\n    int lane=threadIdx.x;\n    for(int base=0;base<tile;base+=16) {\n        Short4 av,bv;\n        for(int j=0;j<4;++j) {\n            int k=base+(lane/16)*4+j;\n            av[j]=__builtin_bit_cast(short,a[(lane%16)*tile+k]);\n            bv[j]=__builtin_bit_cast(short,b[k*16+((lane%16)^((k&3)*4))]);\n        }\n        acc=__builtin_amdgcn_mfma_f32_16x16x16bf16_1k(av,bv,acc,0,0,0);\n    }\n    return acc;\n}\n__global__ void partial(const uint16_t* a,const uint16_t* b,float* work,Plan p) {\n    __shared__ uint16_t aa[2][16*64],bb[2][64*16];\n    int group=blockIdx.z/p.splits,split=blockIdx.z%p.splits;\n    int r0=blockIdx.y*16,c0=blockIdx.x*16;\n    Descriptor d=describe(p,group);\n    int blocks=(d.k+p.tile-1)/p.tile;\n    int extent=((blocks+p.splits-1)/p.splits)*p.tile;\n    int begin=split*extent,end=min(d.k,begin+extent),slot=0;\n    Float4 acc={0,0,0,0};\n    for(int first=begin;first<end;first+=p.tile) {\n        load(a,b,aa[slot],bb[slot],r0,c0,first,d,p);\n        __syncthreads();\n        acc=multiply(aa[slot],bb[slot],p.tile,acc);\n        __syncthreads();\n        slot^=1;\n    }\n    int lane=threadIdx.x;\n    for(int j=0;j<4;++j) {\n        int row=r0+(lane/16)*4+j,col=c0+lane%16;\n        if(row<p.m && col<p.n) work[((group*p.splits+split)*p.m+row)*p.n+col]=acc[j];\n    }\n}\n__global__ void epilogue(const float* work,const float* residual,float* out,Plan p) {\n    int i=blockIdx.x*blockDim.x+threadIdx.x;\n    if(i>=p.groups*p.m*p.n) return;\n    int group=i/(p.m*p.n),within=i%(p.m*p.n);\n    float sum=0;\n    for(int s=0;s<p.splits;++s) sum+=work[(group*p.splits+s)*p.m*p.n+within];\n    out[i]=p.alpha*sum+p.beta*residual[i];\n}\nextern \"C\" size_t bench_workspace_bytes(const int64_t* v) {\n    Plan p(v); return size_t(p.groups)*p.splits*p.m*p.n*4;\n}\nextern \"C\" int bench_launch(const void* x,const void* y,const void* z,void* out,\n                            void* raw,const int64_t* v,hipStream_t stream) {\n    Plan p(v);\n    partial<<<dim3((p.n+15)/16,(p.m+15)/16,p.groups*p.splits),64,0,stream>>>(\n        (const uint16_t*)x,(const uint16_t*)y,(float*)raw,p);\n    epilogue<<<(p.groups*p.m*p.n+127)/128,128,0,stream>>>((const float*)raw,(const float*)z,(float*)out,p);\n    return int(hipGetLastError());\n}\n",
+    "after": "#include <hip/hip_runtime.h>\n#include <stdint.h>\n\nusing Short4 = short __attribute__((ext_vector_type(4)));\nusing Float4 = float __attribute__((ext_vector_type(4)));\nstruct Plan {\n    int groups,m,n,k0,delta,tile,splits,ta,tb,pad;\n    float alpha,beta;\n    Plan(const int64_t* p):groups(p[0]),m(p[1]),n(p[2]),k0(p[3]),delta(p[4]),\n        tile(p[5]),splits(p[6]),ta(p[7]),tb(p[8]),pad(p[9]),alpha(p[10]/4.f),beta(p[11]/4.f) {}\n};\nstruct Descriptor { int k,as,bs; size_t ao,bo; };\n__device__ Descriptor describe(Plan p,int group) {\n    int k=p.k0+(group%2)*p.delta;\n    Descriptor d{k,(p.ta?p.m:k)+p.pad,(p.tb?k:p.n)+p.pad,0,0};\n    for(int g=0;g<group;++g) {\n        int previous=p.k0+(g%2)*p.delta;\n        d.ao+=size_t(p.ta?previous:p.m)*((p.ta?p.m:previous)+p.pad);\n        d.bo+=size_t(p.tb?p.n:previous)*((p.tb?previous:p.n)+p.pad);\n    }\n    return d;\n}\n__device__ void load(const uint16_t* a,const uint16_t* b,uint16_t* sa,uint16_t* sb,\n                     int r0,int c0,int first,Descriptor d,Plan p) {\n    for(int i=threadIdx.x;i<16*p.tile;i+=64) {\n        int r=i/p.tile,c=i%p.tile;\n        size_t at=p.ta?size_t(first+c)*d.as+r0+r:size_t(r0+r)*d.as+first+c;\n        sa[i]=(r0+r<p.m && first+c<d.k)?a[d.ao+at]:0;\n    }\n    for(int i=threadIdx.x;i<p.tile*16;i+=64) {\n        int r=i/16,c=i%16;\n        size_t at=p.tb?size_t(c0+c)*d.bs+first+r:size_t(first+r)*d.bs+c0+c;\n        sb[r*16+(c^((r&3)*4))]=(first+r<d.k && c0+c<p.n)?b[d.bo+at]:0;\n    }\n}\n__device__ Float4 multiply(const uint16_t* a,const uint16_t* b,int tile,Float4 acc) {\n    int lane=threadIdx.x;\n    for(int base=0;base<tile;base+=16) {\n        Short4 av,bv;\n        for(int j=0;j<4;++j) {\n            int k=base+(lane/16)*4+j;\n            av[j]=__builtin_bit_cast(short,a[(lane%16)*tile+k]);\n            bv[j]=__builtin_bit_cast(short,b[k*16+((lane%16)^((k&3)*4))]);\n        }\n        acc=__builtin_amdgcn_mfma_f32_16x16x16bf16_1k(av,bv,acc,0,0,0);\n    }\n    return acc;\n}\n__global__ void partial(const uint16_t* a,const uint16_t* b,float* work,Plan p) {\n    __shared__ uint16_t aa[2][16*64],bb[2][64*16];\n    int group=blockIdx.z/p.splits,split=blockIdx.z%p.splits;\n    int r0=blockIdx.y*16,c0=blockIdx.x*16;\n    Descriptor d=describe(p,group);\n    int blocks=(d.k+p.tile-1)/p.tile;\n    int extent=((blocks+p.splits-1)/p.splits)*p.tile;\n    int begin=split*extent,end=min(d.k,begin+extent),slot=0;\n    Float4 acc={0,0,0,0};\n    for(int first=begin;first<end;first+=p.tile) {\n        load(a,b,aa[slot],bb[slot],r0,c0,first,d,p);\n        __syncthreads();\n        acc=multiply(aa[slot],bb[slot],p.tile,acc);\n        __syncthreads();\n        slot^=1;\n    }\n    int lane=threadIdx.x;\n    for(int j=0;j<4;++j) {\n        int row=r0+lane%16,col=c0+(lane/16)*4+j;\n        if(row<p.m && col<p.n) work[((group*p.splits+split)*p.m+row)*p.n+col]=acc[j];\n    }\n}\n__global__ void epilogue(const float* work,const float* residual,float* out,Plan p) {\n    int i=blockIdx.x*blockDim.x+threadIdx.x;\n    if(i>=p.groups*p.m*p.n) return;\n    int group=i/(p.m*p.n),within=i%(p.m*p.n);\n    float sum=0;\n    for(int s=0;s<p.splits;++s) sum+=work[(group*p.splits+s)*p.m*p.n+within];\n    out[i]=p.alpha*sum+p.beta*residual[i];\n}\nextern \"C\" size_t bench_workspace_bytes(const int64_t* v) {\n    Plan p(v); return size_t(p.groups)*p.splits*p.m*p.n*4;\n}\nextern \"C\" int bench_launch(const void* x,const void* y,const void* z,void* out,\n                            void* raw,const int64_t* v,hipStream_t stream) {\n    Plan p(v);\n    partial<<<dim3((p.n+15)/16,(p.m+15)/16,p.groups*p.splits),64,0,stream>>>(\n        (const uint16_t*)x,(const uint16_t*)y,(float*)raw,p);\n    epilogue<<<(p.groups*p.m*p.n+127)/128,128,0,stream>>>((const float*)raw,(const float*)z,(float*)out,p);\n    return int(hipGetLastError());\n}\n",
+    "source_offset": 0
+  },
+  "visible": [
+    {
+      "params": [
+        3,
+        17,
+        19,
+        37,
+        26,
+        16,
+        4,
+        0,
+        1,
+        3,
+        4,
+        4
+      ],
+      "seed": 3100,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        16,
+        16,
+        32,
+        0,
+        16,
+        2,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "seed": 3197,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        31,
+        17,
+        65,
+        31,
+        32,
+        3,
+        1,
+        0,
+        5,
+        2,
+        -4
+      ],
+      "seed": 3294,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        1,
+        7,
+        33,
+        7,
+        0,
+        16,
+        12,
+        1,
+        1,
+        7,
+        4,
+        0
+      ],
+      "seed": 3391,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ],
+  "heldout": [
+    {
+      "params": [
+        5,
+        19,
+        35,
+        111,
+        17,
+        64,
+        5,
+        1,
+        1,
+        9,
+        -4,
+        2
+      ],
+      "seed": 3488,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        33,
+        31,
+        128,
+        64,
+        32,
+        4,
+        0,
+        0,
+        0,
+        8,
+        4
+      ],
+      "seed": 3585,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        47,
+        9,
+        17,
+        40,
+        16,
+        8,
+        0,
+        1,
+        11,
+        4,
+        -8
+      ],
+      "seed": 3682,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        2,
+        3,
+        5,
+        4,
+        16,
+        16,
+        1,
+        0,
+        1,
+        4,
+        4
+      ],
+      "seed": 3779,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        16,
+        48,
+        64,
+        0,
+        16,
+        4,
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "seed": 3876,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        65,
+        17,
+        31,
+        2,
+        32,
+        1,
+        0,
+        0,
+        8,
+        4,
+        0
+      ],
+      "seed": 3973,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        2,
+        9,
+        7,
+        81,
+        14,
+        32,
+        7,
+        1,
+        0,
+        3,
+        0,
+        4
+      ],
+      "seed": 4070,
+      "faulty_should_fail": false,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        17,
+        19,
+        16,
+        0,
+        16,
+        1,
+        0,
+        1,
+        0,
+        4,
+        4
+      ],
+      "seed": 4167,
+      "faulty_should_fail": false,
+      "pattern": "zero",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        3,
+        7,
+        11,
+        257,
+        14,
+        64,
+        6,
+        0,
+        1,
+        5,
+        4,
+        1
+      ],
+      "seed": 4264,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    },
+    {
+      "params": [
+        4,
+        35,
+        33,
+        129,
+        63,
+        32,
+        5,
+        1,
+        1,
+        2,
+        -2,
+        -4
+      ],
+      "seed": 4361,
+      "faulty_should_fail": true,
+      "pattern": "mixed",
+      "workspace_offset": 0,
+      "workspace_poison": 255
+    }
+  ]
+}
