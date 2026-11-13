@@ -1,0 +1,11 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -14,7 +14,7 @@
+     int k=p.k0+(group%2)*p.delta;
+     Descriptor d{k,(p.ta?p.m:k)+p.pad,(p.tb?k:p.n)+p.pad,0,0};
+     for(int g=0;g<group;++g) {
+-        int previous=p.k0;
++        int previous=p.k0+(g%2)*p.delta;
+         d.ao+=size_t(p.ta?previous:p.m)*((p.ta?p.m:previous)+p.pad);
+         d.bo+=size_t(p.tb?p.n:previous)*((p.tb?previous:p.n)+p.pad);
+     }

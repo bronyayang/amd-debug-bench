@@ -1,0 +1,231 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,108 +3,157 @@
+ #include <math.h>
+ 
+ using UShort8 = uint16_t __attribute__((ext_vector_type(8)));
++
+ struct Plan {
+-    int rows,cols,stride,kind,pitch;
++    int rows, cols, stride, kind, pitch;
+     float epsilon;
+-    Plan(const int64_t* p):rows(p[0]),cols(p[1]),stride(p[2]),kind(p[3]),
+-        pitch((cols+31)/32*32),epsilon(p[4]*0.000001f) {}
++    Plan(const int64_t* p)
++        : rows((int)p[0]), cols((int)p[1]), stride((int)p[2]), kind((int)p[3]),
++          pitch(((int)p[1] + 31) / 32 * 32), epsilon((float)p[4] * 0.000001f) {}
+ };
+-__device__ float decode(uint16_t x,int kind) {
+-    if(kind) return __builtin_bit_cast(float,uint32_t(x)<<16);
+-    return float(__builtin_bit_cast(_Float16,x));
++
++__device__ float decode(uint16_t x, int kind) {
++    if (kind) return __builtin_bit_cast(float, uint32_t(x) << 16); // BF16
++    return float(__builtin_bit_cast(_Float16, x));                 // FP16
+ }
++
+ __device__ float wave_sum(float x) {
+-    for(int d=32;d;d/=2) x+=__shfl_xor(x,d,64);
++    for (int d = 32; d; d /= 2) x += __shfl_xor(x, d, 64);
+     return x;
+ }
++
+ __device__ float wave_max(float x) {
+-    int lane=threadIdx.x%64;
+-    for(int d=32;d;d/=2) {
+-        int address=(lane^d);
+-        float other=__builtin_bit_cast(float,__builtin_amdgcn_ds_bpermute(address,__builtin_bit_cast(int,x)));
+-        x=fmaxf(x,other);
++    int lane = threadIdx.x & 63;
++    for (int d = 32; d; d /= 2) {
++        int address = (lane ^ d);
++        float other = __builtin_bit_cast(
++            float, __builtin_amdgcn_ds_bpermute(address, __builtin_bit_cast(int, x)));
++        x = fmaxf(x, other);
+     }
+     return x;
+ }
+-__device__ float block_sum(float x,float* work) {
+-    int lane=threadIdx.x%64,wave=threadIdx.x/64;
+-    x=wave_sum(x);
+-    if(lane==0) work[wave]=x;
++
++__device__ float block_sum(float x, float* work) {
++    int lane = threadIdx.x & 63;
++    int wave = threadIdx.x >> 6; // 256 threads -> 4 waves
++    x = wave_sum(x);
++    if (lane == 0) work[wave] = x;
+     __syncthreads();
+-    x=lane<4?work[lane]:0;
+-    x=wave_sum(x);
++    x = (lane < 4) ? work[lane] : 0.0f;
++    x = wave_sum(x);
+     __syncthreads();
+     return x;
+ }
+-__device__ float block_max(float x,float* work) {
+-    int lane=threadIdx.x%64,wave=threadIdx.x/64;
+-    x=wave_max(x);
+-    if(lane==0) work[wave]=x;
++
++__device__ float block_max(float x, float* work) {
++    int lane = threadIdx.x & 63;
++    int wave = threadIdx.x >> 6;
++    x = wave_max(x);
++    if (lane == 0) work[wave] = x;
+     __syncthreads();
+-    x=lane<4?work[lane]:0;
+-    x=wave_max(x);
++    x = (lane < 4) ? work[lane] : 0.0f;
++    x = wave_max(x);
+     __syncthreads();
+     return x;
+ }
+-__global__ void statistics(const uint16_t* x,const uint16_t* residual,float* stats,Plan p) {
++
++__global__ void statistics(const uint16_t* x, const uint16_t* residual, float* stats, Plan p) {
+     __shared__ float work[4];
+-    int row=blockIdx.x;
+-    float sum=0,squares=0;
+-    for(int base=threadIdx.x*8;base<p.cols;base+=256*8) {
+-        UShort8 a=*(const UShort8*)(x+row*p.stride+base);
+-        UShort8 b=*(const UShort8*)(residual+row*p.stride+base);
+-        for(int j=0;j<8;++j) if(base+j<p.cols) {
+-            float v=decode(a[j],p.kind)+decode(b[j],p.kind);
+-            sum+=v;squares+=v*v;
++    int row = blockIdx.x;
++    float sum = 0.0f, squares = 0.0f;
++
++    for (int base = threadIdx.x * 8; base < p.cols; base += 256 * 8) {
++        UShort8 a = *(const UShort8*)(x + row * p.stride + base);
++        UShort8 b = *(const UShort8*)(residual + row * p.stride + base);
++        #pragma unroll
++        for (int j = 0; j < 8; ++j) {
++            int c = base + j;
++            if (c < p.cols) {
++                float v = decode(a[j], p.kind) + decode(b[j], p.kind);
++                sum += v;
++                squares += v * v;
++            }
+         }
+     }
+-    sum=block_sum(sum,work);squares=block_sum(squares,work);
+-    if(threadIdx.x==0) {
+-        float mean=sum/p.cols;
+-        stats[row*2]=mean;
+-        stats[row*2+1]=rsqrtf(fmaxf(squares/p.cols-mean*mean,0.f)+p.epsilon);
++
++    sum = block_sum(sum, work);
++    squares = block_sum(squares, work);
++
++    if (threadIdx.x == 0) {
++        float mean = sum / (float)p.cols;
++        float var = squares / (float)p.cols - mean * mean;
++        if (var < 0.0f) var = 0.0f;
++        stats[row * 2 + 0] = mean;
++        stats[row * 2 + 1] = rsqrtf(var + p.epsilon);
+     }
+ }
+-__global__ void normalize(const uint16_t* x,const uint16_t* residual,const float* affine,
+-                          const float* stats,_Float16* work,Plan p) {
+-    int row=blockIdx.x;
+-    float mean=stats[row*2],inv=stats[row*2+1];
+-    for(int col=threadIdx.x;col<p.pitch;col+=256) {
+-        float value=0;
+-        if(col<p.cols) {
+-            float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);
+-            value=(v-mean)*inv*affine[col]+affine[p.cols+col];
++
++__global__ void normalize_to_float(const uint16_t* x, const uint16_t* residual, const float* affine,
++                                   const float* stats, float* hfloat, Plan p) {
++    int row = blockIdx.x;
++    float mean = stats[row * 2 + 0];
++    float inv = stats[row * 2 + 1];
++
++    for (int col = threadIdx.x; col < p.pitch; col += 256) {
++        float value = 0.0f;
++        if (col < p.cols) {
++            float u = decode(x[row * p.stride + col], p.kind) + decode(residual[row * p.stride + col], p.kind);
++            value = (u - mean) * inv * affine[col] + affine[p.cols + col];
+         }
+-        work[row*p.pitch+col]=_Float16(value);
++        hfloat[row * p.pitch + col] = value;
+     }
+ }
+-__global__ void quantize(const _Float16* work,int8_t* quant,float* scales,_Float16* norm,Plan p) {
++
++__global__ void quantize_from_float(const float* hfloat, int8_t* quant, float* scales, _Float16* norm, Plan p) {
+     __shared__ float shared[4];
+-    int row=blockIdx.x;
+-    float peak=0;
+-    for(int col=threadIdx.x;col<p.cols;col+=256) peak=fmaxf(peak,fabsf(float(work[row*p.pitch+col])));
+-    peak=block_max(peak,shared);
+-    float scale=peak>0?peak/127.f:1.f;
+-    if(threadIdx.x==0) scales[row]=scale;
+-    for(int col=threadIdx.x;col<p.cols;col+=256) {
+-        _Float16 value=work[row*p.pitch+col];
+-        norm[row*p.cols+col]=value;
+-        quant[row*p.cols+col]=int8_t(fmaxf(-127.f,fminf(127.f,nearbyintf(float(value)/scale))));
++    int row = blockIdx.x;
++
++    float peak = 0.0f;
++    for (int col = threadIdx.x; col < p.cols; col += 256) {
++        float v = hfloat[row * p.pitch + col];
++        peak = fmaxf(peak, fabsf(v));
++    }
++    peak = block_max(peak, shared);
++
++    float scale = (peak > 0.0f) ? (peak / 127.0f) : 1.0f;
++    if (threadIdx.x == 0) scales[row] = scale;
++
++    for (int col = threadIdx.x; col < p.cols; col += 256) {
++        float hv = hfloat[row * p.pitch + col];
++        _Float16 h16 = (_Float16)hv;              // round to FP16 output
++        norm[row * p.cols + col] = h16;
++
++        float qf = nearbyintf(float(h16) / scale); // quantize from FP16 normalized output per contract
++        qf = fminf(127.0f, fmaxf(-127.0f, qf));
++        quant[row * p.cols + col] = (int8_t)qf;
+     }
+ }
++
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+-    Plan p(v); return ((size_t(p.rows)*8+255)&~size_t(255))+size_t(p.rows)*p.pitch*2;
++    Plan p(v);
++    size_t stats_bytes = (size_t)p.rows * 2 * sizeof(float);
++    size_t stats_aligned = (stats_bytes + 255) & ~size_t(255);
++    size_t hfloat_bytes = (size_t)p.rows * (size_t)p.pitch * sizeof(float);
++    return stats_aligned + hfloat_bytes;
+ }
+-extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+-                            void* raw,const int64_t* v,hipStream_t stream) {
++
++extern "C" int bench_launch(const void* x, const void* y, const void* z, void* out,
++                            void* raw, const int64_t* v, hipStream_t stream) {
+     Plan p(v);
+-    float* stats=(float*)raw;
+-    _Float16* work=(_Float16*)((char*)raw+((size_t(p.rows)*8+255)&~size_t(255)));
+-    size_t scale_offset=(size_t(p.rows)*p.cols+3)&~size_t(3);
+-    float* scales=(float*)((char*)out+scale_offset);
+-    _Float16* norm=(_Float16*)((char*)out+scale_offset+p.rows*4);
+-    statistics<<<p.rows,256,0,stream>>>((const uint16_t*)x,(const uint16_t*)y,stats,p);
+-    normalize<<<p.rows,256,0,stream>>>((const uint16_t*)x,(const uint16_t*)y,(const float*)z,stats,work,p);
+-    quantize<<<p.rows,256,0,stream>>>(work,(int8_t*)out,scales,norm,p);
+-    return int(hipGetLastError());
++
++    size_t stats_bytes = (size_t)p.rows * 2 * sizeof(float);
++    size_t stats_aligned = (stats_bytes + 255) & ~size_t(255);
++
++    float* stats = (float*)raw;
++    float* hfloat = (float*)((char*)raw + stats_aligned);
++
++    size_t scale_offset = ((size_t)p.rows * (size_t)p.cols + 3) & ~size_t(3);
++    float* scales = (float*)((char*)out + scale_offset);
++    _Float16* norm = (_Float16*)((char*)out + scale_offset + (size_t)p.rows * sizeof(float));
++
++    statistics<<<p.rows, 256, 0, stream>>>((const uint16_t*)x, (const uint16_t*)y, stats, p);
++    normalize_to_float<<<p.rows, 256, 0, stream>>>((const uint16_t*)x, (const uint16_t*)y, (const float*)z, stats, hfloat, p);
++    quantize_from_float<<<p.rows, 256, 0, stream>>>(hfloat, (int8_t*)out, scales, norm, p);
++
++    return (int)hipGetLastError();
+ }

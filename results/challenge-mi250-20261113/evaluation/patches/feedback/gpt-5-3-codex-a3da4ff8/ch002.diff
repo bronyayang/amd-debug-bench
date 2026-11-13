@@ -1,0 +1,20 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -79,7 +79,7 @@
+     for(int base=0;base<p.n;base+=16) {
+         for(int i=lane;i<256;i+=64) {
+             int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.n)?prob[(r0+r)*p.ps+base+c]:_Float16(0);
++            a[r][physical]=(r0+r<p.m && base+c<p.n)?prob[(r0+r)*p.n+base+c]:_Float16(0);
+             b[r][physical]=(base+r<p.n && c0+c<p.v)?value[(base+r)*p.vs+c0+c]:_Float16(0);
+         }
+         __syncthreads();
+@@ -99,7 +99,7 @@
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+     Plan p(v);
+-    return Workspace::offset(p)+size_t(p.m)*p.ss*2;
++    return Workspace::offset(p)+size_t(p.m)*p.n*2;
+ }
+ extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+                             void* raw,const int64_t* v,hipStream_t stream) {

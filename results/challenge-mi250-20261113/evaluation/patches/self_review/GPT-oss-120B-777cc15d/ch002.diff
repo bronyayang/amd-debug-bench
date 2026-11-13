@@ -1,0 +1,350 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -5,109 +5,258 @@
+ using Half4 = _Float16 __attribute__((ext_vector_type(4)));
+ using Float4 = float __attribute__((ext_vector_type(4)));
+ 
++/* -------------------------------------------------------------
++ * Parameter plan with derived padded strides.
++ * ------------------------------------------------------------- */
+ struct Plan {
+-    int m,n,d,v,qs,ks,vs,causal,window,start,ss,ps;
+-    Plan(const int64_t* p):m(p[0]),n(p[1]),d(p[2]),v(p[3]),qs(p[4]),
+-        ks(p[5]),vs(p[6]),causal(p[7]),window(p[8]),start(p[9]),
+-        ss((n+31)/32*32),ps((n+15)/16*16) {}
+-    __device__ bool accepts(int r,int c) const {
+-        int pos=start+r;
+-        return c<n && (!causal || (c<=pos && (!window || c>pos-window)));
+-    }
++    int m, n, d, v;
++    int qs, ks, vs;          // row strides of Q, K, V
++    int causal, window, start;
++    int ss, ps;              // padded strides: scores (float) and probs (half)
++
++    __device__ bool accepts(int r, int c) const {
++        int pos = start + r;
++        return c < n && (!causal || (c <= pos && (!window || c > pos - window)));
++    }
++
++    Plan(const int64_t* p)
++        : m(p[0]), n(p[1]), d(p[2]), v(p[3]),
++          qs(p[4]), ks(p[5]), vs(p[6]),
++          causal(p[7]), window(p[8]), start(p[9]),
++          ss((n + 31) / 32 * 32),           // round up to multiple of 32 (float stride)
++          ps((n + 15) / 16 * 16) {}        // round up to multiple of 16 (half stride)
+ };
++
++/* -------------------------------------------------------------
++ * Workspace layout helpers.
++ * ------------------------------------------------------------- */
+ struct Workspace {
+-    float* scores;
+-    _Float16* probabilities;
+-    static size_t offset(Plan p) { return (size_t(p.m)*p.ss*4+255)&~size_t(255); }
++    float*    scores;        // start of the workspace (float scores)
++    _Float16* probabilities; // after scores, 256‑byte aligned
++
++    static size_t scores_offset(const Plan& p) {
++        // bytes for scores, rounded up to the next 256‑byte boundary
++        return (size_t(p.m) * p.ss * 4 + 255) & ~size_t(255);
++    }
+ };
++
++/* -------------------------------------------------------------
++ * Wave‑level reductions.
++ * ------------------------------------------------------------- */
+ __device__ float wave_max(float x) {
+-    for(int delta=32;delta;delta/=2) x=fmaxf(x,__shfl_xor(x,delta,64));
++    for (int delta = 32; delta; delta /= 2)
++        x = fmaxf(x, __shfl_xor(x, delta, 64));
+     return x;
+ }
+ __device__ float wave_sum(float x) {
+-    for(int delta=32;delta;delta/=2) x+=__shfl_xor(x,delta,64);
++    for (int delta = 32; delta; delta /= 2)
++        x += __shfl_xor(x, delta, 64);
+     return x;
+ }
+-__global__ void scores(const _Float16* q,const _Float16* k,float* out,Plan p) {
+-    __shared__ _Float16 a[16][16],b[16][16];
+-    int lane=threadIdx.x,r0=blockIdx.y*16,c0=blockIdx.x*16;
+-    Float4 acc={0,0,0,0};
+-    for(int base=0;base<p.d;base+=16) {
+-        for(int i=lane;i<256;i+=64) {
+-            int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.d)?q[(r0+r)*p.qs+base+c]:_Float16(0);
+-            b[r][physical]=(c0+c<p.n && base+r<p.d)?k[(c0+c)*p.ks+base+r]:_Float16(0);
+-        }
+-        __syncthreads();
+-        Half4 av,bv;
+-        for(int j=0;j<4;++j) {
+-            int ar=lane%16,ac=(lane/16)*4+j,br=ac,bc=ar;
+-            av[j]=a[ar][ac^((ar&3)*4)];
+-            bv[j]=b[br][bc^((br&3)*4)];
+-        }
+-        acc=__builtin_amdgcn_mfma_f32_16x16x16f16(av,bv,acc,0,0,0);
+-        __syncthreads();
+-    }
+-    for(int j=0;j<4;++j) {
+-        int r=r0+(lane/16)*4+j,c=c0+lane%16;
+-        if(r<p.m && c<p.n) out[r*p.ss+c]=p.accepts(r,c)?acc[j]/sqrtf(float(p.d)):-INFINITY;
+-    }
+-}
+-__global__ void normalize(const float* x,_Float16* prob,float* lse,Plan p) {
+-    __shared__ float peaks[2],sums[2];
+-    int row=blockIdx.x,lane=threadIdx.x%64,wave=threadIdx.x/64;
+-    float peak=-INFINITY;
+-    for(int c=threadIdx.x;c<p.n;c+=128) peak=fmaxf(peak,x[row*p.ss+c]);
+-    peak=wave_max(peak);
+-    if(lane==0) peaks[wave]=peak;
++
++/* -------------------------------------------------------------
++ * 1) Compute scaled dot‑product scores with masking.
++ * ------------------------------------------------------------- */
++__global__ void scores(const _Float16* q,
++                       const _Float16* k,
++                       float* out,
++                       Plan p) {
++    __shared__ _Float16 a[16][16], b[16][16];
++    const int lane = threadIdx.x;
++    const int r0   = blockIdx.y * 16;
++    const int c0   = blockIdx.x * 16;
++
++    Float4 acc = {0, 0, 0, 0};
++
++    for (int base = 0; base < p.d; base += 16) {
++        // Load tiles (handling padding).
++        for (int i = lane; i < 256; i += 64) {
++            int r = i / 16, c = i % 16;
++            int physical = c ^ ((r & 3) * 4);
++            a[r][physical] = (r0 + r < p.m && base + c < p.d)
++                                 ? q[(r0 + r) * p.qs + base + c]
++                                 : _Float16(0);
++            b[r][physical] = (c0 + c < p.n && base + r < p.d)
++                                 ? k[(c0 + c) * p.ks + base + r]
++                                 : _Float16(0);
++        }
++        __syncthreads();
++
++        Half4 av, bv;
++        for (int j = 0; j < 4; ++j) {
++            int ar = lane % 16;
++            int ac = (lane / 16) * 4 + j;
++            int br = ac;
++            int bc = ar;
++            av[j] = a[ar][ac ^ ((ar & 3) * 4)];
++            bv[j] = b[br][bc ^ ((br & 3) * 4)];
++        }
++        acc = __builtin_amdgcn_mfma_f32_16x16x16f16(av, bv, acc, 0, 0, 0);
++        __syncthreads();
++    }
++
++    // Write out, applying mask.
++    for (int j = 0; j < 4; ++j) {
++        int r = r0 + (lane / 16) * 4 + j;
++        int c = c0 + lane % 16;
++        if (r < p.m && c < p.n) {
++            out[r * p.ss + c] = p.accepts(r, c)
++                                   ? acc[j] / sqrtf(float(p.d))
++                                   : -INFINITY;
++        }
++    }
++}
++
++/* -------------------------------------------------------------
++ * 2) Softmax + log‑sum‑exp.
++ * ------------------------------------------------------------- */
++__global__ void normalize(const float* x,
++                          _Float16* prob,
++                          float* lse,
++                          Plan p) {
++    __shared__ float peaks[2];
++    __shared__ float sums[2];
++
++    const int row  = blockIdx.x;
++    const int lane = threadIdx.x % 64;
++    const int wave = threadIdx.x / 64;   // 0 or 1 (128 threads total)
++
++    // ---- find per‑row maximum (for stability) ----
++    float peak = -INFINITY;
++    for (int c = threadIdx.x; c < p.n; c += 128)
++        peak = fmaxf(peak, x[row * p.ss + c]);
++    peak = wave_max(peak);
++    if (lane == 0) peaks[wave] = peak;
+     __syncthreads();
+-    peak=fmaxf(peaks[0],peaks[1]);
+-    float sum=0;
+-    if(isfinite(peak)) for(int c=threadIdx.x;c<p.n;c+=128) sum+=expf(x[row*p.ss+c]-peak);
+-    sum=wave_sum(sum);
+-    if(lane==0) sums[wave]=sum;
++
++    peak = fmaxf(peaks[0], peaks[1]);
++
++    // ---- compute sum of exp(score - peak) ----
++    float sum = 0.0f;
++    if (isfinite(peak)) {
++        for (int c = threadIdx.x; c < p.n; c += 128)
++            sum += expf(x[row * p.ss + c] - peak);
++    }
++    sum = wave_sum(sum);
++    if (lane == 0) sums[wave] = sum;
+     __syncthreads();
+-    sum=sums[0]+sums[1];
+-    for(int c=threadIdx.x;c<p.n;c+=128)
+-        prob[row*p.n+c]=(c<p.n && sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
+-    if(threadIdx.x==0) lse[row]=sum>0?peak+logf(sum):-INFINITY;
+-}
+-__global__ void project(const _Float16* prob,const _Float16* value,_Float16* out,Plan p) {
+-    __shared__ _Float16 a[16][16],b[16][16];
+-    int lane=threadIdx.x,r0=blockIdx.y*16,c0=blockIdx.x*16;
+-    Float4 acc={0,0,0,0};
+-    for(int base=0;base<p.n;base+=16) {
+-        for(int i=lane;i<256;i+=64) {
+-            int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.n)?prob[(r0+r)*p.ps+base+c]:_Float16(0);
+-            b[r][physical]=(base+r<p.n && c0+c<p.v)?value[(base+r)*p.vs+c0+c]:_Float16(0);
+-        }
+-        __syncthreads();
+-        Half4 av,bv;
+-        for(int j=0;j<4;++j) {
+-            int ar=lane%16,ac=(lane/16)*4+j,br=ac,bc=ar;
+-            av[j]=a[ar][ac^((ar&3)*4)];
+-            bv[j]=b[br][bc^((br&3)*4)];
+-        }
+-        acc=__builtin_amdgcn_mfma_f32_16x16x16f16(av,bv,acc,0,0,0);
+-        __syncthreads();
+-    }
+-    for(int j=0;j<4;++j) {
+-        int r=r0+(lane/16)*4+j,c=c0+lane%16;
+-        if(r<p.m && c<p.v) out[r*p.v+c]=_Float16(acc[j]);
+-    }
+-}
++
++    sum = sums[0] + sums[1];
++
++    // ---- write normalized probabilities using the padded half stride (p.ps) ----
++    for (int c = threadIdx.x; c < p.n; c += 128) {
++        prob[row * p.ps + c] = (c < p.n && sum > 0.0f)
++                                   ? _Float16(expf(x[row * p.ss + c] - peak) / sum)
++                                   : _Float16(0);
++    }
++
++    // ---- write log‑sum‑exp ----
++    if (threadIdx.x == 0)
++        lse[row] = sum > 0.0f ? peak + logf(sum) : -INFINITY;
++}
++
++/* -------------------------------------------------------------
++ * 3) Projection: weighted sum of V using the probabilities.
++ * ------------------------------------------------------------- */
++__global__ void project(const _Float16* prob,
++                        const _Float16* value,
++                        _Float16* out,
++                        Plan p) {
++    __shared__ _Float16 a[16][16], b[16][16];
++    const int lane = threadIdx.x;
++    const int r0   = blockIdx.y * 16;
++    const int c0   = blockIdx.x * 16;
++
++    Float4 acc = {0, 0, 0, 0};
++
++    for (int base = 0; base < p.n; base += 16) {
++        // Load tiles.
++        for (int i = lane; i < 256; i += 64) {
++            int r = i / 16, c = i % 16;
++            int physical = c ^ ((r & 3) * 4);
++            a[r][physical] = (r0 + r < p.m && base + c < p.n)
++                                 ? prob[(r0 + r) * p.ps + base + c]
++                                 : _Float16(0);
++            b[r][physical] = (base + r < p.n && c0 + c < p.v)
++                                 ? value[(base + r) * p.vs + c0 + c]
++                                 : _Float16(0);
++        }
++        __syncthreads();
++
++        Half4 av, bv;
++        for (int j = 0; j < 4; ++j) {
++            int ar = lane % 16;
++            int ac = (lane / 16) * 4 + j;
++            int br = ac;
++            int bc = ar;
++            av[j] = a[ar][ac ^ ((ar & 3) * 4)];
++            bv[j] = b[br][bc ^ ((br & 3) * 4)];
++        }
++        acc = __builtin_amdgcn_mfma_f32_16x16x16f16(av, bv, acc, 0, 0, 0);
++        __syncthreads();
++    }
++
++    // Store result.
++    for (int j = 0; j < 4; ++j) {
++        int r = r0 + (lane / 16) * 4 + j;
++        int c = c0 + lane % 16;
++        if (r < p.m && c < p.v)
++            out[r * p.v + c] = _Float16(acc[j]);
++    }
++}
++
++/* -------------------------------------------------------------
++ * 4) Workspace size query – must match the original contract
++ *    (aligned scores + m * ss * sizeof(half) bytes).
++ * ------------------------------------------------------------- */
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+     Plan p(v);
+-    return Workspace::offset(p)+size_t(p.m)*p.ss*2;
+-}
+-extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+-                            void* raw,const int64_t* v,hipStream_t stream) {
++    size_t aligned_scores = Workspace::scores_offset(p);               // already aligned
++    size_t extra_half_buf = size_t(p.m) * p.ss * 2;                    // keep original size
++    return aligned_scores + extra_half_buf;
++}
++
++/* -------------------------------------------------------------
++ * 5) Kernel launch wrapper – follows the required ABI.
++ * ------------------------------------------------------------- */
++extern "C" int bench_launch(const void* x,
++                            const void* y,
++                            const void* z,
++                            void* out,
++                            void* raw,
++                            const int64_t* v,
++                            hipStream_t stream) {
+     Plan p(v);
+-    Workspace w{(float*)raw,(_Float16*)((char*)raw+Workspace::offset(p))};
+-    float* lse=(float*)((char*)out+((size_t(p.m)*p.v*2+3)&~size_t(3)));
+-    scores<<<dim3((p.n+15)/16,(p.m+15)/16),64,0,stream>>>((const _Float16*)x,(const _Float16*)y,w.scores,p);
+-    normalize<<<p.m,128,0,stream>>>(w.scores,w.probabilities,lse,p);
+-    project<<<dim3((p.v+15)/16,(p.m+15)/16),64,0,stream>>>(w.probabilities,(const _Float16*)z,(_Float16*)out,p);
++
++    // Layout: scores first, then probabilities (offset already 256‑byte aligned).
++    Workspace w{
++        (float*)raw,
++        (_Float16*)((char*)raw + Workspace::scores_offset(p))
++    };
++
++    // LSE follows the attention output, 4‑byte aligned.
++    float* lse = (float*)((char*)out +
++                         ((size_t(p.m) * p.v * 2 + 3) & ~size_t(3)));
++
++    // 1) Compute scores.
++    dim3 grid_scores((p.n + 15) / 16, (p.m + 15) / 16);
++    scores<<<grid_scores, 64, 0, stream>>>((const _Float16*)x,
++                                          (const _Float16*)y,
++                                          w.scores,
++                                          p);
++
++    // 2) Softmax + LSE.
++    normalize<<<p.m, 128, 0, stream>>>(w.scores,
++                                      w.probabilities,
++                                      lse,
++                                      p);
++
++    // 3) Projection to output.
++    dim3 grid_proj((p.v + 15) / 16, (p.m + 15) / 16);
++    project<<<grid_proj, 64, 0, stream>>>(w.probabilities,
++                                          (const _Float16*)z,
++                                          (_Float16*)out,
++                                          p);
++
+     return int(hipGetLastError());
+ }

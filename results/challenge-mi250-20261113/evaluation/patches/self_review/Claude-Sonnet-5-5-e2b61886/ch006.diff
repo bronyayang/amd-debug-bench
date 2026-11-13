@@ -1,0 +1,11 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -64,7 +64,7 @@
+     }
+     int lane=threadIdx.x;
+     for(int j=0;j<4;++j) {
+-        int row=r0+lane%16,col=c0+(lane/16)*4+j;
++        int row=r0+(lane/16)*4+j,col=c0+lane%16;
+         if(row<p.m && col<p.n) work[((group*p.splits+split)*p.m+row)*p.n+col]=acc[j];
+     }
+ }

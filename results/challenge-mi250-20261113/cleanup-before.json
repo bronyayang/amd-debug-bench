@@ -1,0 +1,10 @@
+{
+  "checked_at_utc": "2026-11-13T23:07:53.922335+00:00",
+  "container": "amd-debug-challenge-20261113",
+  "phase": "before",
+  "running_containers": "eb8753ffd12a amd-debug-challenge-20261113 Up About an hour\n0b5c46511abd node-exporter.service Up 2 weeks\n96da98615ff1 tremez-grpo Up 4 days\n",
+  "owned_container_verified": true,
+  "evidence_final_sha256": "af4d06ad6448e6a33ec68c98a79ed15e5629e8f926638d8c32a960836834fcbb",
+  "remote_local_archive_agreement": true,
+  "gpu_status": "\n\n============================ ROCm System Management Interface ============================\n=================================== % time GPU is busy ===================================\nGPU[0]\t\t: GPU use (%): 0\nGPU[0]\t\t: GFX Activity: 1563938778\nGPU[1]\t\t: GPU use (%): 0\nGPU[1]\t\t: GFX Activity: 1270749719\nGPU[2]\t\t: GPU use (%): 0\nGPU[2]\t\t: GFX Activity: 1495479444\nGPU[3]\t\t: GPU use (%): 0\nGPU[3]\t\t: GFX Activity: 1451465153\nGPU[4]\t\t: GPU use (%): 0\nGPU[4]\t\t: GFX Activity: 2173106422\nGPU[5]\t\t: GPU use (%): 0\nGPU[5]\t\t: GFX Activity: 2732491099\nGPU[6]\t\t: GPU use (%): 0\nGPU[6]\t\t: GFX Activity: 1845434043\nGPU[7]\t\t: GPU use (%): 0\nGPU[7]\t\t: GFX Activity: 3103561425\n==========================================================================================\n===================================== KFD Processes ======================================\nNo KFD PIDs currently running\n==========================================================================================\n================================== End of ROCm SMI Log ===================================\n"
+}

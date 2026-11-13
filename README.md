@@ -2,11 +2,14 @@
 
 The project builds an AMD-semantics fault-injection benchmark, a debugging
 harness, and an empirical analysis of model repairs. This repository contains
-72 GPU-validated tasks: the original 48 compact kernels and 24 operator
-tasks, plus the GPU evaluator, LLM repair loop, and Gateway model screening.
+81 GPU-validated tasks across two cohorts: the original 48 compact kernels
+and 24 operator tasks, plus nine separate pipeline challenges. It also includes
+the GPU evaluator, LLM repair loop, and Gateway model screening.
 The Overleaf proposal is maintained separately.
 
-**Current repair-scope breakdown: 48 L1, 12 L2, 12 L3.**
+**Combined repair-scope breakdown: 48 L1, 15 L2, 18 L3.**
+The original 72-task cohort remains 48 L1, 12 L2, and 12 L3; the separate
+challenge adds three L2 and six L3 tasks.
 The [current 24 operator packages](packages/mi250-native) include **18
 implemented tasks from the preserved candidate queue**, covering attention,
 quantization, grouped GEMM, DPP reductions, real buffer loads above 2 GiB, routing,
@@ -41,7 +44,7 @@ a separate static-review concern. See the [analysis and evidence](results/evalua
 for per-model/level results, reference comparison, token usage and retained outage
 history. Numerical success does not establish race freedom or performance.
 
-**Separate challenge:** [nine additional MI250-validated tasks](challenge/README.md) use complete attention, grouped GEMM, and normalization/quantization pipelines. Their [frozen comparison design](challenge/PLAN.md) separates one response, self-review, and execution feedback. These form a separate cohort; the original 72 tasks and reported results are preserved. Model evaluation of the challenge is pending.
+**Separate challenge:** [nine additional MI250-validated tasks](challenge/README.md) use complete attention, grouped GEMM, and normalization/quantization pipelines. Their [frozen comparison design](challenge/PLAN.md) separates one response, self-review, and execution feedback. These form a separate cohort; the original 72 tasks and reported results are preserved. The frozen comparison completed all **81 episodes**: one response **24/27**, self-review **22/27**, and execution feedback **23/27**. It exposes numerical failures and a self-review regression, while the strongest deployment still passes all nine tasks in every condition. See the [complete results and analysis](results/challenge-mi250-20261113/ANALYSIS.md).
 
 **Operator extension:** the [three-tier extension design](docs/DIFFICULTY_TIERS.md)
 uses real AMD bug-fix PRs to move from local repairs to complete operators and
@@ -196,8 +199,9 @@ The earlier 40-case MI355X run admitted 36 cases over 3,186 executions. Its four
 rejected cases exposed construction errors, which are documented and corrected;
 the evidence is preserved.
 
-The local suite has 72 passing tests, with MI250 integration checks for both
-the original and native operator paths.
+The local suite has 82 passing tests, including challenge reference, protocol,
+and request-journal checks, with MI250 integration checks for the original
+and native operator paths.
 The Gateway pilot recorded 176 successful repairs across 185 completed model-task
 runs, with API failures and unattempted tasks kept separate. Earlier API-format
 failures and the corrected C++ fence-parser defect remain in the evidence.

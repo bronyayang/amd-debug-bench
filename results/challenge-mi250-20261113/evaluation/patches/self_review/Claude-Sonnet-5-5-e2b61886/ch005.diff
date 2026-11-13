@@ -1,0 +1,59 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -21,16 +21,16 @@
+     return d;
+ }
+ __device__ void load(const uint16_t* a,const uint16_t* b,uint16_t* sa,uint16_t* sb,
+-                     int r0,int c0,int first,Descriptor d,Plan p) {
++                     int r0,int c0,int first,int end,Descriptor d,Plan p) {
+     for(int i=threadIdx.x;i<16*p.tile;i+=64) {
+         int r=i/p.tile,c=i%p.tile;
+         size_t at=p.ta?size_t(first+c)*d.as+r0+r:size_t(r0+r)*d.as+first+c;
+-        sa[i]=(r0+r<p.m && first+c<d.k)?a[d.ao+at]:0;
++        sa[i]=(r0+r<p.m && first+c<end)?a[d.ao+at]:0;
+     }
+     for(int i=threadIdx.x;i<p.tile*16;i+=64) {
+         int r=i/16,c=i%16;
+         size_t at=p.tb?size_t(c0+c)*d.bs+first+r:size_t(first+r)*d.bs+c0+c;
+-        sb[r*16+(c^((r&3)*4))]=(first+r<d.k && c0+c<p.n)?b[d.bo+at]:0;
++        sb[r*16+(c^((r&3)*4))]=(first+r<end && c0+c<p.n)?b[d.bo+at]:0;
+     }
+ }
+ __device__ Float4 multiply(const uint16_t* a,const uint16_t* b,int tile,Float4 acc) {
+@@ -51,12 +51,14 @@
+     int group=blockIdx.z/p.splits,split=blockIdx.z%p.splits;
+     int r0=blockIdx.y*16,c0=blockIdx.x*16;
+     Descriptor d=describe(p,group);
+-    int blocks=(d.k+p.tile-1)/p.tile;
+-    int extent=(d.k+p.splits-1)/p.splits;
+-    int begin=split*extent,end=min(d.k,begin+extent),slot=0;
++    int numTiles=(d.k+p.tile-1)/p.tile;
++    int tilesPer=(numTiles+p.splits-1)/p.splits;
++    int begin=split*tilesPer*p.tile;
++    int end=min(d.k,begin+tilesPer*p.tile);
++    int slot=0;
+     Float4 acc={0,0,0,0};
+     for(int first=begin;first<end;first+=p.tile) {
+-        load(a,b,aa[slot],bb[slot],r0,c0,first,d,p);
++        load(a,b,aa[slot],bb[slot],r0,c0,first,end,d,p);
+         __syncthreads();
+         acc=multiply(aa[slot],bb[slot],p.tile,acc);
+         __syncthreads();
+@@ -65,7 +67,7 @@
+     int lane=threadIdx.x;
+     for(int j=0;j<4;++j) {
+         int row=r0+(lane/16)*4+j,col=c0+lane%16;
+-        if(row<p.m && col<p.n) work[((group*p.splits+split)*p.m+row)*p.n+col]=acc[j];
++        if(row<p.m && col<p.n) work[((size_t(group)*p.splits+split)*p.m+row)*p.n+col]=acc[j];
+     }
+ }
+ __global__ void epilogue(const float* work,const float* residual,float* out,Plan p) {
+@@ -73,7 +75,7 @@
+     if(i>=p.groups*p.m*p.n) return;
+     int group=i/(p.m*p.n),within=i%(p.m*p.n);
+     float sum=0;
+-    for(int s=0;s<p.splits;++s) sum+=work[(group*p.splits+s)*p.m*p.n+within];
++    for(int s=0;s<p.splits;++s) sum+=work[(size_t(group)*p.splits+s)*p.m*p.n+within];
+     out[i]=p.alpha*sum+p.beta*residual[i];
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {

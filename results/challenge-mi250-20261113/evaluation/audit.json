@@ -1,0 +1,16 @@
+{
+  "episodes_audited": 81,
+  "scheduled": 81,
+  "attempts_audited": 146,
+  "api_records_audited": 146,
+  "recorded_operator_invocations": 4854,
+  "gpu_transport_errors": 0,
+  "remote_reports_verified": 145,
+  "guard_failure_trials": 0,
+  "unstable_tests": 7,
+  "numerically_passing_unstable_tests": 0,
+  "score_recomputation": "passed",
+  "feedback_boundary": "passed",
+  "source_package_provenance": "passed",
+  "complete_schedule_and_seal": "passed"
+}

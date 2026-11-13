@@ -1,0 +1,64 @@
+{
+  "checked_at_utc": "2026-11-13T23:11:10.143803+00:00",
+  "complete_model_archive": "passed",
+  "configured_credential_scan": "passed",
+  "scanned_files_and_members": 4992,
+  "archives": [
+    {
+      "path": "results/challenge-mi250-20261113/evidence-a1.tar.gz",
+      "files": 159,
+      "sha256": "04c825596b40c6ad4c22bf263122dfcfcc83501ba5b1f0a4ee945f15bfd6061b",
+      "safe_members": true,
+      "shared_libraries_absent": true
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evidence-a2.tar.gz",
+      "files": 178,
+      "sha256": "c71625e02ba5f00d4071e9c4a43ffe144d97dd6131e8cd8be87b5244b314a259",
+      "safe_members": true,
+      "shared_libraries_absent": true
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evidence-final.tar.gz",
+      "files": 1628,
+      "sha256": "af4d06ad6448e6a33ec68c98a79ed15e5629e8f926638d8c32a960836834fcbb",
+      "safe_members": true,
+      "shared_libraries_absent": true
+    },
+    {
+      "path": "results/challenge-mi250-20261113/model-evidence.tar.gz",
+      "files": 1305,
+      "sha256": "b94ac3dc7b57adaa226677b89c370c45038d63e5232ac1b35f47cf590ddbb54e",
+      "safe_members": true,
+      "shared_libraries_absent": true
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-a1.tar.gz",
+      "files": 63,
+      "sha256": "3aff256d5d8c34446b3e4e28d1a0d9b00dd9890531e3186a878f683edef83f6b",
+      "safe_members": true,
+      "shared_libraries_absent": true
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-a2.tar.gz",
+      "files": 66,
+      "sha256": "0ce7daad81c6825cd6a9d8b219ffd71080ad06239aee6fc30f778fab2794d1ac",
+      "safe_members": true,
+      "shared_libraries_absent": true
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-frozen.tar.gz",
+      "files": 67,
+      "sha256": "44ace51c860c656bb9b295ed895e73924201433f4de6a1fea38cde82631e5bbd",
+      "safe_members": true,
+      "shared_libraries_absent": true
+    },
+    {
+      "path": "results/challenge-mi250-20261113/tasks-mi250.tar.gz",
+      "files": 45,
+      "sha256": "bb5199d1123c56a25e3a24646824dbaa2e50a652125b5e6c4834421a08bb8c58",
+      "safe_members": true,
+      "shared_libraries_absent": true
+    }
+  ]
+}

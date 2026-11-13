@@ -1,0 +1,892 @@
+{
+  "created_at_utc": "2026-11-13T23:11:10.143803+00:00",
+  "algorithm": "sha256",
+  "excludes": "This manifest itself, ignored extracted evidence, and caches.",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 13023,
+      "sha256": "4bd008bf3061d7145df57a66088e30e0c912b3f1e095c7d15538af36e467a44c"
+    },
+    {
+      "path": "archive_challenge.py",
+      "size_bytes": 5261,
+      "sha256": "f55140b43a0e1b4e0281e79fbec7842a0db9c906ad4497fd7a77acd6df97584d"
+    },
+    {
+      "path": "audit_challenge.py",
+      "size_bytes": 9873,
+      "sha256": "0169006e71d3796b7cac53174ea2b9dbc15c6e7c1f0d2f57da40b41f8dd72158"
+    },
+    {
+      "path": "challenge/PLAN.md",
+      "size_bytes": 2913,
+      "sha256": "364edaad3d1013359a43db3d1d48056df359d369b9fddff9c74fddbca5373708"
+    },
+    {
+      "path": "challenge/README.md",
+      "size_bytes": 4315,
+      "sha256": "a36dd5c055cf4e5e99cda0668979f6e83f99a75e7a6fe33708c29317f5dbc510"
+    },
+    {
+      "path": "challenge/__init__.py",
+      "size_bytes": 80,
+      "sha256": "c68d9b5a0943350e7c77f38390148995110c3a41125e45fd8e550f84253cfd9f"
+    },
+    {
+      "path": "challenge/cases.py",
+      "size_bytes": 9510,
+      "sha256": "8b9fd6985765b1ec8bff5d52f5596af79a247c01eb5fe397e3bd2e2931505bb9"
+    },
+    {
+      "path": "challenge/data.py",
+      "size_bytes": 4199,
+      "sha256": "785433c3a9572ef0b80db89371dfc1f91d37e29236d774cb126d7b217dceb1dc"
+    },
+    {
+      "path": "challenge/experiment.py",
+      "size_bytes": 8259,
+      "sha256": "1501505d4dd0181ad171d5b8ecec1b6f8385aa601310e5ed0fb149b7bbd99454"
+    },
+    {
+      "path": "challenge/frozen.json",
+      "size_bytes": 13683,
+      "sha256": "759698c899c8337d0875dde8c4e570200ec1aa4a975b3d89eb39cb4337a38f50"
+    },
+    {
+      "path": "challenge/package.py",
+      "size_bytes": 3198,
+      "sha256": "dc24c6a145d99d3bcb5e5517563138a36329da18e45deb8eda48af28ceb39daa"
+    },
+    {
+      "path": "challenge/remote.py",
+      "size_bytes": 4586,
+      "sha256": "a981431b6acbe7a577c74b200381f4c530115d43a75370187d22b9439dc384ad"
+    },
+    {
+      "path": "challenge/runner.py",
+      "size_bytes": 3033,
+      "sha256": "2e00e8b40efb22352d84703b6a9a3be8e38f71899784bf618535eeeeba5dd6e0"
+    },
+    {
+      "path": "challenge/sources/attention.hip",
+      "size_bytes": 4587,
+      "sha256": "a84fcbc18639f8556cde397edeb8c290bf10f79519e037f91a2c5af3c5cb1c1a"
+    },
+    {
+      "path": "challenge/sources/gemm.hip",
+      "size_bytes": 3758,
+      "sha256": "06604faecd29979ffa9d1983c3dc8ce7b21eb50ef2f37b4e7cecd52290500e8b"
+    },
+    {
+      "path": "challenge/sources/norm.hip",
+      "size_bytes": 4252,
+      "sha256": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93"
+    },
+    {
+      "path": "challenge/suite.py",
+      "size_bytes": 5983,
+      "sha256": "0bdc2a6e195e08d3667361b435559820661db68aa9e86fe545544e6a1e8e8aef"
+    },
+    {
+      "path": "packages/mi250-challenge/ch001/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch001/contract.json",
+      "size_bytes": 2046,
+      "sha256": "cde21195216e147dd61aee3a0763b2c63fe23bc3fb8bacf56e82f48f31741ed8"
+    },
+    {
+      "path": "packages/mi250-challenge/ch001/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch001/failure.json",
+      "size_bytes": 40062,
+      "sha256": "2dbedbf24a8b3ea949811d9ac2f4d959c39998f5866c8fc884e86d8e16ce88ba"
+    },
+    {
+      "path": "packages/mi250-challenge/ch001/kernel.hip",
+      "size_bytes": 4543,
+      "sha256": "9dab3f2985c5b94ced4c6ffd446327827ff79254b4a9af3ec6474723cd11ac7a"
+    },
+    {
+      "path": "packages/mi250-challenge/ch002/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch002/contract.json",
+      "size_bytes": 2046,
+      "sha256": "8a09277b644d588774840f20a2af82228a33cad2bf4c499e55daae638f78ea67"
+    },
+    {
+      "path": "packages/mi250-challenge/ch002/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch002/failure.json",
+      "size_bytes": 39813,
+      "sha256": "2a56687c8d0866161d34f3cafdd9a783f8d0fd3edb0bc26f3742e97a25b23bf7"
+    },
+    {
+      "path": "packages/mi250-challenge/ch002/kernel.hip",
+      "size_bytes": 4585,
+      "sha256": "cfe5b49bc460ede7fd08f1b97d5008f89365e4068132ae702a7ab40d8506ef1c"
+    },
+    {
+      "path": "packages/mi250-challenge/ch003/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch003/contract.json",
+      "size_bytes": 2046,
+      "sha256": "b2232d17f73eb94c1e2bc1fb31f0bcf443c2534748b8ef7f4c4e45d5f69f55b4"
+    },
+    {
+      "path": "packages/mi250-challenge/ch003/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch003/failure.json",
+      "size_bytes": 35813,
+      "sha256": "7c0150dc93dc1f8b52b28891c44c18fa3f3b5321006278f3cbcbaa7f1bbbbebe"
+    },
+    {
+      "path": "packages/mi250-challenge/ch003/kernel.hip",
+      "size_bytes": 4587,
+      "sha256": "c2d8102a7a4082dfca853c9efc2955068db8836f6e101aa3f66e73b8a1ed98ee"
+    },
+    {
+      "path": "packages/mi250-challenge/ch004/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch004/contract.json",
+      "size_bytes": 1932,
+      "sha256": "cc6a43cca4fe59d40e0956315e546886a1ef4087ffa60944e00ba8c34560f0ee"
+    },
+    {
+      "path": "packages/mi250-challenge/ch004/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch004/failure.json",
+      "size_bytes": 31708,
+      "sha256": "3095ae6383a622848dd0438b3b3188235310401b19035d42f39a59e99fd41e23"
+    },
+    {
+      "path": "packages/mi250-challenge/ch004/kernel.hip",
+      "size_bytes": 3744,
+      "sha256": "82e6cc67aca2c0d22fa79734d3055e3087ccf84e2a67f917b54cc58c2fb4b4af"
+    },
+    {
+      "path": "packages/mi250-challenge/ch005/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch005/contract.json",
+      "size_bytes": 1932,
+      "sha256": "94647129be4b0eaf2f4591e00f02d141c7f083c603723c0f7353ebb90ced1a30"
+    },
+    {
+      "path": "packages/mi250-challenge/ch005/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch005/failure.json",
+      "size_bytes": 35936,
+      "sha256": "18529104a30104be225e04de0ad67faef7048d45af46a8d629c8467730ab3ae0"
+    },
+    {
+      "path": "packages/mi250-challenge/ch005/kernel.hip",
+      "size_bytes": 3746,
+      "sha256": "bfb659cf035803ab83fec19768931c694217291c2d2929106387a1e80083295f"
+    },
+    {
+      "path": "packages/mi250-challenge/ch006/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch006/contract.json",
+      "size_bytes": 1932,
+      "sha256": "b41e5bada5ef9e930f19e66e3f2b1c432c10d5fa527f638fe0e8fa5d51d57d24"
+    },
+    {
+      "path": "packages/mi250-challenge/ch006/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch006/failure.json",
+      "size_bytes": 35849,
+      "sha256": "d3c8f84cd40ba43e0f69c512babbf400d82715c7da07fe7a4f56544ac27dadc1"
+    },
+    {
+      "path": "packages/mi250-challenge/ch006/kernel.hip",
+      "size_bytes": 3758,
+      "sha256": "fcf01f3b7eae6621da2519fa630923f1c18a9fa8a7cc62999673b9008dab6cd2"
+    },
+    {
+      "path": "packages/mi250-challenge/ch007/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch007/contract.json",
+      "size_bytes": 2093,
+      "sha256": "de442e767306f16d40714e89ac6611e3891d44bee050000773cf18be2a78ac9f"
+    },
+    {
+      "path": "packages/mi250-challenge/ch007/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch007/failure.json",
+      "size_bytes": 41120,
+      "sha256": "490e83db3d5b2be91dd1aa6a7062af0c8e345d8c0a53827e170b5278c763fcd2"
+    },
+    {
+      "path": "packages/mi250-challenge/ch007/kernel.hip",
+      "size_bytes": 4252,
+      "sha256": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b"
+    },
+    {
+      "path": "packages/mi250-challenge/ch008/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch008/contract.json",
+      "size_bytes": 2093,
+      "sha256": "7f222aebe28eea73c80c78838f260fd1cff7fb50090298d68cfb7212281eb852"
+    },
+    {
+      "path": "packages/mi250-challenge/ch008/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch008/failure.json",
+      "size_bytes": 41114,
+      "sha256": "763da32fb44bfaefac1c6f2a3923e899c8ba23b32057b07c7cfae317497900fd"
+    },
+    {
+      "path": "packages/mi250-challenge/ch008/kernel.hip",
+      "size_bytes": 4250,
+      "sha256": "7a13f754a066ec31be705979cd7e97f5b1fe89c703d8c78f09175cfbd6d3e5d5"
+    },
+    {
+      "path": "packages/mi250-challenge/ch009/TASK.md",
+      "size_bytes": 289,
+      "sha256": "a790134f4acfffee5060292c9266b51fcf7284859fe94c3ad67091d2d616f590"
+    },
+    {
+      "path": "packages/mi250-challenge/ch009/contract.json",
+      "size_bytes": 2093,
+      "sha256": "79e106ad4e5fb2c81de6b8683ea72c603c1c7fda908b1250bef8d31ae686c60f"
+    },
+    {
+      "path": "packages/mi250-challenge/ch009/device.json",
+      "size_bytes": 100,
+      "sha256": "c11550bc5d0ddad9909886fccf5e2b68860419ec112c8a45b816eed6161b24bf"
+    },
+    {
+      "path": "packages/mi250-challenge/ch009/failure.json",
+      "size_bytes": 44826,
+      "sha256": "d0f396f19958b57be58da79b06ba1eccde27ae53f714c7f788fc149e4e8ad825"
+    },
+    {
+      "path": "packages/mi250-challenge/ch009/kernel.hip",
+      "size_bytes": 4233,
+      "sha256": "c146551c8d68eed1c081edb3e9d425000b810418d46494fa81f4d03f3535d1a0"
+    },
+    {
+      "path": "report_challenge.py",
+      "size_bytes": 9395,
+      "sha256": "240cd5acf73412f18b9e2dca2082f7ddafcc556b20a483cc04bb0df8ad9b8d44"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/ANALYSIS.md",
+      "size_bytes": 12260,
+      "sha256": "907da6aaddb26c5b9537139d6786cbd5e70340da2b436964dae989242ef1a714"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/WORK_LOG.md",
+      "size_bytes": 5655,
+      "sha256": "2970fb67ceb434808bca1df07f837e77a9a55af4af257fbc757bbb809bbb3319"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/artifact-checks.json",
+      "size_bytes": 2214,
+      "sha256": "13b2feffe37ffdcc9b94f4997d004b0ecf85354881469e6e32141041ba1de4c7"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/cleanup-before.json",
+      "size_bytes": 1606,
+      "sha256": "0b7e15524d08175d0af24b8cd1aca116b81f26eeb3c52eb4d6a49517fd80bdd8"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/cleanup-verification.json",
+      "size_bytes": 1633,
+      "sha256": "3ce202dbafe893913c5956c146d94b097ba1aeb05e922df65c474d4844e8f3ce"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/cleanup.txt",
+      "size_bytes": 29,
+      "sha256": "547645bfac9ab6e48f2b664b7d06b563f9d69feb3d81160be41a844df8bb3b28"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/cohort.json",
+      "size_bytes": 18574,
+      "sha256": "27306a34ea15a5f6b385766397e7a084cfe5812789594a2ca66907cf17741992"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/construction-review.md",
+      "size_bytes": 2730,
+      "sha256": "33018be974f6522a340a6da7419d982883445cd4eb40295ef74527609ee6c5db"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/container.json",
+      "size_bytes": 355,
+      "sha256": "b7d7e5a0b441f688739ba240e490a729904688d274d65ad08c5f0b729214f08b"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/environment.json",
+      "size_bytes": 494,
+      "sha256": "51e3be42f4d1d3d137362ab55ccc80ab452cd4fab4983a2d26903e83089d84b1"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/README.md",
+      "size_bytes": 1893,
+      "sha256": "249161d9e8556e5a0a3a636b96cdfab5e7d9471124f009a5a85c167d87a4de98"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/audit.json",
+      "size_bytes": 455,
+      "sha256": "31c2cee882aada76d154f60ed8cb7ac430815c24d1464dabde7a75c06f0a1962"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/episodes.csv",
+      "size_bytes": 19875,
+      "sha256": "c26677a2a914096271849a7558bf587cefea852a70628d72c53cc68d71d0bb77"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/metrics.json",
+      "size_bytes": 15237,
+      "sha256": "274f9c7686d509f9618b2ec9afdd1e0a39420fffdccc0cddd665c5d3a175a6f6"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patch-review.json",
+      "size_bytes": 36570,
+      "sha256": "82e5182b4a349de86558c69f999846a7e5107f086f79342f547fc5675407f629"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch001.diff",
+      "size_bytes": 5234,
+      "sha256": "f0d8eceab550c929d629f2733ab2fa71e5364b80b6c62493721a47170e20de8f"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch002.diff",
+      "size_bytes": 3058,
+      "sha256": "0af851418d7776dfbd69b74b3e4cf5cf7bbaa7c80291838c57c7c422e4e6826f"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch003.diff",
+      "size_bytes": 620,
+      "sha256": "516228500f5154c45e8ff8a5442b0fb6df0c499613f48f6ae2c4078de1e18a05"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch004.diff",
+      "size_bytes": 409,
+      "sha256": "36f68423e73096abe1c746c2f3e3124fd642182f530179599e86cce3d938e9b7"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch005.diff",
+      "size_bytes": 2389,
+      "sha256": "c0d88e428d5006961555bb03bb17c2c64605baebb805b238a297ff9f4cc99cfb"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch006.diff",
+      "size_bytes": 896,
+      "sha256": "9024fc301a0220193f66b1bbfa085896d182bf1c3a9f141a6d7f920025d059d6"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch007.diff",
+      "size_bytes": 1700,
+      "sha256": "23e20001de6ec597cd5fc07f8f00c5348dc1abbe0319a1c318709d65d91f81f4"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch008.diff",
+      "size_bytes": 3782,
+      "sha256": "25bd4e258ccec0ca63d2c024fd49a5726620df4ef217832f1e7f4d5119d13ac9"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/Claude-Sonnet-5-5-e2b61886/ch009.diff",
+      "size_bytes": 1830,
+      "sha256": "94cbfb01de3674f0e49834a65eaeaad0c8323a301eea7ef41ab46d854bca23b1"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch001.diff",
+      "size_bytes": 12994,
+      "sha256": "5ebe2d4aeb8f18579e2530f11c854f46a030a78271bdb198042f879812cb3783"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch002.diff",
+      "size_bytes": 13427,
+      "sha256": "6a685cd124b5307d230a50889770dbb101cb1fd433ec3520715fb7db287a9e48"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch003.diff",
+      "size_bytes": 12109,
+      "sha256": "b269a0958ff1ed96d8c09de301b6e68de0051594213abff3404de8afca567d75"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch004.diff",
+      "size_bytes": 9216,
+      "sha256": "c5fecad7f6acd412d2805d2df0c9533970e55f8a158025f5394351c3a7192ef9"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch005.diff",
+      "size_bytes": 8406,
+      "sha256": "49d026eed5790ae6df1410e8622b5277b73448d2658fa6bc1adfbf2a176e3079"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch006.diff",
+      "size_bytes": 10353,
+      "sha256": "0c0388098d8a167eb116f4b7c6bf6cd907d96e0b388ef3f879e5eb3187dccbaf"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch007.diff",
+      "size_bytes": 11690,
+      "sha256": "a7c9fe3a3edf3f0394249a581981d287c63596a3ff14d810f28cefb2fc0f8f4c"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch008.diff",
+      "size_bytes": 11365,
+      "sha256": "f95f0a1b7fe77cd750156bab3ad0ea24dd1c42629f526848aeb94ffdcaad6bdf"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/GPT-oss-120B-777cc15d/ch009.diff",
+      "size_bytes": 12189,
+      "sha256": "c11ecff72c102c94dd0d874a4219de991975b2ba0590cf4b082341f9d4a84a7e"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch001.diff",
+      "size_bytes": 8815,
+      "sha256": "d42e4466b2f78ccfb4756f9493e4ec211f2a5f07545541690767bb8002e09fd9"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch002.diff",
+      "size_bytes": 870,
+      "sha256": "4cda9dd487ed08a791d9ae4703499bb1ca2695f8f3ca195f482213acb518b701"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch003.diff",
+      "size_bytes": 633,
+      "sha256": "579cb1e6aa0ef9bf04f1c6ab60fcb18366b56e90ca2dc40b43eba49d886b1696"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch004.diff",
+      "size_bytes": 7885,
+      "sha256": "1e6418f41f011a88bbd24cd1729c235c350113529f2902921b97f02b42218845"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch005.diff",
+      "size_bytes": 8111,
+      "sha256": "fb3324172ba03524dc4fcacdc00c3314b24c6d57c4a931dae16f9dc6799cf3d9"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch006.diff",
+      "size_bytes": 7928,
+      "sha256": "e1ec58a33835d45d823ddf9721ee12dd4f9ff9d5615fe9d54942bc04ba8127c2"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch007.diff",
+      "size_bytes": 9605,
+      "sha256": "ccb8c58f6c056c078cfaef2ff2bea6b956be1a0752175b2117b74c5fb79e0fcf"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch008.diff",
+      "size_bytes": 9109,
+      "sha256": "a19616bd3e4b477e7f932278e17c2f38d088fe31347a8ac897cb4612ecfbf50b"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/feedback/gpt-5-3-codex-a3da4ff8/ch009.diff",
+      "size_bytes": 9401,
+      "sha256": "78a045de2224479df329964fa8581773f1afc23e679352fe9a3333c09d62b1e0"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch001.diff",
+      "size_bytes": 3108,
+      "sha256": "3f7265f18446d61ab754662771ea4e7d1455db6d3359697792ac0d38dd8298df"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch002.diff",
+      "size_bytes": 3058,
+      "sha256": "0af851418d7776dfbd69b74b3e4cf5cf7bbaa7c80291838c57c7c422e4e6826f"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch003.diff",
+      "size_bytes": 3595,
+      "sha256": "31bdb00d6ecb44ef84d5326731252157923f1c5a4dee6c405982031de7cce363"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch004.diff",
+      "size_bytes": 2424,
+      "sha256": "163e42106f6ffb56606239e3cbb99247c6b52930fbbe6b6aed2255bd60925c61"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch005.diff",
+      "size_bytes": 1242,
+      "sha256": "232d9ea6124f3982f0e47e6e319e59f23517edd2990625b7f303c15cd20c993a"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch006.diff",
+      "size_bytes": 896,
+      "sha256": "9024fc301a0220193f66b1bbfa085896d182bf1c3a9f141a6d7f920025d059d6"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch007.diff",
+      "size_bytes": 4293,
+      "sha256": "2b1ce1c8e0bb44f09907b8a641d971e4e58f4edf482bfbe4ee3080fea23d5bae"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch008.diff",
+      "size_bytes": 3987,
+      "sha256": "b2765e37dc15c23c2dd48603d74375ec7edcf6181aabaedbba4ba487f802eed9"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/Claude-Sonnet-5-5-e2b61886/ch009.diff",
+      "size_bytes": 3597,
+      "sha256": "687e250678c1d5790f93544dcb8f001c6dcaaf69e5cfca744797297bea5a38be"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch001.diff",
+      "size_bytes": 13644,
+      "sha256": "f3e9e9e7701611c75f930c8280e0f0923c2a7cb29cac0438ce472021ebabfdb2"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch002.diff",
+      "size_bytes": 12706,
+      "sha256": "cae52d710212262878f680ee81d47eb8b3e9a9eeecd51b2b361ca53fbd85edbb"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch003.diff",
+      "size_bytes": 11853,
+      "sha256": "7542ae7e939a4a1027c977bd8faae47b4c734d20df5408f79c68b6e77a8cfd6f"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch004.diff",
+      "size_bytes": 8990,
+      "sha256": "2f3878b85ed6fe2b69327d419a6bca9f508e8bfba72d79209141d3c004c561a5"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch005.diff",
+      "size_bytes": 10105,
+      "sha256": "7ab6f8b9dd2bda2da506d9dbc02f15c018bb7a8911fc98cffd1abf73a9303de4"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch006.diff",
+      "size_bytes": 11137,
+      "sha256": "69304cd40378f6d86a8b2f47d29eab79c737aac353bbb4e56aa8ebc3e9a19e08"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch007.diff",
+      "size_bytes": 11170,
+      "sha256": "8aa7dc6543a681eea8de1d94fcb398566523076e5d59cfd0b4ce9fe47732e285"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch008.diff",
+      "size_bytes": 10270,
+      "sha256": "2477c600c05b5869e71ac6b55a175fc0f614985d2361e0ec7cd96e63cec158c6"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/GPT-oss-120B-777cc15d/ch009.diff",
+      "size_bytes": 11468,
+      "sha256": "588dfd8edf2f09b8982c26a004b77be77d9210b8ddaac688643c8ccc99c2fd95"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch001.diff",
+      "size_bytes": 9364,
+      "sha256": "c2045f728ded077d59e5e6f485b9123534d2ce4426fdf92398cfa033a5f88de5"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch002.diff",
+      "size_bytes": 8350,
+      "sha256": "54b3e9bb58c9211b38ebfac6531ab0ee4fdab99ac3e97aac8b93a3fad175ad9d"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch003.diff",
+      "size_bytes": 1865,
+      "sha256": "9069bd98fed62f9d124ca4764be80a9f26ec1ebb021b08515bbd1c3a9e4e631c"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch004.diff",
+      "size_bytes": 8278,
+      "sha256": "bfc8d36c604045a89763436c8bf730c94d7ca4ee3cb3df4dcdd7a5f8d73a08d2"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch005.diff",
+      "size_bytes": 8225,
+      "sha256": "f6a752b1f2d87120803a5db3ec36da0fc78bc024625745ccf6f75514a7c20c2c"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch006.diff",
+      "size_bytes": 7727,
+      "sha256": "b792c5141979a6d55719415bb659f65f8b0223b18ec28dd39e159414c20c4cb6"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch007.diff",
+      "size_bytes": 10040,
+      "sha256": "4dfb63e2b8e56f1041c96e8cedb50a35d933b88b754c7338ca8c4653a2a6a652"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch008.diff",
+      "size_bytes": 9414,
+      "sha256": "e4ddfdcbfcb9a657d01605fe8157f9f1835d4a0ab084a8b187d9f732ada4b729"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/one_response/gpt-5-3-codex-a3da4ff8/ch009.diff",
+      "size_bytes": 9415,
+      "sha256": "aa6e7b160fff8318952d6377c8f57b00da8d11c4673169bb566c762b809da464"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch001.diff",
+      "size_bytes": 7437,
+      "sha256": "69850fb3ed4daf78d701ddcf0310f2daaaa239d2a95847d43e15a0521ce699e4"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch002.diff",
+      "size_bytes": 3058,
+      "sha256": "0af851418d7776dfbd69b74b3e4cf5cf7bbaa7c80291838c57c7c422e4e6826f"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch003.diff",
+      "size_bytes": 3886,
+      "sha256": "8807cf30f2e965fa939cd886da660bf90c9461aa184d91fc13e536f9eec1411f"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch004.diff",
+      "size_bytes": 1373,
+      "sha256": "c746b77e8676d7d391ee2eddbf7773f6c0984f0f0abfd2dca6dca61daef4d850"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch005.diff",
+      "size_bytes": 2574,
+      "sha256": "4032c5331b5cadde55d290ca81124a19210b1cbb73235216f86ce340aa51b734"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch006.diff",
+      "size_bytes": 320,
+      "sha256": "3e2b95ce30eb2152bef76e9cfdf0958b33368c61ccd34ff66138445fcca39958"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch007.diff",
+      "size_bytes": 4294,
+      "sha256": "9ad357da011b80f9d7ba6aac51ba2f5b2ab4db191817eb974de9c247da7fa3a8"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch008.diff",
+      "size_bytes": 4970,
+      "sha256": "ef35470cb23c4cce14e6266885abc835ed4d4f71af37cc8ba7198b7ed69f83fe"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/Claude-Sonnet-5-5-e2b61886/ch009.diff",
+      "size_bytes": 2640,
+      "sha256": "668b88169cee20cfb073d380f5d93800622e63a0c2d87d0d631cc014ab59dd83"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch001.diff",
+      "size_bytes": 10862,
+      "sha256": "0d2559b77b9f5f5c8b83e0ee4cc64046d4af580cce735da08c7592277e50f8ab"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch002.diff",
+      "size_bytes": 14031,
+      "sha256": "28699e6808e5d08e9bd0e9eb86c1efc73d096de8c0f3b68d4aa18039f19f3403"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch003.diff",
+      "size_bytes": 11514,
+      "sha256": "90d3f5599d9ca6b0ee083e23a4221960a34290339762eca3bf7a6783465c7679"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch004.diff",
+      "size_bytes": 11424,
+      "sha256": "c85323bcf64a63b7519e94932c22286da2022ac236892b544c251f70b7651a78"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch005.diff",
+      "size_bytes": 8582,
+      "sha256": "de08a1202bc61da90258485cc23030e0838a2c34f42ae90f91ab36588eb8f2fa"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch006.diff",
+      "size_bytes": 9625,
+      "sha256": "79a53a4dfbe3a03f7404cc471b01c04577b417edf173b1c0bb77a82e53d6591b"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch007.diff",
+      "size_bytes": 10484,
+      "sha256": "964f94ba7701f1410f8d606a6694328a61d9033f390531ebb622236672ba8df3"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch008.diff",
+      "size_bytes": 12055,
+      "sha256": "972fdda01ce4adf737c750a8653ec31148124c5b962d44a12a839d39d9460a39"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/GPT-oss-120B-777cc15d/ch009.diff",
+      "size_bytes": 10702,
+      "sha256": "9594b006cadd2fb9ba9363e008a3743352cbf705ec14f170ebbae071dd061095"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch001.diff",
+      "size_bytes": 8629,
+      "sha256": "1b787bfe757e150ef8b8845a4ce9e0b80ac0b7e1e1406328728693b70c0487a4"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch002.diff",
+      "size_bytes": 8993,
+      "sha256": "2dc63d7e22646096914d31cceac4fcceddfc428dd298ecfa3a082738d8b52daf"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch003.diff",
+      "size_bytes": 8899,
+      "sha256": "c58b5f902d53672104caae9c4c76c7e2b604f38c05ff777e86253572c6293595"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch004.diff",
+      "size_bytes": 8370,
+      "sha256": "ec03d9a85fe79d34f7845b45c3ee1d15febb7b3ea1cfb16880af31e0f4070ce6"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch005.diff",
+      "size_bytes": 8340,
+      "sha256": "8be256f7f8252736afa20e1399601fd2ccd98da2cad3b065ff65681e70c97e52"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch006.diff",
+      "size_bytes": 8699,
+      "sha256": "ef9d54cfc5cd8c53399b3b501723501b26ef70ef7c963acafc10444280a388d1"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch007.diff",
+      "size_bytes": 9890,
+      "sha256": "af55fe8e41c4d35119a8e31fecfbdb8b231c30c8a35966f04ec64e323fc786a5"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch008.diff",
+      "size_bytes": 9119,
+      "sha256": "65cc34c0c6737ce980942f8bd443ac58929ed132ec13f7613209aea92f27b46f"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evaluation/patches/self_review/gpt-5-3-codex-a3da4ff8/ch009.diff",
+      "size_bytes": 9462,
+      "sha256": "dbcdcf3872219f6b8a92d5ea927323a98b4aef59562b4c1908b83323935e6cf2"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evidence-a1.tar.gz",
+      "size_bytes": 424931,
+      "sha256": "04c825596b40c6ad4c22bf263122dfcfcc83501ba5b1f0a4ee945f15bfd6061b"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evidence-a2.tar.gz",
+      "size_bytes": 468632,
+      "sha256": "c71625e02ba5f00d4071e9c4a43ffe144d97dd6131e8cd8be87b5244b314a259"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/evidence-final.tar.gz",
+      "size_bytes": 2334567,
+      "sha256": "af4d06ad6448e6a33ec68c98a79ed15e5629e8f926638d8c32a960836834fcbb"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/frozen-worker-verification.json",
+      "size_bytes": 43,
+      "sha256": "42fd0f5484077306e7b0b2f30e23d79a49dc3de08206bfa482e33f9fc5468d2d"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/local-tests.txt",
+      "size_bytes": 98,
+      "sha256": "16cf632301630c6399c2c906f33d071f567a295b45b54cfc908fc65c2fcbadd1"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/model-evidence.tar.gz",
+      "size_bytes": 5104066,
+      "sha256": "b94ac3dc7b57adaa226677b89c370c45038d63e5232ac1b35f47cf590ddbb54e"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/review-notes.md",
+      "size_bytes": 8961,
+      "sha256": "614eae28b78c559d360af8164b84d07e37715bddb32fb8656ecf9c1af9b77c5d"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-a1.json",
+      "size_bytes": 6092,
+      "sha256": "3002c140198d43349b2096bcbde896bcf8803f2fac646e9634446ba65941be57"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-a1.tar.gz",
+      "size_bytes": 156497,
+      "sha256": "3aff256d5d8c34446b3e4e28d1a0d9b00dd9890531e3186a878f683edef83f6b"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-a2.json",
+      "size_bytes": 6374,
+      "sha256": "f703f1ce2ea4611455a483018cec4393adfe6b61053e28ee1dba3cbf1bbe020b"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-a2.tar.gz",
+      "size_bytes": 162090,
+      "sha256": "0ce7daad81c6825cd6a9d8b219ffd71080ad06239aee6fc30f778fab2794d1ac"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-frozen.json",
+      "size_bytes": 6468,
+      "sha256": "a610793c540120b2e0b1e4da115ff1b83f22b1b28321ef6e81ec823c903c7a99"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/source-frozen.tar.gz",
+      "size_bytes": 163149,
+      "sha256": "44ace51c860c656bb9b295ed895e73924201433f4de6a1fea38cde82631e5bbd"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/tasks-mi250.tar.gz",
+      "size_bytes": 61138,
+      "sha256": "bb5199d1123c56a25e3a24646824dbaa2e50a652125b5e6c4834421a08bb8c58"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/validation-a1-gpu0.log",
+      "size_bytes": 2163,
+      "sha256": "1cf016cd9e9e9f3a336b4346ffef7e933cdedbc701662c3e979b6c2d9dde7006"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/validation-a1-gpu1.log",
+      "size_bytes": 2161,
+      "sha256": "ef45beaf4ebbded790617aed8c1c8578a4e4d181223000053ebda9299ff0f223"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/validation-a1-gpu2.log",
+      "size_bytes": 2161,
+      "sha256": "347725f21cca93c902f7ff63020bf0c21e6bdb255c333c63b2ffd431094a1e95"
+    },
+    {
+      "path": "results/challenge-mi250-20261113/validation-a2-ch002.log",
+      "size_bytes": 771,
+      "sha256": "72039fb0f7a567c2fd0b71fb9a930ea1f32d80803459a1e1dbb41ec74b56eca7"
+    }
+  ]
+}

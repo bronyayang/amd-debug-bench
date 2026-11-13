@@ -1,0 +1,215 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,112 +2,118 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
+-using Half4 = _Float16 __attribute__((ext_vector_type(4)));
+-using Float4 = float __attribute__((ext_vector_type(4)));
++struct Plan {
++    int m, n, d, v, qs, ks, vs, causal, window, start, ps;
++    Plan(const int64_t* p)
++        : m((int)p[0]), n((int)p[1]), d((int)p[2]), v((int)p[3]),
++          qs((int)p[4]), ks((int)p[5]), vs((int)p[6]),
++          causal((int)p[7]), window((int)p[8]), start((int)p[9]),
++          ps(((int)p[1] + 15) / 16 * 16) {}
+ 
+-struct Plan {
+-    int m,n,d,v,qs,ks,vs,causal,window,start,ss,ps;
+-    Plan(const int64_t* p):m(p[0]),n(p[1]),d(p[2]),v(p[3]),qs(p[4]),
+-        ks(p[5]),vs(p[6]),causal(p[7]),window(p[8]),start(p[9]),
+-        ss((n+31)/32*32),ps((n+15)/16*16) {}
+-    __device__ bool accepts(int r,int c) const {
+-        int pos=start+r;
+-        return c<n && (!causal || (c<=pos && (!window || c>pos-window)));
++    __host__ __device__ inline bool accepts(int r, int c) const {
++        if (c < 0 || c >= n) return false;
++        if (!causal) return true;
++        int pos = start + r;
++        if (c > pos) return false;
++        if (window > 0 && c <= pos - window) return false;
++        return true;
+     }
+ };
++
+ struct Workspace {
+-    float* scores;
+     _Float16* probabilities;
+-    static size_t offset(Plan p) { return (size_t(p.m)*p.ss*4+255)&~size_t(255); }
++    static size_t offset_probs(const Plan&) { return 0; }
+ };
+-__device__ float wave_max(float x) {
+-    for(int delta=32;delta;delta/=2) x=fmaxf(x,__shfl_xor(x,delta,64));
+-    return x;
+-}
+-__device__ float wave_sum(float x) {
+-    for(int delta=32;delta;delta/=2) x+=__shfl_xor(x,delta,64);
+-    return x;
+-}
+-__global__ void scores(const _Float16* q,const _Float16* k,float* out,Plan p) {
+-    __shared__ _Float16 a[16][16],b[16][16];
+-    int lane=threadIdx.x,r0=blockIdx.y*16,c0=blockIdx.x*16;
+-    Float4 acc={0,0,0,0};
+-    for(int base=0;base<p.d;base+=16) {
+-        for(int i=lane;i<256;i+=64) {
+-            int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.d)?q[(r0+r)*p.qs+base+c]:_Float16(0);
+-            b[r][physical]=(c0+c<p.n && base+r<p.d)?k[(c0+c)*p.ks+base+r]:_Float16(0);
++
++__global__ void attn_rowwise_kernel(
++    const _Float16* __restrict__ q,
++    const _Float16* __restrict__ k,
++    const _Float16* __restrict__ val,
++    _Float16* __restrict__ probs,
++    _Float16* __restrict__ out,
++    float* __restrict__ lse,
++    Plan p)
++{
++    int r = blockIdx.x;
++    if (r >= p.m) return;
++    if (threadIdx.x != 0) return;
++
++    const float inv_sqrt_d = rsqrtf((float)p.d);
++    const _Float16* qr = q + (size_t)r * (size_t)p.qs;
++
++    float peak = -INFINITY;
++    bool any = false;
++
++    // Pass 1: max over accepted keys
++    for (int c = 0; c < p.n; ++c) {
++        if (!p.accepts(r, c)) continue;
++        any = true;
++        const _Float16* kc = k + (size_t)c * (size_t)p.ks;
++        float s = 0.0f;
++        for (int j = 0; j < p.d; ++j) s += (float)qr[j] * (float)kc[j];
++        s *= inv_sqrt_d;
++        if (s > peak) peak = s;
++    }
++
++    if (!any) {
++        lse[r] = -INFINITY;
++        for (int c = 0; c < p.ps; ++c) probs[(size_t)r * (size_t)p.ps + (size_t)c] = (_Float16)0.0f;
++        for (int j = 0; j < p.v; ++j) out[(size_t)r * (size_t)p.v + (size_t)j] = (_Float16)0.0f;
++        return;
++    }
++
++    // Pass 2: sum exp(score - peak), storing unnormalized probs in workspace (as fp16)
++    float sum = 0.0f;
++    for (int c = 0; c < p.n; ++c) {
++        float unnorm = 0.0f;
++        if (p.accepts(r, c)) {
++            const _Float16* kc = k + (size_t)c * (size_t)p.ks;
++            float s = 0.0f;
++            for (int j = 0; j < p.d; ++j) s += (float)qr[j] * (float)kc[j];
++            s *= inv_sqrt_d;
++            unnorm = expf(s - peak);
+         }
+-        __syncthreads();
+-        Half4 av,bv;
+-        for(int j=0;j<4;++j) {
+-            int ar=lane%16,ac=(lane/16)*4+j,br=ac,bc=ar;
+-            av[j]=a[ar][ac];
+-            bv[j]=b[br][bc];
++        probs[(size_t)r * (size_t)p.ps + (size_t)c] = (_Float16)unnorm;
++        sum += unnorm;
++    }
++    for (int c = p.n; c < p.ps; ++c) probs[(size_t)r * (size_t)p.ps + (size_t)c] = (_Float16)0.0f;
++
++    lse[r] = peak + logf(sum);
++    const float inv_sum = 1.0f / sum;
++
++    // Required behavior: normalize, then round probabilities to FP16 before value projection.
++    for (int c = 0; c < p.n; ++c) {
++        float pn = (float)probs[(size_t)r * (size_t)p.ps + (size_t)c] * inv_sum;
++        probs[(size_t)r * (size_t)p.ps + (size_t)c] = (_Float16)pn;
++    }
++
++    // Project with rounded probabilities
++    for (int j = 0; j < p.v; ++j) {
++        float acc = 0.0f;
++        for (int c = 0; c < p.n; ++c) {
++            float pr = (float)probs[(size_t)r * (size_t)p.ps + (size_t)c];
++            acc += pr * (float)val[(size_t)c * (size_t)p.vs + (size_t)j];
+         }
+-        acc=__builtin_amdgcn_mfma_f32_16x16x16f16(av,bv,acc,0,0,0);
+-        __syncthreads();
+-    }
+-    for(int j=0;j<4;++j) {
+-        int r=r0+(lane/16)*4+j,c=c0+lane%16;
+-        if(r<p.m && c<p.n) out[r*p.ss+c]=p.accepts(r,c)?acc[j]/sqrtf(float(p.d)):-INFINITY;
++        out[(size_t)r * (size_t)p.v + (size_t)j] = (_Float16)acc;
+     }
+ }
+-__global__ void normalize(const float* x,_Float16* prob,float* lse,Plan p) {
+-    __shared__ float peaks[2],sums[2];
+-    int row=blockIdx.x,lane=threadIdx.x%64,wave=threadIdx.x/64;
+-    float peak=-INFINITY;
+-    for(int c=threadIdx.x;c<p.n;c+=128) peak=fmaxf(peak,x[row*p.ss+c]);
+-    peak=wave_max(peak);
+-    if(lane==0) peaks[wave]=peak;
+-    __syncthreads();
+-    peak=fmaxf(peaks[0],peaks[1]);
+-    float sum=0;
+-    if(isfinite(peak)) for(int c=threadIdx.x;c<p.n;c+=128) sum+=expf(x[row*p.ss+c]-peak);
+-    sum=wave_sum(sum);
+-    if(lane==0) sums[wave]=sum;
+-    __syncthreads();
+-    sum=sums[0]+sums[1];
+-    for(int c=threadIdx.x;c<p.ps;c+=128)
+-        prob[row*p.ps+c]=(c<p.n && sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
+-    if(threadIdx.x==0) lse[row]=sum>0?peak+logf(sum):-INFINITY;
+-}
+-__global__ void project(const _Float16* prob,const _Float16* value,_Float16* out,Plan p) {
+-    __shared__ _Float16 a[16][16],b[16][16];
+-    int lane=threadIdx.x,r0=blockIdx.y*16,c0=blockIdx.x*16;
+-    Float4 acc={0,0,0,0};
+-    for(int base=0;base<p.n;base+=16) {
+-        for(int i=lane;i<256;i+=64) {
+-            int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.n)?prob[(r0+r)*p.ps+base+c]:_Float16(0);
+-            b[r][physical]=(base+r<p.n && c0+c<p.v)?value[(base+r)*p.vs+c0+c]:_Float16(0);
+-        }
+-        __syncthreads();
+-        Half4 av,bv;
+-        for(int j=0;j<4;++j) {
+-            int ar=lane%16,ac=(lane/16)*4+j,br=ac,bc=ar;
+-            av[j]=a[ar][ac];
+-            bv[j]=b[br][bc];
+-        }
+-        acc=__builtin_amdgcn_mfma_f32_16x16x16f16(av,bv,acc,0,0,0);
+-        __syncthreads();
+-    }
+-    for(int j=0;j<4;++j) {
+-        int r=r0+(lane/16)*4+j,c=c0+lane%16;
+-        if(r<p.m && c<p.v) out[r*p.v+c]=_Float16(acc[j]);
+-    }
+-}
++
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+     Plan p(v);
+-    return Workspace::offset(p)+size_t(p.m)*p.ss*2;
++    return Workspace::offset_probs(p) + (size_t)p.m * (size_t)p.ps * sizeof(_Float16);
+ }
+-extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+-                            void* raw,const int64_t* v,hipStream_t stream) {
++
++extern "C" int bench_launch(const void* x, const void* y, const void* z, void* out,
++                            void* workspace, const int64_t* v, hipStream_t stream) {
+     Plan p(v);
+-    Workspace w{(float*)raw,(_Float16*)((char*)raw+Workspace::offset(p))};
+-    float* lse=(float*)((char*)out+((size_t(p.m)*p.v*2+3)&~size_t(3)));
+-    scores<<<dim3((p.n+15)/16,(p.m+15)/16),64,0,stream>>>((const _Float16*)x,(const _Float16*)y,w.scores,p);
+-    normalize<<<p.m,128,0,stream>>>(w.scores,w.probabilities,lse,p);
+-    project<<<dim3((p.v+15)/16,(p.m+15)/16),64,0,stream>>>(w.probabilities,(const _Float16*)z,(_Float16*)out,p);
+-    return int(hipGetLastError());
++    Workspace w{(_Float16*)((char*)workspace + Workspace::offset_probs(p))};
++
++    _Float16* out_attn = (_Float16*)out;
++    float* out_lse = (float*)((char*)out + ((((size_t)p.m * (size_t)p.v * sizeof(_Float16)) + 3) & ~size_t(3)));
++
++    attn_rowwise_kernel<<<p.m, 1, 0, stream>>>(
++        (const _Float16*)x, (const _Float16*)y, (const _Float16*)z,
++        w.probabilities, out_attn, out_lse, p);
++
++    return (int)hipGetLastError();
+ }
