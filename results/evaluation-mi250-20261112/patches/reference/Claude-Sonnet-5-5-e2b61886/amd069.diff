@@ -1,0 +1,14 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -9,8 +9,9 @@
+     if(r>=p.m) return;
+     double sum=0;
+     for(int j=0;j<p.v;++j) {
+-        int64_t do_address=r*p.ors+j*p.ocs;
+-        sum+=o[r*p.ors+j*p.ocs]*dout[do_address];
++        int64_t o_address=(int64_t)r*p.ors+(int64_t)j*p.ocs;
++        int64_t do_address=(int64_t)r*p.drs+(int64_t)j*p.dcs;
++        sum+=o[o_address]*dout[do_address];
+     }
+     delta[r]=sum;
+ }

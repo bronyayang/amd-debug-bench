@@ -1,0 +1,50 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,16 +1,37 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
++
++__global__ void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    int value = x[tid];
+-    for (int offset = 16; offset; offset /= 2) {
+-        const int other = __shfl_down(value, offset, 64);
+-        value = value > other ? value : other;
++    // One 64‑thread block per row
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x;   // global index
++    const int lane = threadIdx.x;                           // 0‑63 inside the block
++
++    // Guard against any stray launch configuration
++    if (tid >= n) return;
++
++    // Load the element belonging to this lane
++    int32_t val = x[tid];
++
++    // Shared‑memory tree reduction to find the maximum of the 64‑element row
++    __shared__ int32_t sdata[64];
++    sdata[lane] = val;
++    __syncthreads();
++
++    // Reduce within the block (wave)
++    for (int stride = 32; stride > 0; stride >>= 1) {
++        if (lane < stride) {
++            int32_t other = sdata[lane + stride];
++            sdata[lane] = (val > other) ? val : other;
++        }
++        __syncthreads();
++        // Keep the newly reduced value for the next iteration
++        val = sdata[lane];
+     }
+-    out[tid] = __shfl(value, 0, 64);
++
++    // After the loop, sdata[0] (and therefore val for lane 0) holds the row maximum.
++    // Broadcast this maximum to all lanes of the block.
++    int32_t row_max = sdata[0];
++    out[tid] = row_max;
+ }

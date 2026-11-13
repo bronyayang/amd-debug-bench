@@ -1,0 +1,123 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,38 +2,94 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
+-
++/* ----------------------------------------------------------------------
++   Simple shared‑memory reduction.
++   The function is kept for compatibility but is no longer used.
++   ---------------------------------------------------------------------- */
+ __device__ int wave_sum(int value) {
+-    value+=__shfl_xor(value,1,64);
+-    value+=__shfl_xor(value,2,64);
+-    value+=__builtin_amdgcn_mov_dpp(value,0x114,0xf,0xf,true);
+-    value+=__builtin_amdgcn_mov_dpp(value,0x118,0xf,0xf,true);
+-    value+=__shfl_xor(value,16,64);
+-    value+=__shfl_xor(value,32,64);
++    // Retain original implementation (unused) to avoid breaking any
++    // external code that might have linked against it.
++    value += __shfl_xor(value, 1, 64);
++    value += __shfl_xor(value, 2, 64);
++    value += __builtin_amdgcn_mov_dpp(value, 0x114, 0xf, 0xf, true);
++    value += __builtin_amdgcn_mov_dpp(value, 0x118, 0xf, 0xf, true);
++    value += __shfl_xor(value, 16, 64);
++    value += __shfl_xor(value, 32, 64);
+     return value;
+ }
+-__global__ void dot_rows(const int* x,const int* y,int* out,int cols) {
+-    __shared__ int wave_partials[16];
+-    int t=threadIdx.x,row=blockIdx.x,lane=t%64,wave=t/64;
+-    int sum=0;
+-    for(int j=t;j<cols;j+=blockDim.x) sum+=x[row*cols+j]*y[j];
+-    if(blockDim.x<64) {
+-        for(int delta=blockDim.x/2;delta;delta/=2) sum+=__shfl_xor(sum,delta,blockDim.x);
+-        if(t==0) out[row]=sum;
+-        return;
++
++/* ----------------------------------------------------------------------
++   Kernel: dot_rows
++   Computes out[row] = Σ_j x[row, j] * y[j]   (int32 arithmetic)
++   ---------------------------------------------------------------------- */
++__global__ void dot_rows(const int* __restrict__ x,
++                         const int* __restrict__ y,
++                         int* __restrict__ out,
++                         int cols) {
++    // Maximum supported block size per contract (1024)
++    __shared__ int sdata[1024];
++
++    const int t   = threadIdx.x;
++    const int row = blockIdx.x;
++    int sum = 0;
++
++    // Strided load over columns
++    for (int j = t; j < cols; j += blockDim.x) {
++        sum += x[row * cols + j] * y[j];
+     }
+-    sum=wave_sum(sum);
+-    if(lane==0) wave_partials[wave]=sum;
++
++    // Store partial sum into shared memory
++    sdata[t] = sum;
+     __syncthreads();
+-    if(wave==0) {
+-        int v=lane<int(blockDim.x/64) ? wave_partials[lane] : 0;
+-        v=wave_sum(v);
+-        if(lane==0) out[row]=v;
++
++    // Tree reduction inside the block (blockDim.x is a power‑of‑two)
++    for (int stride = blockDim.x >> 1; stride > 0; stride >>= 1) {
++        if (t < stride) {
++            sdata[t] += sdata[t + stride];
++        }
++        __syncthreads();
++    }
++
++    // Thread 0 writes the final result
++    if (t == 0) {
++        out[row] = sdata[0];
+     }
+ }
++
++/* ----------------------------------------------------------------------
++   Workspace query – no temporary storage needed.
++   ---------------------------------------------------------------------- */
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    dot_rows<<<int(p[0]),int(p[2]),0,stream>>>((const int*)x,(const int*)y,(int*)output,int(p[1]));
+-    return int(hipGetLastError());
++
++/* ----------------------------------------------------------------------
++   Launch wrapper – obeys the required ABI.
++   ---------------------------------------------------------------------- */
++extern "C" int bench_launch(const void* x,
++                            const void* y,
++                            const void* /*z*/,
++                            void* output,
++                            void* /*workspace*/,
++                            const int64_t* p,
++                            hipStream_t stream) {
++    // p[0] = rows, p[1] = columns, p[2] = threads per block
++    const int rows    = static_cast<int>(p[0]);
++    const int cols    = static_cast<int>(p[1]);
++    const int threads = static_cast<int>(p[2]);
++
++    dim3 grid(rows);
++    dim3 block(threads);
++
++    hipLaunchKernelGGL(
++        dot_rows,
++        grid,
++        block,
++        0,          // no dynamic shared memory
++        stream,
++        static_cast<const int*>(x),
++        static_cast<const int*>(y),
++        static_cast<int*>(output),
++        cols
++    );
++
++    return static_cast<int>(hipGetLastError());
+ }

@@ -1,0 +1,34 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,27 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++
++    if (tid >= n) return;
++
++    // 64-lane wave ballot on AMD gfx90a
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __ffs(static_cast<uint32_t>(votes)) - 1;
++
++    // Find first set bit across full 64-bit mask; return -1 if none.
++    int first = -1;
++    if (votes != 0ull) {
++        const uint32_t lo = static_cast<uint32_t>(votes);
++        if (lo != 0u) {
++            first = __ffs(lo) - 1;
++        } else {
++            const uint32_t hi = static_cast<uint32_t>(votes >> 32);
++            first = (__ffs(hi) - 1) + 32;
++        }
++    }
++
++    out[tid] = first;
+ }

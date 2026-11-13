@@ -1,0 +1,33 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,22 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_mov_dpp(x[tid], 0x141, 0xf, 0xf, false);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // One 64‑thread block per row; each block processes a single row.
++    const int row = blockIdx.x;
++    if (row >= n) return;                     // Guard against excess blocks.
++
++    const int lane = threadIdx.x;              // 0 … 63 within the row
++    const int group = lane >> 4;                // 0‑3, each group is 16 lanes
++    const int intra = lane & 0xF;               // lane position inside the group
++    const int rev_intra = 15 - intra;           // reversed position in the group
++    const int src_lane = (group << 4) | rev_intra;
++
++    const int src_idx = row * 64 + src_lane;    // index of the source element
++    const int dst_idx = row * 64 + lane;        // index of the destination element
++
++    out[dst_idx] = x[src_idx];
++    // `aux` is unused for this operation but kept in the signature.
+ }

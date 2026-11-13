@@ -1,0 +1,109 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,31 +2,83 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++/// Round a 32‑bit float to bfloat16 (RNE) and return it as a float.
++__device__ float round_bf16(float value) {
++    uint32_t b = __builtin_bit_cast(uint32_t, value);
++    // Add 0x7fff + LSB of the upper half (for round‑to‑nearest‑even)
++    b = (b + 0x7fff + ((b >> 16) & 1)) & 0xffff0000u;
++    return __builtin_bit_cast(float, b);
++}
+ 
+-__device__ float round_bf16(float value) {
+-    uint32_t b=__builtin_bit_cast(uint32_t,value);
+-    b=(b+0x7fff+((b>>16)&1))&0xffff0000;
+-    return __builtin_bit_cast(float,b);
++/// Compute per‑row inverse RMS factor: 1 / sqrt(mean(x²) + epsilon)
++__global__ void inverse_rms(const double* __restrict__ x,
++                            double* __restrict__ inv,
++                            int rows, int cols, double epsilon) {
++    int r = blockIdx.x * blockDim.x + threadIdx.x;
++    if (r >= rows) return;
++
++    double sum = 0.0;
++    for (int j = 0; j < cols; ++j) {
++        double v = x[r * cols + j];
++        sum += v * v;
++    }
++    inv[r] = 1.0 / sqrt(sum / static_cast<double>(cols) + epsilon);
+ }
+-__global__ void inverse_rms(const double* x,double* inv,int rows,int cols,double epsilon) {
+-    int r=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(r>=rows) return;
+-    double sum=0;
+-    for(int j=0;j<cols;++j) sum+=x[r*cols+j]*x[r*cols+j];
+-    inv[r]=1/sqrt(sum/cols+epsilon);
++
++/// Apply the RMSNorm:
++///   normalized = BF16_RNE(x * inv_row)
++///   product    = normalized * gamma[col]   (FP32 arithmetic)
++///   output     = product                (stored as FP64, no extra rounding)
++__global__ void apply(const double* __restrict__ x,
++                      const double* __restrict__ gamma,
++                      const double* __restrict__ inv,
++                      double* __restrict__ out,
++                      int rows, int cols) {
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
++    if (i >= rows * cols) return;
++
++    int row = i / cols;
++    int col = i % cols;
++
++    // x * inv  (double -> float for BF16 rounding)
++    float normalized = round_bf16(static_cast<float>(x[i] * inv[row]));
++
++    // Multiply with gamma in FP32
++    float product_fp32 = normalized * static_cast<float>(gamma[col]);
++
++    // Store as double without further rounding
++    out[i] = static_cast<double>(product_fp32);
+ }
+-__global__ void apply(const double* x,const double* gamma,const double* inv,double* out,int rows,int cols) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(i>=rows*cols) return;
+-    float normalized=round_bf16(float(x[i]*inv[i/cols]));
+-    float product=normalized*float(gamma[i%cols]);
+-    out[i]=round_bf16(product);
++
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    // One double per row is required for the inverse RMS factors.
++    return static_cast<size_t>(p[0]) * sizeof(double);
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*8; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    int rows=p[0],cols=p[1];
+-    inverse_rms<<<(rows+63)/64,64,0,stream>>>((const double*)x,(double*)workspace,rows,cols,double(p[2])/65536);
+-    apply<<<(rows*cols+127)/128,128,0,stream>>>((const double*)x,(const double*)y,(const double*)workspace,(double*)output,rows,cols);
+-    return int(hipGetLastError());
++
++extern "C" int bench_launch(const void* x, const void* y, const void* /*z*/,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream) {
++    int rows = static_cast<int>(p[0]);
++    int cols = static_cast<int>(p[1]);
++    double epsilon = static_cast<double>(p[2]) / 65536.0;
++
++    // Compute inverse RMS per row
++    dim3 inv_grid((rows + 63) / 64);
++    dim3 inv_block(64);
++    inverse_rms<<<inv_grid, inv_block, 0, stream>>>(
++        static_cast<const double*>(x),
++        static_cast<double*>(workspace),
++        rows, cols, epsilon);
++
++    // Apply normalization and gamma
++    dim3 apply_grid((rows * cols + 127) / 128);
++    dim3 apply_block(128);
++    apply<<<apply_grid, apply_block, 0, stream>>>(
++        static_cast<const double*>(x),
++        static_cast<const double*>(y),
++        static_cast<const double*>(workspace),
++        static_cast<double*>(output),
++        rows, cols);
++
++    return static_cast<int>(hipGetLastError());
+ }

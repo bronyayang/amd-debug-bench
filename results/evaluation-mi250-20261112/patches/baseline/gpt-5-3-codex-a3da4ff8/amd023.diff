@@ -1,0 +1,37 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,16 +1,28 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64 * sizeof(int32_t);
++    if (tid >= n) return;
++
++    const int lane = threadIdx.x & 63;
++    const int row = blockIdx.x;
++    const int base = row * 64;
++
++    // aux is row-uniform; use first element of the row.
++    const int window = aux[base];
++
++    // Each row has 64 int32 elements => 256-byte buffer range.
++    const uint32_t range_bytes = 64u * sizeof(int32_t);
+     auto resource = __builtin_amdgcn_make_buffer_rsrc(
+         const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    const int window = aux[base];
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, (lane % 32) * 4, window, 0);
++
++    // Required index: x[row, aux[row,0] + lane%32]
++    // raw_buffer_load: voffset in bytes, soffset set to 0.
++    const uint32_t voffset_bytes = (uint32_t)((window + (lane & 31)) * (int)sizeof(int32_t));
++    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, voffset_bytes, 0, 0);
++
+     out[tid] = __builtin_bit_cast(int32_t, value);
+ }

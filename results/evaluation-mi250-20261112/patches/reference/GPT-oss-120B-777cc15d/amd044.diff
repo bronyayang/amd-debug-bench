@@ -1,0 +1,35 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,27 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
++// Reverse the four values in every contiguous four‑lane group.
++// One 64‑thread block per row; each block processes a full wave (64 lanes).
++extern "C"
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Global thread index (row * 64 + lane)
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_update_dpp(x[tid], x[tid], 0x1b, 0xf, 0x5, false);
++
++    // Lane index within the 64‑lane wave
++    const int lane = threadIdx.x;               // 0 … 63
++    // Start of the current row in the flat buffers
++    const int row_start = blockIdx.x * 64;
++
++    // Compute the lane that holds the reversed value inside its 4‑lane group.
++    // Group start = lane & ~3, offset inside group = lane & 3.
++    const int rev_lane = (lane & ~3) | (3 - (lane & 3));
++
++    // Global index of the element to read
++    const int src_idx = row_start + rev_lane;
++
++    // Write the reversed value to the output.
++    out[tid] = x[src_idx];
++    // `aux` is unused by this operation but kept in the signature.
+ }

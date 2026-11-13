@@ -1,0 +1,18 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,10 +3,11 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
++    (void)n;
+     const int lane = threadIdx.x;
++    if (lane >= 64) return;
+     const int base = blockIdx.x * 64;
+-    const int row_base = __builtin_amdgcn_readfirstlane(base);
+-    const int src = __builtin_amdgcn_readfirstlane(aux[tid]);
+-    out[tid] = x[row_base + src];
++    int src = aux[base + lane];
++    src = src < 0 ? 0 : (src > 63 ? 63 : src);
++    out[base + lane] = x[base + src];
+ }

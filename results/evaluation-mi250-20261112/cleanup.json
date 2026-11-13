@@ -1,0 +1,46 @@
+{
+  "verified_at_utc": "2026-11-13T20:34:11.521561+00:00",
+  "host": "shijyang@smci250-ccs-aus-c20-23.cs-aus.dcgpu",
+  "removed_container": "amd-debug-evaluation-20261112",
+  "evaluation_container_absent": true,
+  "preserved_preexisting_containers": [
+    "node-exporter.service",
+    "tremez-grpo"
+  ],
+  "remote_workspace_preserved": "/mnt/groupstorage/primus-safe-k8s/shijyang/amd-debug-evaluation-20261112",
+  "gpu_archive_matches_remote": true,
+  "stop_output": "amd-debug-evaluation-20261112\n",
+  "checks": [
+    {
+      "argv": [
+        "docker",
+        "ps",
+        "-a",
+        "--format",
+        "{{.Names}}\t{{.Status}}"
+      ],
+      "returncode": 0,
+      "stdout": "node-exporter.service\tUp 13 days\ntremez-grpo\tUp 4 days\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/rocm/bin/rocm-smi",
+        "--showuse",
+        "--showpids"
+      ],
+      "returncode": 0,
+      "stdout": "\n\n============================ ROCm System Management Interface ============================\n=================================== % time GPU is busy ===================================\nGPU[0]\t\t: GPU use (%): 0\nGPU[0]\t\t: GFX Activity: 1563801839\nGPU[1]\t\t: GPU use (%): 0\nGPU[1]\t\t: GFX Activity: 1270746325\nGPU[2]\t\t: GPU use (%): 0\nGPU[2]\t\t: GFX Activity: 1495340457\nGPU[3]\t\t: GPU use (%): 0\nGPU[3]\t\t: GFX Activity: 1451304340\nGPU[4]\t\t: GPU use (%): 0\nGPU[4]\t\t: GFX Activity: 2173103533\nGPU[5]\t\t: GPU use (%): 0\nGPU[5]\t\t: GFX Activity: 2732488197\nGPU[6]\t\t: GPU use (%): 0\nGPU[6]\t\t: GFX Activity: 1845430672\nGPU[7]\t\t: GPU use (%): 0\nGPU[7]\t\t: GFX Activity: 3103558074\n==========================================================================================\n===================================== KFD Processes ======================================\nNo KFD PIDs currently running\n==========================================================================================\n================================== End of ROCm SMI Log ===================================\n",
+      "stderr": "WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status\n\n"
+    },
+    {
+      "argv": [
+        "sha256sum",
+        "/mnt/groupstorage/primus-safe-k8s/shijyang/amd-debug-evaluation-20261112/gpu-evidence.tar.gz"
+      ],
+      "returncode": 0,
+      "stdout": "2c84c2033e62c309ce7848448c4719d23dae41e6bd99b4c62126298a4e2ffdc7  /mnt/groupstorage/primus-safe-k8s/shijyang/amd-debug-evaluation-20261112/gpu-evidence.tar.gz\n",
+      "stderr": ""
+    }
+  ]
+}

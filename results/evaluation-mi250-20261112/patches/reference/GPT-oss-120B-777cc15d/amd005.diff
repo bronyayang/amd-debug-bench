@@ -1,0 +1,35 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,13 +3,26 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[0];
++    const int lane   = threadIdx.x;                     // 0 … 63 within the wave
++    const int row    = blockIdx.x;                      // one block per row
++    const int tid    = row * 64 + lane;                 // global index of element
++    const int width  = aux[row * 64];                  // subgroup width for this row
++
++    // Base index of the subgroup that this lane belongs to (within the wave)
+     const int group_base = (lane / width) * width;
++
++    // Wave‑wide ballot of “positive” predicate
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint64_t mask = width == 64 ? ~0ull : ((1ull << width) - 1);
++
++    // Build a mask that selects only the bits belonging to this subgroup
++    uint64_t mask;
++    if (width == 64) {
++        mask = ~0ull;                                   // all lanes participate
++    } else {
++        mask = ((1ull << width) - 1ull) << group_base; // width‑bit mask shifted
++    }
++
++    // Count positives inside the subgroup and write the same count to every lane
+     const uint64_t selected = votes & mask;
+-    out[tid] = __popcll(selected);
++    out[tid] = static_cast<int32_t>(__popcll(selected));
+ }

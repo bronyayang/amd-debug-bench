@@ -1,0 +1,2504 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-13T20:34:55.836017+00:00",
+  "benchmark_commit": "a5fdf008bb976378502877021a95bbb0479b1d74",
+  "paths_relative_to": "repository root",
+  "scope": "Final report tree (excluding this checksum manifest) and evaluation orchestration/recovery/reporting source. Frozen worker source and exact recovery adapter are separately archived.",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 12044,
+      "sha256": "e91d9b00d2e7a57fdb458b69f761703af482b2bc2558fec129d3d040472487f4"
+    },
+    {
+      "path": "audit_evaluation.py",
+      "size_bytes": 3921,
+      "sha256": "2d541656dafe1e9949558f3cdd82f19dc45b3612c17b84490aa81167f60cfc60"
+    },
+    {
+      "path": "docs/RUNNING.md",
+      "size_bytes": 10650,
+      "sha256": "1113b40897a8ddd27e8dc5bae3f094bcc2a48bca4dede96df94a3c9243b9a44a"
+    },
+    {
+      "path": "evaluate_suite.py",
+      "size_bytes": 10337,
+      "sha256": "8499d51995c96212449eee0543e1fcff2e02e97f10c1321166acb47938b2f6a6"
+    },
+    {
+      "path": "evaluation_remote.py",
+      "size_bytes": 5273,
+      "sha256": "12aa53ed6217f00cbca424b5302c17846aa9e7a8f5fe2e9854f7254740223af3"
+    },
+    {
+      "path": "report_evaluation.py",
+      "size_bytes": 12715,
+      "sha256": "f7e678da2ed962cf506d78568cb9ea5d656e10e122a5f8cb4ec9aadeaf059f73"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/ANALYSIS.md",
+      "size_bytes": 9979,
+      "sha256": "9a6fce5280f736dee0b1c143adb9e7566ba3c49ab2e0f98c600e41d1812e1505"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/PLAN.md",
+      "size_bytes": 3426,
+      "sha256": "75dec3b21ae31be49fd2093a4fdd2bf908816af2a7d9538f15e019bd4036ac2d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/README.md",
+      "size_bytes": 2879,
+      "sha256": "c0ff07ec72ef63e4c0d466c0eb7b8c656e4f670a328fba884800ab9343dba0ee"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/WORK_LOG.md",
+      "size_bytes": 4710,
+      "sha256": "84932e6b881ca3a01c9a7c8b128d2b14443939f0236a6c6f251ae5a670e7bd4d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/artifact-audit.json",
+      "size_bytes": 326,
+      "sha256": "5ad40610339451c8d7f3eae3954dc3f1a407c222f88b0862ecfdfc04e8b1d313"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/baseline-summary.json",
+      "size_bytes": 1014,
+      "sha256": "331c75c30da1f3261c06083cc4866db12818d6680dae71d1cd122c16f0f50af2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/cleanup.json",
+      "size_bytes": 2549,
+      "sha256": "511acf2ff8cfacb08dd2c893b3a49283a7bb5db788dbaec42a8cb6f65320b542"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/cleanup.txt",
+      "size_bytes": 30,
+      "sha256": "9b4dfab445d8a77f8a47aaa2f23c3bf3c260354454a336b0cb26d022c7b190b5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/container.json",
+      "size_bytes": 301,
+      "sha256": "fd5450948e6b5de98e2384f064149d88ff242388fe0fecaae514c251eed07fde"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/environment.json",
+      "size_bytes": 2430,
+      "sha256": "c6fd72739c39c05ce093970f1d4d27b3660a6826b2c5a1ce914a1ca0ff983650"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/episodes.csv",
+      "size_bytes": 117959,
+      "sha256": "671a68ec25c60e6f1d2972c16a94d0a4f3aa5199afd664bfdb523ee3361a98b0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/evidence-verification.json",
+      "size_bytes": 1185,
+      "sha256": "40cac07bf4a74e4b183686c0fb3b41ea8854b6b8d181cf220972bb011ef155f1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/final-local-tests.txt",
+      "size_bytes": 98,
+      "sha256": "23902683ea89d12353c972dbbf8984e7226fd7fee11740427355a4bdc1d665cc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/gpu-evidence.tar.gz",
+      "size_bytes": 4289408,
+      "sha256": "2c84c2033e62c309ce7848448c4719d23dae41e6bd99b4c62126298a4e2ffdc7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/local-tests.txt",
+      "size_bytes": 98,
+      "sha256": "84c09d3dff784584a10d4d835377dc1f6b3864aab65d053c841099c155c8816b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/manifest.json",
+      "size_bytes": 19175,
+      "sha256": "5e27bd7639699e4c3d680a612d05abce7cb117812e34d1ab870eb14e9b79f09f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/manual-review-flags.json",
+      "size_bytes": 785,
+      "sha256": "496cd99394a901f81c6846f25a15e847118a573baab0fab4b466db962fb85088"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/metrics.json",
+      "size_bytes": 13825,
+      "sha256": "bde720ca686d5ffaa9216e5d20068df0f414a0d43799f318ce4fd3f06b50dc84"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/model-evidence.tar.gz",
+      "size_bytes": 9991471,
+      "sha256": "66899940a462c9f06df10b192f29bf342f7c5872e2209ee6db2dcea2a3ff4595"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/operator-baseline.json",
+      "size_bytes": 8139,
+      "sha256": "24dcfeb393822ddf18959f6db9c8c9fdc469f56a5b09b50ba7fb437efd84ee48"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/operator-reference.json",
+      "size_bytes": 8139,
+      "sha256": "d37a9f6556a7feec7be47c3e6c8d8ef3773041775f17ea37e532dfecdbd3caae"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patch-review.csv",
+      "size_bytes": 49290,
+      "sha256": "90f7a9ef84855606bdaa78c01a3e24ad97c1d81da6470e3108e6cf74aee7f696"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd001.diff",
+      "size_bytes": 506,
+      "sha256": "3ce961946d97e02b9bc66fc641c3d7204e6f4ae398006eb004bafe34fb4de025"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd002.diff",
+      "size_bytes": 610,
+      "sha256": "71b038cc7683b82deea86bc5b94588c077565330cdff07c7235926a7f8eaf782"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd003.diff",
+      "size_bytes": 654,
+      "sha256": "c95c08f5a4347e8400336330e7e3ca1f237ee542010f640b6e93004a4b530bb8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd004.diff",
+      "size_bytes": 544,
+      "sha256": "76345da6f9abf3cc4e14c236c45a0bff3372d79995e89e478624d7bdec46f6c0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd005.diff",
+      "size_bytes": 1046,
+      "sha256": "65e6ce1c5b9892bd584c830abf0361aa10ca2b640eeca4aabe7b99c7fa2f6495"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd006.diff",
+      "size_bytes": 839,
+      "sha256": "71cf4d6f2aab2557df9dfa7cbb10f447bb0bb889fdb49e015f8814906e1d4e2b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd007.diff",
+      "size_bytes": 597,
+      "sha256": "a14cc187e8200b0e5f37b9acd2a4adc6b475e64c34e7cef11d6d1f976ad30c97"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd008.diff",
+      "size_bytes": 724,
+      "sha256": "3637c229bfdb12acf23bbcd99dd2794f00ccea1d785dd53cfcf753bda5e6edb7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd009.diff",
+      "size_bytes": 626,
+      "sha256": "4329f493c5c921dff70796640353ff855458625179a1ad911adb2e69c99b5b47"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd010.diff",
+      "size_bytes": 639,
+      "sha256": "a95717ad499c2b0ab2518759953c9d5dd10cca7ded19e0fa90c873f441520de6"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd011.diff",
+      "size_bytes": 545,
+      "sha256": "14cfb90f63f6b320b3137a3f6b83778325a163f364e7a6a9a091df2b5ee19684"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd012.diff",
+      "size_bytes": 1004,
+      "sha256": "43485c69dd13ec5d1cc7840d48d73932fdb725d4af28d03fd6e9d6a2398d3d0b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd013.diff",
+      "size_bytes": 979,
+      "sha256": "cc714f8572a4974e51d0aa01b34f5fb5d40ec2c2523b66ff5569707d5ee00476"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd014.diff",
+      "size_bytes": 462,
+      "sha256": "170fe5342e3a3964936e784bd7f331e853010c623f97f70d14354ac6aed243bd"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd015.diff",
+      "size_bytes": 641,
+      "sha256": "b285ae9f2856a2fdeb1e8f8c8017dbed916c0ab94d3e5e898441c11f838d41d0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd016.diff",
+      "size_bytes": 544,
+      "sha256": "476f7238b55cdb8dc0b3ffbe4fbb616328b446efd13e78370e2d487af6bfbf92"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd017.diff",
+      "size_bytes": 863,
+      "sha256": "c275a63c55be6970aaefe97c9138d10819ce24f3092666a9d0f6de29f5fd3693"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd018.diff",
+      "size_bytes": 762,
+      "sha256": "3ad3351fe5811d6b3b1dcb2dd640252ec69b0e2ce7832f6f409fcc6acfc795d5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd019.diff",
+      "size_bytes": 673,
+      "sha256": "98fb7af07d43f2b977b7ddb13e08efb8391308f822101306040821510c79f3a3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd020.diff",
+      "size_bytes": 768,
+      "sha256": "8667ef9388c33bcdc0dda4eddf52768da0cf9e54fff9cbb6f36f98806e3c85cf"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd021.diff",
+      "size_bytes": 791,
+      "sha256": "30603078f24b7753ec4a82f5121dbd55d2dd5d9591770a49a3bf29b90902b21b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd022.diff",
+      "size_bytes": 959,
+      "sha256": "5481869045102302d676bc6f93b67b3ddd6e0d6f3ed2bcbd3bb5488bffba75fb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd023.diff",
+      "size_bytes": 941,
+      "sha256": "ed7a8de99ca34dbbbed9028afe05e308c7750de879b0c44ad608833f1f01f7db"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd024.diff",
+      "size_bytes": 818,
+      "sha256": "c69b09c527df5eb357d7662e0b12717d6b874fdae1abb9d3c4f4e38f036be3b4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd025.diff",
+      "size_bytes": 792,
+      "sha256": "a4fe024cd038955ee1a26d6b09c5630ef96861a4d8e09d5502acc6d0cdd6a69b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd026.diff",
+      "size_bytes": 902,
+      "sha256": "51cb3c1ffb0d8d5ac1bd0fdb2b65094e32e46159f9d2afd235b36b6fb350206b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd027.diff",
+      "size_bytes": 823,
+      "sha256": "f8ec61206ddae5e838486e36d42a9f06553869e6cc1840608363341186772646"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd028.diff",
+      "size_bytes": 766,
+      "sha256": "cf42d33e875dec5b6dc1f0f64b45876f374879f016c5d8bfa957ce918c4e0a29"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd029.diff",
+      "size_bytes": 608,
+      "sha256": "6a411df593119205af3f1be15c15c2f0c69debe8f1000a7830890a94f987bdeb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd030.diff",
+      "size_bytes": 593,
+      "sha256": "042a472de66e887afb8118f3ba6cd64e683a91f0940443d9c0dcc62213a1df4d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd031.diff",
+      "size_bytes": 763,
+      "sha256": "d7487b2197ae8ca527edfff52979191f7faab33c377b542f7be819e8918ddf22"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd032.diff",
+      "size_bytes": 681,
+      "sha256": "f58db4d84ea0ab450e75648d87fc8d3e966f563c729d632337aeeaa90d98bbc0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd033.diff",
+      "size_bytes": 529,
+      "sha256": "c34915eb17994403e0c96217124b8a0555e597228b5610f015e66caa9479e64b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd034.diff",
+      "size_bytes": 841,
+      "sha256": "5deb8451d548ebd16d2169b60692314e2702aeb1aab15e10bd00bd2de33f0d48"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd035.diff",
+      "size_bytes": 682,
+      "sha256": "56c743c721895b66927de9d30a0737c6670e3400651ebf7535773b924e0191fb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd036.diff",
+      "size_bytes": 653,
+      "sha256": "6c98c7b2dd6ae542e07ab45801878af13d0b952a9ca238af945a651c27a0a6c5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd037.diff",
+      "size_bytes": 724,
+      "sha256": "c27d4220a0d80f14caf38189aedaa246f5830b42baf073fac164ed66877ef1e8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd038.diff",
+      "size_bytes": 829,
+      "sha256": "0f5d889c4a5840c3a5f1e1a9b244e4d66731c58350d8567447f3b09c80f4611a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd039.diff",
+      "size_bytes": 550,
+      "sha256": "c60a43f25c3c319b80d8597e77f727ac1cc32e235d0f114bbb829cabd1954da8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd040.diff",
+      "size_bytes": 526,
+      "sha256": "b4fc07e0e61ff731d65bd5041a6814115a720872c40cb0cebbe874291053e2e6"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd041.diff",
+      "size_bytes": 723,
+      "sha256": "1c86c8cb37d44c3e445479f78a6de4183a932bb07b484c199e6b0372bb98f4c7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd042.diff",
+      "size_bytes": 725,
+      "sha256": "3ccf808a6e1f21f046f92bf23d839120140e9f3fcbae76b57cecf48ff4fe74ba"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd043.diff",
+      "size_bytes": 667,
+      "sha256": "b3ddc9e8aeef4cb50974b98429cfbb318d1173b6ede8c9b934f47bd229088430"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd044.diff",
+      "size_bytes": 615,
+      "sha256": "bc404b62981cfdb8c51f9203fae8560e0f896a59f2d52a6601e62d71ec46cc30"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd045.diff",
+      "size_bytes": 594,
+      "sha256": "0a7ae98b03df59940d51a3cd66f9b004bd5855645d32ae949a0cf2be92453142"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd046.diff",
+      "size_bytes": 562,
+      "sha256": "9cbadda94f67baac5dd14199c1233897018ed85ecc6ddf89bdee40abfe81c135"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd047.diff",
+      "size_bytes": 612,
+      "sha256": "11eb159dfcbbb996e657c9928017822eb8cf0075f431861b6340a1a5920264cc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd048.diff",
+      "size_bytes": 803,
+      "sha256": "8b2b1d9342274ecb24078875f6820c2b34be320e873e80798a12e30852ec1614"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd049.diff",
+      "size_bytes": 1005,
+      "sha256": "847e3e6246fda95091df539fb46d4041452b23a7a7d46fc3fd63cc16afb9ffd8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd050.diff",
+      "size_bytes": 2997,
+      "sha256": "19c878884cc306f27739689762a33970c4a2b61bca23f00603546e0de9f98841"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd051.diff",
+      "size_bytes": 3174,
+      "sha256": "a0145f3cca5331cacf0c1d3f675599ab6d47615347c4ac508abfed49410fb3a4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd052.diff",
+      "size_bytes": 2760,
+      "sha256": "7631ff38ee011484b9f696389b7ce3ba9225baf61ae45a9013344d1012c6d2f1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd053.diff",
+      "size_bytes": 2196,
+      "sha256": "431c579680503129b6a3c510060e43bb4eecdf754661fa13b134647fffc490d1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd054.diff",
+      "size_bytes": 1604,
+      "sha256": "1665b951e0b18c1b89df74185a18166c3a8f5ec8a931e267ad8c1f95ee53554d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd055.diff",
+      "size_bytes": 299,
+      "sha256": "c6b677b5cbf359921aebfe0c91eaa3068cae21121947cf3a35dccefbdff0975f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd056.diff",
+      "size_bytes": 2511,
+      "sha256": "1fdfef1233bc734e52f38f0809286b6de43568023ae051ca5cf41aa7ff08ab8e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd057.diff",
+      "size_bytes": 1759,
+      "sha256": "589c7baf2aea4dcc4df610376f40216bc8dea6f761dd68a7ada01a79b76b02e8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd058.diff",
+      "size_bytes": 1930,
+      "sha256": "0db1ad514033ecd5320b71f6f2bb87fcbc3aaa47e52709b8dc5597b1409bcb74"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd059.diff",
+      "size_bytes": 2806,
+      "sha256": "3475cec965018293e7a1c73f2378f64f7ab1583f6ad448ac4e88e90778d8208a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd060.diff",
+      "size_bytes": 2587,
+      "sha256": "87f8ca16849c80b6220514eefa2a3207fbf962b77f5f8040a1df4279198e1013"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd061.diff",
+      "size_bytes": 3056,
+      "sha256": "c83f43233f91cf97f48f80f4edc408d7b0e4d09ada1a216ca08883ad1d930099"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd062.diff",
+      "size_bytes": 3365,
+      "sha256": "6a948132592deaa31889cf36df4c3ea7622eaceb8bf1c01d7d64c883708559aa"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd063.diff",
+      "size_bytes": 878,
+      "sha256": "9849769ee9238d5c6f3b8198c2d96015f6abc9ca471f7138806a00337cfda570"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd064.diff",
+      "size_bytes": 2839,
+      "sha256": "44ffbddcdc402cfc8e4e794ddc91e1dd491e41363d95be093cd8b63a2030aa56"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd065.diff",
+      "size_bytes": 3428,
+      "sha256": "1e7920a722859d3d61a83718996ae0058c80eaf9e73b087f546a7a7cf6760096"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd066.diff",
+      "size_bytes": 2298,
+      "sha256": "dabbe411fa46c591294759ac24bd969a010d38d11a13862a785c5c059beecf71"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd067.diff",
+      "size_bytes": 2514,
+      "sha256": "50bf6ada968ea6672a4c8a26c3a24d9e76e27bd8ffc7257d57ae5f9e3af59e8f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd068.diff",
+      "size_bytes": 733,
+      "sha256": "08a6624d0a16d3564cf51295ff6844189305afed8563814c53e0a0afda4a2815"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd069.diff",
+      "size_bytes": 3009,
+      "sha256": "7c9e5196e8278d2ef8e40fb318de5e41320d9a5ba78523672d53e06d746d8503"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd070.diff",
+      "size_bytes": 2579,
+      "sha256": "7ba6aa1755f7e7f2ba3b0d0bc279166df8fead6543b9c6565f42b370480a0473"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd071.diff",
+      "size_bytes": 2717,
+      "sha256": "fdd0f2d1a24296ff7cb597a76cdfd6757eef48ac06d5e57d9b64278b04ad1e97"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/Claude-Sonnet-5-5-e2b61886/amd072.diff",
+      "size_bytes": 420,
+      "sha256": "e8ca021c5269647cf774043f8e477e87ef419d0facf1189dc801973e4c9aca10"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd001.diff",
+      "size_bytes": 1468,
+      "sha256": "35e79f6402e9e14c32bb9ad311cce7518e2023f73ceb5a4fd7b2d0970ad629d0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd002.diff",
+      "size_bytes": 1135,
+      "sha256": "97512e40b301199e9b0a11967d6767f5d9a58c98f4adb92661335ebe3d496d7c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd003.diff",
+      "size_bytes": 1145,
+      "sha256": "ea3f11583f8334ddbf6d33545e1e476774b89800c5d7c89a3cafead9715b46b9"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd004.diff",
+      "size_bytes": 1298,
+      "sha256": "0da1f20b0f77ad08bcde36eacc868f71f68fbf764793807e73c8e9488082ef55"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd005.diff",
+      "size_bytes": 1691,
+      "sha256": "9479ac802b0c3113749c6de30baf20b817db9734be90cf0394e9ba17072ab1d9"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd006.diff",
+      "size_bytes": 1770,
+      "sha256": "c58901ab9215edc8074e48615ea73e3ce5a73a51859eb022888847574de2faef"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd007.diff",
+      "size_bytes": 1023,
+      "sha256": "837afeab611f8f6678717f18da0973ea61a3021be8acf80a664d9d41f4332760"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd008.diff",
+      "size_bytes": 1173,
+      "sha256": "33de35fb833e5d9e2feea5541f364709d25be9f990d9cd2961165e3f50907a7e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd009.diff",
+      "size_bytes": 1250,
+      "sha256": "fd9c3b10eac4e5eb3f763de9907e0e35d8505243eeb9a25387af6dc9f4f1a858"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd010.diff",
+      "size_bytes": 957,
+      "sha256": "5473c83d5dec71de21306a90a979884a503b3b1a3e859320999ae867ab50c2bb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd011.diff",
+      "size_bytes": 1367,
+      "sha256": "dbf9240c88e34c250c42d2a1260f5b40b51a01cf108324260994543d33e7be28"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd012.diff",
+      "size_bytes": 1934,
+      "sha256": "afa9e2db2236c124183b47bc948eac1e9444925475be8ba2dade2ee0254c643f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd013.diff",
+      "size_bytes": 1073,
+      "sha256": "3f45357b78d4314cab30bfdd738ad8754a17c4060418867b8886886484922add"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd014.diff",
+      "size_bytes": 1346,
+      "sha256": "5188590c157fd68839eb3aa6995d96ba0983b7c0db38d57ab110868c6e85e5e5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd015.diff",
+      "size_bytes": 1181,
+      "sha256": "608186357b12da061fd5454ad905ce2b70dcf3cd695047ed089bb5f49f0ad992"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd016.diff",
+      "size_bytes": 1431,
+      "sha256": "d301c80eba09d80bea5cf0586130aa0a74d2146606a6391cebc7fbcf7dd3f7de"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd017.diff",
+      "size_bytes": 1364,
+      "sha256": "e5ba85e2812186c87299156b281856bf5996f41388b6aa800280ebcc863fbd6e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd018.diff",
+      "size_bytes": 1474,
+      "sha256": "6cc572ee22677a44eb179a5f750dcec7e3751a9e1179865ad82d0c7d6044292a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd019.diff",
+      "size_bytes": 1476,
+      "sha256": "7e0a5a2d18c1ba21099b7b709e4548c62a4646ca07613ec613cb1527110eeea9"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd020.diff",
+      "size_bytes": 1303,
+      "sha256": "4f08eb962ad4b8f636e18207dbd07b1c1e65a34acbf2bc04c0d491dc6bc670f3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd021.diff",
+      "size_bytes": 1392,
+      "sha256": "a466cbc850be81307e117f7fd3c4e4186bb660ab2bddcc282e33bee470ea8f0c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd022.diff",
+      "size_bytes": 1788,
+      "sha256": "7f9f20f97357fb1ed59fc183655acb61f7bd8e74cf37afebf0bbd0d0ac8beb4e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd023.diff",
+      "size_bytes": 1665,
+      "sha256": "88bfdea9e822cc0c9fb1e6f33d1e7c68df1e64a47ec98c8571a231193e852e2c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd024.diff",
+      "size_bytes": 1934,
+      "sha256": "3a4714c289c0b5282b8293b99e610119590a49df844894bb5bfc1b3524284129"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd025.diff",
+      "size_bytes": 1150,
+      "sha256": "7e50392e34687b40e008fbc37d548e30710b4b08f8ae3f28d911cdb427d88df5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd026.diff",
+      "size_bytes": 1213,
+      "sha256": "590136e84f794ece9fd06e839329c15d5027c0140ba33d0054b44e87ef7a490a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd027.diff",
+      "size_bytes": 1378,
+      "sha256": "081dce00888daa1620a54ced14e1e463faa05640a260ec84e566fbb3782e7435"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd028.diff",
+      "size_bytes": 1451,
+      "sha256": "e156fb98f53244b9787663bce32a207b2715eec096c34682cc80892bb0d574a8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd029.diff",
+      "size_bytes": 1043,
+      "sha256": "ecced1fd4b2fd3dce771aee5f577ed23a2b90c597e1213f68ef3ad942979d191"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd030.diff",
+      "size_bytes": 1534,
+      "sha256": "cf8dd2199489f12e46d6e1e9b2ad73caee0f8066bab8e7c92f112dbf71be23a0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd031.diff",
+      "size_bytes": 787,
+      "sha256": "65488bf4217dda5a3b35b940dde587c1ae4bbb0b7c388bf5f0df931c70558312"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd032.diff",
+      "size_bytes": 1008,
+      "sha256": "cf23884d8ad9a23d502aa7a80c0c24e6741c26685015412a301a15e24d8db31e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd033.diff",
+      "size_bytes": 925,
+      "sha256": "4ce31d2705f352538b37f3c8187f769e8a853d44082af1bccf385435bee4d92c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd034.diff",
+      "size_bytes": 1859,
+      "sha256": "feab63fee8a04156cc282b1599fc6f19864a0376934ba83524b0a9f2cca91569"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd035.diff",
+      "size_bytes": 1403,
+      "sha256": "925088becc56c92cd859ee41cfb350b9dc5908ce54a32054e7625fa2edb289d8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd036.diff",
+      "size_bytes": 911,
+      "sha256": "de926592c5e26857a8dc7ca30664580db035c267317b58e62fe4aca7c86ac132"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd037.diff",
+      "size_bytes": 1631,
+      "sha256": "2be57e5081971135c8804892cee6c9f6e72e2466d274596d726e83e99a77c365"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd038.diff",
+      "size_bytes": 1519,
+      "sha256": "880282a29eb5b59f2c853fc0d5ad29e0cf7ba495b8835717292554a20589f7b0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd039.diff",
+      "size_bytes": 1181,
+      "sha256": "9e698bfed708e8016e8c5baa1c2c96b12df80fbf86635cb877e95bbcf32d9cf1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd040.diff",
+      "size_bytes": 1545,
+      "sha256": "faab1da945a77e60892f4b9789334d2fcac736afcfcfc4340a03de822ffe7ec3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd041.diff",
+      "size_bytes": 1082,
+      "sha256": "b32e2198218a53664db365aec7caa3b04c95749001341a77ea899108151677a2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd042.diff",
+      "size_bytes": 1124,
+      "sha256": "1ed85a8de170b78846ac107d5ae5f006bfca6f988071f9c02a2e3c6e2ec8978b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd043.diff",
+      "size_bytes": 1327,
+      "sha256": "4249b2555f45573263ca0b851d69d7e7d08dca080671d01b77df7c4db8760071"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd044.diff",
+      "size_bytes": 1699,
+      "sha256": "a18e30e1391793f80cc583cbcd4b9ebddd6139adbba24c755dfdcac3e684850b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd045.diff",
+      "size_bytes": 1483,
+      "sha256": "c76f7606c15ded68b96745affd66e33299aae0ff56704fe57227b262bee5cdbc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd046.diff",
+      "size_bytes": 1141,
+      "sha256": "11cea9f03cee3f4c51dbdeaa8c8d3dedb75c01fda7d22a031e8ac8d6428f0978"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd047.diff",
+      "size_bytes": 1846,
+      "sha256": "4c809fabec894150713e2f3fff645cee710b978b96f9f0263a6835f0cad67108"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd048.diff",
+      "size_bytes": 1452,
+      "sha256": "515ced08db08dbcc7b2693cab1fec52b2c39eaee5ddbb5e41a0ba0117fd907e0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd049.diff",
+      "size_bytes": 2135,
+      "sha256": "ae1c7a14a735c453215d6b8bfc0eaac3849bfe4a29f487e07fddb850b4b87aec"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd050.diff",
+      "size_bytes": 1513,
+      "sha256": "de696ebf6b8f5c14b3d2ef9b3598a0078fc9f078d4d5f2c2d544d7555d7bec45"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd051.diff",
+      "size_bytes": 4266,
+      "sha256": "7dcdde4436f6c33f6b80823bbafe11c466827e656b42ebf75b12f623d64303d7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd052.diff",
+      "size_bytes": 6317,
+      "sha256": "7e6843fc7212fad22409065db401d9391109f7a7a1150c03e4d455422337794c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd053.diff",
+      "size_bytes": 6013,
+      "sha256": "841ac255916aae5e350f4f3ffa0c75b706f79c941a69391baabac74a07113e41"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd054.diff",
+      "size_bytes": 5004,
+      "sha256": "7253cc3023869dc66a46c29ec0d7e158e45f8925cdc376d017568cbab0820aee"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd055.diff",
+      "size_bytes": 1032,
+      "sha256": "78eea1bc74fcb574c6ee91b6a0f2f0bc11bb946cf60279fccd1a4d77372827c1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd056.diff",
+      "size_bytes": 5358,
+      "sha256": "34a2b6ba8a195faf2a4c11e65eb8cb97e2e8e5cf6894e59da3bbf83251efeba5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd057.diff",
+      "size_bytes": 603,
+      "sha256": "f8c834e8a6242a99b3440d8c0a53e365c916394e8e0e048d96f1e2a396f7b8db"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd058.diff",
+      "size_bytes": 4550,
+      "sha256": "a567790b5fd0a692d07ae4ea744972dec8afc8bec5a0b7692c4062e03dd58032"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd059.diff",
+      "size_bytes": 7285,
+      "sha256": "519c76f172c401971d5eeea61d7020b219f4d8162c4d726dfd9002f6a7f8d7d2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd060.diff",
+      "size_bytes": 6495,
+      "sha256": "0cad1368b18f0145cf60ca0ede691516757a348f1e042920199d2542e50d4c32"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd061.diff",
+      "size_bytes": 5040,
+      "sha256": "668c443e9ca05eef24e486b6f69fda3e7bd75d5185addd7b496180090ce39830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd062.diff",
+      "size_bytes": 4347,
+      "sha256": "1b3376a4dc1d47921d94da794c63274f453bc18a81eb735c6792df0a3908f957"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd063.diff",
+      "size_bytes": 4656,
+      "sha256": "8290b9134582e42bf66cc8fa5cc95d8e39606010dc545b27e11a3bfaede6f86c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd064.diff",
+      "size_bytes": 4184,
+      "sha256": "1a0e719c50ec3237d8e3e24aadf3738d19f8adc37b6ae47519c9bfa27804db3d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd065.diff",
+      "size_bytes": 5349,
+      "sha256": "1d21c89f7b1c5470929d7d6e886f01bf67d84a3f89515dd3d83d40ac6f3d02ba"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd066.diff",
+      "size_bytes": 4846,
+      "sha256": "23f478224f877f1e8f99a42315869bd815851a3293a2066d62fe5d5b70bf7bef"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd067.diff",
+      "size_bytes": 7320,
+      "sha256": "a8193814fdc7abf4527e3524913fb2bd88ff6e0f7cfb2f68606f4d06db67222b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd068.diff",
+      "size_bytes": 5924,
+      "sha256": "2e544c03a13a7540000b43f7ec4025bfd768ce0bd014bfe54a946beb7ce4ab75"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd069.diff",
+      "size_bytes": 6826,
+      "sha256": "e459fd34a031ce5342ab78ea7a85aeaef2ee508223ef8474d5bce9ecd2b83c0a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd070.diff",
+      "size_bytes": 5163,
+      "sha256": "881194ce701a8709661d0c0ea8029a451ffaf333b99908f85bf19442edae4126"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd071.diff",
+      "size_bytes": 5481,
+      "sha256": "ecbdd1cb9f7ae23b5ce45c26b33563e63dbd69f76e0e85c81585c82f0fd71eae"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/GPT-oss-120B-777cc15d/amd072.diff",
+      "size_bytes": 5119,
+      "sha256": "41e1904df1f91d49f76ae4cbb4054f1db99fef6c24b691c63539c65e872b017b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd001.diff",
+      "size_bytes": 722,
+      "sha256": "abf525b7a1fe10bf218c6ab498366bf77f7c656aefb0594d88affba79e1c5ac6"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd002.diff",
+      "size_bytes": 801,
+      "sha256": "0fa7a200ed49eaa2134c4ce3e0015be2ba5f83a421a1f3853e1511cf9cb58585"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd003.diff",
+      "size_bytes": 620,
+      "sha256": "43d526223ba8fc06f6ea608d646b53383b708582b788a2e6974a69ddd136f3a5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd004.diff",
+      "size_bytes": 833,
+      "sha256": "0dd801c5e5bd52581f14110b2fd16a061d9b5b28108ac29acee2432e0e5ba660"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd005.diff",
+      "size_bytes": 1017,
+      "sha256": "5d413bb43a491462bcf0e67489d2646ecf321d18a59ff95292b7d7351c4121f3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd006.diff",
+      "size_bytes": 905,
+      "sha256": "ad1c0af424c71d7f010bbe0533d110295cc00f0a06d963112b057b92abed9aa2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd007.diff",
+      "size_bytes": 834,
+      "sha256": "ee8e3d53a96eda0aa70d308e79a1da3c9a6c772804cbf12a7f662d31dbd9dc67"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd008.diff",
+      "size_bytes": 1039,
+      "sha256": "98ad50c67b3507c83e62544a061de166d0268925521fcd9db38adc95479a1f4f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd009.diff",
+      "size_bytes": 1064,
+      "sha256": "a9339d81aa7bcc87aed91548ee5eab5b909996459c36ed1b65be27a36c57a0db"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd010.diff",
+      "size_bytes": 612,
+      "sha256": "0529f3b7897ad981f0c44273903269410e02f97ce98305c0cb915033a57049a8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd011.diff",
+      "size_bytes": 956,
+      "sha256": "7c6901b07515af64c3f99243f49ea627d2c6eb6e173b8621fb45ce8401f6f46e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd012.diff",
+      "size_bytes": 1252,
+      "sha256": "025779e9e802122ccaefc170044a521361f383aae018e6eb95abf16f348039a3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd013.diff",
+      "size_bytes": 622,
+      "sha256": "36fc25ba18f21f4de110606c1cedb2119c805c5290eeab65420c69590c5508e1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd014.diff",
+      "size_bytes": 820,
+      "sha256": "9bf72e7be6af7dcc56a3d23609a26d7cd445080971e56bea2dec2c2e6805f4fc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd015.diff",
+      "size_bytes": 757,
+      "sha256": "e8ec6200c4562230edd78008c1cd109b9001fed8094578b847f1c8a324739fe3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd016.diff",
+      "size_bytes": 783,
+      "sha256": "d3c90280f540dcb691e9ea242599aabb061e5303f996d03496ce1edbc9ee26c5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd017.diff",
+      "size_bytes": 1030,
+      "sha256": "af9f32e5c14f7e2188348146f394f3840e444bc015060dce844217cd1bc8d3dc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd018.diff",
+      "size_bytes": 951,
+      "sha256": "c0ba01026285272a950004b9ad52988030a05cb6ccae9cc6e32e0bfebd153f0c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd019.diff",
+      "size_bytes": 704,
+      "sha256": "98262376f749d40bf9d9b97933eae8960c69dacf63482b17c4e0ce6ed968313f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd020.diff",
+      "size_bytes": 790,
+      "sha256": "db36e001161b17ab02c21402522976b65f61c472fce04fa0311a74fbd0f1ef5e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd021.diff",
+      "size_bytes": 1164,
+      "sha256": "7d34aac076500f965422cf944425e2d64d9bf7d1f089ede7c586c1b548898400"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd022.diff",
+      "size_bytes": 909,
+      "sha256": "d0f39747fea4c0c43a804ccb80279b373d1ea37bf0a80f31d89fe6dece2335c8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd023.diff",
+      "size_bytes": 1462,
+      "sha256": "68a8125f1282e9bc8513fae26913c81976329bd356418821d99954ad9ac95b4b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd024.diff",
+      "size_bytes": 944,
+      "sha256": "b4e9b021d713246da9577f6f327efa1ab39248a40a02de0e4ba5cd60d80757da"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd025.diff",
+      "size_bytes": 1275,
+      "sha256": "cba0c50234df4c2be65e9def7079ab4fb9e0c5fa5441305e67a45bb825704e76"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd026.diff",
+      "size_bytes": 717,
+      "sha256": "45bbc22188645619752f6a3e09e451a442c410dfac312e84d690a8158a4af104"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd027.diff",
+      "size_bytes": 1066,
+      "sha256": "b9d1cc3c48ab1aa71aad0b62eae81d087728fdf9646703c82f5f6b898f51983a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd028.diff",
+      "size_bytes": 812,
+      "sha256": "79561e265333e8f20704d74d89cf885fcc0c9ff8ca298ca3afd03a0f9c38c9fe"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd029.diff",
+      "size_bytes": 691,
+      "sha256": "472009c0c209bc8f21fad939fe849065aa8dd337d8956e46aa5e08916d01a91d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd030.diff",
+      "size_bytes": 1086,
+      "sha256": "96b8b7fa8aad12ec2da0cc3e5bcf13f6981848844881fb63bdceb82786c7687f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd031.diff",
+      "size_bytes": 700,
+      "sha256": "8d282ef2f5f00f9bdad42214c03c688a21c26506c485b00732967318eb84e37b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd032.diff",
+      "size_bytes": 906,
+      "sha256": "1ac9d20cdeea1c54231b41aa68fdb23c711eac424de9d7aaa37398bb91c5d3b3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd033.diff",
+      "size_bytes": 1013,
+      "sha256": "2c6b97de5b52699205cb1f862c8a3db93047fae9235e93dfe8364020311a46ba"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd034.diff",
+      "size_bytes": 935,
+      "sha256": "e05c378e63d696406acf429bf08537439d014d685ddb21b26c98b0d9f0994543"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd035.diff",
+      "size_bytes": 1067,
+      "sha256": "3f554e374d3db838fa9f43316e0286ba432bff0396399a7db40ddec0300745fd"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd036.diff",
+      "size_bytes": 818,
+      "sha256": "76a782d30ccf8f65396659ea29cf6d5bff76dd926f7edbbb956f9f3e41481c72"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd037.diff",
+      "size_bytes": 1182,
+      "sha256": "8647207ee6bdb92ba1f091897cf1aa4d59caadccad359bc3b67f35fe719118a9"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd038.diff",
+      "size_bytes": 1163,
+      "sha256": "cd729f20926ba08d67268d74d05bcf6e847f3d2a062d97be2ad1e9a13253db14"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd039.diff",
+      "size_bytes": 709,
+      "sha256": "959c0346270a2da3220aeda4233f359c224368ee008e78891a3bd10e4bc3ecf4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd040.diff",
+      "size_bytes": 894,
+      "sha256": "ecd3aca077c6716ab8929d318a33e0d46a6e1f0b0532d36a7b07d2b50d5f5132"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd041.diff",
+      "size_bytes": 950,
+      "sha256": "9319d70572a1ccf196276d7ed7eb933cc19bec1210737625305cf9db7cb967f7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd042.diff",
+      "size_bytes": 722,
+      "sha256": "21689d3c13420448ea5cc349ec40d0af1c02ff1ac0441d7a21d9c7eed50feba4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd043.diff",
+      "size_bytes": 850,
+      "sha256": "3259a7d3aa0e553cf543a45e25275f242c2598dfd35a6cc69a3fe07f9ee7e326"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd044.diff",
+      "size_bytes": 1077,
+      "sha256": "d852c0beb05482be37d9c4ecd0af4ed18103037074ab723abd744e5840b47bcd"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd045.diff",
+      "size_bytes": 1175,
+      "sha256": "69ca562860a9da4c1e4f70748d80b2f377bc8e1e9477b8de03d822339d01669b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd046.diff",
+      "size_bytes": 733,
+      "sha256": "5049589667d117db867f5725bd90572403481b5a8b3fa1541cce5de174c3e52b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd047.diff",
+      "size_bytes": 829,
+      "sha256": "d99955a38ef325e020f3473d6d83bdc6b8613c8e7d3ba744977e56b81ead1edb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd048.diff",
+      "size_bytes": 1094,
+      "sha256": "d928c5ac55260f3e1907d4000d7c332971811195e3164daf31f333ee4381b6d8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd049.diff",
+      "size_bytes": 2107,
+      "sha256": "48b98a2f5877b62bf39a3908d3d928b2a060fc78cdd6b68972f20b79fceb7961"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd050.diff",
+      "size_bytes": 2030,
+      "sha256": "714dc5d165f839f40c2317716cffa58139bda1bc0115dbbf82bbebe048b370b3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd051.diff",
+      "size_bytes": 774,
+      "sha256": "96cd373debd1f2e4554c4ac121e3d354e374a13e91a1b3f5fa4755d1e06534ff"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd052.diff",
+      "size_bytes": 3311,
+      "sha256": "37d46854c715195922cdeec4e6038dd50dbbffecefae1af207cd60c742c84fb2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd053.diff",
+      "size_bytes": 2194,
+      "sha256": "016c0428d02d24b01eb17902ae1382cc99233ef1ab6851729fd6d126fef7ffc3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd054.diff",
+      "size_bytes": 2679,
+      "sha256": "0a1046f5cab6be1446b4e68b7c96996e1c9fe0a854846b998e8fe45eb35306fe"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd055.diff",
+      "size_bytes": 10242,
+      "sha256": "171482c8cb544ac7d55159226b81034cc8d1059587a4025aa881fa3bbbcf4ca3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd056.diff",
+      "size_bytes": 3835,
+      "sha256": "3625efc9525fcfeda25f143fd9005b43f871c92165927736facd697978d5468f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd057.diff",
+      "size_bytes": 7339,
+      "sha256": "afbb694f1b9321a78f51130b23d3117f3bd9f853b15ee0872a5f27176892f76a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd058.diff",
+      "size_bytes": 3221,
+      "sha256": "3054d59aebebec1c3f3afcc08a2f9dc7d9df59efedee8327e324d0b9d57bca88"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd059.diff",
+      "size_bytes": 2218,
+      "sha256": "3c9e22ce26db0649be55d520950e98759c643d4c3401bbfdcb89283b3ddecc7c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd060.diff",
+      "size_bytes": 4024,
+      "sha256": "0d649d85fc5a8de4703b335b9b14835d0ec449b78856a0bf52cb81d2be44d1fe"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd061.diff",
+      "size_bytes": 4036,
+      "sha256": "12034e5427a0c9d520fdae8283a19b0336665a3852145eb6e3e5ca4f66dd7658"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd062.diff",
+      "size_bytes": 3409,
+      "sha256": "d48ebecc964fd23cfe7e57a7d4e9a1fcf17b4346c0bbe5932497a2ca8e49c8bc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd063.diff",
+      "size_bytes": 2751,
+      "sha256": "5f1830dc2c864a0ed185356c70a28e82baa1248d5ebc645e23f086c6c1c6e844"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd064.diff",
+      "size_bytes": 3362,
+      "sha256": "27d06f22704c501179985e51e9f4a5da40117dc0f999dbaeb29b95d0987adfde"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd065.diff",
+      "size_bytes": 4045,
+      "sha256": "f73bdd6c4c89df86d31d73f582d41ecbba7ad1430c6dc4c274130011fb27cb86"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd066.diff",
+      "size_bytes": 4007,
+      "sha256": "ff19c7d60882a157a12b991aaf3367d0df074145d73da590effd6c4d746eae49"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd067.diff",
+      "size_bytes": 4085,
+      "sha256": "ba06eab6298f773fefff4bf84993e4cbff0effc25dd6c73919b21155c84372e5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd068.diff",
+      "size_bytes": 4214,
+      "sha256": "ab371a11e186ca21e78cdb2c643ff3348789345f9da5e26424275ee02d0897f2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd069.diff",
+      "size_bytes": 5885,
+      "sha256": "c18fb1d23576eda5e1b4ef8af25848f784916ab43c84b3caf5c74c83e8af17f2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd070.diff",
+      "size_bytes": 4211,
+      "sha256": "352557b6226d12efc1248b5a5a5ee5d52d9d4b980581453c19aef952f7ceb862"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd071.diff",
+      "size_bytes": 4536,
+      "sha256": "959ce11b81d524c4bf389847d82b97682e941cb847e3e0cbb6dee0664eb80147"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/baseline/gpt-5-3-codex-a3da4ff8/amd072.diff",
+      "size_bytes": 3592,
+      "sha256": "c8edb8b45177bf83656912dcaa917edbfb24d49889ca8c40bda0f30f303a254b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd001.diff",
+      "size_bytes": 498,
+      "sha256": "bc9cdf7988b463c436973faf58537e75356b3f6876cf20a145ad4a59c306c640"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd002.diff",
+      "size_bytes": 515,
+      "sha256": "d670203679e0c34299726f64807d734e44083a682e915dde4b5f0bf9dd34733e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd003.diff",
+      "size_bytes": 618,
+      "sha256": "85bcdfaa120bc60fb9a474e483ac336683efb63a537892fbe1a96371e38cc85d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd004.diff",
+      "size_bytes": 544,
+      "sha256": "76345da6f9abf3cc4e14c236c45a0bff3372d79995e89e478624d7bdec46f6c0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd005.diff",
+      "size_bytes": 967,
+      "sha256": "3be3f44fef8a4f9ca06000e215a8698695bf67f1614452f9ac6e324bee86f852"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd006.diff",
+      "size_bytes": 839,
+      "sha256": "6d14796f653b68270f85c05030aa1ab136aa5d748806553aec1a813e7480dbee"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd007.diff",
+      "size_bytes": 693,
+      "sha256": "74bff1b41d5ba450e28a788730230010ee6347067a683a0cdab496522039db9b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd008.diff",
+      "size_bytes": 648,
+      "sha256": "4a2560ffab9feb84de60917f3c109a0d94edfb44430a38fc598f0ebbc7af0502"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd009.diff",
+      "size_bytes": 692,
+      "sha256": "2dbb1c2873370648e7c8e233ab2da717be6368c3aa916fa353ee1f75a67ab1b3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd010.diff",
+      "size_bytes": 446,
+      "sha256": "ff9515c96aaf699bb1aa4dc599015461003a9174ecc7089097261dc42fe60266"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd011.diff",
+      "size_bytes": 615,
+      "sha256": "cd1a2a0d244f43801d4b3f43ac09d0459a8822c104d6111406f8e9d6ee8a0093"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd012.diff",
+      "size_bytes": 810,
+      "sha256": "1d588d7615dcec50dc3f965729ec540c27e62fb1008312b4ed7874fa0534c909"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd013.diff",
+      "size_bytes": 516,
+      "sha256": "4504832ecfdfd7f8489041ea6932f8fb4fc32951b240d8cd0c27d009db579bac"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd014.diff",
+      "size_bytes": 525,
+      "sha256": "784345cf8029478ae3b4a8ef4d43a968e608e94faee70e7749b545a399ca02f9"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd015.diff",
+      "size_bytes": 544,
+      "sha256": "bea83692b04f342dcc6d335ec8230dee929c37a81c0e5a80cd4eb81921a9c5bf"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd016.diff",
+      "size_bytes": 544,
+      "sha256": "476f7238b55cdb8dc0b3ffbe4fbb616328b446efd13e78370e2d487af6bfbf92"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd017.diff",
+      "size_bytes": 625,
+      "sha256": "6092b25fcd7e393bbb654288da43eb4f8923516be0d4c4220fd8f6835f662dd3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd018.diff",
+      "size_bytes": 750,
+      "sha256": "1953e20b6309bcc91892b8e0619dde4b3ab8e63ee084ae59392d57a63a1f223a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd019.diff",
+      "size_bytes": 543,
+      "sha256": "f888eacd2a58761b736904ac44a1ccab45753901390afd53e581f4567e894ec4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd020.diff",
+      "size_bytes": 514,
+      "sha256": "f8daf2f641bbba167c20edba79e0632741aab453a0cde7f3a01c7510c4631514"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd021.diff",
+      "size_bytes": 823,
+      "sha256": "02f2dd3d86d589876bef54aa58440ec509147678c84fee12ab68d1dbcad30f37"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd022.diff",
+      "size_bytes": 870,
+      "sha256": "8c0c0acfc903d300a50d1fe4680cf8838b51a54529790c0a845196a2ff4e2caa"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd023.diff",
+      "size_bytes": 797,
+      "sha256": "3ee43be6584fd0b5cdd7003434947ca6d45ca1037ae1611c439204d290acc904"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd024.diff",
+      "size_bytes": 812,
+      "sha256": "e9db31a76fd234e0d1622337a2d77d188c127c0d11faf9fc30ecb9ffed0d8c49"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd025.diff",
+      "size_bytes": 792,
+      "sha256": "a4fe024cd038955ee1a26d6b09c5630ef96861a4d8e09d5502acc6d0cdd6a69b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd026.diff",
+      "size_bytes": 649,
+      "sha256": "55771f108ec6fc848f9806248a477e68cbb4b944f58b7f2d69daaef6f5741bed"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd027.diff",
+      "size_bytes": 875,
+      "sha256": "c6fc1a11f17e06ab672e705ef0d95ed9e8dd8abc3ff9ded1d948a3eecbf0dc2a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd028.diff",
+      "size_bytes": 600,
+      "sha256": "0403aee3c4c5a859025bfd0cc8bd14c1b16c74ced4b7b64303083dad3e47b0b6"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd029.diff",
+      "size_bytes": 581,
+      "sha256": "9c0b9172a8b5624e61f7990daf8cbfd81d6d93a1f442cf32af6f6fe677609200"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd030.diff",
+      "size_bytes": 563,
+      "sha256": "4129ace146578dc63cabf16f878aee159d4b277498b6b57e56d4d4e890f96138"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd031.diff",
+      "size_bytes": 785,
+      "sha256": "3d13dc08bd576209e169f1a84bf7736af34cf44d612d68a2567d3a98c094fb68"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd032.diff",
+      "size_bytes": 681,
+      "sha256": "f58db4d84ea0ab450e75648d87fc8d3e966f563c729d632337aeeaa90d98bbc0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd033.diff",
+      "size_bytes": 529,
+      "sha256": "c34915eb17994403e0c96217124b8a0555e597228b5610f015e66caa9479e64b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd034.diff",
+      "size_bytes": 583,
+      "sha256": "54d26364ef0c35906d0c802fb116fada9d77b3938252ac570fac247ba6ea0c44"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd035.diff",
+      "size_bytes": 677,
+      "sha256": "309173354f099382f1ebeee09c355633900cf503274f112ded67d48e43a403d3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd036.diff",
+      "size_bytes": 563,
+      "sha256": "aa552808882491551b7bdfcc5678b18fa635a0c496ac6057433fc7472e5ffaf0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd037.diff",
+      "size_bytes": 650,
+      "sha256": "48a7449295d0f983f649611959236d682de8fde6f0fb2b398f0bc129b1c4b4f0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd038.diff",
+      "size_bytes": 668,
+      "sha256": "917967207ec2514c9094c7feaa33145f17a73f9b70ff397b1c9ff3558adfca93"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd039.diff",
+      "size_bytes": 526,
+      "sha256": "e694502b1cd81f4a6220cca80fb1456ca51e997403ba099a312239a6d54b11de"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd040.diff",
+      "size_bytes": 502,
+      "sha256": "2857ac5f878b8a5cf064cadb05aea9336c38d695976430de8a6b97bdc95c63b3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd041.diff",
+      "size_bytes": 738,
+      "sha256": "3649f443bc60a79677a8ef648e1283193dedff89c837bf051a7656c8f456a775"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd042.diff",
+      "size_bytes": 547,
+      "sha256": "5ca928bab5378a3004c6d0e35010dc01b7d5aa65cccdd3ba8c4eea9a00b83613"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd043.diff",
+      "size_bytes": 602,
+      "sha256": "dcc79e70ae0ccc3bafc99d0156ea16d96bc40508276c266e1a6b598dae4b5978"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd044.diff",
+      "size_bytes": 553,
+      "sha256": "56ba376d4f0c473ef5d7cea4fbbc32f34b7b2826542e2e14bdbe47bdd811cc12"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd045.diff",
+      "size_bytes": 518,
+      "sha256": "370a7ecdb989741e8bdae960b8ef67547239f2be08ce0c9bff53e639300bda86"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd046.diff",
+      "size_bytes": 588,
+      "sha256": "b33e6da8dc9df40a822c45a2381eb6ee6f3a72db6837144610938e20be5f9e7d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd047.diff",
+      "size_bytes": 607,
+      "sha256": "121b291862f4c9f44e74cb32a5de0e42f4dff867ab848fb77ace0106886d623b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd048.diff",
+      "size_bytes": 847,
+      "sha256": "48bb0b9448b1b46902274de9394ab92b05a0b6eb86e07440d752ddccc3ab62ac"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd049.diff",
+      "size_bytes": 849,
+      "sha256": "375af54777e1dbbe88ac419e487e29f152ee0faf12acf04e4cf33969303285e4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd050.diff",
+      "size_bytes": 1345,
+      "sha256": "77b7424b715d85b5bd510949e0a5f79e99ef380384c751fa3317306cae4f845b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd051.diff",
+      "size_bytes": 3507,
+      "sha256": "7cc477f220307e59eaf5c405cfb51d35328395a7d64a69646ce4fdee5f7e0025"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd052.diff",
+      "size_bytes": 1336,
+      "sha256": "2dd41056baea7f1df51ca34cf52d170b4164047d5739146892d8fb8f67931878"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd053.diff",
+      "size_bytes": 1500,
+      "sha256": "5c3939488b376802ca39d4ef9d23580d06a14f7131b3cc039038029e63bc1030"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd054.diff",
+      "size_bytes": 1613,
+      "sha256": "e6236cebb4300846f905f0bd9e8e6f797eb40be169f13699fb3398768ed8f1e4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd055.diff",
+      "size_bytes": 299,
+      "sha256": "c6b677b5cbf359921aebfe0c91eaa3068cae21121947cf3a35dccefbdff0975f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd056.diff",
+      "size_bytes": 2675,
+      "sha256": "b041115e2a2624134af889d8c783e4f0b695b94221bfd3e824473aa1b682700e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd057.diff",
+      "size_bytes": 1759,
+      "sha256": "4eba25ea7ee89dccf433f6b07305e64f320ac4ba4e10b5a40bb004736f629946"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd058.diff",
+      "size_bytes": 1788,
+      "sha256": "f2d486c6059168b2bb8247087a7db8a2fc8950326a182659dee24085c5429407"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd059.diff",
+      "size_bytes": 1206,
+      "sha256": "6f602c31615afff72db88a5b75628d0d70e6e6a53b8b93600ebdd87699aea721"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd060.diff",
+      "size_bytes": 1388,
+      "sha256": "dd657f4d7f273c646ff55bdb8a859a694f983d88f2100397b8314e01a795a46c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd061.diff",
+      "size_bytes": 2831,
+      "sha256": "bb1b0c64b83f49dedc70a87c19cd0808df880208fe071dedc7a8788a60dd139c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd062.diff",
+      "size_bytes": 1588,
+      "sha256": "3ffa9355ba0416461dc8f0a402d780b83306799ce9bcb405055a421cd3647832"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd063.diff",
+      "size_bytes": 878,
+      "sha256": "9849769ee9238d5c6f3b8198c2d96015f6abc9ca471f7138806a00337cfda570"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd064.diff",
+      "size_bytes": 2569,
+      "sha256": "867b554453cc92c0d0d28601b073d70c8118ef7225158dc131b94b6a9354dc79"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd065.diff",
+      "size_bytes": 3071,
+      "sha256": "3d78fdfdba2a87e52cc972aa32ad2fb0fad1471266c856e1dde9ba17d2b2dd9d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd066.diff",
+      "size_bytes": 956,
+      "sha256": "81b3ecfc790124ffe8c1ca350e3edbc365f9a6e632d617cbd92229e7c2d3dd2f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd067.diff",
+      "size_bytes": 1527,
+      "sha256": "8d3b2e32bdd5356128cc558dd6c178d16fb7332f1958f4d948af1aa64512762f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd068.diff",
+      "size_bytes": 733,
+      "sha256": "08a6624d0a16d3564cf51295ff6844189305afed8563814c53e0a0afda4a2815"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd069.diff",
+      "size_bytes": 427,
+      "sha256": "55a7de627c78281ed9f55aa03b44c37f9492021995218a1f58c4047926d24f9a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd070.diff",
+      "size_bytes": 1180,
+      "sha256": "34c6e93555118cddddc03e562ea94948a9d7caef5428055572bc87829be16624"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd071.diff",
+      "size_bytes": 2264,
+      "sha256": "7630a351b986ed401010d271ca228de2be6cde57a7a0e0ec01c10de591864562"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/Claude-Sonnet-5-5-e2b61886/amd072.diff",
+      "size_bytes": 420,
+      "sha256": "e8ca021c5269647cf774043f8e477e87ef419d0facf1189dc801973e4c9aca10"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd001.diff",
+      "size_bytes": 821,
+      "sha256": "e35e05624afe95e9d8e384bf6e1d40e1adaf7a88eb06b94f6c927456220a7631"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd002.diff",
+      "size_bytes": 950,
+      "sha256": "e28e37353d20fc936dcd9f5be051c52bcb7616c75d42ac186737cc196a435cc4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd003.diff",
+      "size_bytes": 956,
+      "sha256": "355b024f52b6588c21feb9a7c513366667467b902d6e74fdc4df8f6dec26cb03"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd004.diff",
+      "size_bytes": 1325,
+      "sha256": "8cd85aa52fd265ef1bd16dff639088cfbab233a24548aceaf2487efadff15614"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd005.diff",
+      "size_bytes": 1538,
+      "sha256": "a2eb0027ed27b0262c604813142058623ec1f33978d969675caaa37fbaab919a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd006.diff",
+      "size_bytes": 1188,
+      "sha256": "d3253fa35a8341b4e90bada47ffc8187dbf572fbfc8cd00bbcfb01b6482886ec"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd007.diff",
+      "size_bytes": 951,
+      "sha256": "954dec209b4da0019bbfff29aafbb4f8ba54f9873f00f307203be469eaa943ff"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd008.diff",
+      "size_bytes": 1095,
+      "sha256": "def65d9552290f77b27af960916e4e3fbee27c7c366d10f20bc03887f94d6ec5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd009.diff",
+      "size_bytes": 1096,
+      "sha256": "9b6c3f6bcdfe606c0db3edf4bf9c6b3b3c2b9610a276df8b3f0f1194c075e8a1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd010.diff",
+      "size_bytes": 906,
+      "sha256": "3c8c9b386d68c094a7deca531fac5fde399fca47e1ddf53e959c3be27d2de2e6"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd011.diff",
+      "size_bytes": 1146,
+      "sha256": "9ee73ff7790f1b906c6dae2320551b42440338418f57ec0d0b7d48d0e0757dab"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd012.diff",
+      "size_bytes": 1933,
+      "sha256": "5e397204906d4fcf8dfbefc8839dedc7e57b75a613bf95d1035aeed3351d5aba"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd013.diff",
+      "size_bytes": 1065,
+      "sha256": "521fb99832c5b6151310f905372537902066ba2fb3257af3cd80c7bdbbbbbd48"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd014.diff",
+      "size_bytes": 1030,
+      "sha256": "359d2ecde31cc3d8eb8da7c0ca3a6dec183d2af74b3eab6bec39219246711f3c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd015.diff",
+      "size_bytes": 1153,
+      "sha256": "c06b27ac936946b0a90da9996751d4f470286533813dced9bbb1a567ee1148fb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd016.diff",
+      "size_bytes": 1191,
+      "sha256": "684a80f11f0af54ac3842ef61e8092fc3e3ff6bb9728787441f4d9966a10ebeb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd017.diff",
+      "size_bytes": 1058,
+      "sha256": "df3c5f0163c7e24b6da4e362924e224ddb3a22af0f16533f51d47190a24566f7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd018.diff",
+      "size_bytes": 1315,
+      "sha256": "8ebf73726efc45ebf94d3bdc148070d9b77fb9dc992152e8273add9d7be5d307"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd019.diff",
+      "size_bytes": 832,
+      "sha256": "6eba42de556c0dae3d000c38fff341b38ffdf94151ed4114c2087aae74d9d197"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd020.diff",
+      "size_bytes": 1398,
+      "sha256": "c6444a0b10c2921ee8c41a425c9c1a5ce9b6c0882c814791c413a6e429e416db"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd021.diff",
+      "size_bytes": 1532,
+      "sha256": "e73f1c87521340e039cad3b8f97b91d816c74761809e65ecff98439077a90043"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd022.diff",
+      "size_bytes": 1778,
+      "sha256": "fba2f809fd993e071a009f6484f49975aab366c38460d92336536a6861705082"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd023.diff",
+      "size_bytes": 1824,
+      "sha256": "4543ccc442643c05ff77e17a8e190a5530bd325363405d28906765dd9974c269"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd024.diff",
+      "size_bytes": 1393,
+      "sha256": "0aba93594a70c7e254993cd8f73d89386945855bb9e80acc6f95a415ad22a992"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd025.diff",
+      "size_bytes": 1805,
+      "sha256": "dad34a68e6789ca34e449dda5d3a2279f15d45f6064aaf96168b87963707fe32"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd026.diff",
+      "size_bytes": 1900,
+      "sha256": "5c264a9293a92fa6b1237f6715392a99aaba7706c06190a87fc2b5c9ea13a7b8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd027.diff",
+      "size_bytes": 1696,
+      "sha256": "46ff63940a8a1a43166632fa42cb83b821aaa8a066bfb3e8cbd7e01249213461"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd028.diff",
+      "size_bytes": 1380,
+      "sha256": "be99ea9ddefabc0ffd915068685da1b8528d052e3da69ab8cb680a7ca01b010a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd029.diff",
+      "size_bytes": 1200,
+      "sha256": "f3e11d3888ee98aa28bb0fa02aa814e77f4845d55894b358ee1a4a1323b7b4ee"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd030.diff",
+      "size_bytes": 1295,
+      "sha256": "9c5b6c6e9344f94389b4e21c1b9239ec2bca537bc0f196ca72507b9ec230fc5b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd031.diff",
+      "size_bytes": 943,
+      "sha256": "618bae3341d73b27c9696197c40e1e327284f86bfe380e742444717d875ea9b3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd032.diff",
+      "size_bytes": 961,
+      "sha256": "f7a1c8a8f8913e976a60d413bdf55154163c771688d5ca3ba6b96a08387d8b03"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd033.diff",
+      "size_bytes": 945,
+      "sha256": "209cd147ebc860a75a33e576d34c924cae7e275b107be1e19342e0d3a2464fda"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd034.diff",
+      "size_bytes": 1783,
+      "sha256": "0b3e0ea64843382f5fa780ad1c0f59f9272bb752d7edc36d8d6f8ff9de74a679"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd035.diff",
+      "size_bytes": 1650,
+      "sha256": "a6cd19bb841f25f5643a59fea1d112b253a8d6e074777094cbab76776eb31e83"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd036.diff",
+      "size_bytes": 988,
+      "sha256": "f07fd3b940120e7cd6165e2e3529eb31007d7e260c8ac950cfd78eaf804b99fd"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd037.diff",
+      "size_bytes": 1441,
+      "sha256": "a41c20fd529df823d317d948be6f195aaac9c5b2a5326fd8220fdb687f9d93f0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd038.diff",
+      "size_bytes": 1399,
+      "sha256": "8e5a2c3b9ba068f69b69a1a8b742000e090df6c1c1842e511b435577f6189c71"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd039.diff",
+      "size_bytes": 986,
+      "sha256": "361b6bcdc2d765e98d320e338d52f59a49b1879b0da57d3e3fbd70d4f408b0af"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd040.diff",
+      "size_bytes": 1167,
+      "sha256": "aa125d5a2f35ad980428850c1c583470b4cb5f27a5a718ca74c92fe590dbbfe1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd041.diff",
+      "size_bytes": 1602,
+      "sha256": "b29ef15129ed9e059446c85bba67575c10d41e9c3e82585710f461a7e4126e8f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd042.diff",
+      "size_bytes": 1489,
+      "sha256": "5ff453605670b1cccd5f50e60cd4471f348d90743a7812471a4c917492e33c96"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd043.diff",
+      "size_bytes": 1201,
+      "sha256": "f36cc866c3a4899aaac84d8ed21725be0c5431be2fac8d0ca8842a8ec012c7da"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd044.diff",
+      "size_bytes": 1387,
+      "sha256": "a1b61be7207d2717a75dc8e3aa64c525c0009be214dec86f5af3a42ff735dde3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd045.diff",
+      "size_bytes": 1337,
+      "sha256": "504f9efa5e02239ebc29838509ca564fc569f9d8afa1af253b54f08738279c07"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd046.diff",
+      "size_bytes": 1177,
+      "sha256": "be483305d876fb290be3a865067be6b25fb4987cc93fba7c6c7525137a140399"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd047.diff",
+      "size_bytes": 1388,
+      "sha256": "4031f0feb69efc07865c8c5da2b9a3baa69fd87f895c75dea828b08df0cd701f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd048.diff",
+      "size_bytes": 1181,
+      "sha256": "97713008cb61f966d6d162126a2c707f98aea4c1fa55911c8e19793c0cd8204f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd049.diff",
+      "size_bytes": 3199,
+      "sha256": "31d9788980fdaafe20d7e24024d7e2dbfd25d71efd2b8f64004f313f8cafc872"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd050.diff",
+      "size_bytes": 2106,
+      "sha256": "4de4feea2a9c6371c8131e1568a807773e00129f6070e17e402f03e4885e795f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd051.diff",
+      "size_bytes": 4420,
+      "sha256": "dd6ac1e95ed45a99ec0fdb009bd26cfdf3c904d23682fcfdd7eccdec82ca06d4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd052.diff",
+      "size_bytes": 2756,
+      "sha256": "6bb4a773d8e0e421d423e2ab900149886693771469f7a58d7213fa3dfe3c684e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd053.diff",
+      "size_bytes": 3267,
+      "sha256": "42e592f2bc004b7657a53722b87b215ca8cde4361cc91e5d81ff485463c56524"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd054.diff",
+      "size_bytes": 4490,
+      "sha256": "8c926590e70947784e93eb2e9c0c1ebf7d0efaa8d079cd2e3413c7dde2a9f023"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd055.diff",
+      "size_bytes": 392,
+      "sha256": "f5ab975e67f283df1c200cb20896b594406d22f425cd7c85d88b4ff1c88d6785"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd056.diff",
+      "size_bytes": 5568,
+      "sha256": "a9070f169bae0f43ca2ca72ad0d502dcc37290ed618566d120a49a62f60491e5"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd057.diff",
+      "size_bytes": 574,
+      "sha256": "6d69fb04c90d12cc9faeab880ff59da65df3501103d6ebf6682ebff9d1845af1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd058.diff",
+      "size_bytes": 4513,
+      "sha256": "79e798cae85ffa8d84f3ade9914ad71cb1620930d60a9403f4d033383426f91e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd059.diff",
+      "size_bytes": 5213,
+      "sha256": "e7b15963c4fec63bab1b1b678ddf44960fa842ff9dd8fe37276841c99d8c7ae1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd060.diff",
+      "size_bytes": 6787,
+      "sha256": "66c8e9619f77f59792ee900986c7926de1e3e496964f61db4d70d8bf4f049c27"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd061.diff",
+      "size_bytes": 6544,
+      "sha256": "b86b3b036047da9501ef1bad57a07784ca05ca67a995fa3d94cfb86e4f76b3de"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd062.diff",
+      "size_bytes": 4319,
+      "sha256": "575c85d0d6266ffc1ec49affa80872bdb810d082af81099f131ad405efc61aa0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd063.diff",
+      "size_bytes": 4512,
+      "sha256": "34c906f59f626184160df46e5460355b0848fe4fc73ac3e436d8f17388c16f79"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd064.diff",
+      "size_bytes": 4116,
+      "sha256": "492bdd2f61a946321cd0872830fa529fda2dc02f404968113b71a3238c2668d6"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd065.diff",
+      "size_bytes": 5488,
+      "sha256": "5f91c0a4aef2a567f67a5c9c41a351ff9f425338de234a150721a999761df3c1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd066.diff",
+      "size_bytes": 5136,
+      "sha256": "a55fe9c01c40901a68d0ae5c8e7c5ce8e1d047719d15a56ab02e378207758718"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd067.diff",
+      "size_bytes": 4951,
+      "sha256": "2973c83900aaea469af75ce74d40f15f4cd7d9b3ec3a9fdf38b886b5bbe98eb3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd068.diff",
+      "size_bytes": 5786,
+      "sha256": "a28620cee1aaed66f387dc3abd1272cbfd4be5c227ca058d1724e1da1bdacaf3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd069.diff",
+      "size_bytes": 6495,
+      "sha256": "009da48fef397dbee2f5e501de7b2c109cd088bd1568ef5f46b8bbe351c0700b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd070.diff",
+      "size_bytes": 5115,
+      "sha256": "6c928c825d03959cf8aa4fd825e659aa008d68dde9f0f82089d93d636c5cffeb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd071.diff",
+      "size_bytes": 6067,
+      "sha256": "ee8ddc96686d3c7455f0ead6224bb0c2c0cea6094193db040564ac6d0d2d0334"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/GPT-oss-120B-777cc15d/amd072.diff",
+      "size_bytes": 7375,
+      "sha256": "70a8c8fbe8de6ad78a31c5a1336bb733c00b875f9dd5aee4eb61addfa5de78e3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd001.diff",
+      "size_bytes": 586,
+      "sha256": "d08c2497e6f6e48175ac8dee0dcd64096f298638b715ac1379b6290708ef20dc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd002.diff",
+      "size_bytes": 963,
+      "sha256": "613b9edb73420cb3ceaf4a7323fc7f32ff55cb74eb763aade1ae806a03a7f517"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd003.diff",
+      "size_bytes": 624,
+      "sha256": "6af3412a68dd8c2fb7cc3330e674122330a756249f395ac79eb6558526f4bb54"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd004.diff",
+      "size_bytes": 680,
+      "sha256": "3b2f6a51b0c380b20bd4e2ef143e2f15976861ddda6790862c7b4dcd67519dd2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd005.diff",
+      "size_bytes": 1031,
+      "sha256": "611301ec4b3918042cecfa52383cc40908ce49439bc2f37c41935d8cafe2492a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd006.diff",
+      "size_bytes": 1041,
+      "sha256": "7f1d3b77cb7e5f3d3cc4e4d9b7a02df933ead5d911fcbcd39832f39802553f63"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd007.diff",
+      "size_bytes": 636,
+      "sha256": "d5aedd408acc8b9eddb9e27d4df4c7c3855d2fa240a6bcab64c21cf27505de5d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd008.diff",
+      "size_bytes": 899,
+      "sha256": "96ddd52211246b3b1378ee4f073fda8ff417d37e2e232c9bf91c2e614f747829"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd009.diff",
+      "size_bytes": 974,
+      "sha256": "81e5ffc10c333fca760720dbf87af98e93d094ca2645edc98b8674a0bb4fab0c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd010.diff",
+      "size_bytes": 612,
+      "sha256": "0529f3b7897ad981f0c44273903269410e02f97ce98305c0cb915033a57049a8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd011.diff",
+      "size_bytes": 858,
+      "sha256": "f305f79c236ec431e6e5cfe51eb058bf1424b2548ab0aa5c30db289f5c475d6d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd012.diff",
+      "size_bytes": 1185,
+      "sha256": "238d61843c2da42de844fa0e094e3668903cad256f7f269aeddd4530874bc4bf"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd013.diff",
+      "size_bytes": 691,
+      "sha256": "0525f4808ae8a985156c84ffdf22616c4d726d82cb7aaf069b09bf3727a65fab"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd014.diff",
+      "size_bytes": 841,
+      "sha256": "b0864aa365aa7958ef2cfdb89f89f7a6f493bacb83feb993a4183e677223280e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd015.diff",
+      "size_bytes": 708,
+      "sha256": "f204c951b70a6adc738cb618e6e8716976ee45be96dd25787ee833628451c8ea"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd016.diff",
+      "size_bytes": 862,
+      "sha256": "87a83c7814184f977928c1fa5e97ac7943bada8abc1b41ff48a05e599a246380"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd017.diff",
+      "size_bytes": 909,
+      "sha256": "d9c33445c24bfaa952384187cae11f4f29e33a03b83ce979473aa68f879f73af"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd018.diff",
+      "size_bytes": 1071,
+      "sha256": "66ee8ee9ceb5d7ff620d4e8df412b5b658cf5fbed33e12ebbe12d5422a38635d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd019.diff",
+      "size_bytes": 727,
+      "sha256": "24fee4dce713c277987caf26013272ef2697595112e245ec2b8a79cc2d0ce5a1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd020.diff",
+      "size_bytes": 794,
+      "sha256": "7162d45d117ae2305b705242a302e14e54cc7e8d538768ddf1699c07918f3176"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd021.diff",
+      "size_bytes": 1199,
+      "sha256": "2464871357a81517b4bc35f2b618aa63c0489d13b4cbdd74e4fd90bdc0700205"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd022.diff",
+      "size_bytes": 1095,
+      "sha256": "caf065647e4f3b8586356d3cd38f5f612207e9cd85dd9fa0ce2a42c187d6d644"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd023.diff",
+      "size_bytes": 1167,
+      "sha256": "fb31160f266100fdd33da13427c1892728df4f091ced0bf494d3cccb65a8dfe1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd024.diff",
+      "size_bytes": 1081,
+      "sha256": "a99d2fea1dcde435fe2babb125978561be2910f5ee8b2f7e664cb3677b4461e1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd025.diff",
+      "size_bytes": 1292,
+      "sha256": "a722c672caa154b8b2fb9382c6a67190ed037d546ea8a7fac232c414907dff45"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd026.diff",
+      "size_bytes": 1111,
+      "sha256": "ab59265a794937da802824d9642810f852c50886247211719fe502a18287e344"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd027.diff",
+      "size_bytes": 1247,
+      "sha256": "93b0200508544c16bec319f831e935320ec0c5753fbfda9b9e81ed5a25fb8b38"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd028.diff",
+      "size_bytes": 992,
+      "sha256": "84f8d2d73198c8c322caed86223221ec304af02c3369d687deb8a8ef873892be"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd029.diff",
+      "size_bytes": 669,
+      "sha256": "f209fe6fd6ae6205bed93fbab06821857571c6296d4d3e2d719084d85da13894"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd030.diff",
+      "size_bytes": 924,
+      "sha256": "9b95be26f9f5e3799a48f4aaa9a3d5a7ad02b8d8384483a4a1b505d00f4ef22d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd031.diff",
+      "size_bytes": 1120,
+      "sha256": "97216415972b907a3558052fc427c26cae877ee915eaf6c1412596460dd18b61"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd032.diff",
+      "size_bytes": 940,
+      "sha256": "4d4c76650a9f84c624eecf1d4c42d8bc46798830e2e3caf0adbbe3a807e10a0a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd033.diff",
+      "size_bytes": 775,
+      "sha256": "4c23db28a329fc39f4e00fb855dfbe0eda3f118fc304ab40ef36aa71957bc750"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd034.diff",
+      "size_bytes": 983,
+      "sha256": "3fd5c9ff5922788d615179c28ec26257aad3bb02dbfb433d3508419c3cb4d62f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd035.diff",
+      "size_bytes": 1037,
+      "sha256": "65de80f1178e90c66c874f696324d8f8cb4fa1d388ba47b4bdc51cf9a5336f32"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd036.diff",
+      "size_bytes": 879,
+      "sha256": "cf881ca771151ebe3e02f017f56cd15fca39156d93cd87693a06d4c5df548c01"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd037.diff",
+      "size_bytes": 1148,
+      "sha256": "eefe622ffa43cb74672f68e6b5b8a14dc6b905f0610a1efb837a050be7dbf697"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd038.diff",
+      "size_bytes": 1197,
+      "sha256": "764c316d37e49b8313e60265479e4597ed7fae109dd1059b5c4f61621d074d8c"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd039.diff",
+      "size_bytes": 715,
+      "sha256": "c59d1487aa6a12be1a490972ca26e03e48f15ced21f3d5eae489a60b4e0ff62a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd040.diff",
+      "size_bytes": 999,
+      "sha256": "40ef62629865878cb8e041b988572ffbed50a8fce2ca55742ef2fb710cf177e1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd041.diff",
+      "size_bytes": 982,
+      "sha256": "c7de8f6439f1ccc80c3717ece2b5198f281ea5c60fdd333143ee00600cc1ae5d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd042.diff",
+      "size_bytes": 820,
+      "sha256": "ac0e6b44fc1685fdeb02f288646e015793624e87f3b980e040e6e81187ffe6bd"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd043.diff",
+      "size_bytes": 1052,
+      "sha256": "3b3e37058fd0b569dd2e6b9837cb64bbc1cc15e6366e6da8c623cae078c2e455"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd044.diff",
+      "size_bytes": 1067,
+      "sha256": "0ce1913a2391918fb02035aea37db434f7a46ea9a6473dfd82d1830b96588cbb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd045.diff",
+      "size_bytes": 1117,
+      "sha256": "1b592940544155c021b76864542f4198a8e3948598468b2afe138e1ae4a07adc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd046.diff",
+      "size_bytes": 625,
+      "sha256": "b2bec617e691ef2940cb89c3dcc7cd5f71f38b619b7f306d62f4185e1ea00297"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd047.diff",
+      "size_bytes": 849,
+      "sha256": "231ff1e6f1ceea4bedd5cabaf14390545c98eb58e2147cc976ca4edc1476cf89"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd048.diff",
+      "size_bytes": 918,
+      "sha256": "b2b6cd292d0f8327342e8aa4912648e60ed69172ac54b81c26eb6b47364eb28f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd049.diff",
+      "size_bytes": 2385,
+      "sha256": "8ac909927b1d8ed6026db791962d10e6847c16e1de6c0ad809abec609c4522fb"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd050.diff",
+      "size_bytes": 265,
+      "sha256": "dddad9dd5f96af1cafa52b6ca9c78f0b9bb49db2f030f2c0fd1dd68a31788ead"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd051.diff",
+      "size_bytes": 1120,
+      "sha256": "7f38020ea259dfad1801afedaa16ca79d02d8a46f663b5a5469f212677bfb8f1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd052.diff",
+      "size_bytes": 3694,
+      "sha256": "7f0ca7e287e4f221b82b9d12dd7809cf1473c32978cba0dca8d5a9f3d8fc7bd3"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd053.diff",
+      "size_bytes": 1717,
+      "sha256": "321a8ff42512d506f284a9e43737c35941de56a63910322d832285939a73831e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd054.diff",
+      "size_bytes": 2952,
+      "sha256": "9dc8f1c133929a515592809b7a76d8ab51101a53df2864e143d95bdc834000d6"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd055.diff",
+      "size_bytes": 301,
+      "sha256": "cd02e75e1298d8ef191e74ed547f5356c48e606bdf56cae26fb4cc0f569fbdab"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd056.diff",
+      "size_bytes": 4061,
+      "sha256": "dded941d798492b7cf1efe31c04245333cca928e1c459624ad6defd3bce86598"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd057.diff",
+      "size_bytes": 516,
+      "sha256": "37435c6ec9a8e6febaab9fab2e9c93cde9d57824ae34ebd9538632a7436f19f7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd058.diff",
+      "size_bytes": 3247,
+      "sha256": "5da4ab935b2de8958ce38ffdb463913b702a225ab26011dd4c2bc395c932066e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd059.diff",
+      "size_bytes": 2746,
+      "sha256": "7a54467f2dcd451a83e177b185d631d7a6cb78248b45576bdb871dd27288c2b7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd060.diff",
+      "size_bytes": 3939,
+      "sha256": "6180df7ac91ac16a08eced1ee1c27e3a20adcf2ef3ac783f10679d900aa9cf29"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd061.diff",
+      "size_bytes": 3317,
+      "sha256": "3cb39cd49a29759442b71bd455daf5dd3d45c1caf6281a71845f8ea977093cc0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd062.diff",
+      "size_bytes": 3393,
+      "sha256": "6ef5304037319dfeab053b988e632c73e8510ec55f983c1885e503039970c2a0"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd063.diff",
+      "size_bytes": 2781,
+      "sha256": "c36b0558b7f31e78b2603f30e1a0456d05b776480b294d605815bb40e77405c9"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd064.diff",
+      "size_bytes": 3588,
+      "sha256": "e5aa08c2f2a82d0839ddc7e0128f5cc1db60a510c653376dc1e3388cde8cda02"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd065.diff",
+      "size_bytes": 4034,
+      "sha256": "6ebaa48c214a78b4527f6999b2e0690b49423b9f21a8e060aafeed8160984095"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd066.diff",
+      "size_bytes": 4486,
+      "sha256": "da42d3a6a4cdd44e724e927126c1d764c9d65bc1bcdfcef7322ca2be964a5af9"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd067.diff",
+      "size_bytes": 4060,
+      "sha256": "c12bf0efec9bd478abe322c093a72957f46cd4d3cf13a289a580377af6a420da"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd068.diff",
+      "size_bytes": 4164,
+      "sha256": "b30dc19b4d168f66ee69fe47347de02c7b0782481acc70ccaff712959f611bd2"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd069.diff",
+      "size_bytes": 2816,
+      "sha256": "c4bf903e41907ebcd44958407f960df08316f2dde749e744bcc5435bf2b3fe57"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd070.diff",
+      "size_bytes": 4338,
+      "sha256": "6f6f01c68291cfdf75a36399c1eb61f9e4b38777c409b6e5f68de1aa0a6f9863"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd071.diff",
+      "size_bytes": 4763,
+      "sha256": "5399791c282a7cbca92f9553652bcfc8ab02bd7702f52272e543cddc5bac64e6"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/patches/reference/gpt-5-3-codex-a3da4ff8/amd072.diff",
+      "size_bytes": 4134,
+      "sha256": "ee67f637c3a957de6844ab1e5e9a1fc92436d57b153e5955a797c1a5d6f9247a"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-0/healthy.hip",
+      "size_bytes": 2031,
+      "sha256": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-0/report.json",
+      "size_bytes": 19984,
+      "sha256": "181097c3d0ad98c8cf9e013d0b58d5c3627c399f6b8485fa14a828c90e9939af"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-1/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-1/report.json",
+      "size_bytes": 54805,
+      "sha256": "4ea50646468b1a2289b5e266383d292ba9ed42d982c8d17c5028a78a62d0d013"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-2/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-2/report.json",
+      "size_bytes": 54805,
+      "sha256": "1c19e8f8c248720f196750646eec7a4b63ee3b6cb5ba21ead9dafbe90a69c535"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-3/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-3/report.json",
+      "size_bytes": 54805,
+      "sha256": "48a8ce9d23dca56b6d455d5fa1ca1b612b67694921b560a14425cbedd16f51d7"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-4/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-4/report.json",
+      "size_bytes": 54805,
+      "sha256": "67d7e01cbefe5a7700192e89cd4c428b84f90909ada52c7f92f39ebe81dc9ca9"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-5/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight/gpu-5/report.json",
+      "size_bytes": 54805,
+      "sha256": "8f5481a45b7c81222202e11565075d60654936826063eecce34ff8750bf3e3a1"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/preflight.json",
+      "size_bytes": 405,
+      "sha256": "16053d4e36944d3d8009c8f8eb8207b83ddd531dddf6571ad89ec1bb27ada84b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-adapter-used-20261113.py",
+      "size_bytes": 7774,
+      "sha256": "014d02b77417849e300fed2c0cbab21d8634b37571ecac71e2c4e41eb7197c64"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-api-preflight-20261113.json",
+      "size_bytes": 2042,
+      "sha256": "57b4128f80959d8b39180f3970fffc124c5e213cf49e3d347e83f9849872bea8"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-ledger-20261113.json",
+      "size_bytes": 4989,
+      "sha256": "6f6495562ec631e4bece96960bb2022f5baf83cab54b7dab2d96d967927d42fc"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/environment.json",
+      "size_bytes": 2430,
+      "sha256": "c6fd72739c39c05ce093970f1d4d27b3660a6826b2c5a1ce914a1ca0ff983650"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-0/healthy.hip",
+      "size_bytes": 2031,
+      "sha256": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-0/report.json",
+      "size_bytes": 19984,
+      "sha256": "b4ead98bcd6446b7b2a61bd948f74ebcaecb34ea7dc93f07f3a829e00116c2cd"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-1/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-1/report.json",
+      "size_bytes": 54805,
+      "sha256": "4407976740c8aa84de1ceada9c99e3c9df7eb9af37937aa965f0241680394745"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-2/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-2/report.json",
+      "size_bytes": 54805,
+      "sha256": "aacbc1df7f1d0a72ccdb3b68d25121f4b9f723725b26a2c04931c264914aa514"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-3/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-3/report.json",
+      "size_bytes": 54805,
+      "sha256": "2553a58f8da282c1cb76fb8d4d08fc1d543ac1fe219a20c95cc546232398040f"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-4/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-4/report.json",
+      "size_bytes": 54805,
+      "sha256": "f5eead1651c03ecd6515b78a7cfa95128a6ece8c3a5e03292c2f37e68736b42d"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-5/healthy.hip",
+      "size_bytes": 385,
+      "sha256": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight/gpu-5/report.json",
+      "size_bytes": 54805,
+      "sha256": "ca70e4160857ad4677a6f6899a0cc0c4669fef39711e2a96ed131d8ad30bed15"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-preflight-20261113/preflight.json",
+      "size_bytes": 405,
+      "sha256": "16053d4e36944d3d8009c8f8eb8207b83ddd531dddf6571ad89ec1bb27ada84b"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/recovery-tests.txt",
+      "size_bytes": 98,
+      "sha256": "a2b97f092b76feabf4a2f618cf5fdd3f86c62ac3fcbacfc35226175e93cf9c0e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/review-notes.md",
+      "size_bytes": 4932,
+      "sha256": "175e90042aa28aa8c8976adc56a6eb7570bbfe8e31c808a22526b99ac347a961"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/sealed.json",
+      "size_bytes": 625,
+      "sha256": "1735c7ae0a81c115f2a3c1f402596a1f3fbf923eacb310404db503beacfc281e"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/token-changes.json",
+      "size_bytes": 516561,
+      "sha256": "f1c86e3b767fe5e452226a56c2ef018962662f945c6783de6a87e59da264e4b4"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/worker-source.json",
+      "size_bytes": 4951,
+      "sha256": "f6de5fa59f6c4e8448872d87b8d484e44427077184db5ddafdf5ef78284908ba"
+    },
+    {
+      "path": "results/evaluation-mi250-20261112/worker-source.tar.gz",
+      "size_bytes": 135083,
+      "sha256": "d94a75e4d9d589afdde095d3b5819ff3f3276c6d54378df422fd25441dca7d06"
+    },
+    {
+      "path": "resume_evaluation.py",
+      "size_bytes": 8155,
+      "sha256": "9aa2123953b1368e040872487f4ff065d952986e7a21996f7ba632db4379d93a"
+    },
+    {
+      "path": "tests/test_evaluate_suite.py",
+      "size_bytes": 3610,
+      "sha256": "8d4e92bed79091cb77ecc575ea9384c88c6fb2253c970c0569e841488cc237aa"
+    },
+    {
+      "path": "tests/test_resume_evaluation.py",
+      "size_bytes": 4054,
+      "sha256": "8a8736d4b88df4ff0e987a3fcd3b1ce366549a5b2d8d73d055ad2a60a5e76ad7"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "episodes_audited": 432,
+  "attempts_audited": 473,
+  "api_calls_audited": 533,
+  "recorded_gpu_test_invocations": 6504,
+  "scheduled_episodes": 432,
+  "score_recomputation": "passed",
+  "prompt_and_source_provenance": "passed",
+  "scope": "Read-only artifact checks; finite GPU tests do not prove general correctness."
+}

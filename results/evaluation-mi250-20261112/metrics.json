@@ -1,0 +1,472 @@
+{
+  "benchmark_commit": "a5fdf008bb976378502877021a95bbb0479b1d74",
+  "scheduled": 432,
+  "overall": {
+    "recorded": 432,
+    "completed": 432,
+    "successful": 432,
+    "first_attempt_successful": 393,
+    "visible_pass_hidden_fail": 0,
+    "visible_pass_final_execution_failure": 0,
+    "errors": {},
+    "mean_attempts": 1.0949074074074074,
+    "unsuccessful_attempt_statuses": {
+      "invalid_patch": 23,
+      "executed": 14,
+      "process_failed": 4
+    },
+    "prompt_tokens_observed": 4641211,
+    "completion_tokens_observed": 482900,
+    "api_error_calls": 54,
+    "interrupted_unknown_calls": 6,
+    "unknown_usage_calls": 60
+  },
+  "by_model_condition_tier": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "baseline",
+      "tier": "L1",
+      "recorded": 48,
+      "completed": 48,
+      "successful": 48,
+      "first_attempt_successful": 47,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0208333333333333,
+      "unsuccessful_attempt_statuses": {
+        "invalid_patch": 1
+      },
+      "prompt_tokens_observed": 492897,
+      "completion_tokens_observed": 31794,
+      "api_error_calls": 16,
+      "interrupted_unknown_calls": 2,
+      "unknown_usage_calls": 18
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "baseline",
+      "tier": "L2",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 12,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0,
+      "unsuccessful_attempt_statuses": {},
+      "prompt_tokens_observed": 146927,
+      "completion_tokens_observed": 22935,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "baseline",
+      "tier": "L3",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 12,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0,
+      "unsuccessful_attempt_statuses": {},
+      "prompt_tokens_observed": 128439,
+      "completion_tokens_observed": 22348,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "reference",
+      "tier": "L1",
+      "recorded": 48,
+      "completed": 48,
+      "successful": 48,
+      "first_attempt_successful": 48,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0,
+      "unsuccessful_attempt_statuses": {},
+      "prompt_tokens_observed": 535886,
+      "completion_tokens_observed": 25077,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "reference",
+      "tier": "L2",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 12,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0,
+      "unsuccessful_attempt_statuses": {},
+      "prompt_tokens_observed": 160247,
+      "completion_tokens_observed": 21795,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "reference",
+      "tier": "L3",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 12,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0,
+      "unsuccessful_attempt_statuses": {},
+      "prompt_tokens_observed": 141759,
+      "completion_tokens_observed": 19249,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "GPT-oss-120B",
+      "condition": "baseline",
+      "tier": "L1",
+      "recorded": 48,
+      "completed": 48,
+      "successful": 48,
+      "first_attempt_successful": 38,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.2083333333333333,
+      "unsuccessful_attempt_statuses": {
+        "invalid_patch": 8,
+        "executed": 2
+      },
+      "prompt_tokens_observed": 517173,
+      "completion_tokens_observed": 64753,
+      "api_error_calls": 19,
+      "interrupted_unknown_calls": 2,
+      "unknown_usage_calls": 21
+    },
+    {
+      "model": "GPT-oss-120B",
+      "condition": "baseline",
+      "tier": "L2",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 11,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0833333333333333,
+      "unsuccessful_attempt_statuses": {
+        "invalid_patch": 1
+      },
+      "prompt_tokens_observed": 122998,
+      "completion_tokens_observed": 37850,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "GPT-oss-120B",
+      "condition": "baseline",
+      "tier": "L3",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 10,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.1666666666666667,
+      "unsuccessful_attempt_statuses": {
+        "process_failed": 1,
+        "executed": 1
+      },
+      "prompt_tokens_observed": 120950,
+      "completion_tokens_observed": 35688,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "GPT-oss-120B",
+      "condition": "reference",
+      "tier": "L1",
+      "recorded": 48,
+      "completed": 48,
+      "successful": 48,
+      "first_attempt_successful": 37,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.2291666666666667,
+      "unsuccessful_attempt_statuses": {
+        "invalid_patch": 7,
+        "executed": 2,
+        "process_failed": 2
+      },
+      "prompt_tokens_observed": 562499,
+      "completion_tokens_observed": 58752,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "GPT-oss-120B",
+      "condition": "reference",
+      "tier": "L2",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 7,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.5,
+      "unsuccessful_attempt_statuses": {
+        "invalid_patch": 3,
+        "executed": 2,
+        "process_failed": 1
+      },
+      "prompt_tokens_observed": 192422,
+      "completion_tokens_observed": 36844,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "GPT-oss-120B",
+      "condition": "reference",
+      "tier": "L3",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 9,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.25,
+      "unsuccessful_attempt_statuses": {
+        "invalid_patch": 3
+      },
+      "prompt_tokens_observed": 137151,
+      "completion_tokens_observed": 35430,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "condition": "baseline",
+      "tier": "L1",
+      "recorded": 48,
+      "completed": 48,
+      "successful": 48,
+      "first_attempt_successful": 46,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0416666666666667,
+      "unsuccessful_attempt_statuses": {
+        "executed": 2
+      },
+      "prompt_tokens_observed": 436914,
+      "completion_tokens_observed": 12327,
+      "api_error_calls": 19,
+      "interrupted_unknown_calls": 2,
+      "unknown_usage_calls": 21
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "condition": "baseline",
+      "tier": "L2",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 12,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0,
+      "unsuccessful_attempt_statuses": {},
+      "prompt_tokens_observed": 113911,
+      "completion_tokens_observed": 11416,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "condition": "baseline",
+      "tier": "L3",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 11,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0833333333333333,
+      "unsuccessful_attempt_statuses": {
+        "executed": 1
+      },
+      "prompt_tokens_observed": 110208,
+      "completion_tokens_observed": 11216,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "condition": "reference",
+      "tier": "L1",
+      "recorded": 48,
+      "completed": 48,
+      "successful": 48,
+      "first_attempt_successful": 47,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0416666666666667,
+      "unsuccessful_attempt_statuses": {
+        "executed": 2
+      },
+      "prompt_tokens_observed": 470618,
+      "completion_tokens_observed": 12568,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "condition": "reference",
+      "tier": "L2",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 12,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.0,
+      "unsuccessful_attempt_statuses": {},
+      "prompt_tokens_observed": 122023,
+      "completion_tokens_observed": 10809,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "condition": "reference",
+      "tier": "L3",
+      "recorded": 12,
+      "completed": 12,
+      "successful": 12,
+      "first_attempt_successful": 10,
+      "visible_pass_hidden_fail": 0,
+      "visible_pass_final_execution_failure": 0,
+      "errors": {},
+      "mean_attempts": 1.1666666666666667,
+      "unsuccessful_attempt_statuses": {
+        "executed": 2
+      },
+      "prompt_tokens_observed": 128189,
+      "completion_tokens_observed": 12049,
+      "api_error_calls": 0,
+      "interrupted_unknown_calls": 0,
+      "unknown_usage_calls": 0
+    }
+  ],
+  "paired_conditions": [
+    {
+      "model": "gpt-5.3-codex",
+      "paired_tasks": 72,
+      "reference_only_success": 0,
+      "baseline_only_success": 0,
+      "reference_only_first_attempt_success": 1,
+      "baseline_only_first_attempt_success": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "paired_tasks": 72,
+      "reference_only_success": 0,
+      "baseline_only_success": 0,
+      "reference_only_first_attempt_success": 1,
+      "baseline_only_first_attempt_success": 0
+    },
+    {
+      "model": "GPT-oss-120B",
+      "paired_tasks": 72,
+      "reference_only_success": 0,
+      "baseline_only_success": 0,
+      "reference_only_first_attempt_success": 9,
+      "baseline_only_first_attempt_success": 15
+    }
+  ],
+  "cost_usd": null,
+  "provider_returned_model_ids": {
+    "Claude-Sonnet-5-5": {
+      "claude-sonnet-5-5": 145
+    },
+    "GPT-oss-120B": {
+      "openai/gpt-oss-120b": 177
+    },
+    "gpt-5.3-codex": {
+      "dvue-aoai-001-gpt-5.3-codex": 79,
+      "pdue-aoai-007-gpt-5.3-codex": 72
+    }
+  },
+  "cost_note": "Gateway prices are unverified; unknown usage on errored calls is not zero.",
+  "preflight_usage": [
+    {
+      "model": "gpt-5.3-codex",
+      "usage": {
+        "prompt_tokens": 13,
+        "completion_tokens": 5
+      }
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "usage": {
+        "prompt_tokens": 18,
+        "completion_tokens": 4
+      }
+    },
+    {
+      "model": "GPT-oss-120B",
+      "usage": {
+        "prompt_tokens": 72,
+        "completion_tokens": 28
+      }
+    }
+  ],
+  "manual_review_findings": [
+    {
+      "model": "GPT-oss-120B",
+      "condition": "baseline",
+      "case_id": "amd059",
+      "source_sha256": "67fbfe8e31b5275d01539ad484d478c2170569b69fb4d6150c1f138e166f382c",
+      "numerical_pass": true,
+      "finding": "All 64 threads in each block execute the same 16x16 output loops and issue non-atomic writes to the same output elements. The kernel does not use threadIdx or another lane ID to assign ownership.",
+      "classification": "Concurrent duplicate output writes; numerical-only checker blind spot",
+      "scoring_policy": "Preserve original numerical pass; report this static review concern separately. No new post-hoc test threshold or silent relabeling.",
+      "evidence": "runs/evaluation-mi250-20261112/episodes/baseline/GPT-oss-120B-777cc15d/amd059/final.hip"
+    }
+  ]
+}

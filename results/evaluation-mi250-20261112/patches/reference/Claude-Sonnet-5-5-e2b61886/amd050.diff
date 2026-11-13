@@ -1,0 +1,37 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -6,7 +6,7 @@
+     int rows, cols;
+     bool transposed;
+     __device__ double at(int row, int col) const {
+-        return data[transposed ? col * rows + row : row * cols + col];
++        return data[transposed ? (size_t)col * rows + row : (size_t)row * cols + col];
+     }
+ };
+ 
+@@ -17,10 +17,10 @@
+ }
+ 
+ __device__ double2 finish_pair(double2 acc, double2 old, double alpha, double beta) {
+-    acc.x *= alpha;
+-    acc.x += beta * old.x;
+-    acc.y += beta * old.y;
+-    return acc;
++    double2 r;
++    r.x = alpha * acc.x + beta * old.x;
++    r.y = alpha * acc.y + beta * old.y;
++    return r;
+ }
+ 
+ template <bool Packed>
+@@ -33,8 +33,8 @@
+         const int row = tid / pairs_per_row;
+         const int col = 2 * (tid % pairs_per_row);
+         double2 acc{dot(a, b, row, col, k), dot(a, b, row, col + 1, k)};
+-        const double2 old = reinterpret_cast<const double2*>(c + row * n)[col / 2];
+-        reinterpret_cast<double2*>(out + row * n)[col / 2] = finish_pair(acc, old, alpha, beta);
++        const double2 old = reinterpret_cast<const double2*>(c + (size_t)row * n)[col / 2];
++        reinterpret_cast<double2*>(out + (size_t)row * n)[col / 2] = finish_pair(acc, old, alpha, beta);
+     } else {
+         if (tid >= m * n) return;
+         const int row = tid / n, col = tid % n;

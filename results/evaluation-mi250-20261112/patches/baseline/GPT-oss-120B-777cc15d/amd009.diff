@@ -1,0 +1,28 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,18 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
++                      int32_t* out, int n) {
++    // One 64‑thread block per row
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;   // global element index
++    // Gather a ballot of lanes where the input is positive.
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = static_cast<uint32_t>(votes) ? 31 - __clz(static_cast<uint32_t>(votes)) : -1;
++    // Find the most‑significant set bit (i.e., the last lane with a positive value).
++    // If no bits are set, return -1.
++    int32_t last_pos = (votes != 0ULL) ? static_cast<int32_t>(63 - __clzll(votes))
++                                      : -1;
++    // Replicate the result to every lane in the row.
++    out[tid] = last_pos;
+ }

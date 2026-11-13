@@ -1,0 +1,18 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -5,11 +5,9 @@
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[base];
++    const int width = aux[tid];
+     int value = x[tid];
+-    for (int offset = width / 2; offset; offset /= 2)
+-        value += __shfl_down(value, offset, width);
+-    out[tid] = __shfl(value, 0, 64);
++    for (int offset = 1; offset < width; offset <<= 1)
++        value += __shfl(value, lane ^ offset, 64);
++    out[tid] = value;
+ }

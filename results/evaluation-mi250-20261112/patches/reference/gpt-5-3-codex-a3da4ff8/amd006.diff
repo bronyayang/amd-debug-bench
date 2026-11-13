@@ -1,0 +1,27 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,12 +3,20 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
++    const int row = blockIdx.x;
+     const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64;
++
++    if (row >= n || lane >= 64) return;
++
++    const int tid = row * 64 + lane;
++    const int base = row * 64;
++
++    // 64 int32 elements per row => 256-byte range
++    const uint32_t range_bytes = 64 * sizeof(int32_t);
+     auto resource = __builtin_amdgcn_make_buffer_rsrc(
+         const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid] * 4, 0, 0);
++
++    const int idx = aux[tid];  // guaranteed in [0, 63] by contract
++    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, idx * 4, 0, 0);
+     out[tid] = __builtin_bit_cast(int32_t, value);
+ }

@@ -1,0 +1,38 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,28 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int distance = aux[base];
+-    const int next = __shfl_down(x[tid], distance, 32);
+-    out[tid] = lane + distance < 64 ? next - x[tid] : 0;
++    // One 64‑thread block per row.
++    const int lane = threadIdx.x;               // 0 .. 63 within the row
++    const int row  = blockIdx.x;                // row index
++    const int base = row * 64;                  // start of the row in linear memory
++
++    // Guard against launching more blocks than rows (defensive).
++    if (row >= n) return;
++
++    // Per‑lane distance from the aux tensor.
++    const int distance = aux[base + lane];
++
++    // Index of the current element in x.
++    const int idx = base + lane;
++
++    int32_t result = 0;
++    if (lane + distance < 64) {
++        const int src_idx = base + lane + distance;
++        result = x[src_idx] - x[idx];
++    }
++
++    out[idx] = result;
+ }

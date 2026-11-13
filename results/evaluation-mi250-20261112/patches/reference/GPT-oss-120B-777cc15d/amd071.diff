@@ -1,0 +1,156 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,41 +2,123 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan { int m,n,d,splits; };
+ 
+-struct Plan { int m,n,d,splits; };
+-__global__ void split_attention(const double* q,const double* k,const double* v,double* work,Plan p) {
+-    int row=blockIdx.x,split=blockIdx.y,col=threadIdx.x;
+-    if(col>p.d) return;
+-    int per=p.n/p.splits,first=split*per,last=split==p.splits-1 ? p.n : first+per;
+-    if(first>=last) return;
+-    double peak=-INFINITY,sum=0,value=0;
+-    for(int t=first;t<last;++t) {
+-        double score=0;
+-        for(int j=0;j<p.d;++j) score+=q[row*p.d+j]*k[t*p.d+j];
+-        score/=sqrt(double(p.d));double next=fmax(peak,score);
+-        double old=isinf(peak) ? 0 : exp(peak-next),weight=exp(score-next);
+-        sum=sum*old+weight;if(col<p.d) value=value*old+weight*v[t*p.d+col];peak=next;
++__global__ void split_attention(const double* q,
++                                const double* k,
++                                const double* v,
++                                double* work,
++                                Plan p) {
++    int row   = blockIdx.x;
++    int split = blockIdx.y;
++    int col   = threadIdx.x;
++
++    // Threads beyond the needed columns exit.
++    if (col > p.d) return;          // col == p.d is the LSE column
++
++    // Determine the range of keys/values for this split.
++    int per   = p.n / p.splits;
++    int first = split * per;
++    int last  = (split == p.splits - 1) ? p.n : first + per;
++    bool empty = (first >= last);
++
++    double peak  = -INFINITY;
++    double sum   = 0.0;
++    double value = 0.0;
++
++    if (!empty) {
++        for (int t = first; t < last; ++t) {
++            // Compute dot‑product Q·K_t
++            double score = 0.0;
++            for (int j = 0; j < p.d; ++j)
++                score += q[row * p.d + j] * k[t * p.d + j];
++
++            // Scale by sqrt(D)
++            score /= sqrt(double(p.d));
++
++            // Stable log‑sum‑exp update
++            double next = fmax(peak, score);
++            double old  = isinf(peak) ? 0.0 : exp(peak - next);
++            double weight = exp(score - next);
++            sum   = sum * old + weight;
++            if (col < p.d)
++                value = value * old + weight * v[t * p.d + col];
++            peak = next;
++        }
+     }
+-    work[(row*p.splits+split)*(p.d+1)+col]=col==p.d ? peak+log(sum) : value/sum;
++
++    // Store per‑column results.
++    int idx = (row * p.splits + split) * (p.d + 1) + col;
++    if (col < p.d) {
++        // For an empty split the contribution is zero.
++        work[idx] = empty ? 0.0 : value / sum;
++    } else {
++        // Log‑sum‑exp column: -INFINITY for empty splits.
++        work[idx] = empty ? -INFINITY : peak + log(sum);
++    }
+ }
+-__global__ void merge(const double* work,double* out,Plan p) {
+-    int row=blockIdx.x,col=threadIdx.x;
+-    if(col>p.d) return;
++
++__global__ void merge(const double* work,
++                      double* out,
++                      Plan p) {
++    int row = blockIdx.x;
++    int col = threadIdx.x;
++
++    if (col > p.d) return;          // col == p.d is the LSE column
++
+     const int first = 0;
+-    double peak=-INFINITY,sum=0,value=0;
+-    for(int split=first;split<p.splits;++split) {
+-        int base=(row*p.splits+split)*(p.d+1);double lse=work[base+p.d];
+-        double next=fmax(peak,lse),old=isinf(peak)?0:exp(peak-next),weight=exp(lse-next);
+-        sum=sum*old+weight;
+-        if(col<p.d) value=value*old+weight*work[base+col];peak=next;
++    double peak  = -INFINITY;
++    double sum   = 0.0;
++    double value = 0.0;
++
++    for (int split = first; split < p.splits; ++split) {
++        int base = (row * p.splits + split) * (p.d + 1);
++        double lse = work[base + p.d];
++
++        // Skip completely empty partitions (lse == -inf).
++        if (isinf(lse) && lse < 0.0) continue;
++
++        double next = fmax(peak, lse);
++        double old  = isinf(peak) ? 0.0 : exp(peak - next);
++        double weight = exp(lse - next);
++        sum   = sum * old + weight;
++        if (col < p.d)
++            value = value * old + weight * work[base + col];
++        peak = next;
+     }
+-    out[row*(p.d+1)+col]=col==p.d ? peak+log(sum) : value/sum;
++
++    int out_idx = row * (p.d + 1) + col;
++    out[out_idx] = (col < p.d) ? value / sum : peak + log(sum);
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[3]*(p[2]+1)*8; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3])};
+-    split_attention<<<dim3(plan.m,plan.splits),64,0,stream>>>((const double*)x,(const double*)y,(const double*)z,(double*)workspace,plan);
+-    merge<<<plan.m,64,0,stream>>>((const double*)workspace,(double*)output,plan);
++
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    // Workspace holds M * splits * (D+1) doubles.
++    return size_t(p[0]) * size_t(p[3]) * size_t(p[2] + 1) * sizeof(double);
++}
++
++extern "C" int bench_launch(const void* x,
++                            const void* y,
++                            const void* z,
++                            void* output,
++                            void* workspace,
++                            const int64_t* p,
++                            hipStream_t stream) {
++    Plan plan{int(p[0]), int(p[1]), int(p[2]), int(p[3])};
++
++    // Split‑K attention: one thread block per (row, split), 64 threads per block.
++    dim3 grid_split(plan.m, plan.splits);
++    split_attention<<<grid_split, 64, 0, stream>>>(
++        static_cast<const double*>(x),
++        static_cast<const double*>(y),
++        static_cast<const double*>(z),
++        static_cast<double*>(workspace),
++        plan);
++
++    // Merge the partial results.
++    merge<<<plan.m, 64, 0, stream>>>(
++        static_cast<const double*>(workspace),
++        static_cast<double*>(output),
++        plan);
++
+     return int(hipGetLastError());
+ }

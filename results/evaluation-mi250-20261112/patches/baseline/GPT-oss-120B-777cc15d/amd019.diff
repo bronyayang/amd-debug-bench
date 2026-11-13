@@ -1,0 +1,37 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,25 @@
++// kernel.hip
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int src = aux[tid];
+-    out[tid] = __builtin_amdgcn_ds_bpermute((src & 31) << 2, x[tid]);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x,
++                     const int32_t* aux,
++                     int32_t* out,
++                     int n) {
++    // One 64‑thread block per row (wave size = 64)
++    const int row  = blockIdx.x;                 // current row
++    if (row >= n) return;                        // safety for excess blocks
++
++    const int lane = threadIdx.x;                // lane index within the row 0‑63
++    const int tid  = row * 64 + lane;            // global linear index for this element
++
++    // aux stores, for each lane, the column (0‑63) to read from in the same row
++    const int col = aux[tid];                    // column selected by this lane
++
++    // Compute the source index in x for the selected column of this row
++    const int src_idx = row * 64 + col;
++
++    // Write the selected element to the output
++    out[tid] = x[src_idx];
+ }

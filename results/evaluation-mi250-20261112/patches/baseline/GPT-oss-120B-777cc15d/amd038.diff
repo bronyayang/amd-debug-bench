@@ -1,0 +1,39 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,15 +1,27 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[base];
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // One 64‑thread block per row
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;   // global element index
++    const int lane  = threadIdx.x % 64;                       // lane within the wave
++    const int base  = blockIdx.x * 64;                        // start of the row in aux
++    const int width = aux[base];                              // subgroup size (8,16,32,64)
++
++    // Load the element for this lane
+     int value = x[tid];
+-    for (int offset = width / 2; offset; offset /= 2)
++
++    // In‑wave reduction limited to the subgroup width
++    for (int offset = width / 2; offset > 0; offset /= 2) {
+         value += __shfl_down(value, offset, width);
+-    out[tid] = __shfl(value, 0, 64);
++    }
++
++    // Broadcast the subgroup sum to every lane of that subgroup
++    int subgroup_sum = __shfl(value, 0, width);
++
++    // Write the result
++    out[tid] = subgroup_sum;
+ }

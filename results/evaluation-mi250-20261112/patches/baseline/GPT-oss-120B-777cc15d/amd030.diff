@@ -1,0 +1,42 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,32 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_readfirstlane(x[tid]);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // One 64‑thread block per row
++    const int row   = blockIdx.x;
++    const int lane  = threadIdx.x;               // 0 … 63
++    const int tid   = row * blockDim.x + lane;   // global index
++
++    // Do nothing for blocks beyond the logical number of rows
++    if (row >= n) return;
++
++    // aux is row‑uniform; read the index from the first column of the row
++    int32_t idx = aux[row * 64];                 // aux[row,0]
++
++    // Lane 0 fetches the selected element from x
++    int32_t val = 0;
++    if (lane == 0) {
++        // Ensure idx is within the valid column range [0,63]
++        idx = (idx < 0) ? 0 : ((idx > 63) ? 63 : idx);
++        val = x[row * 64 + idx];
++    }
++
++    // Broadcast the value from lane 0 to the whole wave (64‑lane wave)
++    val = __builtin_amdgcn_readfirstlane(val);
++
++    // Write the repeated value to every column of the row
++    out[tid] = val;
+ }

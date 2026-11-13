@@ -1,0 +1,37 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,26 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __shfl(x[tid], aux[tid], 32);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // One 64‑thread block per row (wave size = 64)
++    const int lane = threadIdx.x;           // 0 .. 63
++    const int row  = blockIdx.x;            // current row
++
++    // Ensure we do not process rows beyond the logical size.
++    if (row >= n) return;
++
++    // Base offset for the current row in the flat tensors.
++    const int row_base = row * 64;
++
++    // Column index selected by the per‑lane auxiliary data.
++    // aux entries are guaranteed to be in [0,63].
++    const int col = aux[row_base + lane];
++
++    // Gather the value from x at the selected column.
++    const int32_t val = x[row_base + col];
++
++    // Write the result to the output at the lane’s position.
++    out[row_base + lane] = val;
+ }

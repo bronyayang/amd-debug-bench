@@ -1,0 +1,12 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -5,8 +5,6 @@
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = (votes >> (lane & 31)) & 1ull;
++    out[tid] = (int32_t)((votes >> lane) & 1ull);
+ }

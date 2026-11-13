@@ -1,0 +1,30 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,12 +3,24 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Global thread index (row * 64 + lane)
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
++    // Base pointer to the start of the current row in x
+     const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64;
++
++    // Each row has 64 int32 elements => 64 * 4 bytes
++    const uint32_t range_bytes = 64 * sizeof(int32_t);
++
++    // Build a raw buffer resource that covers the whole row
+     auto resource = __builtin_amdgcn_make_buffer_rsrc(
+         const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid] * 4, 0, 0);
++
++    // aux[tid] is the lane index to fetch from this row
++    uint32_t offset = static_cast<uint32_t>(aux[tid]) * sizeof(int32_t);
++
++    // Load the selected element
++    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, offset, 0, 0);
++
++    // Store to output
+     out[tid] = __builtin_bit_cast(int32_t, value);
+ }

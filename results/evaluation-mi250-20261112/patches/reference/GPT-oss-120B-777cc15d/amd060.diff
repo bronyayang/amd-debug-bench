@@ -1,0 +1,156 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,34 +2,129 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan {
++    int rows;          // number of rows
++    int cols;          // actual column count
++    int tile;          // padded column count (may be odd)
++    int packed_stride; // (cols+1)/2  – bytes needed for the final packed output
++};
+ 
+-struct Plan { int rows,cols,tile,packed_stride; };
+-__global__ void fused(const double* x,const double* residual,const double* gamma,unsigned char* packed,Plan p) {
+-    int row=blockIdx.x; double sum=0;
+-    for(int j=0;j<p.cols;++j) { double v=x[row*p.cols+j]+residual[row*p.cols+j]; sum+=v*v; }
+-    double inv=1/sqrt(sum/p.cols+1.0/65536);
+-    const int row_bound = ((p.cols+15)/16)*16;
+-    for(int byte=threadIdx.x;byte<p.tile/2;byte+=blockDim.x) {
+-        unsigned char bits=0;
+-        for(int half=0;half<2;++half) {
+-            int j=2*byte+half; double value=0;
+-            if(j<p.cols) value=(x[row*p.cols+j]+residual[row*p.cols+j])*inv*gamma[j];
+-            int q=int(nearbyint(fmin(7.,fmax(-7.,value))));
+-            bits|=(q&15)<<(4*half);
++/* -------------------------------------------------------------------- */
++/*  Fuse: add residual, RMS‑norm, gamma, quantise and pack into bytes    */
++/* -------------------------------------------------------------------- */
++__global__ void fused(const double* x,
++                      const double* residual,
++                      const double* gamma,
++                      unsigned char* packed,
++                      Plan p)
++{
++    const int row = blockIdx.x;          // one block per row
++    const int bytes_per_row = (p.tile + 1) / 2;   // ceil(tile/2)
++
++    // ----------------------------------------------------------------
++    // 1. Compute RMS norm for this row
++    // ----------------------------------------------------------------
++    double sum = 0.0;
++    for (int j = 0; j < p.cols; ++j) {
++        double v = x[row * p.cols + j] + residual[row * p.cols + j];
++        sum += v * v;
++    }
++    const double inv = 1.0 / sqrt(sum / p.cols + 1.0 / 65536.0);
++
++    // ----------------------------------------------------------------
++    // 2. Pack two 4‑bit signed integers per byte
++    // ----------------------------------------------------------------
++    for (int byte = threadIdx.x; byte < bytes_per_row; byte += blockDim.x) {
++        unsigned char bits = 0;
++
++        // low nibble (half == 0) and high nibble (half == 1)
++        for (int half = 0; half < 2; ++half) {
++            const int col = 2 * byte + half;
++            double value = 0.0;
++
++            if (col < p.cols) {
++                value = (x[row * p.cols + col] + residual[row * p.cols + col]) *
++                        inv *
++                        gamma[col];
++            }
++
++            // Clamp to [-7,7] and round to nearest‑even
++            int q = int(nearbyint(fmin(7.0, fmax(-7.0, value))));
++            bits |= static_cast<unsigned char>((q & 0xF) << (4 * half));
+         }
+-        if(byte<row_bound) packed[row*p.packed_stride+byte]=bits;
++
++        // Store into the workspace using the *tile‑based* stride
++        packed[row * bytes_per_row + byte] = bits;
+     }
+ }
+-__global__ void export_bytes(const unsigned char* packed,double* out,int count) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(i<count) out[i]=packed[i];
++
++/* -------------------------------------------------------------------- */
++/*  Export: read the packed bytes and write them out as double values     */
++/* -------------------------------------------------------------------- */
++__global__ void export_bytes(const unsigned char* packed,
++                             double* out,
++                             int rows,
++                             int packed_stride,
++                             int bytes_per_row)
++{
++    const int idx = blockIdx.x * blockDim.x + threadIdx.x;
++    const int total = rows * packed_stride;
++    if (idx >= total) return;
++
++    const int row = idx / packed_stride;
++    const int col = idx % packed_stride;               // byte index inside the row
++    out[idx] = static_cast<double>(packed[row * bytes_per_row + col]);
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*((p[1]+1)/2); }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int((p[1]+1)/2)};
+-    fused<<<plan.rows,64,0,stream>>>((const double*)x,(const double*)y,(const double*)z,(unsigned char*)workspace,plan);
+-    int count=plan.rows*plan.packed_stride;
+-    export_bytes<<<(count+127)/128,128,0,stream>>>((const unsigned char*)workspace,(double*)output,count);
++
++/* -------------------------------------------------------------------- */
++/*  Workspace size query – must cover every byte the kernel writes       */
++/* -------------------------------------------------------------------- */
++extern "C" size_t bench_workspace_bytes(const int64_t* p)
++{
++    // p[0] = rows, p[2] = tile (may be odd)
++    // Each row needs ceil(tile/2) bytes.
++    return static_cast<size_t>(p[0]) *
++           static_cast<size_t>((p[2] + 1) / 2);
++}
++
++/* -------------------------------------------------------------------- */
++/*  Launch wrapper                                                       */
++/* -------------------------------------------------------------------- */
++extern "C" int bench_launch(const void* x,
++                            const void* y,
++                            const void* z,
++                            void* output,
++                            void* workspace,
++                            const int64_t* p,
++                            hipStream_t stream)
++{
++    Plan plan{
++        int(p[0]),               // rows
++        int(p[1]),               // cols
++        int(p[2]),               // tile
++        int((p[1] + 1) / 2)      // packed_stride = (cols+1)/2
++    };
++
++    // fused kernel writes ceil(tile/2) bytes per row
++    fused<<<plan.rows, 64, 0, stream>>>(
++        static_cast<const double*>(x),
++        static_cast<const double*>(y),
++        static_cast<const double*>(z),
++        static_cast<unsigned char*>(workspace),
++        plan);
++
++    const int bytes_per_row = (plan.tile + 1) / 2;
++    const int total_output = plan.rows * plan.packed_stride;
++
++    export_bytes<<<(total_output + 127) / 128,
++                   128,
++                   0,
++                   stream>>>(
++        static_cast<const unsigned char*>(workspace),
++        static_cast<double*>(output),
++        plan.rows,
++        plan.packed_stride,
++        bytes_per_row);
++
+     return int(hipGetLastError());
+ }

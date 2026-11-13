@@ -1,0 +1,26 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,18 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
++    // Global linear thread index
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x;
++
++    // Start of the current row in the flat tensors
+     const int base = blockIdx.x * 128;
+-    const int wave_id = threadIdx.x / 32;
+-    out[tid] = x[base + (wave_id % 2) * 64 + aux[tid]];
++
++    // Identify which 64‑lane wave this thread belongs to (0 or 1)
++    const int wave = threadIdx.x / 64;          // 0 for lanes 0‑63, 1 for 64‑127
++
++    // Gather within the current wave using the per‑lane aux index (0‑63)
++    out[tid] = x[base + wave * 64 + aux[tid]];
+ }

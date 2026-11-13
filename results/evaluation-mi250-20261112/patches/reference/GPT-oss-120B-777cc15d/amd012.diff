@@ -1,0 +1,40 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,29 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint32_t low_count = __builtin_amdgcn_mbcnt_lo(static_cast<uint32_t>(votes), 0);
+-    out[tid] = __builtin_amdgcn_mbcnt_hi(static_cast<uint32_t>(votes >> 32), 0);
++    // One 64‑thread block per row; each thread processes one column.
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x; // global element index
++    const int lane = threadIdx.x;                           // lane id in the 64‑wide wave
++
++    // Predicate: is the current element strictly positive?
++    const bool is_pos = (x[tid] > 0);
++
++    // 64‑bit ballot of the predicate across the whole wave.
++    const uint64_t votes       = __ballot(is_pos);
++    const uint32_t low_votes   = static_cast<uint32_t>(votes);          // bits 0‑31
++    const uint32_t high_votes  = static_cast<uint32_t>(votes >> 32);    // bits 32‑63
++
++    // Population count of set bits *strictly before* the current lane.
++    // mbcnt_lo counts bits in the low half; mbcnt_hi counts bits in the high half.
++    const uint32_t low_cnt  = __builtin_amdgcn_mbcnt_lo(votes, 0);
++    const uint32_t high_cnt = __builtin_amdgcn_mbcnt_hi(high_votes, 0);
++
++    // Combine the two halves. For lanes in the high half, low_cnt already
++    // contains the total count of the whole low half.
++    const uint32_t total_before = (lane < 32) ? low_cnt
++                                             : low_cnt + high_cnt;
++
++    out[tid] = static_cast<int32_t>(total_before);
+ }

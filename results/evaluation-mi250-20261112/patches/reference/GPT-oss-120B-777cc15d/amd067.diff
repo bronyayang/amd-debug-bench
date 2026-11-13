@@ -1,0 +1,118 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,45 +2,83 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan { int routes, experts, tile; };
+ 
+-struct Plan { int routes,experts,tile; };
+-__global__ void count_routes(const int* ids,int* work,Plan p) {
+-    // One header and one suffix slot belong to the workspace layout.
+-    __shared__ int storage[66];
+-    for(int i=threadIdx.x;i<p.experts+2;i+=blockDim.x) storage[i]=0;
++/* Workspace layout (int32 elements):
++ * 0 .. experts-1                : per‑expert counts
++ * experts .. experts+1          : unused (kept for compatibility)
++ * experts+2 .. experts+2+routes-1: raw expert id for each route
++ *   value -1 for dropped routes, otherwise 0 .. experts-1
++ */
++
++__global__ void count_routes(const int* ids, int* work, Plan p) {
++    // Zero per‑expert counters.
++    for (int i = threadIdx.x; i < p.experts; i += blockDim.x)
++        work[i] = 0;
+     __syncthreads();
+-    int* counts=storage+1;
+-    // Stable assignment is used so row identities have a reproducible contract.
+-    if(threadIdx.x==0) {
+-        for(int r=0;r<p.routes;++r) {
+-            int e=ids[r];
+-            if(e>=-1 && e<=p.experts) {
+-                int slot=counts[e]++;
+-                work[p.experts+2+r]=(e+1)*p.routes+slot;
+-            } else work[p.experts+2+r]=-1;
++
++    // Single‑thread ordered scan of all routes.
++    if (threadIdx.x == 0) {
++        for (int r = 0; r < p.routes; ++r) {
++            int e = ids[r];
++            if (e >= 0 && e < p.experts) {
++                work[e]++;                                   // increment count
++                work[p.experts + 2 + r] = e;                 // remember expert
++            } else {
++                // dropped route (e == -1 or e == experts)
++                work[p.experts + 2 + r] = -1;
++            }
+         }
+     }
+-    __syncthreads();
+-    for(int i=threadIdx.x;i<p.experts+2;i+=blockDim.x) work[i]=storage[i];
+ }
+-__global__ void prefix_and_remap(const int* work,int* out,Plan p) {
+-    if(threadIdx.x) return;
+-    int starts[66],total=0;
+-    for(int e=-1;e<=p.experts;++e) {
+-        starts[e+1]=total;
+-        total+=((work[e+1]+p.tile-1)/p.tile)*p.tile;
+-        if(e>=0 && e<p.experts) { out[e]=work[e+1];out[p.experts+e]=starts[e+1]+work[e+1]; }
++
++__global__ void prefix_and_remap(const int* work, int* out, Plan p) {
++    if (threadIdx.x != 0) return;          // single‑thread execution
++
++    // Load counts.
++    int counts[64];                         // maximum supported experts = 64
++    for (int e = 0; e < p.experts; ++e)
++        counts[e] = work[e];
++
++    // Compute tile‑aligned starts, write counts and ends.
++    int starts[64];
++    int total = 0;
++    for (int e = 0; e < p.experts; ++e) {
++        starts[e] = total;
++        total += ((counts[e] + p.tile - 1) / p.tile) * p.tile;   // tile‑aligned size
++        out[e]                 = counts[e];                     // counts
++        out[p.experts + e]     = starts[e] + counts[e];        // ends
+     }
+-    for(int r=0;r<p.routes;++r) {
+-        int row=work[p.experts+2+r];
+-        out[2*p.experts+r]=row<0 ? -1 : starts[row/p.routes]+row%p.routes;
++
++    // Emit stable row mapping for each route.
++    int offsets[64] = {0};
++    for (int r = 0; r < p.routes; ++r) {
++        int e = work[p.experts + 2 + r];   // stored expert id or -1
++        if (e < 0) {
++            out[2 * p.experts + r] = -1;   // dropped route
++        } else {
++            int pos = offsets[e]++;        // stable position within expert segment
++            out[2 * p.experts + r] = starts[e] + pos;
++        }
+     }
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return (p[0]+p[1]+2)*4; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2])};
+-    count_routes<<<1,64,0,stream>>>((const int*)x,(int*)workspace,plan);
+-    prefix_and_remap<<<1,64,0,stream>>>((const int*)workspace,(int*)output,plan);
++
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    // (routes + experts + 2) int32 entries
++    return (p[0] + p[1] + 2) * 4;
++}
++
++extern "C" int bench_launch(const void* x, const void* y, const void* z,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream) {
++    Plan plan{int(p[0]), int(p[1]), int(p[2])};
++
++    // All work fits in a single block; use 64 threads (wave size) for convenience.
++    count_routes<<<1, 64, 0, stream>>>((const int*)x,
++                                      (int*)workspace,
++                                      plan);
++    prefix_and_remap<<<1, 64, 0, stream>>>((const int*)workspace,
++                                          (int*)output,
++                                          plan);
+     return int(hipGetLastError());
+ }

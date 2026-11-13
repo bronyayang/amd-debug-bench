@@ -1,0 +1,24 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,10 +4,15 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t low = __builtin_amdgcn_mbcnt_lo(~0u, 0);
+-    const uint32_t id = low;
+-    out[tid] = x[base + id];
++    // n may be the row count (one block per row) or the total element count.
++    // The launch uses one block per row, so the logical tensor has
++    // gridDim.x * 64 elements; never exceed it.
++    const long long total_logical = (long long)gridDim.x * 64;
++    long long limit = total_logical;
++    if (n > 0 && (long long)n > (long long)gridDim.x && (long long)n < total_logical) {
++        limit = n;
++    }
++    if ((long long)tid < limit) {
++        out[tid] = x[tid];
++    }
+ }

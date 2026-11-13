@@ -1,0 +1,42 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,31 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_update_dpp(x[tid], x[tid], 0x1b, 0xf, 0x5, false);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // One 64‑thread block processes one row (64 elements).
++    const int lane = threadIdx.x;          // 0 … 63
++    const int row  = blockIdx.x;           // which row we are handling
++    const int idx  = row * 64 + lane;      // linear index in the tensors
++
++    // Load the element belonging to this lane.
++    int32_t my_val = x[idx];
++
++    // Shared memory tile for intra‑block communication.
++    __shared__ int32_t tile[64];
++    tile[lane] = my_val;
++    __syncthreads();
++
++    // Determine the source lane that holds the reversed value within the
++    // 4‑lane group that this lane belongs to.
++    int group   = lane / 4;                 // which 4‑lane group (0‑15)
++    int offset  = lane % 4;                 // position inside the group (0‑3)
++    int src_lane = group * 4 + (3 - offset); // reversed position
++
++    // Write the correctly reversed value to the output.
++    out[idx] = tile[src_lane];
++
++    // aux is unused for this operation but kept in the signature
++    // to satisfy the contract.
+ }

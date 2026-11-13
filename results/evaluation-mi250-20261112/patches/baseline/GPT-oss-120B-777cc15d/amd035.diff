@@ -1,0 +1,37 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,27 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // Global linear index: each row has 64 elements
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_perm(aux[tid], x[tid], 0x07060302);
++    const int total = n * 64;               // total elements to process
++
++    if (tid >= total) return;                // guard against out‑of‑range threads
++
++    uint32_t xv = static_cast<uint32_t>(x[tid]);
++    uint32_t av = static_cast<uint32_t>(aux[tid]);
++
++    // Extract the two least‑significant bytes from each operand
++    uint32_t x_b0 =  xv        & 0xFFu;
++    uint32_t x_b1 = (xv >> 8)  & 0xFFu;
++    uint32_t a_b0 =  av        & 0xFFu;
++    uint32_t a_b1 = (av >> 8)  & 0xFFu;
++
++    // Pack as [x_b0, x_b1, a_b0, a_b1] (byte0 = LSB)
++    uint32_t packed = (a_b1 << 24) | (a_b0 << 16) |
++                      (x_b1 << 8)  |  x_b0;
++
++    out[tid] = static_cast<int32_t>(packed);
+ }

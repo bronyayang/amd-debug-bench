@@ -1,0 +1,434 @@
+[
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd049",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd050",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd051",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd052",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd053",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd054",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd055",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd056",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd057",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd058",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd059",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd060",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd061",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd062",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd063",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd064",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd065",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd066",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd067",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd068",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd069",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd070",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd071",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "case_id": "amd072",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd049",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd050",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd051",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd052",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd053",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd054",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd055",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd056",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd057",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd058",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd059",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd060",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd061",
+    "success": true,
+    "attempts": 3
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd062",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd063",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd064",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd065",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd066",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd067",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd068",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd069",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd070",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd071",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "case_id": "amd072",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd049",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd050",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd051",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd052",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd053",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd054",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd055",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd056",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd057",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd058",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd059",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd060",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd061",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd062",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd063",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd064",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd065",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd066",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd067",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd068",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd069",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd070",
+    "success": true,
+    "attempts": 1
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd071",
+    "success": true,
+    "attempts": 2
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "case_id": "amd072",
+    "success": true,
+    "attempts": 1
+  }
+]

@@ -1,0 +1,28 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -26,7 +26,8 @@
+           values{int(p[1]),int(p[3]),int(p[3])},
+           scores{int(p[0]),int(p[1]),int(p[1])},
+           output{int(p[0]),int(p[3]),int(p[3])},
+-          mask{output.cols} {}
++          // mask kept for ABI compatibility; its value is no longer used
++          mask{0} {}
+ };
+ 
+ struct Workspace {
+@@ -72,9 +73,12 @@
+     }
+     for(int j=0;j<4;++j) {
+         int row=row0+(lane/16)*4+j, col=col0+lane%16;
+-        if(row<plan.scores.rows && col<plan.scores.cols)
+-            scores[plan.scores.address(row,col)]=plan.mask.accepts(col)
+-                ? accumulator[j]/sqrtf(float(plan.queries.cols)) : -INFINITY;
++        if(row<plan.scores.rows && col<plan.scores.cols) {
++            // Use the correct column bound (scores.cols == N) instead of the stale mask.
++            scores[plan.scores.address(row,col)] = (col < plan.scores.cols)
++                ? accumulator[j]/sqrtf(float(plan.queries.cols))
++                : -INFINITY;
++        }
+     }
+ }
+ 

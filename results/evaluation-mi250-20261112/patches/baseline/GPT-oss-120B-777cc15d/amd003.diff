@@ -1,0 +1,30 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,20 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ 
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int row_base = __builtin_amdgcn_readfirstlane(base);
+-    const int src = __builtin_amdgcn_readfirstlane(aux[tid]);
++extern "C" __global__
++void candidate_kernel(const int32_t* x,
++                      const int32_t* aux,
++                      int32_t* out,
++                      int n) {
++    // One 64‑thread block per row
++    const int row = blockIdx.x;
++    if (row >= n) return;                 // safety guard
++
++    const int lane = threadIdx.x;          // 0 … 63
++    const int tid  = row * 64 + lane;      // linear index for this element
++
++    const int row_base = row * 64;         // start of the current row in x/out
++    const int src      = aux[tid];         // per‑lane index into the row
++
+     out[tid] = x[row_base + src];
+ }

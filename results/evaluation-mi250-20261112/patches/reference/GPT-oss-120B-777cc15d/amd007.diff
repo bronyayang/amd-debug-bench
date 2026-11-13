@@ -1,0 +1,26 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,18 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Global thread index within the entire tensor
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __popc(static_cast<uint32_t>(votes));
++
++    // Perform a ballot across the whole wave (64 lanes) for the predicate >0
++    const unsigned long long votes = __ballot(x[tid] > 0);
++
++    // Count all set bits in the 64‑bit mask
++    const int32_t count = static_cast<int32_t>(__builtin_popcountll(votes));
++
++    // Write the same count to every lane of the row
++    out[tid] = count;
+ }

@@ -1,0 +1,32 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,25 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_mov_dpp(x[tid], 0x141, 0xf, 0xf, false);
++    if (tid >= n) return;
++
++    const int lane = threadIdx.x & 63;  // 0..63 within wave
++
++    // Reverse values inside each contiguous 16-lane group:
++    // groups: [0..15], [16..31], [32..47], [48..63]
++    const int group_base = lane & ~15;
++    const int lane_in_group = lane & 15;
++    const int src_lane = group_base + (15 - lane_in_group);
++
++    // ds_bpermute expects byte address of source lane register
++    const unsigned src_addr = (unsigned)(src_lane * 4);
++
++    int32_t v = x[tid];
++    int32_t shuffled = __builtin_amdgcn_ds_bpermute(src_addr, v);
++
++    out[tid] = shuffled;
+ }

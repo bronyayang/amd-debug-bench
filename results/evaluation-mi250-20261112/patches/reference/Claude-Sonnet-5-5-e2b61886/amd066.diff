@@ -1,0 +1,21 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -12,15 +12,15 @@
+     for(int block=0;block<p.blocks_per_split;++block)
+         for(int j=0;j<p.tile;++j) {
+             int q=first+block*p.tile+j;
+-            if(q<p.physical) value+=a[(i/p.n)*p.physical+q]*b[q*p.n+i%p.n];
++            if(q<p.k) value+=a[(size_t)(i/p.n)*p.physical+q]*b[(size_t)q*p.n+i%p.n];
+         }
+-    partial[split*p.m*p.n+i]=value;
++    partial[(size_t)split*p.m*p.n+i]=value;
+ }
+ __global__ void reduce_epilogue(const double* partial,const double* extras,double* out,Plan p) {
+     int i=blockIdx.x*blockDim.x+threadIdx.x,count=p.m*p.n;
+     if(i>=count) return;
+     double value=0;
+-    for(int split=0;split<p.actual;++split) value+=partial[split*count+i];
++    for(int split=0;split<p.actual;++split) value+=partial[(size_t)split*count+i];
+     out[i]=value*extras[count+i]+extras[i];
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[1]*p[4]*8; }

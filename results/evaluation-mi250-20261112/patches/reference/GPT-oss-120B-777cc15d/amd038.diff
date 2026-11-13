@@ -1,0 +1,37 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,15 +1,28 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
++    // Global thread index
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x;
++    // Width of the contiguous subgroup for this row (all lanes in the row have the same value)
+     const int base = blockIdx.x * 64;
+-    const int width = aux[base];
++    const int width = aux[base];            // e.g. 8, 16, 32, or 64
++
++    // Load the element belonging to this lane
+     int value = x[tid];
+-    for (int offset = width / 2; offset; offset /= 2)
++
++    // In‑place reduction inside the subgroup.
++    // __shfl_down respects the width argument, so it never reads outside the subgroup.
++    for (int offset = width / 2; offset > 0; offset /= 2) {
+         value += __shfl_down(value, offset, width);
+-    out[tid] = __shfl(value, 0, 64);
++    }
++
++    // Broadcast the subgroup sum to every lane of the same subgroup.
++    // Using 'width' guarantees the correct repetition pattern.
++    int result = __shfl(value, 0, width);
++
++    // Write the result.
++    out[tid] = result;
+ }

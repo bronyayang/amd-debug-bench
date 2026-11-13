@@ -1,0 +1,41 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,15 +1,30 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64 * sizeof(int32_t);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // One 64‑thread block per row
++    const int lane = threadIdx.x;                 // 0 … 63
++    const int row  = blockIdx.x;                  // current row
++    const int tid  = row * 64 + lane;             // global thread id
++
++    // Byte range covering the whole input tensor (n rows × 64 columns)
++    const uint32_t range_bytes = static_cast<uint32_t>(n) * 64u * sizeof(int32_t);
++
++    // Build a raw buffer descriptor for x
+     auto resource = __builtin_amdgcn_make_buffer_rsrc(
+         const_cast<int32_t*>(x), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid] * 4, 0, 0);
++
++    // Compute the byte offset: (row_offset + column) * 4
++    const uint32_t row_offset_elems = static_cast<uint32_t>(row) * 64u;
++    const uint32_t col_index        = static_cast<uint32_t>(aux[tid]); // 0‑63
++    const uint32_t byte_offset      = (row_offset_elems + col_index) * sizeof(int32_t);
++
++    // Load the selected element from x
++    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, byte_offset, 0, 0);
++
++    // Store result
+     out[tid] = __builtin_bit_cast(int32_t, value);
+ }

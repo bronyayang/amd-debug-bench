@@ -68,6 +68,18 @@ class RecoveryTests(unittest.TestCase):
         client.complete([],16384)
         self.assertEqual(json.loads((folder/'call-01.json').read_text())['status'],'completed')
 
+    def test_inflight_journal_is_not_counted_twice_on_recovery(self):
+        old=self.root/'saved';new=self.root/'new'
+        request={'messages':[],'max_tokens':16384}
+        bench.write_json(old/'api-calls/call-01.json',{'request_sha256':harness.fingerprint(request),
+            'status':'inflight','usage':None,'possibly_billed':True})
+        bench.write_json(old/'attempt-1/request.json',request)
+        recovery.RECOVERY_MAP[str(new.resolve())]=old
+        client=recovery.RecoveringClient(None,new/'api-calls')
+        client.initialize()
+        self.assertEqual(len(list((new/'api-calls').glob('call-*.json'))),1)
+        self.assertEqual(json.loads((new/'api-calls/call-01.json').read_text())['status'],'interrupted_unknown')
+
 
 if __name__=='__main__':
     unittest.main()

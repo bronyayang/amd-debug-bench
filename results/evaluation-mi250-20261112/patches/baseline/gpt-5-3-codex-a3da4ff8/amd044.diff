@@ -1,0 +1,30 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,22 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_update_dpp(x[tid], x[tid], 0x1b, 0xf, 0x5, false);
++    const int row = blockIdx.x;
++    const int lane = threadIdx.x;  // blockDim.x is 64 per contract
++    const int idx = row * 64 + lane;
++
++    // Reverse within each contiguous 4-lane group:
++    // [0,1,2,3] -> [3,2,1,0], [4,5,6,7] -> [7,6,5,4], ...
++    const int src_lane = (lane & ~3) | (3 - (lane & 3));
++    const int src_idx = row * 64 + src_lane;
++
++    // n is total logical element count; guard against any overrun.
++    if (idx < n) {
++        out[idx] = x[src_idx];
++    }
++
++    (void)aux; // aux is not needed for this operation
+ }

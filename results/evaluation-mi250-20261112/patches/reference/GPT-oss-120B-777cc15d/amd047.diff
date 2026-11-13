@@ -1,0 +1,38 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,16 +1,25 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
++
++__global__ void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
++                                 int32_t* out, int /*n*/) {
++    // Global thread index (each block handles one 64‑element row)
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    int value = x[tid];
+-    for (int offset = 16; offset; offset /= 2) {
+-        const int other = __shfl_down(value, offset, 64);
+-        value = value > other ? value : other;
++
++    // Load the element belonging to this lane
++    int max_val = x[tid];
++
++    // Full‑wave reduction using xor shuffle (wave size = 64 on the target GPU)
++#pragma unroll
++    for (int offset = 1; offset < 64; offset <<= 1) {
++        int other = __shfl_xor(max_val, offset, 64);
++        max_val = max_val > other ? max_val : other;
+     }
+-    out[tid] = __shfl(value, 0, 64);
++
++    // Broadcast the row maximum to all lanes of the wave
++    max_val = __shfl(max_val, 0, 64);
++
++    // Write the result for every lane
++    out[tid] = max_val;
+ }

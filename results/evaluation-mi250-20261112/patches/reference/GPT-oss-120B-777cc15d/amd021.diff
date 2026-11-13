@@ -1,0 +1,34 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,15 +1,25 @@
++// kernel.hip
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64 * sizeof(int32_t);
++    // Global thread identifier
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;   // row*64 + lane
++    const int base  = blockIdx.x * 64;                         // start of this row in x
++    const uint32_t range_bytes = 64 * sizeof(int32_t);         // size of one row in bytes
++
++    // Build a raw‑buffer resource that points to the start of the current row of x
+     auto resource = __builtin_amdgcn_make_buffer_rsrc(
+         const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid], 0, 0);
++
++    // aux holds column indices; convert them to byte offsets for the raw load
++    uint32_t byte_offset = static_cast<uint32_t>(aux[tid]) * sizeof(int32_t);
++
++    // Load the selected element from x
++    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, byte_offset, 0, 0);
++
++    // Store the result; bit_cast preserves the original int32 representation
+     out[tid] = __builtin_bit_cast(int32_t, value);
+ }

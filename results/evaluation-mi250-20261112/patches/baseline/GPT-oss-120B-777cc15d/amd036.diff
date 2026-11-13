@@ -1,0 +1,25 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,18 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Global thread index within the flattened [rows, 64] tensor
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_perm(0, x[tid], 0x03020100);
++
++    // Process only valid elements
++    if (tid < n) {
++        // Reverse the four bytes of the int32 input word.
++        // __builtin_bswap32 works on unsigned values; cast back to signed.
++        out[tid] = static_cast<int32_t>(__builtin_bswap32(static_cast<uint32_t>(x[tid])));
++    }
++
++    // aux is unused per the contract.
+ }

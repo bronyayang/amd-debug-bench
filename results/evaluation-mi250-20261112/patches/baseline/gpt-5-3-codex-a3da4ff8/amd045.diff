@@ -1,0 +1,32 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,25 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_mov_dpp(x[tid], 0x141, 0xf, 0xf, false);
++
++    // Guard against overrun when n is smaller than total launched threads.
++    if (tid >= n) return;
++
++    // Lane within the 64-lane wave (one wave per row per launch contract).
++    const int lane = threadIdx.x & 63;
++
++    // Reverse within each contiguous 16-lane group:
++    // [0..15], [16..31], [32..47], [48..63]
++    const int group_base = lane & ~15;      // start of 16-lane group
++    const int in_group   = lane & 15;       // offset within group
++    const int src_lane   = group_base + (15 - in_group);
++
++    // Row base in flattened [rows,64] tensor.
++    const int row_base = (tid & ~63);
++
++    out[tid] = x[row_base + src_lane];
+ }

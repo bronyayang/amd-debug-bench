@@ -1,0 +1,27 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,20 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_readfirstlane(x[tid]);
++    if (tid >= n) return;
++
++    const int row_base = blockIdx.x * 64;
++
++    // aux is row-uniform by contract; read from lane 0 position of the row.
++    int idx_in_row = aux[row_base];
++    // Contract says [0,63], keep safe clamp to avoid OOB on unexpected data.
++    if (idx_in_row < 0) idx_in_row = 0;
++    if (idx_in_row > 63) idx_in_row = 63;
++
++    const int32_t v = x[row_base + idx_in_row];
++    out[tid] = v;
+ }

@@ -1,0 +1,29 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,16 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t low = __builtin_amdgcn_mbcnt_lo(~0u, 0);
+-    const uint32_t id = low;
+-    out[tid] = x[base + id];
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
++                      int32_t* out, int n) {
++    // One 64‑thread block per row; each thread copies its own element.
++    int row  = blockIdx.x;          // row index
++    int lane = threadIdx.x;         // lane index 0..63
++    int idx  = row * 64 + lane;     // flat index into the tensors
++
++    // Protect against launching more blocks than rows.
++    if (row < n) {
++        out[idx] = x[idx];
++    }
+ }

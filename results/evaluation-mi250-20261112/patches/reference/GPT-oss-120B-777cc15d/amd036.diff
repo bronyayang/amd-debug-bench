@@ -1,0 +1,26 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,16 @@
++// kernel.hip
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
++                     int32_t* out, int n) {
++    // Global thread index (one 64‑thread block per row)
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_perm(0, x[tid], 0x03020100);
++
++    // Guard against accidental over‑run (harmless if the launch is exact)
++    if (tid < n) {
++        // 0x00010203 = reverse bytes: dst[0]=src[3], dst[1]=src[2], dst[2]=src[1], dst[3]=src[0]
++        out[tid] = __builtin_amdgcn_perm(0, x[tid], 0x00010203);
++    }
+ }

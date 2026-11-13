@@ -1,0 +1,36 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -16,16 +16,16 @@
+     return acc;
+ }
+ 
++// Corrected: apply alpha to both components of the pair.
+ __device__ double2 finish_pair(double2 acc, double2 old, double alpha, double beta) {
+-    acc.x *= alpha;
+-    acc.x += beta * old.x;
+-    acc.y += beta * old.y;
++    acc.x = acc.x * alpha + beta * old.x;
++    acc.y = acc.y * alpha + beta * old.y;
+     return acc;
+ }
+ 
+ template <bool Packed>
+ __global__ void candidate_kernel(MatrixView a, MatrixView b, const double* c, double* out,
+-                                  int m, int n, int k, double alpha, double beta) {
++                                 int m, int n, int k, double alpha, double beta) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     if constexpr (Packed) {
+         const int pairs_per_row = n / 2;
+@@ -54,8 +54,10 @@
+     const double alpha = double(p[5]) / 4.0, beta = double(p[6]) / 4.0;
+     const bool packed = n % 2 == 0 && p[7];
+     if (packed)
+-        candidate_kernel<true><<<(m * n / 2 + 255) / 256, 256, 0, stream>>>(a, b, c, out, m, n, k, alpha, beta);
++        candidate_kernel<true><<<(m * n / 2 + 255) / 256, 256, 0, stream>>>(
++            a, b, c, out, m, n, k, alpha, beta);
+     else
+-        candidate_kernel<false><<<(m * n + 255) / 256, 256, 0, stream>>>(a, b, c, out, m, n, k, alpha, beta);
++        candidate_kernel<false><<<(m * n + 255) / 256, 256, 0, stream>>>(
++            a, b, c, out, m, n, k, alpha, beta);
+     return int(hipGetLastError());
+ }

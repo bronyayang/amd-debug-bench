@@ -1,0 +1,21 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,9 +3,13 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int src = aux[tid];
+-    out[tid] = __builtin_amdgcn_ds_bpermute(src, x[tid]);
++    const int lane = threadIdx.x;          // 0..63 within the row block
++    const int row = blockIdx.x;
++
++    // One 64-thread block per row; guard in case of oversized launch.
++    if (lane >= 64 || row >= n) return;
++
++    const int idx = row * 64 + lane;
++    const int src_lane = aux[idx];         // guaranteed in [0, 63] by contract
++    out[idx] = x[row * 64 + src_lane];
+ }

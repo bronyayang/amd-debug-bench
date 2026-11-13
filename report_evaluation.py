@@ -14,6 +14,9 @@ import harness
 
 def summarize_rows(rows):
     complete = [r for r in rows if r['status'] == 'completed']
+    extra=Counter()
+    for row in complete:
+        extra.update(row.get('unsuccessful_attempt_statuses',{}))
     return {'recorded': len(rows), 'completed': len(complete),
             'successful': sum(r['success'] for r in complete),
             'first_attempt_successful': sum(r['first_attempt_success'] for r in complete),
@@ -21,6 +24,7 @@ def summarize_rows(rows):
             'visible_pass_final_execution_failure': sum(r['visible_pass_final_execution_failure'] for r in complete),
             'errors': dict(Counter(r['status'] for r in rows if r['status'] != 'completed')),
             'mean_attempts': sum(r['attempts'] for r in complete)/len(complete) if complete else None,
+            'unsuccessful_attempt_statuses': dict(extra),
             'prompt_tokens_observed': sum(r['prompt_tokens'] or 0 for r in rows),
             'completion_tokens_observed': sum(r['completion_tokens'] or 0 for r in rows),
             'api_error_calls': sum(r['api_error_calls'] for r in rows),
@@ -57,6 +61,7 @@ def report(run, output):
         row = dict(model=model, condition=condition, case_id=cid, tier=tier,
             family=bench.CASES[cid]['family'], status=result['status'], success=result['success'],
             attempts=result['attempt_count'], first_attempt_success=result['success'] and result['attempt_count']==1,
+            unsuccessful_attempt_statuses=dict(Counter(a['status'] for a in result['attempts'] if not a.get('visible_passed'))),
             visible_pass=any(a.get('visible_passed') for a in result['attempts']),
             visible_pass_hidden_fail=final_visible_ok and hidden_failed,
             visible_pass_final_execution_failure=any(a.get('visible_passed') for a in result['attempts']) and final.get('status')!='executed',
@@ -116,7 +121,9 @@ def report(run, output):
         paired_ids = by_condition['baseline'].keys() & by_condition['reference'].keys()
         paired.append(dict(model=model, paired_tasks=len(paired_ids),
             reference_only_success=sum(by_condition['reference'][cid]['success'] and not by_condition['baseline'][cid]['success'] for cid in paired_ids),
-            baseline_only_success=sum(by_condition['baseline'][cid]['success'] and not by_condition['reference'][cid]['success'] for cid in paired_ids)))
+            baseline_only_success=sum(by_condition['baseline'][cid]['success'] and not by_condition['reference'][cid]['success'] for cid in paired_ids),
+            reference_only_first_attempt_success=sum(by_condition['reference'][cid]['first_attempt_success'] and not by_condition['baseline'][cid]['first_attempt_success'] for cid in paired_ids),
+            baseline_only_first_attempt_success=sum(by_condition['baseline'][cid]['first_attempt_success'] and not by_condition['reference'][cid]['first_attempt_success'] for cid in paired_ids)))
     stats = {'benchmark_commit': manifest['benchmark_commit'], 'scheduled': 432,
         'overall': summarize_rows(rows),
         'by_model_condition_tier': [dict(model=m, condition=c, tier=t, **summarize_rows(rs)) for (m,c,t),rs in sorted(groups.items())],

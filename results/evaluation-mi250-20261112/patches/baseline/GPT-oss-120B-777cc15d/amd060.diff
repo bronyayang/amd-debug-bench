@@ -1,0 +1,135 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,34 +2,107 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan {
++    int rows, cols, tile, packed_stride;
++};
+ 
+-struct Plan { int rows,cols,tile,packed_stride; };
+-__global__ void fused(const double* x,const double* residual,const double* gamma,unsigned char* packed,Plan p) {
+-    int row=blockIdx.x; double sum=0;
+-    for(int j=0;j<p.cols;++j) { double v=x[row*p.cols+j]+residual[row*p.cols+j]; sum+=v*v; }
+-    double inv=1/sqrt(sum/p.cols+1.0/65536);
+-    const int row_bound = ((p.cols+15)/16)*16;
+-    for(int byte=threadIdx.x;byte<p.tile/2;byte+=blockDim.x) {
+-        unsigned char bits=0;
+-        for(int half=0;half<2;++half) {
+-            int j=2*byte+half; double value=0;
+-            if(j<p.cols) value=(x[row*p.cols+j]+residual[row*p.cols+j])*inv*gamma[j];
+-            int q=int(nearbyint(fmin(7.,fmax(-7.,value))));
+-            bits|=(q&15)<<(4*half);
++// ---------------------------------------------------------------------------
++// fused kernel
++// ---------------------------------------------------------------------------
++//  - Compute v = x + residual per element, accumulate L2 norm.
++//  - Compute RMS‑norm factor with epsilon = 1/65536.
++//  - For each pair of columns produce two 4‑bit signed integers in a byte.
++//  - Only write up to the true packed stride (ceil(cols/2)) to avoid
++//    workspace overruns.
++// ---------------------------------------------------------------------------
++__global__ void fused(const double* x,
++                      const double* residual,
++                      const double* gamma,
++                      unsigned char* packed,
++                      Plan p) {
++    int row = blockIdx.x;
++    // -----------------------------------------------------------------------
++    // 1) Compute sum of squares for the row.
++    // -----------------------------------------------------------------------
++    double sum = 0.0;
++    for (int j = 0; j < p.cols; ++j) {
++        double v = x[row * p.cols + j] + residual[row * p.cols + j];
++        sum += v * v;
++    }
++
++    // -----------------------------------------------------------------------
++    // 2) RMS‑norm scaling factor.
++    // -----------------------------------------------------------------------
++    double inv = 1.0 / sqrt(sum / p.cols + 1.0 / 65536.0);
++
++    // -----------------------------------------------------------------------
++    // 3) Encode two columns per byte, but only for the bytes that belong to the
++    //    packed output (i.e. up to packed_stride).
++    // -----------------------------------------------------------------------
++    int max_bytes = p.packed_stride;               // ceil(cols/2)
++    for (int byte = threadIdx.x; byte < max_bytes; byte += blockDim.x) {
++        unsigned char bits = 0;
++        // each byte holds two 4‑bit values (low nibble = half==0, high nibble = half==1)
++        for (int half = 0; half < 2; ++half) {
++            int j = 2 * byte + half;               // column index
++            double value = 0.0;
++            if (j < p.cols) {
++                double v = (x[row * p.cols + j] + residual[row * p.cols + j]) * inv * gamma[j];
++                // clamp to [-7,7] and round to nearest‑even
++                int q = int(nearbyint(fmin(7.0, fmax(-7.0, v))));
++                bits |= (q & 0xF) << (4 * half);
++            }
++            // if j >= cols we leave the corresponding nibble as 0 (already cleared)
+         }
+-        if(byte<row_bound) packed[row*p.packed_stride+byte]=bits;
++        packed[row * p.packed_stride + byte] = bits;
+     }
+ }
+-__global__ void export_bytes(const unsigned char* packed,double* out,int count) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(i<count) out[i]=packed[i];
++
++// ---------------------------------------------------------------------------
++// export kernel – expands packed bytes to double output (one double per byte)
++// ---------------------------------------------------------------------------
++__global__ void export_bytes(const unsigned char* packed, double* out, int count) {
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
++    if (i < count) out[i] = packed[i];
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*((p[1]+1)/2); }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int((p[1]+1)/2)};
+-    fused<<<plan.rows,64,0,stream>>>((const double*)x,(const double*)y,(const double*)z,(unsigned char*)workspace,plan);
+-    int count=plan.rows*plan.packed_stride;
+-    export_bytes<<<(count+127)/128,128,0,stream>>>((const unsigned char*)workspace,(double*)output,count);
+-    return int(hipGetLastError());
++
++// ---------------------------------------------------------------------------
++// ABI‑compatible entry points
++// ---------------------------------------------------------------------------
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    // rows * packed_stride  (packed_stride = ceil(cols/2))
++    return static_cast<size_t>(p[0]) * static_cast<size_t>((p[1] + 1) / 2);
+ }
++
++extern "C" int bench_launch(const void* x,
++                            const void* y,
++                            const void* z,
++                            void* output,
++                            void* workspace,
++                            const int64_t* p,
++                            hipStream_t stream) {
++    Plan plan{
++        static_cast<int>(p[0]),          // rows
++        static_cast<int>(p[1]),          // cols
++        static_cast<int>(p[2]),          // tile (unused after fix)
++        (static_cast<int>(p[1]) + 1) / 2 // packed_stride = ceil(cols/2)
++    };
++
++    // Launch fused kernel: one block per row, 64 threads (wave size)
++    fused<<<plan.rows, 64, 0, stream>>>(
++        static_cast<const double*>(x),
++        static_cast<const double*>(y),
++        static_cast<const double*>(z),
++        static_cast<unsigned char*>(workspace),
++        plan);
++
++    // Export packed bytes as double values
++    int count = plan.rows * plan.packed_stride;
++    export_bytes<<<(count + 127) / 128, 128, 0, stream>>>(
++        static_cast<const unsigned char*>(workspace),
++        static_cast<double*>(output),
++        count);
++
++    // Return HIP error code (0 == success)
++    return static_cast<int>(hipGetLastError());
++}

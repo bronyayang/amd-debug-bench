@@ -1,0 +1,165 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,45 +2,130 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan { int routes, experts, tile; };
+ 
+-struct Plan { int routes,experts,tile; };
+-__global__ void count_routes(const int* ids,int* work,Plan p) {
+-    // One header and one suffix slot belong to the workspace layout.
+-    __shared__ int storage[66];
+-    for(int i=threadIdx.x;i<p.experts+2;i+=blockDim.x) storage[i]=0;
++/* -------------------------------------------------------------------------
++ *  Kernel: count_routes
++ *
++ *  * Counts per expert are written to the first (experts+2) slots of the
++ *    workspace (the extra slots hold counts for the two “dropped” IDs:
++ *    -1 and E).  They are placed at work[0] … work[experts+1].
++ *
++ *  * For each input route we write a mapping entry into
++ *    work[experts+2 + r].  Valid routes are encoded as
++ *        (expert+1) * routes + slot          (slot = stable order)
++ *    while dropped routes (ID == -1 or ID == E) are written as -1.
++ * ------------------------------------------------------------------------- */
++__global__ void count_routes(const int* ids, int* work, Plan p) {
++    /* Workspace layout:
++     *   work[0]                : count of ID == -1
++     *   work[1 .. experts]    : counts for expert 0 .. experts-1
++     *   work[experts+1]        : count of ID == E
++     *   work[experts+2 + r]    : mapping for route r
++     */
++    __shared__ int storage[66];                     // enough for max experts+2
++    for (int i = threadIdx.x; i < p.experts + 2; i += blockDim.x)
++        storage[i] = 0;                            // initialise counts
+     __syncthreads();
+-    int* counts=storage+1;
+-    // Stable assignment is used so row identities have a reproducible contract.
+-    if(threadIdx.x==0) {
+-        for(int r=0;r<p.routes;++r) {
+-            int e=ids[r];
+-            if(e>=-1 && e<=p.experts) {
+-                int slot=counts[e]++;
+-                work[p.experts+2+r]=(e+1)*p.routes+slot;
+-            } else work[p.experts+2+r]=-1;
++
++    int* counts = storage + 1;                     // counts[-1] is at storage[0]
++
++    if (threadIdx.x == 0) {
++        for (int r = 0; r < p.routes; ++r) {
++            int e = ids[r];
++            /* Increment the appropriate count slot (including the two
++             * “dropped” buckets) so that the stable ordering works
++             * uniformly.  The mapping entry is only produced for valid
++             * expert IDs; otherwise we write -1. */
++            if (e >= -1 && e <= p.experts) {
++                int slot = counts[e]++;            // stable slot within this bucket
++                if (e >= 0 && e < p.experts) {
++                    /* Valid expert: encode as (e+1)*routes + slot */
++                    work[p.experts + 2 + r] = (e + 1) * p.routes + slot;
++                } else {
++                    /* Dropped route – we do NOT encode a row number */
++                    work[p.experts + 2 + r] = -1;
++                }
++            } else {
++                work[p.experts + 2 + r] = -1;
++            }
+         }
+     }
+     __syncthreads();
+-    for(int i=threadIdx.x;i<p.experts+2;i+=blockDim.x) work[i]=storage[i];
++
++    /* Copy the per‑bucket counts (including the two dropped buckets) to the
++     * workspace so that the next kernel can read them. */
++    for (int i = threadIdx.x; i < p.experts + 2; i += blockDim.x)
++        work[i] = storage[i];
+ }
+-__global__ void prefix_and_remap(const int* work,int* out,Plan p) {
+-    if(threadIdx.x) return;
+-    int starts[66],total=0;
+-    for(int e=-1;e<=p.experts;++e) {
+-        starts[e+1]=total;
+-        total+=((work[e+1]+p.tile-1)/p.tile)*p.tile;
+-        if(e>=0 && e<p.experts) { out[e]=work[e+1];out[p.experts+e]=starts[e+1]+work[e+1]; }
++
++/* -------------------------------------------------------------------------
++ *  Kernel: prefix_and_remap
++ *
++ *  * Computes tiled‑aligned starts for each expert, using only the counts of
++ *    *valid* experts.  The dropped‑route buckets are ignored.
++ *
++ *  * Writes:
++ *      out[0 .. experts-1]                 : counts per expert
++ *      out[experts .. 2*experts-1]         : ends (start + count) per expert
++ *      out[2*experts + r]                  : final mapping for each route
++ * ------------------------------------------------------------------------- */
++__global__ void prefix_and_remap(const int* work, int* out, Plan p) {
++    if (threadIdx.x) return;   // single‑threaded work
++
++    int starts[66];             // enough for max experts
++    int total = 0;
++
++    /* Compute starts for valid experts only.  work[1] … work[experts] hold the
++     * counts for expert 0 … experts‑1. */
++    for (int e = 0; e < p.experts; ++e) {
++        starts[e] = total;
++        int cnt = work[e + 1];
++        total += ((cnt + p.tile - 1) / p.tile) * p.tile;   // tile‑aligned stride
++        out[e]               = cnt;                        // counts
++        out[p.experts + e]   = starts[e] + cnt;            // ends (non‑aligned)
+     }
+-    for(int r=0;r<p.routes;++r) {
+-        int row=work[p.experts+2+r];
+-        out[2*p.experts+r]=row<0 ? -1 : starts[row/p.routes]+row%p.routes;
++
++    /* Remap routes using the stable ordering encoded by count_routes. */
++    for (int r = 0; r < p.routes; ++r) {
++        int encoded = work[p.experts + 2 + r];
++        if (encoded < 0) {
++            out[2 * p.experts + r] = -1;
++        } else {
++            int e_plus_one = encoded / p.routes;   // = expert + 1
++            int slot       = encoded % p.routes;
++            int expert     = e_plus_one - 1;       // recover original expert id
++            out[2 * p.experts + r] = starts[expert] + slot;
++        }
+     }
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return (p[0]+p[1]+2)*4; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2])};
+-    count_routes<<<1,64,0,stream>>>((const int*)x,(int*)workspace,plan);
+-    prefix_and_remap<<<1,64,0,stream>>>((const int*)workspace,(int*)output,plan);
+-    return int(hipGetLastError());
++
++/* -------------------------------------------------------------------------
++ *  ABI‑exposed helpers
++ * ------------------------------------------------------------------------- */
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    /* Workspace must hold:
++     *   (experts + 2) count slots  +  routes mapping slots
++     */
++    return static_cast<size_t>((p[1] + 2 + p[0]) * 4);
+ }
++
++extern "C" int bench_launch(const void* x, const void* y, const void* z,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream) {
++    Plan plan{static_cast<int>(p[0]),
++              static_cast<int>(p[1]),
++              static_cast<int>(p[2])};
++
++    count_routes<<<1, 64, 0, stream>>>(
++        static_cast<const int*>(x),
++        static_cast<int*>(workspace),
++        plan);
++
++    prefix_and_remap<<<1, 64, 0, stream>>>(
++        static_cast<const int*>(workspace),
++        static_cast<int*>(output),
++        plan);
++
++    return static_cast<int>(hipGetLastError());
++}

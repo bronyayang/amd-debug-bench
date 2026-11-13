@@ -1,0 +1,35 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,24 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // Global thread identifier
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;
++    // Lane index within the 64‑thread wave (one block per row)
++    const int lane  = threadIdx.x;              // threadIdx.x ∈ [0,63]
++    // Base address of the current row in the aux tensor
++    const int base  = blockIdx.x * 64;
++    // Row‑uniform distance (same for all lanes in the row)
+     const int distance = aux[base];
+-    const int next = __shfl_down(x[tid], distance, 32);
+-    out[tid] = lane + distance < 64 ? next - x[tid] : 0;
++
++    // Perform a wave‑wide shuffle to fetch x[lane + distance]
++    // Width set to 64 so the whole wave participates.
++    const int32_t next = __shfl_down(x[tid], distance, 64);
++
++    // Output the difference when the target lane is within bounds,
++    // otherwise output zero.
++    out[tid] = (lane + distance < 64) ? (next - x[tid]) : 0;
+ }

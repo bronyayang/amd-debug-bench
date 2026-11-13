@@ -1,0 +1,32 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,11 +3,24 @@
+ 
+ struct RoutePlan { int tokens, experts, k, n, tiles, groups; };
+ 
+-__device__ int schedule_tile(int linear, int total, int groups) {
+-    const int cluster = linear % groups;
+-    const int local = linear / groups;
+-    const int quotient = total / groups;
+-    return cluster * quotient + local;
++__device__ __forceinline__ int schedule_tile(int linear, int total, int groups) {
++    // Map launch-order index -> logical work index while distributing remainder
++    // tiles across the first groups. This is a bijection for linear in [0,total).
++    if (groups <= 1) return linear;
++    int q = total / groups;
++    int r = total % groups;
++
++    int split = (q + 1) * r;
++    if (linear < split) {
++        int cluster = linear / (q + 1);
++        int local = linear % (q + 1);
++        return cluster + local * groups;
++    } else {
++        int t = linear - split;
++        int cluster = r + t / q;
++        int local = t % q;
++        return cluster + (local + 1) * groups - groups;
++    }
+ }
+ 
+ __global__ void clear_result(double* out, int count) {

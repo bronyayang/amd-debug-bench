@@ -1,0 +1,43 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,16 +1,27 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64 * sizeof(int32_t);
+-    auto resource = __builtin_amdgcn_make_buffer_rsrc(
+-        const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    const int window = aux[base];
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, (lane % 32) * 4, window, 0);
+-    out[tid] = __builtin_bit_cast(int32_t, value);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x,
++                      const int32_t* aux,
++                      int32_t* out,
++                      int n)            // n = number of rows
++{
++    // Each block processes one row; guard against extra blocks.
++    const int row = blockIdx.x;
++    if (row >= n) return;
++
++    // lane within the 64‑thread block
++    const int lane   = threadIdx.x;                // 0 … 63
++    const int col    = lane % 32;                  // 0 … 31 (repeated)
++
++    // aux is row‑uniform; take the first element of the row.
++    const int base_offset = aux[row * 64];         // offset in *elements*
++
++    // Global indices
++    const int src_idx = row * 64 + base_offset + col;
++    const int dst_idx = row * 64 + lane;
++
++    // Load from x and store to out.
++    out[dst_idx] = x[src_idx];
+ }

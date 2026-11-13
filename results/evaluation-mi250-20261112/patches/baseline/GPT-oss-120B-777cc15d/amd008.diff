@@ -1,0 +1,31 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __ffs(static_cast<uint32_t>(votes)) - 1;
++    // One 64‑thread block per row
++    const int lane   = threadIdx.x;                // 0 … 63 within the row
++    const int row    = blockIdx.x;                 // row index
++    const int index  = row * 64 + lane;            // linear index into tensors
++
++    // Guard against launching more blocks than rows
++    if (row >= n) return;
++
++    // 64‑bit ballot across the whole wave (the block)
++    unsigned long long votes = __ballot(x[index] > 0);
++
++    // Find first set bit; if none, return -1
++    int first_positive = (votes != 0ULL) ? __builtin_ctzll(votes) : -1;
++
++    out[index] = first_positive;
+ }

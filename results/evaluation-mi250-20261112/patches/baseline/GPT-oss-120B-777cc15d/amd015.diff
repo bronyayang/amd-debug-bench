@@ -1,0 +1,28 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,17 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = x[tid] + __shfl_xor(x[tid], aux[base], 32);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                      int32_t* out, int n) {
++    // One 64‑thread block per row (n rows)
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x; // global element index
++    const int row   = blockIdx.x;                            // current row
++    const int mask  = aux[row * 64];                         // uniform XOR mask for the row
++
++    // Perform the required operation:
++    // out[row, lane] = x[row, lane] + x[row, lane ^ mask]
++    int32_t val = x[tid];
++    int32_t shuffled = __shfl_xor(val, mask, 64); // full wave size (64 lanes)
++    out[tid] = val + shuffled;
+ }

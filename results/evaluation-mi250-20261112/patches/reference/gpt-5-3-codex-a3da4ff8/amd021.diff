@@ -1,0 +1,32 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,15 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64 * sizeof(int32_t);
+-    auto resource = __builtin_amdgcn_make_buffer_rsrc(
+-        const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid], 0, 0);
+-    out[tid] = __builtin_bit_cast(int32_t, value);
++    if (tid >= n) return;
++
++    // rows are contiguous with width 64
++    const int row = tid >> 6;
++    const int row_base = row * 64;
++
++    // aux provides per-lane byte offsets into the row (0..60, step 4)
++    const int32_t byte_off = aux[tid];
++
++    // Convert byte offset to element index and scale by 4x per contract behavior.
++    const int elem = (byte_off >> 2) << 2;  // 0,4,8,...,60
++
++    out[tid] = x[row_base + elem];
+ }

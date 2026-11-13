@@ -1,0 +1,29 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,22 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    (void)aux; // aux is part of signature/contract but not needed for this op
++
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++    if (tid >= n) return;
++
++    // One 64-lane wave per row as specified by launch contract.
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = static_cast<uint32_t>(votes) ? 31 - __clz(static_cast<uint32_t>(votes)) : -1;
++
++    int32_t last_pos_lane = -1;
++    if (votes != 0ull) {
++        // Index of highest set bit in 64-bit ballot mask.
++        last_pos_lane = 63 - __clzll(votes);
++    }
++
++    out[tid] = last_pos_lane;
+ }

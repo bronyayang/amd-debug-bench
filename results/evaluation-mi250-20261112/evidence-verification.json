@@ -1,0 +1,34 @@
+{
+  "verified_at_utc": "2026-11-13T20:32:57.987797+00:00",
+  "archives": [
+    {
+      "path": "model-evidence.tar.gz",
+      "bytes": 9991471,
+      "sha256": "66899940a462c9f06df10b192f29bf342f7c5872e2209ee6db2dcea2a3ff4595",
+      "members": 7570,
+      "file_payloads_read": 6135,
+      "canonical_episode_results": 432,
+      "model_archive_matches_local_run": true
+    },
+    {
+      "path": "gpu-evidence.tar.gz",
+      "bytes": 4289408,
+      "sha256": "2c84c2033e62c309ce7848448c4719d23dae41e6bd99b4c62126298a4e2ffdc7",
+      "members": 11623,
+      "file_payloads_read": 8940,
+      "canonical_episode_results": 0,
+      "model_archive_matches_local_run": null
+    },
+    {
+      "path": "worker-source.tar.gz",
+      "bytes": 135083,
+      "sha256": "d94a75e4d9d589afdde095d3b5819ff3f3276c6d54378df422fd25441dca7d06",
+      "members": 51,
+      "file_payloads_read": 51,
+      "canonical_episode_results": 0,
+      "model_archive_matches_local_run": null
+    }
+  ],
+  "status": "passed",
+  "notes": "All file payloads read; safe relative paths and regular files/directories only. Model archive exactly matches every local run file. GPU archive excludes shared libraries."
+}

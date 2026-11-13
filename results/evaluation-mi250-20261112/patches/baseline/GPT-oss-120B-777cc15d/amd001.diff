@@ -1,0 +1,37 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,27 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ 
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    uint32_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __popcll(votes);
++extern "C" __global__ void candidate_kernel(const int32_t* x,
++                                            const int32_t* /*aux*/,
++                                            int32_t* out,
++                                            int n) {
++    // One 64‑thread block per row
++    const int row = blockIdx.x;
++    if (row >= n) return;                     // guard against excess blocks
++
++    const int lane = threadIdx.x;              // 0 … 63
++    const int idx  = row * 64 + lane;          // linear index of this element
++
++    // Shared accumulator for the row count
++    __shared__ int row_count;
++    if (lane == 0) row_count = 0;              // initialise once per block
++    __syncthreads();
++
++    // Contribute 1 if x[idx] > 0, otherwise 0
++    const int contribution = (x[idx] > 0) ? 1 : 0;
++    atomicAdd(&row_count, contribution);
++    __syncthreads();                           // ensure the reduction is complete
++
++    // Every lane writes the same count
++    out[idx] = row_count;
+ }

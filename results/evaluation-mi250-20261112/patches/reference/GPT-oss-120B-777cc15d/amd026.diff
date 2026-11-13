@@ -1,0 +1,39 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,30 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    auto resource = __builtin_amdgcn_make_buffer_rsrc(out + base, 0, 256, 0x00020000);
+-    __builtin_amdgcn_raw_buffer_store_b32(__builtin_bit_cast(uint32_t, static_cast<float>(x[tid])), resource, lane * 4, 0, 0);
++    // One 64‑thread block per row. Guard against excess blocks.
++    const int row = blockIdx.x;
++    if (row >= n) return;
++
++    // Each lane handles one element of the row.
++    const int lane = threadIdx.x;               // 0 … 63
++    const int idx  = row * 64 + lane;           // flat index into x / out
++
++    // Load the input value and store it unchanged.
++    const int32_t val = x[idx];
++
++    // Create a raw‑buffer resource pointing at the start of this row in the
++    // output buffer. The stride‑zero configuration matches the original code.
++    auto resource = __builtin_amdgcn_make_buffer_rsrc(out + row * 64,
++                                                      0,            // offset (bytes)
++                                                      256,          // range (bytes)
++                                                      0x00020000);  // flags
++
++    // Store the 32‑bit value; reinterpret it as uint32_t to keep the bit pattern.
++    __builtin_amdgcn_raw_buffer_store_b32(static_cast<uint32_t>(val),
++                                          resource,
++                                          lane * 4,   // byte offset inside the row
++                                          0, 0);
+ }

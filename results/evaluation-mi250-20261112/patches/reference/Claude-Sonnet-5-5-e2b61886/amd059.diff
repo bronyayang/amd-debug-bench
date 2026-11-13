@@ -1,0 +1,27 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -29,12 +29,12 @@
+     for(int linear=threadIdx.x;linear<16*tile;linear+=64) {
+         int row=linear/tile, col=linear%tile;
+         a_shared[linear]=(row0+row<plan.m && first+col<k)
+-            ? a[descriptor.a_offset+(row0+row)*k+first+col] : uint16_t(0);
++            ? a[descriptor.a_offset+size_t(row0+row)*k+first+col] : uint16_t(0);
+     }
+     for(int linear=threadIdx.x;linear<tile*16;linear+=64) {
+         int row=linear/16, col=linear%16;
+         b_shared[linear]=(first+row<k && col0+col<plan.n)
+-            ? b[descriptor.b_offset+(first+row)*plan.n+col0+col] : uint16_t(0);
++            ? b[descriptor.b_offset+size_t(first+row)*plan.n+col0+col] : uint16_t(0);
+     }
+ }
+ 
+@@ -60,8 +60,8 @@
+     const int group=blockIdx.z, row0=blockIdx.y*16, col0=blockIdx.x*16;
+     const Descriptor descriptor=describe(plan,group);
+     const int tile=plan.tile0*plan.k1;
+-    const bool main_loop = descriptor.k0*descriptor.k1 > plan.tile0;
+     const int k=descriptor.length();
++    const bool main_loop = k > tile;
+     int slot=0;
+     float4v accumulator={0,0,0,0};
+     load_stage(a,b,a_tiles[slot],b_tiles[slot],0,row0,col0,tile,plan,descriptor);

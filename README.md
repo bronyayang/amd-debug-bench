@@ -14,7 +14,8 @@ top-k and attention gradients. **Three existing tasks now use native FP16/BF16,
 MFMA matrix instructions, vector memory accesses, and mixed output storage.**
 See the [native implementation guide](operators/NATIVE.md) and
 [current validation evidence](results/native-mi250-20261112/README.md).
-Levels describe repair scope; model performance within L2/L3 remains unmeasured.
+Levels describe repair scope. Model performance on all 72 tasks is now measured
+in the [frozen MI250 evaluation](results/evaluation-mi250-20261112/ANALYSIS.md).
 
 The earlier [24-task queue delivery](results/queue-mi250-20261112/README.md)
 preserves the previous FP64 versions. These revisions replace the same three
@@ -32,7 +33,15 @@ platform.** See [running instructions](docs/RUNNING.md) for the model harness an
 60 models completed all three tasks; 57 repaired all three. Seven models had
 incomplete runs because of API failures. See the [results and analysis](results/model-screen-20261110/README.md).
 
-**Harder tiers:** the [three-tier extension design](docs/DIFFICULTY_TIERS.md)
+**Full evaluation:** three Gateway deployments completed all 72 tasks once
+without and once with the existing AMD reference note: **432/432 final numerical
+passes and 393 first-response passes**. The final score has a ceiling under three
+attempts. One passing patch has concurrent duplicate output writes, recorded as
+a separate static-review concern. See the [analysis and evidence](results/evaluation-mi250-20261112/ANALYSIS.md)
+for per-model/level results, reference comparison, token usage and retained outage
+history. Numerical success does not establish race freedom or performance.
+
+**Operator extension:** the [three-tier extension design](docs/DIFFICULTY_TIERS.md)
 uses real AMD bug-fix PRs to move from local repairs to complete operators and
 interactions between layouts, addressing, and pipeline stages. The
 [expanded PR investigation](research/amd-prs-expanded-20261111/README.md)
@@ -185,13 +194,13 @@ The earlier 40-case MI355X run admitted 36 cases over 3,186 executions. Its four
 rejected cases exposed construction errors, which are documented and corrected;
 the evidence is preserved.
 
-The local suite has 63 passing tests, with MI250 integration checks for both
+The local suite has 72 passing tests, with MI250 integration checks for both
 the original and native operator paths.
 The Gateway pilot recorded 176 successful repairs across 185 completed model-task
 runs, with API failures and unattempted tasks kept separate. Earlier API-format
 failures and the corrected C++ fence-parser defect remain in the evidence.
-Full 48-task repair success and the effect of the AMD reference note remain to
-be measured. Pilot findings and examples are in
+The later 72-task, two-condition evaluation is complete and reports the
+reference-note comparison separately from this pilot. Pilot findings and examples are in
 [the analysis](results/model-screen-20261110/ANALYSIS.md).
 
 The complete final run can be restored from the committed evidence archive:

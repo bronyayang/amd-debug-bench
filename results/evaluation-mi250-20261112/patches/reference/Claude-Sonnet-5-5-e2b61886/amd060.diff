@@ -1,0 +1,26 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -6,18 +6,17 @@
+ struct Plan { int rows,cols,tile,packed_stride; };
+ __global__ void fused(const double* x,const double* residual,const double* gamma,unsigned char* packed,Plan p) {
+     int row=blockIdx.x; double sum=0;
+-    for(int j=0;j<p.cols;++j) { double v=x[row*p.cols+j]+residual[row*p.cols+j]; sum+=v*v; }
++    for(int j=0;j<p.cols;++j) { double v=x[(size_t)row*p.cols+j]+residual[(size_t)row*p.cols+j]; sum+=v*v; }
+     double inv=1/sqrt(sum/p.cols+1.0/65536);
+-    const int row_bound = ((p.cols+15)/16)*16;
+-    for(int byte=threadIdx.x;byte<p.tile/2;byte+=blockDim.x) {
++    for(int byte=threadIdx.x;byte<p.packed_stride;byte+=blockDim.x) {
+         unsigned char bits=0;
+         for(int half=0;half<2;++half) {
+             int j=2*byte+half; double value=0;
+-            if(j<p.cols) value=(x[row*p.cols+j]+residual[row*p.cols+j])*inv*gamma[j];
++            if(j<p.cols) value=(x[(size_t)row*p.cols+j]+residual[(size_t)row*p.cols+j])*inv*gamma[j];
+             int q=int(nearbyint(fmin(7.,fmax(-7.,value))));
+-            bits|=(q&15)<<(4*half);
++            bits|=(unsigned char)((q&15)<<(4*half));
+         }
+-        if(byte<row_bound) packed[row*p.packed_stride+byte]=bits;
++        packed[(size_t)row*p.packed_stride+byte]=bits;
+     }
+ }
+ __global__ void export_bytes(const unsigned char* packed,double* out,int count) {

@@ -1,0 +1,40 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,12 +3,31 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64;
++    // Global thread id for the (row, lane) pair
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;
++    const int lane  = threadIdx.x;          // lane within the row (0..63)
++
++    // Base address of the row in the input tensor 'x'
++    const int base = blockIdx.x * 64;       // 64 elements per row
++
++    // Size of a full row in bytes (64 int32_t elements)
++    const uint32_t range_bytes = 64 * sizeof(int32_t);
++
++    // Build a buffer resource that spans the entire row
+     auto resource = __builtin_amdgcn_make_buffer_rsrc(
+-        const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid] * 4, 0, 0);
++        const_cast<int32_t*>(x + base),   // pointer to row start
++        0,                                 // offset within the pointer (bytes)
++        range_bytes,                       // row size in bytes
++        0x00020000);                       // default flags (read‑only)
++
++    // Load the element selected by aux[row, lane];
++    // aux stores column indices, each needs a byte offset = index*4
++    auto value = __builtin_amdgcn_raw_buffer_load_b32(
++        resource,
++        aux[tid] * sizeof(int32_t),        // byte offset of the desired element
++        0,
++        0);
++
++    // Store the loaded value to the output tensor
+     out[tid] = __builtin_bit_cast(int32_t, value);
+ }

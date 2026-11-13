@@ -1,0 +1,32 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,24 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    (void)aux; // aux is unused for this operation
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++    if (tid >= n) return;
++
++    const int lane = threadIdx.x & 63;
++
++    // 64-bit ballot over the wave: bit i is predicate of lane i
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint32_t low_count = __builtin_amdgcn_mbcnt_lo(static_cast<uint32_t>(votes), 0);
+-    out[tid] = __builtin_amdgcn_mbcnt_hi(static_cast<uint32_t>(votes >> 32), 0);
++
++    // Count positives strictly before this lane (exclusive prefix)
++    uint32_t count = 0;
++    if (lane > 0) {
++        const uint64_t prior_mask = (lane == 64) ? ~0ull : ((1ull << lane) - 1ull);
++        count = static_cast<uint32_t>(__popcll(votes & prior_mask));
++    }
++
++    out[tid] = static_cast<int32_t>(count);
+ }

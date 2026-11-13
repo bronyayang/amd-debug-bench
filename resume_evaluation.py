@@ -55,9 +55,14 @@ class RecoveringClient(suite.RecordedClient):
         self.ready=True
         self.folder.mkdir(parents=True,exist_ok=True)
         if self.saved:
+            pending_recorded=set()
             for path in sorted((self.saved/'api-calls').glob('call-*.json')):
-                shutil.copy2(path,self.folder/path.name)
                 value=json.loads(path.read_text())
+                if value['status']=='inflight':
+                    pending_recorded.add(value['request_sha256'])
+                    value.update(status='interrupted_unknown',possibly_billed=True,
+                                 note='The pre-send journal exists, but the prior process saved no response.')
+                bench.write_json(self.folder/path.name,value)
                 self.count=max(self.count,int(path.stem.split('-')[1]))
                 if value['status']=='completed':
                     self.responses[value['request_sha256']]=value['response']
@@ -79,7 +84,7 @@ class RecoveringClient(suite.RecordedClient):
                 pending=sorted(self.saved.glob('attempt-*/request.json'))
                 if pending:
                     key=harness.fingerprint(json.loads(pending[-1].read_text()))
-                    if key not in self.responses:
+                    if key not in self.responses and key not in pending_recorded:
                         self.count+=1
                         bench.write_json(self.folder/f'call-{self.count:02d}.json',{
                             'request_sha256':key,'status':'interrupted_unknown','usage':None,

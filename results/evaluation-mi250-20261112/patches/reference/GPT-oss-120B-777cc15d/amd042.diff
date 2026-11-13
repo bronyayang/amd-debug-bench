@@ -1,0 +1,39 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,29 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // Global index of the element this thread processes
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x;
++    // Lane index inside the 64‑lane wave (wave size is 64)
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_mov_dpp(x[tid], 0xe4, 0xf, 0xf, false);
++
++    // Load the input value for this lane
++    int32_t my_val = x[tid];
++
++    // Reverse within each contiguous group of four lanes:
++    //   lane 0 ↔ 3, 1 ↔ 2, 4 ↔ 7, 5 ↔ 6, …
++    // XOR with 3 achieves the reversal because groups are 4‑wide.
++    const int src_lane = lane ^ 3;
++
++    // ds_bpermute expects a byte address; each lane holds a 32‑bit word
++    // (4 bytes), so shift the lane index left by 2 to obtain the address.
++    const int perm_addr = src_lane << 2;
++
++    // Perform the lane permutation
++    int32_t shuffled = __builtin_amdgcn_ds_bpermute(perm_addr, my_val);
++
++    // Write the result
++    out[tid] = shuffled;
+ }

@@ -1,0 +1,18 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,8 +4,11 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_mov_dpp(x[tid], 0xe4, 0xf, 0xf, false);
++    // Load safely; every lane executes the DPP mov.
++    int32_t v = (tid < n) ? x[tid] : 0;
++    // quad_perm [3,2,1,0] -> 3 | (2<<2) | (1<<4) | (0<<6) = 0x1b
++    int32_t r = __builtin_amdgcn_mov_dpp(v, 0x1b, 0xf, 0xf, false);
++    if (tid < n) {
++        out[tid] = r;
++    }
+ }

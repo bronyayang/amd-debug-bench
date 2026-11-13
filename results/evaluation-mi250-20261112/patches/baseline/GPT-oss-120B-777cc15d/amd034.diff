@@ -1,0 +1,46 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,35 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_perm(x[tid], aux[tid], 0x05040100);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* __restrict__ x,
++                      const int32_t* __restrict__ aux,
++                      int32_t* __restrict__ out,
++                      int n) {
++    // One 64‑thread block per row, each thread handles one element.
++    const int row  = blockIdx.x;
++    const int lane = threadIdx.x;          // 0 … 63
++
++    // Guard against launching more blocks or threads than needed.
++    if (row >= n) return;
++    if (lane >= 64) return;
++
++    const int idx = row * 64 + lane;       // linear index for this element
++
++    const uint32_t xv = static_cast<uint32_t>(x[idx]);
++    const uint32_t av = static_cast<uint32_t>(aux[idx]);
++
++    // Extract the required bytes (least‑significant two bytes of each word)
++    const uint32_t xb0 =  xv        & 0xFFu;          // x byte0
++    const uint32_t xb1 = (xv >> 8)  & 0xFFu;          // x byte1
++    const uint32_t ab0 =  av        & 0xFFu;          // aux byte0
++    const uint32_t ab1 = (av >> 8)  & 0xFFu;          // aux byte1
++
++    // Pack as [x.byte0, x.byte1, aux.byte0, aux.byte1] in little‑endian order
++    const uint32_t packed = (xb0) |
++                            (xb1 << 8) |
++                            (ab0 << 16) |
++                            (ab1 << 24);
++
++    out[idx] = static_cast<int32_t>(packed);
+ }

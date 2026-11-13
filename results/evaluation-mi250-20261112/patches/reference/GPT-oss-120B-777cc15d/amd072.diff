@@ -1,0 +1,169 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,39 +2,136 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan { int tokens,experts,topk,width; };
+ 
+-struct Plan { int tokens,experts,topk,width; };
+-__global__ void sort_routes(const double* routes,int* reverse,int* sorted,Plan p) {
+-    if(threadIdx.x) return;
+-    int count=p.tokens*p.topk,slot=0;
+-    for(int e=0;e<p.experts;++e)
+-        for(int i=0;i<count;++i)
+-            if(int(routes[i])==e && routes[count+i]!=0) { reverse[i]=slot;sorted[slot++]=i; }
+-    for(int i=slot;i<count;++i) sorted[i]=-1;
++/* -------------------------------------------------------------------------
++ *  sort_routes
++ *
++ *  For each token‑route pair we keep only those with a non‑zero routing
++ *  weight.  The `reverse` array maps the original (unsorted) route index to
++ *  the position in the sorted list, or -1 if the route is discarded.
++ *  The `sorted` array stores the original route indices that survive the
++ *  filtering, padded with -1.
++ * ------------------------------------------------------------------------- */
++__global__ void sort_routes(const double* routes, int* reverse, int* sorted, Plan p) {
++    /* Only thread 0 performs the sequential work. */
++    if (threadIdx.x) return;
++
++    const int count = p.tokens * p.topk;
++
++    /* Initialise the reverse map so that discarded routes stay -1. */
++    for (int i = 0; i < count; ++i) reverse[i] = -1;
++
++    int slot = 0;
++    for (int e = 0; e < p.experts; ++e) {
++        for (int i = 0; i < count; ++i) {
++            /* routes[i]   – expert ID (stored as double)
++             * routes[count + i] – routing weight                */
++            if (int(routes[i]) == e && routes[count + i] != 0.0) {
++                reverse[i] = slot;          // map original index -> sorted slot
++                sorted[slot++] = i;         // store the original index
++            }
++        }
++    }
++    /* Pad the remainder of the sorted list with -1. */
++    for (int i = slot; i < count; ++i) sorted[i] = -1;
+ }
+-__global__ void expert_stage(const double* x,const double* weights,const double* routes,const int* sorted,double* projected,Plan p) {
+-    int index=blockIdx.x*blockDim.x+threadIdx.x,count=p.tokens*p.topk;
+-    if(index>=count*p.width) return;
+-    int slot=index/p.width,d=index%p.width,route=sorted[slot];
+-    projected[index]=route<0 ? 0 : x[(route/p.topk)*p.width+d]*weights[int(routes[route])*p.width+d]*routes[count+route];
++
++/* -------------------------------------------------------------------------
++ *  expert_stage
++ *
++ *  Compute the per‑route, per‑feature product:
++ *      x[t,d] * y[id[t,j],d] * weight[t,j]
++ *  where `route` is the original (unsorted) index obtained from `sorted`.
++ * ------------------------------------------------------------------------- */
++__global__ void expert_stage(const double* x,
++                             const double* weights,
++                             const double* routes,
++                             const int*    sorted,
++                             double*       projected,
++                             Plan p) {
++    int index = blockIdx.x * blockDim.x + threadIdx.x;
++    int count = p.tokens * p.topk;
++    if (index >= count * p.width) return;
++
++    int slot = index / p.width;
++    int d    = index % p.width;
++    int route = sorted[slot];
++
++    projected[index] = (route < 0) ? 0.0
++        : x[(route / p.topk) * p.width + d] *
++          weights[int(routes[route]) * p.width + d] *
++          routes[count + route];
+ }
+-__global__ void scatter(const int* reverse,const double* projected,double* out,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(i>=p.tokens*p.width) return;
+-    int t=i/p.width,d=i%p.width;double sum=0;
+-    for(int j=0;j<p.topk;++j) {
+-        int slot=reverse[t*p.topk+j];
+-        if(slot>=0) sum+=projected[slot*p.width+d];
++
++/* -------------------------------------------------------------------------
++ *  scatter
++ *
++ *  Accumulate the projected contributions back to each token.
++ * ------------------------------------------------------------------------- */
++__global__ void scatter(const int* reverse,
++                        const double* projected,
++                        double* out,
++                        Plan p) {
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
++    if (i >= p.tokens * p.width) return;
++
++    int t = i / p.width;
++    int d = i % p.width;
++    double sum = 0.0;
++
++    for (int j = 0; j < p.topk; ++j) {
++        int slot = reverse[t * p.topk + j];
++        if (slot >= 0) sum += projected[slot * p.width + d];
+     }
+-    out[i]=sum;
++    out[i] = sum;
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[2]*(8+p[3]*8); }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3])};int count=plan.tokens*plan.topk;
+-    int* reverse=(int*)workspace;int* sorted=reverse+count;double* projected=(double*)(sorted+count);
+-    sort_routes<<<1,64,0,stream>>>((const double*)z,reverse,sorted,plan);
+-    expert_stage<<<(count*plan.width+127)/128,128,0,stream>>>((const double*)x,(const double*)y,(const double*)z,sorted,projected,plan);
+-    scatter<<<(plan.tokens*plan.width+127)/128,128,0,stream>>>(reverse,projected,(double*)output,plan);
+-    return int(hipGetLastError());
++
++/* Workspace size: reverse (int) + sorted (int) + projected (double) */
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    int tokens = int(p[0]);
++    int topk   = int(p[2]);
++    int width  = int(p[3]);
++    int count  = tokens * topk;
++    return static_cast<size_t>(count) * (sizeof(int) * 2 + sizeof(double) * width);
+ }
++
++/* Kernel launch wrapper – follows the contract exactly. */
++extern "C" int bench_launch(const void* x,
++                            const void* y,
++                            const void* z,
++                            void* output,
++                            void* workspace,
++                            const int64_t* p,
++                            hipStream_t stream) {
++    Plan plan{int(p[0]), int(p[1]), int(p[2]), int(p[3])};
++    int count = plan.tokens * plan.topk;
++
++    int*   reverse   = static_cast<int*>(workspace);
++    int*   sorted    = reverse + count;
++    double* projected = reinterpret_cast<double*>(sorted + count);
++
++    /* 1. Sort / filter routes */
++    sort_routes<<<1, 64, 0, stream>>>(
++        static_cast<const double*>(z), reverse, sorted, plan);
++
++    /* 2. Compute per‑route contributions */
++    int total_elements = count * plan.width;
++    int blocks = (total_elements + 127) / 128;
++    expert_stage<<<blocks, 128, 0, stream>>>(
++        static_cast<const double*>(x),
++        static_cast<const double*>(y),
++        static_cast<const double*>(z),
++        sorted,
++        projected,
++        plan);
++
++    /* 3. Scatter‑sum back to token outputs */
++    int out_elements = plan.tokens * plan.width;
++    int out_blocks   = (out_elements + 127) / 128;
++    scatter<<<out_blocks, 128, 0, stream>>>(reverse, projected,
++                                            static_cast<double*>(output),
++                                            plan);
++
++    return static_cast<int>(hipGetLastError());
++}

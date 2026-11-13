@@ -1,0 +1,14 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -5,7 +5,9 @@
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+     const int base = blockIdx.x * 64;
+-    out[tid] = __shfl(x[tid], aux[tid], 32);
++    // One 64-thread block per row; gather across the full 64-lane wave.
++    int32_t v = x[base + lane];
++    int src = aux[base + lane] & 63;
++    out[tid] = __shfl(v, src, 64);
+ }

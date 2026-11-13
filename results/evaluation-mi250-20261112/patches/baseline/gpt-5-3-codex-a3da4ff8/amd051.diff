@@ -1,0 +1,24 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,10 +4,19 @@
+ struct RoutePlan { int tokens, experts, k, n, tiles, groups; };
+ 
+ __device__ int schedule_tile(int linear, int total, int groups) {
++    if (groups <= 1) return linear;
+     const int cluster = linear % groups;
+     const int local = linear / groups;
+-    const int quotient = total / groups;
+-    return cluster * quotient + local;
++
++    const int base = total / groups;
++    const int rem = total % groups;
++
++    // First 'rem' clusters own (base + 1) items, the rest own 'base' items.
++    if (cluster < rem) {
++        return cluster * (base + 1) + local;
++    } else {
++        return rem * (base + 1) + (cluster - rem) * base + local;
++    }
+ }
+ 
+ __global__ void clear_result(double* out, int count) {

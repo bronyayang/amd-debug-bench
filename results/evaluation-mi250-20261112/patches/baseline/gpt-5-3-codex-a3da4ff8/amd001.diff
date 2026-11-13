@@ -1,0 +1,17 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,8 +4,11 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+     const int base = blockIdx.x * 64;
+-    uint32_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __popcll(votes);
++    (void)aux;   // aux is unused by contract
++    (void)n;     // launch defines valid rows; n not needed for indexing logic
++
++    // On gfx90a wave size is 64, so ballot mask is 64-bit.
++    uint64_t votes = __ballot(x[base + threadIdx.x] > 0);
++    out[base + threadIdx.x] = static_cast<int32_t>(__popcll(votes));
+ }

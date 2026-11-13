@@ -1,0 +1,28 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,20 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Global thread index within the tensor
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = static_cast<uint32_t>(votes) ? 31 - __clz(static_cast<uint32_t>(votes)) : -1;
++
++    // Perform a wave‑wide ballot of the predicate (x > 0).
++    // On AMD GPUs this returns a 64‑bit mask because the wave size is 64.
++    unsigned long long votes = __ballot(x[tid] > 0);
++
++    // Find the index of the most‑significant set bit (the last positive lane).
++    // If no bits are set, return -1.
++    int last_pos = votes ? (63 - __clzll(votes)) : -1;
++
++    // Broadcast the result to every lane in the row.
++    out[tid] = last_pos;
+ }

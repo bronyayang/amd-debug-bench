@@ -1,0 +1,18 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,9 +4,13 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
++    if (tid >= n) return;
++
+     const int base = blockIdx.x * 64;
+     const int row_base = __builtin_amdgcn_readfirstlane(base);
+-    const int src = __builtin_amdgcn_readfirstlane(aux[tid]);
++
++    // Per-lane source index (must not be uniformized across the wave)
++    const int src = aux[tid];
++
+     out[tid] = x[row_base + src];
+ }

@@ -1,0 +1,65 @@
+[
+  {
+    "model": "Claude-Sonnet-5-5-e2b61886",
+    "episodes": 72,
+    "passes": 72,
+    "first": 71,
+    "attempts": 73,
+    "levels": {
+      "L1": {
+        "tasks": 48,
+        "first": 47
+      },
+      "L2": {
+        "tasks": 12,
+        "first": 12
+      },
+      "L3": {
+        "tasks": 12,
+        "first": 12
+      }
+    }
+  },
+  {
+    "model": "GPT-oss-120B-777cc15d",
+    "episodes": 72,
+    "passes": 72,
+    "first": 59,
+    "attempts": 85,
+    "levels": {
+      "L1": {
+        "tasks": 48,
+        "first": 38
+      },
+      "L2": {
+        "tasks": 12,
+        "first": 11
+      },
+      "L3": {
+        "tasks": 12,
+        "first": 10
+      }
+    }
+  },
+  {
+    "model": "gpt-5-3-codex-a3da4ff8",
+    "episodes": 72,
+    "passes": 72,
+    "first": 69,
+    "attempts": 75,
+    "levels": {
+      "L1": {
+        "tasks": 48,
+        "first": 46
+      },
+      "L2": {
+        "tasks": 12,
+        "first": 12
+      },
+      "L3": {
+        "tasks": 12,
+        "first": 11
+      }
+    }
+  }
+]

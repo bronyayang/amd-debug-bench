@@ -1,0 +1,31 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_ds_permute(aux[tid] << 2, x[tid]);
++
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // One 64‑thread block per row (as required by the contract)
++    const int lane   = threadIdx.x;                     // 0 … 63 within the row
++    const int row    = blockIdx.x;                      // row index
++    const int row_off = row * 64;                       // start offset of this row
++
++    // Global index of the element this thread will write
++    const int out_idx = row_off + lane;
++
++    // aux holds, for every element, the column index to fetch from the same row
++    const int col = aux[out_idx];   // 0 … 63 (per‑row permutation)
++
++    // Gather the required value from x and store it
++    out[out_idx] = x[row_off + col];
+ }

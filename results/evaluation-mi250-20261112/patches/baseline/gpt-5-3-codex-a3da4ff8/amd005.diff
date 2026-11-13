@@ -1,0 +1,29 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,12 +4,20 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[0];
++    if (tid >= n) return;
++
++    const int lane = threadIdx.x;            // 0..63 within the row block
++    const int width = aux[0];                // per contract: uniform allowed width
+     const int group_base = (lane / width) * width;
++
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint64_t mask = width == 64 ? ~0ull : ((1ull << width) - 1);
+-    const uint64_t selected = votes & mask;
+-    out[tid] = __popcll(selected);
++
++    uint64_t group_mask;
++    if (width == 64) {
++        group_mask = ~0ull;
++    } else {
++        group_mask = ((1ull << width) - 1ull) << group_base;
++    }
++
++    out[tid] = __popcll(votes & group_mask);
+ }

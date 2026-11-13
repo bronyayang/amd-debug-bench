@@ -1,0 +1,112 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,34 +1,84 @@
++// kernel.hip – corrected
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan {
++    int m, n, k, tile, requested, actual, blocks_per_split, physical;
++};
+ 
+-struct Plan { int m,n,k,tile,requested,actual,blocks_per_split,physical; };
+-__global__ void produce(const double* a,const double* b,double* partial,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x,split=blockIdx.y;
+-    if(i>=p.m*p.n) return;
+-    double value=0;
+-    int first=split*p.blocks_per_split*p.tile;
+-    for(int block=0;block<p.blocks_per_split;++block)
+-        for(int j=0;j<p.tile;++j) {
+-            int q=first+block*p.tile+j;
+-            if(q<p.physical) value+=a[(i/p.n)*p.physical+q]*b[q*p.n+i%p.n];
++__global__ void produce(const double* a, const double* b, double* partial, Plan p) {
++    int i = blockIdx.x * blockDim.x + threadIdx.x;   // linear index over M×N
++    int split = blockIdx.y;
++    if (i >= p.m * p.n) return;
++
++    double value = 0.0;
++    int first = split * p.blocks_per_split * p.tile;
++
++    // iterate over the K‑tiles assigned to this split
++    for (int blk = 0; blk < p.blocks_per_split; ++blk) {
++        for (int j = 0; j < p.tile; ++j) {
++            int q = first + blk * p.tile + j;        // logical K index
++            // Stop at the *logical* K dimension; padding beyond p.k must be ignored
++            if (q >= p.k) continue;
++
++            // A is M×physical, row‑major
++            double a_val = a[(i / p.n) * p.physical + q];
++            // B is physical×N, row‑major
++            double b_val = b[q * p.n + i % p.n];
++            value += a_val * b_val;
+         }
+-    partial[split*p.m*p.n+i]=value;
++    }
++    partial[split * p.m * p.n + i] = value;
+ }
+-__global__ void reduce_epilogue(const double* partial,const double* extras,double* out,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x,count=p.m*p.n;
+-    if(i>=count) return;
+-    double value=0;
+-    for(int split=0;split<p.actual;++split) value+=partial[split*count+i];
+-    out[i]=value*extras[count+i]+extras[i];
++
++__global__ void reduce_epilogue(const double* partial, const double* extras,
++                                double* out, Plan p) {
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
++    int count = p.m * p.n;
++    if (i >= count) return;
++
++    double value = 0.0;
++    for (int split = 0; split < p.actual; ++split)
++        value += partial[split * count + i];
++
++    // extras layout: [add][mul] where each part is count elements
++    out[i] = value * extras[count + i] + extras[i];
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[1]*p[4]*8; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    int blocks=(p[2]+p[3]-1)/p[3],per=(blocks+p[4]-1)/p[4];
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3]),int(p[4]),(blocks+per-1)/per,per,int((blocks+p[4])*p[3])};
+-    produce<<<dim3((plan.m*plan.n+63)/64,plan.actual),64,0,stream>>>((const double*)x,(const double*)y,(double*)workspace,plan);
+-    reduce_epilogue<<<(plan.m*plan.n+63)/64,64,0,stream>>>((const double*)workspace,(const double*)z,(double*)output,plan);
+-    return int(hipGetLastError());
++
++// Workspace size must accommodate at least 'actual' partial results.
++// Using the requested number of splits (which is ≥ actual) is safe.
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    // each split stores M×N doubles
++    return static_cast<size_t>(p[0]) * static_cast<size_t>(p[1]) *
++           static_cast<size_t>(p[4]) * sizeof(double);
+ }
++
++extern "C" int bench_launch(const void* x, const void* y, const void* z,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream) {
++    int blocks   = (p[2] + p[3] - 1) / p[3];               // # of K‑tiles
++    int per      = (blocks + p[4] - 1) / p[4];            // tiles per split
++    Plan plan{
++        int(p[0]), int(p[1]), int(p[2]), int(p[3]), int(p[4]),
++        (blocks + per - 1) / per,   // actual number of splits
++        per,
++        int((blocks + p[4]) * p[3]) // physical K dimension
++    };
++
++    dim3 gridProd((plan.m * plan.n + 63) / 64, plan.actual);
++    produce<<<gridProd, 64, 0, stream>>>(
++        static_cast<const double*>(x),
++        static_cast<const double*>(y),
++        static_cast<double*>(workspace),
++        plan);
++
++    dim3 gridRed((plan.m * plan.n + 63) / 64);
++    reduce_epilogue<<<gridRed, 64, 0, stream>>>(
++        static_cast<const double*>(workspace),
++        static_cast<const double*>(z),
++        static_cast<double*>(output),
++        plan);
++
++    return static_cast<int>(hipGetLastError());
++}

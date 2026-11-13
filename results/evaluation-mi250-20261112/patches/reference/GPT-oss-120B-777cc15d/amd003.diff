@@ -1,0 +1,22 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,10 +3,14 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int row_base = __builtin_amdgcn_readfirstlane(base);
+-    const int src = __builtin_amdgcn_readfirstlane(aux[tid]);
++    // Global thread index within the grid
++    const int tid = blockIdx.x * blockDim.x + threadIdx.x;   // row*64 + lane
++    // Base offset of the current row in the contiguous tensors
++    const int row_base = blockIdx.x * 64;                    // same for all lanes
++
++    // Per‑lane auxiliary index (no readfirstlane!)
++    const int src = aux[tid];                               // aux[row, lane]
++
++    // Write x[row, aux[row, lane]] to out[row, lane]
+     out[tid] = x[row_base + src];
+ }

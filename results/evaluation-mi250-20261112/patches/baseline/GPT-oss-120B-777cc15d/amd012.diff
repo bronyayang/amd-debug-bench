@@ -1,0 +1,44 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,33 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++
++// One 64‑thread block per row (wave size = 64)
++extern "C" __global__
++void candidate_kernel(const int32_t* x, const int32_t* aux,
++                     int32_t* out, int n) {
++    // Each block processes a single row.
++    const int row = blockIdx.x;
++    if (row >= n) return;                       // safety guard
++
++    const int lane = threadIdx.x;                // 0..63 within the wave
++    const int tid  = row * 64 + lane;            // global index of this element
++
++    // Vote for positive values in the whole wave.
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint32_t low_count = __builtin_amdgcn_mbcnt_lo(static_cast<uint32_t>(votes), 0);
+-    out[tid] = __builtin_amdgcn_mbcnt_hi(static_cast<uint32_t>(votes >> 32), 0);
++
++    // Prefix count of positives among lower lanes.
++    const uint32_t low_mask  = static_cast<uint32_t>(votes);          // bits 0‑31
++    const uint32_t high_mask = static_cast<uint32_t>(votes >> 32);    // bits 32‑63
++
++    const uint32_t low_cnt  = __builtin_amdgcn_mbcnt_lo (low_mask, 0);
++    const uint32_t high_cnt = __builtin_amdgcn_mbcnt_hi (high_mask, 0);
++
++    // Total number of set bits in the lower 32‑bit half (needed for lanes >= 32).
++    const uint32_t low_pop  = __builtin_popcount(low_mask);
++
++    // Final prefix count: number of positive inputs strictly before this lane.
++    const uint32_t result = (lane < 32) ? low_cnt : (low_pop + high_cnt);
++
++    out[tid] = static_cast<int32_t>(result);
+ }
