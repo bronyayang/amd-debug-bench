@@ -73,3 +73,18 @@ cap, model defaults, model-proposal budget, selection rule, and GPU scoring
 unchanged. Sixteen targeted ablation/recovery/report tests pass, including
 saved-response reuse, preserving completed failures, and retaining unknown
 calls. No new test data or model-selected patch is introduced by recovery.
+
+The streaming recovery subsequently returned completed Qwen repair responses.
+Its first three scored one-proposal episodes reached the 16,384-token cap with
+empty final content and `finish_reason=length`. They are retained as no valid
+submission under the configured budget, with no GPU numerical behavior claimed.
+The response format adapter and numerical checker are unchanged. Other models
+continued advancing to ch002. Run progress remains separate from the planned
+972-episode total.
+
+Additional read-only analysis covers all 513 historical final sources. In the
+nine-task pipeline experiment, 19 of 46 passing MFMA-bearing submissions remove
+MFMA source markers; seven of 23 passing ds_bpermute-bearing submissions remove
+that operation. These are repeated submission counts and source-level flags,
+not independent bug counts or measured speed regressions. See
+`historical-patch-analysis/` and `ANALYSIS.md`.

@@ -1,0 +1,33 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -68,8 +68,8 @@
+     if(lane==0) sums[wave]=sum;
+     __syncthreads();
+     sum=sums[0]+sums[1];
+-    for(int c=threadIdx.x;c<p.n;c+=128)
+-        prob[row*p.n+c]=(c<p.n && sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
++    for(int c=threadIdx.x;c<p.ps;c+=128)
++        prob[(size_t)row*p.ps+c]=(c<p.n && sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
+     if(threadIdx.x==0) lse[row]=sum>0?peak+logf(sum):-INFINITY;
+ }
+ __global__ void project(const _Float16* prob,const _Float16* value,_Float16* out,Plan p) {
+@@ -79,8 +79,8 @@
+     for(int base=0;base<p.n;base+=16) {
+         for(int i=lane;i<256;i+=64) {
+             int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.n)?prob[(r0+r)*p.ps+base+c]:_Float16(0);
+-            b[r][physical]=(base+r<p.n && c0+c<p.v)?value[(base+r)*p.vs+c0+c]:_Float16(0);
++            a[r][physical]=(r0+r<p.m && base+c<p.n)?prob[(size_t)(r0+r)*p.ps+base+c]:_Float16(0);
++            b[r][physical]=(base+r<p.n && c0+c<p.v)?value[(size_t)(base+r)*p.vs+c0+c]:_Float16(0);
+         }
+         __syncthreads();
+         Half4 av,bv;
+@@ -99,7 +99,7 @@
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+     Plan p(v);
+-    return Workspace::offset(p)+size_t(p.m)*p.ss*2;
++    return Workspace::offset(p)+size_t(p.m)*p.ps*2+256;
+ }
+ extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+                             void* raw,const int64_t* v,hipStream_t stream) {

@@ -1,14 +1,24 @@
 {
-  "utc": "2026-11-18T19:03:01.996373+00:00",
-  "completed_episodes_in_archive": 8,
+  "utc": "2026-11-18T19:13:12.806214+00:00",
+  "completed_episodes_in_archive": 18,
   "episodes": [
     "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch001",
+    "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch002",
     "episodes/feedback/GPT-oss-20B-2413ee24/ch001",
+    "episodes/feedback/GPT-oss-20B-2413ee24/ch002",
     "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch001",
+    "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch002",
     "episodes/no_report/GPT-oss-20B-2413ee24/ch001",
+    "episodes/no_report/GPT-oss-20B-2413ee24/ch002",
+    "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch001",
+    "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch002",
     "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch001",
+    "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch002",
     "episodes/one_response/GPT-oss-20B-2413ee24/ch001",
+    "episodes/one_response/GPT-oss-20B-2413ee24/ch002",
+    "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001",
     "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch001",
+    "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch002",
     "episodes/self_review/GPT-oss-20B-2413ee24/ch001"
   ],
   "archive": "completed-episodes-snapshot.tar.gz"

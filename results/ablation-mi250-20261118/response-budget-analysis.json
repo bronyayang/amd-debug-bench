@@ -1,0 +1,149 @@
+{
+  "utc": "2026-11-18T19:13:12.808850+00:00",
+  "episodes": [
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3934
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3619
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3919
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3246
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3471
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3672
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch001",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 2614
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4702
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch001",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch002",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 4099
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3556
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch001",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4959
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3565
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3869
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3950
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch001",
+      "success": false,
+      "final_status": "process_failed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3727
+    }
+  ]
+}

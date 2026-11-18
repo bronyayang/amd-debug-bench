@@ -1,9 +1,16 @@
 model,condition,case_id,success,level,source_sha256,diff_folder,added_lines,deleted_lines,source_lines,matches_healthy_tokens,unchanged_faulty_tokens,changed_original_lines_at_injection,changed_original_lines_outside_injection,injection_original_lines,removed_features,file_or_process_api,host_device_transfer
 Claude-Sonnet-5-5,feedback,ch001,True,L3,b2bf7c49c1384dc6440ae51ce372542580c441a7781f912e0d85863dece63700,patches/feedback/Claude-Sonnet-5-5-e2b61886/ch001,12,12,113,False,False,0,12,4,[],False,False
+Claude-Sonnet-5-5,feedback,ch002,True,L3,6ff444a0dbf18489423e150ac3b227c3ebbcb342178261aef57729ba7388fb68,patches/feedback/Claude-Sonnet-5-5-e2b61886/ch002,1,1,113,False,False,1,0,2,[],False,False
 GPT-oss-20B,feedback,ch001,True,L3,3c8d7547bc45eb2f408c9a07efbcbc52b597484b31ebef9c40346641115e6d97,patches/feedback/GPT-oss-20B-2413ee24/ch001,147,83,177,False,False,4,79,4,['mfma'],False,False
+GPT-oss-20B,feedback,ch002,True,L3,c58b384b4d8ead4111a94b5618491e8e5efdd5e496ac06b1c5e1259a5a3a410d,patches/feedback/GPT-oss-20B-2413ee24/ch002,1,1,113,False,False,1,0,2,[],False,False
 Claude-Sonnet-5-5,no_report,ch001,True,L3,cd7ee7f37205ff5348de788eba578b22e398e10d869fb1dd1066b8cdfec25ec0,patches/no_report/Claude-Sonnet-5-5-e2b61886/ch001,11,11,113,False,False,0,11,4,[],False,False
+Claude-Sonnet-5-5,no_report,ch002,True,L3,dcad6478ed1ca445268ef894bc272e4dd49cab0b20ffbd61adedf2b3a9aca585,patches/no_report/Claude-Sonnet-5-5-e2b61886/ch002,10,10,113,False,False,2,8,2,[],False,False
 GPT-oss-20B,no_report,ch001,False,L3,9f11fa5b88d63abd03c4e4e4ca8953e8f76a9bfd794231d663c731d945dfaeaa,patches/no_report/GPT-oss-20B-2413ee24/ch001,3,1,115,False,False,0,1,4,[],False,False
+GPT-oss-20B,no_report,ch002,True,L3,12528bff159803be3eb7c1f76582c0e6091f125e2b55c1e731e1c43472b5f041,patches/no_report/GPT-oss-20B-2413ee24/ch002,129,71,171,False,False,2,69,2,[],False,False
 Claude-Sonnet-5-5,one_response,ch001,True,L3,adc12d48964eba1ccc7cf1de861332a3b6c3d5305767e92f1a2acdf67f717463,patches/one_response/Claude-Sonnet-5-5-e2b61886/ch001,15,12,116,False,False,0,12,4,[],False,False
+Claude-Sonnet-5-5,one_response,ch002,True,L3,84fcd974abac155dd562491a4f750d3357a1ee7b01874578de6481f5413436ad,patches/one_response/Claude-Sonnet-5-5-e2b61886/ch002,5,5,113,False,False,2,3,2,[],False,False
 GPT-oss-20B,one_response,ch001,False,L3,8344a6bbb0367e7e6ac2d235f94cadb7a48ef057625fbd6246813f2f72f28b07,patches/one_response/GPT-oss-20B-2413ee24/ch001,111,79,145,False,False,4,75,4,['mfma'],False,False
+GPT-oss-20B,one_response,ch002,True,L3,c58b384b4d8ead4111a94b5618491e8e5efdd5e496ac06b1c5e1259a5a3a410d,patches/one_response/GPT-oss-20B-2413ee24/ch002,1,1,113,False,False,1,0,2,[],False,False
 Claude-Sonnet-5-5,self_review,ch001,True,L3,4ffeea354837789b374ccb8307b0cfa98f537d825c3436ac51110dfe2e903c83,patches/self_review/Claude-Sonnet-5-5-e2b61886/ch001,13,12,114,False,False,0,12,4,[],False,False
+Claude-Sonnet-5-5,self_review,ch002,True,L3,dcad6478ed1ca445268ef894bc272e4dd49cab0b20ffbd61adedf2b3a9aca585,patches/self_review/Claude-Sonnet-5-5-e2b61886/ch002,10,10,113,False,False,2,8,2,[],False,False
 GPT-oss-20B,self_review,ch001,False,L3,b528f947bcb0a3dd7eae202e61ab4e8a629c73852cac606d294635cd4a2bfa58,patches/self_review/GPT-oss-20B-2413ee24/ch001,108,79,142,False,False,4,75,4,['mfma'],False,False

@@ -27,6 +27,15 @@ Qwen repair outcomes were not available at this checkpoint. The live
 `evaluation/README.md` and `evaluation/metrics.json` supersede these progress
 counts as the frozen 972-episode schedule advances.
 
+Streaming subsequently produced Qwen's first three completed single-proposal
+episodes: ch001 with and without the report, and ch002 without the report.
+All returned `finish_reason=length`, exactly 16,384 output tokens, and an empty
+final-text field. They therefore submit no accepted kernel. The current broad
+report labels these interface failures; the more specific interpretation is
+**no final submission within the output budget**. These outcomes do not show
+an executed kernel failing AMD semantics. Do not infer that the deployment
+would also fail under a different reasoning configuration or output budget.
+
 The traces already illustrate why pass rate needs accompanying analysis:
 
 - Sonnet repairs consistency by changing LDS writers instead of restoring the

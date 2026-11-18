@@ -1,0 +1,13 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -68,8 +68,8 @@
+     if(lane==0) sums[wave]=sum;
+     __syncthreads();
+     sum=sums[0]+sums[1];
+-    for(int c=threadIdx.x;c<p.ps;c+=128)
+-        prob[row*p.ps+c]=(c<p.n && sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
++    for(int c=threadIdx.x;c<p.n;c+=128)
++        prob[(size_t)row*p.ps+c]=(sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
+     if(threadIdx.x==0) lse[row]=sum>0?peak+logf(sum):-INFINITY;
+ }
+ __global__ void project(const _Float16* prob,const _Float16* value,_Float16* out,Plan p) {
