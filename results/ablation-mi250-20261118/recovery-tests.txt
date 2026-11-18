@@ -1,0 +1,21 @@
+test_all_frozen_packages_match_published_benchmark (test_ablation.InputTests.test_all_frozen_packages_match_published_benchmark) ... ok
+test_complete_balanced_reproducible_schedule (test_ablation.InputTests.test_complete_balanced_reproducible_schedule) ... ok
+test_only_failure_report_differs_between_single_response_inputs (test_ablation.InputTests.test_only_failure_report_differs_between_single_response_inputs) ... ok
+test_registry_installation_preserves_originals_and_hashes (test_ablation.InputTests.test_registry_installation_preserves_originals_and_hashes) ... ok
+test_feedback_visible_stop_and_recovery (test_ablation.PolicyTests.test_feedback_visible_stop_and_recovery) ... ok
+test_hidden_scoring_after_last_call_and_regression_retained (test_ablation.PolicyTests.test_hidden_scoring_after_last_call_and_regression_retained) ... ok
+test_invalid_last_response_does_not_fall_back (test_ablation.PolicyTests.test_invalid_last_response_does_not_fall_back) ... ok
+test_no_report_runs_exactly_one_model_call (test_ablation.PolicyTests.test_no_report_runs_exactly_one_model_call) ... ok
+test_pending_qwen_calls_archived_completed_failures_preserved (test_ablation_recovery.RecoveryTests.test_pending_qwen_calls_archived_completed_failures_preserved) ... ok
+test_saved_response_replayed_without_another_api_call (test_ablation_recovery.RecoveryTests.test_saved_response_replayed_without_another_api_call) ... ok
+test_streaming_override_does_not_change_inference_settings (test_ablation_recovery.RecoveryTests.test_streaming_override_does_not_change_inference_settings) ... ok
+test_unknown_call_retained_and_new_request_journaled (test_ablation_recovery.RecoveryTests.test_unknown_call_retained_and_new_request_journaled) ... ok
+test_inline_assembly_and_literals_are_preserved (test_ablation_report.PatchTests.test_inline_assembly_and_literals_are_preserved) ... ok
+test_instruction_name_in_comment_does_not_hide_removal (test_ablation_report.PatchTests.test_instruction_name_in_comment_does_not_hide_removal) ... ok
+test_recoveries_and_regressions_are_distinct (test_ablation_report.PatchTests.test_recoveries_and_regressions_are_distinct) ... ok
+test_repair_outside_injected_lines_is_reported (test_ablation_report.PatchTests.test_repair_outside_injected_lines_is_reported) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.097s
+
+OK

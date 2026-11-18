@@ -24,3 +24,52 @@ records live here and in `runs/ablation-mi250-20261118`.
 
 Numerical results and launch status will be recorded separately. A configured
 matrix is not evidence that its episodes have completed.
+
+## GPU preflight and launch
+
+- Initial source staging omitted the unchanged research catalog imported by
+  `queue_cases.py`. No model episodes had started. Archived the failed setup
+  under `setup-a1/` and the unused manifest in
+  `runs/ablation-mi250-20261118-setup-a1`. Added the dependency to the hashed
+  source set, restaged, and froze the experiment again at source commit
+  `d92dd034434409033c1914cf8c96e05f1ec6ba9d`.
+- The pinned Torch/HIP versions and all 384 headers match. Four selected
+  gfx90a devices each had 68,509,761,536 bytes free by the HIP query.
+- Fourteen full-input GPU preflight submissions passed their expected outcomes:
+  healthy/faulty pairs for amd001, amd049, amd055, amd065, ch001, ch004, ch007.
+  All healthy inputs pass; faulty pass/fail patterns match frozen definitions.
+  This covers 162 configurations × three repetitions = 486 invocations.
+- All 94 local tests pass. Freeze and reporting/supervision code pushed at
+  `50d88ab`. Scored model calls start only after preflight and freeze.
+- The detached local supervisor is launched by `python3 -m ablation.monitor`.
+  `launch.json` records its PID and timestamp; `supervisor.json` records current
+  state. `evaluation/README.md` and `evaluation/metrics.json` update roughly
+  once per minute. `runs/ablation-mi250-20261118/console.log` is the live log.
+  API credentials remain local; the GPU container has no network access.
+- Completion triggers GPU evidence collection, per-condition episode archives,
+  final reporting, and removal of this experiment's container. Infrastructure
+  failure stops new scheduling and preserves the container and responses for
+  explicit recovery. It does not retry an already completed failed repair.
+
+## Qwen transport recovery
+
+Eight ch001 episodes completed for Sonnet and GPT-oss-20B. All four Sonnet
+policies pass; GPT-oss-20B passes only feedback (compiler-error recovery), with
+two numerical failures and one compilation failure in the other policies.
+These are one-task observations, not full-benchmark accuracy estimates.
+
+Qwen completed its neutral nonstreaming preflight, but long repair requests
+repeatedly timed out without a saved model response. A neutral streaming
+preflight passed. At 18:59 UTC all six active episode workers were waiting on
+Qwen API requests; no Qwen repair had been scored. The original driver was
+explicitly stopped for a recorded transport amendment. Prior completed scores
+and responses are preserved. Pending journals become `interrupted_unknown`
+with original bytes archived and unknown billing retained. See the plan's
+transport amendment and `runs/ablation-mi250-20261118/recoveries/qwen-streaming-r1`.
+
+The recovery changes Qwen to streaming delivery and grants up to three
+transport attempts per pending request. It keeps the request content, token
+cap, model defaults, model-proposal budget, selection rule, and GPU scoring
+unchanged. Sixteen targeted ablation/recovery/report tests pass, including
+saved-response reuse, preserving completed failures, and retaining unknown
+calls. No new test data or model-selected patch is introduced by recovery.

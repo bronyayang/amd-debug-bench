@@ -1,0 +1,27 @@
+{
+  "request_sha256": "9c5afc10b57e6b41faac6392344fb4cc6a3172a41a378dcbf812db53adfe9a40",
+  "status": "completed",
+  "utc": "2026-11-18T18:57:12.953469+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "\n\nREADY",
+    "usage": {
+      "prompt_tokens": 59,
+      "completion_tokens": 29
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 59,
+      "total_tokens": 88,
+      "completion_tokens": 29,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25
+      }
+    },
+    "model": "qwen3-8-flash-next",
+    "id": "chatcmpl-8a02c51b931def87",
+    "system_fingerprint": null
+  },
+  "seconds": 5.785920281006838
+}

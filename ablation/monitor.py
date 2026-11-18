@@ -13,7 +13,7 @@ from ablation.report import report
 from ablation.remote import RESULTS, collect, ssh, CONTAINER
 
 
-def main():
+def main(recovery=False):
     run=bench.HERE/'runs/ablation-mi250-20261118'
     status=RESULTS/'supervisor.json'
     # Refuse simultaneous supervisors, while allowing an explicitly resumed run.
@@ -22,7 +22,9 @@ def main():
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     started=datetime.now(timezone.utc).isoformat()
     with (run/'console.log').open('a') as log:
-        process=subprocess.Popen([sys.executable,'-m','ablation.suite','run','--output',str(run)],
+        command=([sys.executable,'-m','ablation.recover'] if recovery else
+                 [sys.executable,'-m','ablation.suite','run'])+['--output',str(run)]
+        process=subprocess.Popen(command,
                                  cwd=bench.HERE,stdout=log,stderr=subprocess.STDOUT)
         bench.write_json(status,dict(status='running',pid=process.pid,started_utc=started))
         while process.poll() is None:
@@ -52,4 +54,7 @@ def main():
 
 
 if __name__=='__main__':
-    install();raise SystemExit(main())
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--transport-recovery',action='store_true');a=p.parse_args()
+    install();raise SystemExit(main(a.transport_recovery))

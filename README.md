@@ -1,15 +1,23 @@
-# AMD kernel debugging benchmark
+# WaveFix: AMD GPU kernel debugging benchmark
 
 The project builds an AMD-semantics fault-injection benchmark, a debugging
 harness, and an empirical analysis of model repairs. This repository contains
-81 GPU-validated tasks across two cohorts: the original 48 compact kernels
-and 24 operator tasks, plus nine separate pipeline challenges. It also includes
+81 GPU-validated tasks: 48 compact kernels, 24 operator tasks, and nine tasks
+using complete GPU pipelines. It also includes
 the GPU evaluator, LLM repair loop, and Gateway model screening.
 The Overleaf proposal is maintained separately.
 
-**Combined repair-scope breakdown: 48 L1, 15 L2, 18 L3.**
-The original 72-task cohort remains 48 L1, 12 L2, and 12 L3; the separate
-challenge adds three L2 and six L3 tasks.
+**Repair-scope breakdown: 48 L1, 15 L2, 18 L3.** All 81 are validated on MI250.
+The historical 72-task and nine-task experiment records remain available.
+
+**Unified experiment (November 18):** the [frozen protocol](ablation/PLAN.md)
+compares Claude-Sonnet-5-5, GPT-oss-20B, and Qwen3.8-Flash-Next on all 81 tasks
+under four conditions: no initial failure report, report plus one response,
+three self-review proposals, and up to three proposals with execution feedback.
+The matrix contains **972 episodes** and uses three executions per test on MI250.
+See [current numerical results](results/ablation-mi250-20261118/evaluation/README.md)
+and the [work log](results/ablation-mi250-20261118/WORK_LOG.md) for actual
+completion status; scheduled episodes are not completed results.
 The [current 24 operator packages](packages/mi250-native) include **18
 implemented tasks from the preserved candidate queue**, covering attention,
 quantization, grouped GEMM, DPP reductions, real buffer loads above 2 GiB, routing,
@@ -44,7 +52,7 @@ a separate static-review concern. See the [analysis and evidence](results/evalua
 for per-model/level results, reference comparison, token usage and retained outage
 history. Numerical success does not establish race freedom or performance.
 
-**Separate challenge:** [nine additional MI250-validated tasks](challenge/README.md) use complete attention, grouped GEMM, and normalization/quantization pipelines. Their [frozen comparison design](challenge/PLAN.md) separates one response, self-review, and execution feedback. These form a separate cohort; the original 72 tasks and reported results are preserved. The frozen comparison completed all **81 episodes**: one response **24/27**, self-review **22/27**, and execution feedback **23/27**. It exposes numerical failures and a self-review regression, while the strongest deployment still passes all nine tasks in every condition. See the [complete results and analysis](results/challenge-mi250-20261113/ANALYSIS.md).
+**Earlier pipeline experiment:** [nine MI250-validated tasks](challenge/README.md) use complete attention, grouped GEMM, and normalization/quantization pipelines. Their [frozen comparison design](challenge/PLAN.md) separates one response, self-review, and execution feedback. These tasks are included in the unified 81-task experiment above. The earlier comparison completed all **81 episodes**: one response **24/27**, self-review **22/27**, and execution feedback **23/27**. It exposes numerical failures and a self-review regression, while the strongest deployment still passes all nine tasks in every condition. See the [complete results and analysis](results/challenge-mi250-20261113/ANALYSIS.md).
 
 **Operator extension:** the [three-tier extension design](docs/DIFFICULTY_TIERS.md)
 uses real AMD bug-fix PRs to move from local repairs to complete operators and

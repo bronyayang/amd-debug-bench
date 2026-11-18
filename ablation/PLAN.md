@@ -76,3 +76,17 @@ not prove root-cause understanding, races, or algorithmic equivalence. Manually
 inspect recoveries, regressions, nonpassing patches, and large successful
 rewrites, retaining concrete examples. Numerical passes have no latency
 threshold and do not establish a speedup or preservation of performance.
+
+## Recorded transport amendment: Qwen streaming
+
+After launch, Qwen's long nonstreaming requests repeatedly exhausted the
+300-second timeout without a saved response. A neutral streaming preflight
+passed. Recovery `qwen-streaming-r1` changes Qwen's response delivery to
+streaming chat, retaining the same messages, `max_completion_tokens=16384`,
+provider defaults, three-proposal policy, and checker. All completed successful
+and unsuccessful episodes remain unchanged. The original manifest is retained;
+the sidecar ledger records the adapter hash, prior calls, and preserved scores.
+Interrupted requests retain unknown completion/billing. Each pending request
+gets at most three streaming transport attempts; this extends transport retries,
+not the number of repair proposals. This amendment is based on transport
+failures, not selection among scored repairs.
