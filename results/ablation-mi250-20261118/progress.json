@@ -1,0 +1,72 @@
+{
+  "utc": "2026-11-18T18:54:56.690904+00:00",
+  "completed": 8,
+  "scheduled": 972,
+  "errors": [],
+  "results": [
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch001",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch001",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch001",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch001",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch001",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch001",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    }
+  ]
+}

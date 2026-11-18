@@ -1,0 +1,18 @@
+[
+  {
+    "arch": "gfx90a",
+    "gpu": "AMD Instinct MI250X/MI250"
+  },
+  {
+    "arch": "gfx90a",
+    "gpu": "AMD Instinct MI250X/MI250"
+  },
+  {
+    "arch": "gfx90a",
+    "gpu": "AMD Instinct MI250X/MI250"
+  },
+  {
+    "arch": "gfx90a",
+    "gpu": "AMD Instinct MI250X/MI250"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "episodes_audited": 8,
+  "scheduled": 972,
+  "complete": false,
+  "proposals_audited": 13,
+  "api_records_audited": 13,
+  "gpu_invocations": 360,
+  "frozen_inputs": "passed",
+  "score_recomputation": "passed",
+  "feedback_boundary": "passed",
+  "transport_amendment_preservation": "passed"
+}

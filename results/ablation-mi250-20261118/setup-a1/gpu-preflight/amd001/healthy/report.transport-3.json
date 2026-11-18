@@ -1,0 +1,6 @@
+{
+  "status": "remote_error",
+  "exit_code": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/workspace/ablation/runner.py\", line 9, in <module>\n    import bench\n  File \"/workspace/bench.py\", line 17, in <module>\n    from cases import CASES\n  File \"/workspace/cases.py\", line 140, in <module>\n    from queue_cases import QUEUE_CASES\n  File \"/workspace/queue_cases.py\", line 7, in <module>\n    CATALOG=json.loads((HERE/'research/amd-prs-expanded-20261111/catalog.json').read_text())\n  File \"/usr/lib/python3.10/pathlib.py\", line 1134, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n  File \"/usr/lib/python3.10/pathlib.py\", line 1119, in open\n    return self._accessor.open(self, mode, buffering, encoding, errors,\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/research/amd-prs-expanded-20261111/catalog.json'\n",
+  "evaluator_slot": 2
+}

@@ -19,6 +19,15 @@ def audit(run,require_complete=False):
     expected={(j['condition'],model_slug(j['model']),j['case_id']) for j in jobs}
     actual={tuple(p.parent.relative_to(run/'episodes').parts) for p in (run/'episodes').glob('*/*/*/result.json')}
     assert actual<=expected
+    amendment=run/'recoveries/qwen-streaming-r1/ledger.json'
+    if amendment.exists():
+        ledger=json.loads(amendment.read_text())
+        assert ledger['original_manifest_sha256']==bench.digest(run/'manifest.json')
+        assert ledger['adapter_sha256']==bench.digest(bench.HERE/'ablation/recover.py')
+        for item in ledger['preserved_completed_episodes']:
+            assert bench.digest(run/item['path'])==item['sha256']
+        for item in ledger['prior_call_records']:
+            assert bench.digest(amendment.parent/item['path'])==item['sha256']
     if require_complete:
         assert actual==expected
         sealed=json.loads((run/'sealed.json').read_text())
@@ -97,7 +106,8 @@ def audit(run,require_complete=False):
                     invocations+=len(t['trials'])
     return dict(episodes_audited=len(actual),scheduled=len(expected),complete=len(actual)==len(expected),
         proposals_audited=proposals,api_records_audited=calls,gpu_invocations=invocations,
-        frozen_inputs='passed',score_recomputation='passed',feedback_boundary='passed')
+        frozen_inputs='passed',score_recomputation='passed',feedback_boundary='passed',
+        transport_amendment_preservation='passed' if amendment.exists() else 'not applicable')
 
 
 if __name__=='__main__':

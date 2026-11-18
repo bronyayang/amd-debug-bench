@@ -1,0 +1,9 @@
+model,condition,case_id,level,group,family,success,first_response_success,regressed,attempts,failure,visible_pass_hidden_fail,elapsed_seconds,evidence
+Claude-Sonnet-5-5,feedback,ch001,L3,pipeline,attention,True,True,False,1,,False,57.80937534799159,episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch001
+GPT-oss-20B,feedback,ch001,L3,pipeline,attention,True,False,False,2,,False,267.20556601000135,episodes/feedback/GPT-oss-20B-2413ee24/ch001
+Claude-Sonnet-5-5,no_report,ch001,L3,pipeline,attention,True,True,False,1,,False,24.461262401004205,episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch001
+GPT-oss-20B,no_report,ch001,L3,pipeline,attention,False,False,False,1,numerical,False,42.72144779500377,episodes/no_report/GPT-oss-20B-2413ee24/ch001
+Claude-Sonnet-5-5,one_response,ch001,L3,pipeline,attention,True,True,False,1,,False,30.510494390997337,episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch001
+GPT-oss-20B,one_response,ch001,L3,pipeline,attention,False,False,False,1,numerical,False,104.86155314100324,episodes/one_response/GPT-oss-20B-2413ee24/ch001
+Claude-Sonnet-5-5,self_review,ch001,L3,pipeline,attention,True,True,False,3,,False,81.33810396600165,episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch001
+GPT-oss-20B,self_review,ch001,L3,pipeline,attention,False,False,False,3,compilation,False,313.5987556720065,episodes/self_review/GPT-oss-20B-2413ee24/ch001

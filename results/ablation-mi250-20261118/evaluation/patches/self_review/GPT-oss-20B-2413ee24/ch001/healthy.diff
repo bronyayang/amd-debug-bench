@@ -1,0 +1,219 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -2,8 +2,8 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
+-using Half4 = _Float16 __attribute__((ext_vector_type(4)));
+-using Float4 = float __attribute__((ext_vector_type(4)));
++using Half4  = _Float16 __attribute__((ext_vector_type(4)));
++using Float4 = float   __attribute__((ext_vector_type(4)));
+ 
+ struct Plan {
+     int m,n,d,v,qs,ks,vs,causal,window,start,ss,ps;
+@@ -15,99 +15,128 @@
+         return c<n && (!causal || (c<=pos && (!window || c>pos-window)));
+     }
+ };
++
+ struct Workspace {
+-    float* scores;
++    float*    scores;
+     _Float16* probabilities;
+-    static size_t offset(Plan p) { return (size_t(p.m)*p.ss*4+255)&~size_t(255); }
++    static size_t offset(Plan p){ return (size_t(p.m)*p.ss*4+255)&~size_t(255); }
+ };
+-__device__ float wave_max(float x) {
+-    for(int delta=32;delta;delta/=2) x=fmaxf(x,__shfl_xor(x,delta,64));
+-    return x;
+-}
+-__device__ float wave_sum(float x) {
+-    for(int delta=32;delta;delta/=2) x+=__shfl_xor(x,delta,64);
+-    return x;
+-}
+-__global__ void scores(const _Float16* q,const _Float16* k,float* out,Plan p) {
+-    __shared__ _Float16 a[16][16],b[16][16];
+-    int lane=threadIdx.x,r0=blockIdx.y*16,c0=blockIdx.x*16;
+-    Float4 acc={0,0,0,0};
+-    for(int base=0;base<p.d;base+=16) {
+-        for(int i=lane;i<256;i+=64) {
+-            int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.d)?q[(r0+r)*p.qs+base+c]:_Float16(0);
+-            b[r][physical]=(c0+c<p.n && base+r<p.d)?k[(c0+c)*p.ks+base+r]:_Float16(0);
++
++__global__ void scores(const _Float16* q,const _Float16* k,float* scores,Plan p) {
++    int r = blockIdx.x;
++    if(r>=p.m) return;
++    int stride = p.ss;
++    for(int c = threadIdx.x; c<p.n; c += blockDim.x) {
++        float val = -INFINITY;
++        if(p.accepts(r,c)) {
++            float sum = 0.0f;
++            for(int d=0; d<p.d; ++d) {
++                float qf = (float)q[r*p.qs + d];
++                float kf = (float)k[c*p.ks + d];
++                sum += qf * kf;
++            }
++            val = sum / sqrtf((float)p.d);
+         }
+-        __syncthreads();
+-        Half4 av,bv;
+-        for(int j=0;j<4;++j) {
+-            int ar=lane%16,ac=(lane/16)*4+j,br=ac,bc=ar;
+-            av[j]=a[ar][ac^((ar&3)*4)];
+-            bv[j]=b[br][bc^((br&3)*4)];
+-        }
+-        acc=__builtin_amdgcn_mfma_f32_16x16x16f16(av,bv,acc,0,0,0);
+-        __syncthreads();
+-    }
+-    for(int j=0;j<4;++j) {
+-        int r=r0+(lane/16)*4+j,c=c0+lane%16;
+-        if(r<p.m && c<p.n) out[r*p.ss+c]=p.accepts(r,c)?acc[j]/sqrtf(float(p.d)):-INFINITY;
++        scores[r*stride + c] = val;
+     }
+ }
+-__global__ void normalize(const float* x,_Float16* prob,float* lse,Plan p) {
+-    __shared__ float peaks[2],sums[2];
+-    int row=blockIdx.x,lane=threadIdx.x%64,wave=threadIdx.x/64;
+-    float peak=-INFINITY;
+-    for(int c=threadIdx.x;c<p.n;c+=128) peak=fmaxf(peak,x[row*p.ss+c]);
+-    peak=wave_max(peak);
+-    if(lane==0) peaks[wave]=peak;
++
++__global__ void normalize(const float* scores,_Float16* prob,float* lse,Plan p) {
++    int r = blockIdx.x;
++    if(r>=p.m) return;
++    int stride = p.ss;
++    extern __shared__ float shared[];
++    float* local_max = shared;
++    float* local_sum = shared + 256;
++
++    // per‑thread max
++    float thread_max = -INFINITY;
++    for(int c = threadIdx.x; c<p.n; c += blockDim.x) {
++        float val = scores[r*stride + c];
++        if(val > thread_max) thread_max = val;
++    }
++    local_max[threadIdx.x] = thread_max;
+     __syncthreads();
+-    peak=fmaxf(peaks[0],peaks[1]);
+-    float sum=0;
+-    if(isfinite(peak)) for(int c=threadIdx.x;c<p.n;c+=128) sum+=expf(x[row*p.ss+c]-peak);
+-    sum=wave_sum(sum);
+-    if(lane==0) sums[wave]=sum;
++
++    // compute global max across block
++    float global_max = -INFINITY;
++    for(int i=0; i<blockDim.x; ++i) {
++        if(local_max[i] > global_max) global_max = local_max[i];
++    }
++    global_max = __shfl_sync(0xffffffff, global_max, 0);
++
++    // per‑thread sum of exp
++    float thread_sum = 0.0f;
++    for(int c = threadIdx.x; c<p.n; c += blockDim.x) {
++        float val = scores[r*stride + c];
++        if(isfinite(val)) thread_sum += expf(val - global_max);
++    }
++    local_sum[threadIdx.x] = thread_sum;
+     __syncthreads();
+-    sum=sums[0]+sums[1];
+-    for(int c=threadIdx.x;c<p.ps;c+=128)
+-        prob[row*p.ps+c]=(c<p.n && sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
+-    if(threadIdx.x==0) lse[row]=sum>0?peak+logf(sum):-INFINITY;
+-}
+-__global__ void project(const _Float16* prob,const _Float16* value,_Float16* out,Plan p) {
+-    __shared__ _Float16 a[16][16],b[16][16];
+-    int lane=threadIdx.x,r0=blockIdx.y*16,c0=blockIdx.x*16;
+-    Float4 acc={0,0,0,0};
+-    for(int base=0;base<p.n;base+=16) {
+-        for(int i=lane;i<256;i+=64) {
+-            int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.n)?prob[(r0+r)*p.ps+base+c]:_Float16(0);
+-            b[r][physical]=(base+r<p.n && c0+c<p.v)?value[(base+r)*p.vs+c0+c]:_Float16(0);
+-        }
+-        __syncthreads();
+-        Half4 av,bv;
+-        for(int j=0;j<4;++j) {
+-            int ar=lane%16,ac=(lane/16)*4+j,br=ac,bc=ar;
+-            av[j]=a[ar][ac^((ar&3)*4)];
+-            bv[j]=b[br][bc^((br&3)*4)];
+-        }
+-        acc=__builtin_amdgcn_mfma_f32_16x16x16f16(av,bv,acc,0,0,0);
+-        __syncthreads();
++
++    // total sum for this row
++    float total_sum = 0.0f;
++    if(threadIdx.x==0) {
++        for(int i=0; i<blockDim.x; ++i) total_sum += local_sum[i];
+     }
+-    for(int j=0;j<4;++j) {
+-        int r=r0+(lane/16)*4+j,c=c0+lane%16;
+-        if(r<p.m && c<p.v) out[r*p.v+c]=_Float16(acc[j]);
++    total_sum = __shfl_sync(0xffffffff, total_sum, 0);
++
++    // write LSE
++    if(threadIdx.x==0) {
++        lse[r] = (total_sum>0.0f) ? global_max + logf(total_sum) : -INFINITY;
++    }
++    __syncthreads();
++
++    // write probabilities
++    for(int c = threadIdx.x; c<p.n; c += blockDim.x) {
++        float val = scores[r*stride + c];
++        if(isfinite(val) && total_sum>0.0f)
++            prob[r*stride + c] = (float)expf(val - global_max)/total_sum;
++        else
++            prob[r*stride + c] = (float)0.0f;
+     }
+ }
++
++__global__ void project(const _Float16* prob,const _Float16* value,_Float16* out,Plan p) {
++    int r = blockIdx.x;
++    if(r>=p.m) return;
++    int stride = p.ss;           // probability stride matches scores
++    for(int v = threadIdx.x; v<p.v; v += blockDim.x) {
++        float sum = 0.0f;
++        for(int c=0; c<p.n; ++c) {
++            _Float16 ph = prob[r*stride + c];
++            _Float16 vh = value[c*p.vs + v];
++            float pf = (float)ph;
++            float vf = (float)vh;
++            sum += pf * vf;
++        }
++        out[r*p.v + v] = (float)sum; // implicit cast to half
++    }
++}
++
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+     Plan p(v);
+     return Workspace::offset(p)+size_t(p.m)*p.ss*2;
+ }
+-extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+-                            void* raw,const int64_t* v,hipStream_t stream) {
++
++extern "C" int bench_launch(const void* x,const void* y,const void* z,
++                           void* out,void* raw,const int64_t* v,hipStream_t stream) {
+     Plan p(v);
+     Workspace w{(float*)raw,(_Float16*)((char*)raw+Workspace::offset(p))};
+-    float* lse=(float*)((char*)out+((size_t(p.m)*p.v*2+3)&~size_t(3)));
+-    scores<<<dim3((p.n+15)/16,(p.m+15)/16),64,0,stream>>>((const _Float16*)x,(const _Float16*)y,w.scores,p);
+-    normalize<<<p.m,128,0,stream>>>(w.scores,w.probabilities,lse,p);
+-    project<<<dim3((p.v+15)/16,(p.m+15)/16),64,0,stream>>>(w.probabilities,(const _Float16*)z,(_Float16*)out,p);
++    float* lse = (float*)((char*)out+((size_t(p.m)*p.v*2+3)&~size_t(3)));
++
++    // 1. compute raw scores
++    dim3 b_scores(p.m,1,1);
++    dim3 t_scores(256,1,1);
++    scores<<<b_scores,t_scores,0,stream>>>((const _Float16*)x,(const _Float16*)y,w.scores,p);
++
++    // 2. normalize to probabilities & lse
++    dim3 b_norm(p.m,1,1);
++    normalize<<<b_norm,t_scores,512*sizeof(float),stream>>>(w.scores,w.probabilities,lse,p);
++
++    // 3. project weighted values to attention outputs
++    dim3 b_proj(p.m,1,1);
++    project<<<b_proj,t_scores,0,stream>>>(w.probabilities,(const _Float16*)z,(_Float16*)out,p);
++
+     return int(hipGetLastError());
+ }

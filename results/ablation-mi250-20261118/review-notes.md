@@ -71,3 +71,16 @@ Final source SHA-256:
 Evidence lives under the corresponding `one_response` and `feedback` folders
 for `GPT-oss-20B-2413ee24/ch001`, including both response texts and the initial
 compiler report.
+
+## ch001: self-review introduces an AMD interface incompatibility
+
+**GPT-oss-20B / self_review / ch001:** proposal one omits the required fenced
+code block and is not executed. Generic self-review produces accepted code
+formatting in proposals two and three without formatting feedback. The selected
+third proposal fails compilation: `__shfl_sync(0xffffffff, global_max, 0)`
+provides a 32-bit mask, while the pinned HIP header explicitly requires a
+64-bit mask. The model has introduced an AMD portability error while attempting
+to replace the original layout-dependent implementation. No numerical behavior
+is measured for that final patch. The absence of execution feedback matters
+for interpreting this trace, but these independent policies do not share the
+same initial proposal and are not a controlled branch from one patch.

@@ -1,0 +1,11 @@
+{
+  "pid": 56042,
+  "utc": "2026-11-18T19:00:56.989521+00:00",
+  "command": [
+    "python3",
+    "-m",
+    "ablation.monitor",
+    "--transport-recovery"
+  ],
+  "planned_episodes": 972
+}

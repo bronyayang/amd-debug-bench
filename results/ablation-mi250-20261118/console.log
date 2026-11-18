@@ -1,0 +1,8 @@
+{"model": "GPT-oss-20B", "case_id": "ch001", "condition": "no_report", "status": "completed", "success": false, "attempts": 1}
+{"model": "Claude-Sonnet-5-5", "case_id": "ch001", "condition": "self_review", "status": "completed", "success": true, "attempts": 3}
+{"model": "Claude-Sonnet-5-5", "case_id": "ch001", "condition": "no_report", "status": "completed", "success": true, "attempts": 1}
+{"model": "Claude-Sonnet-5-5", "case_id": "ch001", "condition": "one_response", "status": "completed", "success": true, "attempts": 1}
+{"model": "GPT-oss-20B", "case_id": "ch001", "condition": "one_response", "status": "completed", "success": false, "attempts": 1}
+{"model": "GPT-oss-20B", "case_id": "ch001", "condition": "feedback", "status": "completed", "success": true, "attempts": 2}
+{"model": "Claude-Sonnet-5-5", "case_id": "ch001", "condition": "feedback", "status": "completed", "success": true, "attempts": 1}
+{"model": "GPT-oss-20B", "case_id": "ch001", "condition": "self_review", "status": "completed", "success": false, "attempts": 3}

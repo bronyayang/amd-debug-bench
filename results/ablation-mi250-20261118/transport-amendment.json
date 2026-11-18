@@ -1,0 +1,133 @@
+{
+  "label": "qwen-streaming-r1",
+  "utc": "2026-11-18T19:00:56.971293+00:00",
+  "model": "Qwen3.8-Flash-Next",
+  "original_manifest_sha256": "e778230d846fa7427a3e8268a95ab5ad3922b97223b1e36e7790846e03805538",
+  "source_commit": "448a8b4a36a5c3760828fb2f183833dac0fbc882",
+  "adapter_sha256": "983a01bf03bc8a29ac44f42401f321fd00d9ea50ccbf3f2650448dbb2f28acbc",
+  "from_protocol": "chat",
+  "to_protocol": "chat_stream",
+  "api_timeout_seconds": 300,
+  "output_token_parameter": "max_completion_tokens",
+  "additional_transport_retries": 2,
+  "prior_call_count_by_request": {
+    "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/dece83e438d3886e8cca3badecd19d3eb6e91b231aeaa425bfbe79637c01c6ee": 3,
+    "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/b887d4740b3fa492db0a72669a157603d162d95ef5250ffdfb82295989faeba1": 3,
+    "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch002/api-calls/953ace5b48fcd2d48a56b75ee3c6faa3c06282620bd68f0616fb112e2a04d3e4": 2,
+    "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/cbe52ede9c8530c2270afcba8ff0c8dd80482b79665685068e462dbebd9fd391": 3,
+    "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/a0f1ce5b0565fe1a2cc29fd2c179ee6c0c8dbd9ccec7e15988a9e1988831728e": 2,
+    "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch002/api-calls/b403e7853953ea454d1a498ae3083ffc3947cb10b1aed9bb03151062d0383e30": 2
+  },
+  "preserved_completed_episodes": [
+    {
+      "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch001/result.json",
+      "sha256": "ffa2d303521dfa14651ad9c443bbaa46ba233705b8fe52da9cdf3d8191e8f684"
+    },
+    {
+      "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch001/result.json",
+      "sha256": "2594e85fb217b55c93c630794be90c1423899aa150e106b725b1050bb5e4e693"
+    },
+    {
+      "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch001/result.json",
+      "sha256": "31ebafd7a590a40b0c024a257341f65b3ad5dd212b4126d4a8ff10dadf5715af"
+    },
+    {
+      "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch001/result.json",
+      "sha256": "87497b10881988293e890119bec1ccaa51c74e694c6dfd1ba6288101b1b6e2ce"
+    },
+    {
+      "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch001/result.json",
+      "sha256": "34c95e72f3623af91adc2857f2c03b9725044f7fb33b977a746ac01b376f1153"
+    },
+    {
+      "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch001/result.json",
+      "sha256": "dcbf83f33f4ba3f31c76ca447d3ec5017286f520a919bd84def2fe225b91e9e2"
+    },
+    {
+      "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch001/result.json",
+      "sha256": "d5107d6d79268dc4c426d51f1f0118dc421aebf25a0184160497e881ab5ec47f"
+    },
+    {
+      "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch001/result.json",
+      "sha256": "d5f80b9abe1c56721d37ea49faf027d6b966623adcca4ce9e2f08cfc7e210992"
+    }
+  ],
+  "prior_call_records": [
+    {
+      "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/dece83e438d3886e8cca3badecd19d3eb6e91b231aeaa425bfbe79637c01c6ee/call-01.json",
+      "sha256": "c3a4ee65fa3da6f94c128d13a9d66e7b83a4b329e5b449c5cf63b3c7c17e376d",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/dece83e438d3886e8cca3badecd19d3eb6e91b231aeaa425bfbe79637c01c6ee/call-02.json",
+      "sha256": "642af3e5448b1fbab83af42f53cfe01686d1ca185866b8d55bf376e523820be9",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/dece83e438d3886e8cca3badecd19d3eb6e91b231aeaa425bfbe79637c01c6ee/call-03.json",
+      "sha256": "d7bc72d3129d9d8f85f243c098905b2043047affb728891abafb6023a720dcdd",
+      "previous_status": "inflight"
+    },
+    {
+      "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/b887d4740b3fa492db0a72669a157603d162d95ef5250ffdfb82295989faeba1/call-01.json",
+      "sha256": "8671165da9ade9afbb28a16c6bd5bb26a6c8470e79e4006193921daa2cf4b7e3",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/b887d4740b3fa492db0a72669a157603d162d95ef5250ffdfb82295989faeba1/call-02.json",
+      "sha256": "f42299a2dcf8745d20848edde58d2887c13682afff27b72f9d588773fa16e6eb",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/b887d4740b3fa492db0a72669a157603d162d95ef5250ffdfb82295989faeba1/call-03.json",
+      "sha256": "034d0b0c226eb0d6acf3845f1c61f165c41e9d155aaa577b10f79a73c8246a9f",
+      "previous_status": "inflight"
+    },
+    {
+      "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch002/api-calls/953ace5b48fcd2d48a56b75ee3c6faa3c06282620bd68f0616fb112e2a04d3e4/call-01.json",
+      "sha256": "dbf56b2afad893b60dbc9cf8e3d4d7f9656e83a906ffed182915ef84eb8ae7d7",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch002/api-calls/953ace5b48fcd2d48a56b75ee3c6faa3c06282620bd68f0616fb112e2a04d3e4/call-02.json",
+      "sha256": "6cc62ba9c69af9007c9877360a2b690e2c03842fb43bc55d2e4d1a5e99e3919b",
+      "previous_status": "inflight"
+    },
+    {
+      "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/cbe52ede9c8530c2270afcba8ff0c8dd80482b79665685068e462dbebd9fd391/call-01.json",
+      "sha256": "74dd44e9f2d660895682f618917d0e78c31dbc470bac424a78a535574314024b",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/cbe52ede9c8530c2270afcba8ff0c8dd80482b79665685068e462dbebd9fd391/call-02.json",
+      "sha256": "1f8ed54298c8f8197194969622c9e5da4afa78f3278d24c173bbe766a665588a",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/cbe52ede9c8530c2270afcba8ff0c8dd80482b79665685068e462dbebd9fd391/call-03.json",
+      "sha256": "6937117e4807d26ec80f873a1bea47810c7c80208b4177c836af00cb8bc9fe23",
+      "previous_status": "inflight"
+    },
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/a0f1ce5b0565fe1a2cc29fd2c179ee6c0c8dbd9ccec7e15988a9e1988831728e/call-01.json",
+      "sha256": "e192ea0860c315954671e343cefaca0d7309859c00b58a193b3d2e32e26f81dc",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch001/api-calls/a0f1ce5b0565fe1a2cc29fd2c179ee6c0c8dbd9ccec7e15988a9e1988831728e/call-02.json",
+      "sha256": "ea6460e75485b2ecc01242da95b5d8f19eef8b8bfad45f045b483f8b60c0092a",
+      "previous_status": "inflight"
+    },
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch002/api-calls/b403e7853953ea454d1a498ae3083ffc3947cb10b1aed9bb03151062d0383e30/call-01.json",
+      "sha256": "05d5e034fc6148937671bb12c3c6abe1f2507bdb225a677fa3ea09ed88be7fc2",
+      "previous_status": "api_error"
+    },
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch002/api-calls/b403e7853953ea454d1a498ae3083ffc3947cb10b1aed9bb03151062d0383e30/call-02.json",
+      "sha256": "1db134b864f6016f0b09a0c43bfcf439a1d9dad88538a9bb68795e36cfea94b3",
+      "previous_status": "inflight"
+    }
+  ],
+  "policy": "Preserve every completed success and failure and all saved responses. Same messages, output cap, defaults, proposal limits, selection, and GPU checker. Allow up to three streaming transport attempts per pending request. Interrupted calls retain unknown billing; they are not scored repairs."
+}

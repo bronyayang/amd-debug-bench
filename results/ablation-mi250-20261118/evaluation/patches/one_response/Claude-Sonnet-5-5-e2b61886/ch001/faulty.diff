@@ -1,0 +1,72 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -34,9 +34,9 @@
+     Float4 acc={0,0,0,0};
+     for(int base=0;base<p.d;base+=16) {
+         for(int i=lane;i<256;i+=64) {
+-            int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.d)?q[(r0+r)*p.qs+base+c]:_Float16(0);
+-            b[r][physical]=(c0+c<p.n && base+r<p.d)?k[(c0+c)*p.ks+base+r]:_Float16(0);
++            int r=i/16,c=i%16;
++            a[r][c]=(r0+r<p.m && base+c<p.d)?q[(size_t)(r0+r)*p.qs+base+c]:_Float16(0);
++            b[r][c]=(c0+c<p.n && base+r<p.d)?k[(size_t)(c0+c)*p.ks+base+r]:_Float16(0);
+         }
+         __syncthreads();
+         Half4 av,bv;
+@@ -50,26 +50,29 @@
+     }
+     for(int j=0;j<4;++j) {
+         int r=r0+(lane/16)*4+j,c=c0+lane%16;
+-        if(r<p.m && c<p.n) out[r*p.ss+c]=p.accepts(r,c)?acc[j]/sqrtf(float(p.d)):-INFINITY;
++        if(r<p.m && c<p.n) out[(size_t)r*p.ss+c]=p.accepts(r,c)?acc[j]/sqrtf(float(p.d)):-INFINITY;
+     }
+ }
+ __global__ void normalize(const float* x,_Float16* prob,float* lse,Plan p) {
+     __shared__ float peaks[2],sums[2];
+     int row=blockIdx.x,lane=threadIdx.x%64,wave=threadIdx.x/64;
+     float peak=-INFINITY;
+-    for(int c=threadIdx.x;c<p.n;c+=128) peak=fmaxf(peak,x[row*p.ss+c]);
++    for(int c=threadIdx.x;c<p.n;c+=128) peak=fmaxf(peak,x[(size_t)row*p.ss+c]);
+     peak=wave_max(peak);
+     if(lane==0) peaks[wave]=peak;
+     __syncthreads();
+     peak=fmaxf(peaks[0],peaks[1]);
+     float sum=0;
+-    if(isfinite(peak)) for(int c=threadIdx.x;c<p.n;c+=128) sum+=expf(x[row*p.ss+c]-peak);
++    if(isfinite(peak)) for(int c=threadIdx.x;c<p.n;c+=128) sum+=expf(x[(size_t)row*p.ss+c]-peak);
+     sum=wave_sum(sum);
+     if(lane==0) sums[wave]=sum;
+     __syncthreads();
+     sum=sums[0]+sums[1];
+-    for(int c=threadIdx.x;c<p.ps;c+=128)
+-        prob[row*p.ps+c]=(c<p.n && sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
++    for(int c=threadIdx.x;c<p.ps;c+=128) {
++        _Float16 val=_Float16(0);
++        if(c<p.n && sum>0) val=_Float16(expf(x[(size_t)row*p.ss+c]-peak)/sum);
++        prob[(size_t)row*p.ps+c]=val;
++    }
+     if(threadIdx.x==0) lse[row]=sum>0?peak+logf(sum):-INFINITY;
+ }
+ __global__ void project(const _Float16* prob,const _Float16* value,_Float16* out,Plan p) {
+@@ -78,9 +81,9 @@
+     Float4 acc={0,0,0,0};
+     for(int base=0;base<p.n;base+=16) {
+         for(int i=lane;i<256;i+=64) {
+-            int r=i/16,c=i%16,physical=c^((r&3)*4);
+-            a[r][physical]=(r0+r<p.m && base+c<p.n)?prob[(r0+r)*p.ps+base+c]:_Float16(0);
+-            b[r][physical]=(base+r<p.n && c0+c<p.v)?value[(base+r)*p.vs+c0+c]:_Float16(0);
++            int r=i/16,c=i%16;
++            a[r][c]=(r0+r<p.m && base+c<p.n)?prob[(size_t)(r0+r)*p.ps+base+c]:_Float16(0);
++            b[r][c]=(base+r<p.n && c0+c<p.v)?value[(size_t)(base+r)*p.vs+c0+c]:_Float16(0);
+         }
+         __syncthreads();
+         Half4 av,bv;
+@@ -94,7 +97,7 @@
+     }
+     for(int j=0;j<4;++j) {
+         int r=r0+(lane/16)*4+j,c=c0+lane%16;
+-        if(r<p.m && c<p.v) out[r*p.v+c]=_Float16(acc[j]);
++        if(r<p.m && c<p.v) out[(size_t)r*p.v+c]=_Float16(acc[j]);
+     }
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {

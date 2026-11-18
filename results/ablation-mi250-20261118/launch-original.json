@@ -1,0 +1,10 @@
+{
+  "pid": 50537,
+  "utc": "2026-11-18T18:48:37.751477+00:00",
+  "command": [
+    "python3",
+    "-m",
+    "ablation.monitor"
+  ],
+  "planned_episodes": 972
+}

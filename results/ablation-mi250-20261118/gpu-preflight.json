@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "amd001",
+    "variant": "healthy",
+    "passed": true,
+    "tests": 9
+  },
+  {
+    "case_id": "amd001",
+    "variant": "faulty",
+    "passed": false,
+    "tests": 9
+  },
+  {
+    "case_id": "amd049",
+    "variant": "healthy",
+    "passed": true,
+    "tests": 10
+  },
+  {
+    "case_id": "amd049",
+    "variant": "faulty",
+    "passed": false,
+    "tests": 10
+  },
+  {
+    "case_id": "amd055",
+    "variant": "healthy",
+    "passed": true,
+    "tests": 10
+  },
+  {
+    "case_id": "amd055",
+    "variant": "faulty",
+    "passed": false,
+    "tests": 10
+  },
+  {
+    "case_id": "amd065",
+    "variant": "healthy",
+    "passed": true,
+    "tests": 10
+  },
+  {
+    "case_id": "amd065",
+    "variant": "faulty",
+    "passed": false,
+    "tests": 10
+  },
+  {
+    "case_id": "ch001",
+    "variant": "healthy",
+    "passed": true,
+    "tests": 14
+  },
+  {
+    "case_id": "ch001",
+    "variant": "faulty",
+    "passed": false,
+    "tests": 14
+  },
+  {
+    "case_id": "ch004",
+    "variant": "healthy",
+    "passed": true,
+    "tests": 14
+  },
+  {
+    "case_id": "ch004",
+    "variant": "faulty",
+    "passed": false,
+    "tests": 14
+  },
+  {
+    "case_id": "ch007",
+    "variant": "healthy",
+    "passed": true,
+    "tests": 14
+  },
+  {
+    "case_id": "ch007",
+    "variant": "faulty",
+    "passed": false,
+    "tests": 14
+  }
+]
