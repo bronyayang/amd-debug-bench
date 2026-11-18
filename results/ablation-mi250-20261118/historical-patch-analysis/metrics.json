@@ -1,0 +1,309 @@
+{
+  "total_final_sources": 513,
+  "groups": [
+    {
+      "experiment": "original_72",
+      "model": "Claude-Sonnet-5-5",
+      "condition": "baseline",
+      "submitted_final_sources": 72,
+      "passing_final_sources": 72,
+      "matches_healthy_tokens": 1,
+      "passing_sources_removing_any_feature": 9,
+      "removed_feature_counts": {
+        "readfirstlane": 4,
+        "buffer_load": 4,
+        "dpp": 1
+      },
+      "eligible_feature_counts": {
+        "ballot": 9,
+        "ds_bpermute": 2,
+        "readfirstlane": 4,
+        "buffer_load": 8,
+        "dpp": 6,
+        "mfma": 2
+      },
+      "median_added_plus_deleted_lines": 9.5
+    },
+    {
+      "experiment": "original_72",
+      "model": "Claude-Sonnet-5-5",
+      "condition": "reference",
+      "submitted_final_sources": 72,
+      "passing_final_sources": 72,
+      "matches_healthy_tokens": 1,
+      "passing_sources_removing_any_feature": 5,
+      "removed_feature_counts": {
+        "readfirstlane": 3,
+        "dpp": 1,
+        "buffer_load": 1
+      },
+      "eligible_feature_counts": {
+        "ballot": 9,
+        "ds_bpermute": 2,
+        "readfirstlane": 4,
+        "buffer_load": 8,
+        "dpp": 6,
+        "mfma": 2
+      },
+      "median_added_plus_deleted_lines": 7.0
+    },
+    {
+      "experiment": "original_72",
+      "model": "GPT-oss-120B",
+      "condition": "baseline",
+      "submitted_final_sources": 72,
+      "passing_final_sources": 72,
+      "matches_healthy_tokens": 1,
+      "passing_sources_removing_any_feature": 14,
+      "removed_feature_counts": {
+        "ballot": 1,
+        "ds_bpermute": 2,
+        "readfirstlane": 3,
+        "buffer_load": 2,
+        "dpp": 5,
+        "mfma": 1
+      },
+      "eligible_feature_counts": {
+        "ballot": 9,
+        "ds_bpermute": 2,
+        "readfirstlane": 4,
+        "buffer_load": 8,
+        "dpp": 6,
+        "mfma": 2
+      },
+      "median_added_plus_deleted_lines": 30.0
+    },
+    {
+      "experiment": "original_72",
+      "model": "GPT-oss-120B",
+      "condition": "reference",
+      "submitted_final_sources": 72,
+      "passing_final_sources": 72,
+      "matches_healthy_tokens": 1,
+      "passing_sources_removing_any_feature": 14,
+      "removed_feature_counts": {
+        "ds_bpermute": 1,
+        "readfirstlane": 3,
+        "buffer_load": 3,
+        "dpp": 6,
+        "ballot": 1
+      },
+      "eligible_feature_counts": {
+        "ballot": 9,
+        "ds_bpermute": 2,
+        "readfirstlane": 4,
+        "buffer_load": 8,
+        "dpp": 6,
+        "mfma": 2
+      },
+      "median_added_plus_deleted_lines": 26.5
+    },
+    {
+      "experiment": "original_72",
+      "model": "gpt-5.3-codex",
+      "condition": "baseline",
+      "submitted_final_sources": 72,
+      "passing_final_sources": 72,
+      "matches_healthy_tokens": 0,
+      "passing_sources_removing_any_feature": 11,
+      "removed_feature_counts": {
+        "ds_bpermute": 1,
+        "readfirstlane": 3,
+        "ballot": 1,
+        "buffer_load": 2,
+        "dpp": 4
+      },
+      "eligible_feature_counts": {
+        "ballot": 9,
+        "ds_bpermute": 2,
+        "readfirstlane": 4,
+        "buffer_load": 8,
+        "dpp": 6,
+        "mfma": 2
+      },
+      "median_added_plus_deleted_lines": 18.0
+    },
+    {
+      "experiment": "original_72",
+      "model": "gpt-5.3-codex",
+      "condition": "reference",
+      "submitted_final_sources": 72,
+      "passing_final_sources": 72,
+      "matches_healthy_tokens": 2,
+      "passing_sources_removing_any_feature": 11,
+      "removed_feature_counts": {
+        "ballot": 1,
+        "buffer_load": 3,
+        "readfirstlane": 3,
+        "dpp": 4
+      },
+      "eligible_feature_counts": {
+        "ballot": 9,
+        "ds_bpermute": 2,
+        "readfirstlane": 4,
+        "buffer_load": 8,
+        "dpp": 6,
+        "mfma": 2
+      },
+      "median_added_plus_deleted_lines": 18.0
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "Claude-Sonnet-5-5",
+      "condition": "feedback",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 9,
+      "matches_healthy_tokens": 2,
+      "passing_sources_removing_any_feature": 2,
+      "removed_feature_counts": {
+        "mfma": 1,
+        "ds_bpermute": 1
+      },
+      "eligible_feature_counts": {
+        "mfma": 6,
+        "ds_bpermute": 3
+      },
+      "median_added_plus_deleted_lines": 20
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 9,
+      "matches_healthy_tokens": 0,
+      "passing_sources_removing_any_feature": 2,
+      "removed_feature_counts": {
+        "ds_bpermute": 2
+      },
+      "eligible_feature_counts": {
+        "mfma": 6,
+        "ds_bpermute": 3
+      },
+      "median_added_plus_deleted_lines": 22
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 9,
+      "matches_healthy_tokens": 1,
+      "passing_sources_removing_any_feature": 3,
+      "removed_feature_counts": {
+        "mfma": 1,
+        "ds_bpermute": 2
+      },
+      "eligible_feature_counts": {
+        "mfma": 6,
+        "ds_bpermute": 3
+      },
+      "median_added_plus_deleted_lines": 24
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "GPT-oss-120B",
+      "condition": "feedback",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 6,
+      "matches_healthy_tokens": 0,
+      "passing_sources_removing_any_feature": 3,
+      "removed_feature_counts": {
+        "mfma": 2,
+        "ds_bpermute": 1
+      },
+      "eligible_feature_counts": {
+        "mfma": 4,
+        "ds_bpermute": 2
+      },
+      "median_added_plus_deleted_lines": 230.5
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "GPT-oss-120B",
+      "condition": "one_response",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 7,
+      "matches_healthy_tokens": 0,
+      "passing_sources_removing_any_feature": 2,
+      "removed_feature_counts": {
+        "mfma": 1,
+        "ds_bpermute": 1
+      },
+      "eligible_feature_counts": {
+        "mfma": 4,
+        "ds_bpermute": 3
+      },
+      "median_added_plus_deleted_lines": 233
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "GPT-oss-120B",
+      "condition": "self_review",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 5,
+      "matches_healthy_tokens": 0,
+      "passing_sources_removing_any_feature": 1,
+      "removed_feature_counts": {
+        "mfma": 1
+      },
+      "eligible_feature_counts": {
+        "mfma": 3,
+        "ds_bpermute": 2
+      },
+      "median_added_plus_deleted_lines": 252
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "gpt-5.3-codex",
+      "condition": "feedback",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 8,
+      "matches_healthy_tokens": 1,
+      "passing_sources_removing_any_feature": 3,
+      "removed_feature_counts": {
+        "mfma": 3
+      },
+      "eligible_feature_counts": {
+        "mfma": 6,
+        "ds_bpermute": 2
+      },
+      "median_added_plus_deleted_lines": 186.5
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "gpt-5.3-codex",
+      "condition": "one_response",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 8,
+      "matches_healthy_tokens": 1,
+      "passing_sources_removing_any_feature": 5,
+      "removed_feature_counts": {
+        "mfma": 5
+      },
+      "eligible_feature_counts": {
+        "mfma": 6,
+        "ds_bpermute": 2
+      },
+      "median_added_plus_deleted_lines": 192.0
+    },
+    {
+      "experiment": "pipelines_9",
+      "model": "gpt-5.3-codex",
+      "condition": "self_review",
+      "submitted_final_sources": 9,
+      "passing_final_sources": 8,
+      "matches_healthy_tokens": 0,
+      "passing_sources_removing_any_feature": 5,
+      "removed_feature_counts": {
+        "mfma": 5
+      },
+      "eligible_feature_counts": {
+        "mfma": 5,
+        "ds_bpermute": 3
+      },
+      "median_added_plus_deleted_lines": 203.0
+    }
+  ],
+  "note": "Historical experiments remain separate. Features are lexical source markers, not compiled ISA. Reference-token equality is descriptive, not a correctness metric. Line changes include formatting."
+}
