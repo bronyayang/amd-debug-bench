@@ -1,0 +1,1626 @@
+{
+  "utc": "2026-11-18T18:38:46.541144+00:00",
+  "catalog_count": 90,
+  "models": [
+    {
+      "id": "Claude-Sonnet-5-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Sonnet-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Sonnet-4-6",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Sonnet-4-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 200000,
+      "max_output_tokens": 64000
+    },
+    {
+      "id": "Claude-Opus-5-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Opus-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Opus-4-8",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Opus-4-6",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Opus-4-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 200000,
+      "max_output_tokens": 64000
+    },
+    {
+      "id": "gpt-5.5",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1047576,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.4",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1047576,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.2",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.1",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-4.1",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1047576,
+      "max_output_tokens": 32768
+    },
+    {
+      "id": "GPT-6.2-Astra",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "GPT-6.2-Sol",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "GPT-6.1-Terra",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-realtime-2.1-mini",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": true
+      },
+      "context_length": 128000,
+      "max_output_tokens": 4096
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-6-luna",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-6-sol",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-6-astra",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1050000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.3-chat",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1047576,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.4-nano",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1047576,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.3-codex",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-4o",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 128000,
+      "max_output_tokens": 16384
+    },
+    {
+      "id": "gpt-5-chat",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5-codex",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5-mini",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5-nano",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.1-codex",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.1-codex-max",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gpt-5.2-codex",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 400000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "GPT-oss-120B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 131072,
+      "max_output_tokens": 131072
+    },
+    {
+      "id": "GPT-oss-20B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 131072,
+      "max_output_tokens": 131072
+    },
+    {
+      "id": "Claude-Haiku-5-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Fable-5-2",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Fable-5-1",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Claude-Fable-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Grok-4.7",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 500000,
+      "max_output_tokens": 500000
+    },
+    {
+      "id": "Grok-4.6",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 200000,
+      "max_output_tokens": 200000
+    },
+    {
+      "id": "Claude-Haiku-4-5",
+      "owned_by": "AzureOpenAI-Anthropic",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": true,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 200000,
+      "max_output_tokens": 64000
+    },
+    {
+      "id": "Grok-4.3",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 1000000
+    },
+    {
+      "id": "Phi-4",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 0,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "text-embedding-ada-002",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 8191,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "Microsoft-Decision-1.1",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": true,
+        "realtime": false
+      },
+      "context_length": 32768,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "Kimi-K3.1-Pro",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "Laya-AI",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": true,
+        "realtime": false
+      },
+      "context_length": 0,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "vLLM-SR-d3-27B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": true,
+        "realtime": false
+      },
+      "context_length": 0,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "gemini-4-argon",
+      "owned_by": "VertexGenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1048576,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "DeepSeek-V4.1-Flash",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 384000
+    },
+    {
+      "id": "GLM-5.3-Flash",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Qwen3.8-Flash-Next",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 262144,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "owned_by": "VertexGenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1048576,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "owned_by": "VertexGenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1048576,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "DeepSeek-V4-Pro",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 163840
+    },
+    {
+      "id": "EmbeddingGemma-300m",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 0,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "Qwen3-Embedding-4B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 0,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "Phi-4-reasoning",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 0,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "owned_by": "VertexGenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1048576,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "owned_by": "VertexGenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1048576,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "Kimi-K2.7-Code",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 262144,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "Gemma-4-31B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 262144,
+      "max_output_tokens": 32768
+    },
+    {
+      "id": "DeepSeek-V4-Flash",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1000000,
+      "max_output_tokens": 384000
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "owned_by": "VertexGenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": true,
+        "audio": true,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1048576,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "Kimi-K2.6",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 262144,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "bge-m3",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 8192,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "DeepSeek-Coder-6.7B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 16384,
+      "max_output_tokens": 16384
+    },
+    {
+      "id": "DeepSeek-R1-Distill-Llama-8B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 131072,
+      "max_output_tokens": 32768
+    },
+    {
+      "id": "DeepSeek-R1-Distill-Qwen-14B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 131072,
+      "max_output_tokens": 32768
+    },
+    {
+      "id": "InstructorXL",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 512,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "jina-code-embeddings-1.5b",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 32768,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "jina-embeddings-v2-base-code",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 8192,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "jina-embeddings-v3",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 8192,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "Llama-4-Maverick-17B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 1048576,
+      "max_output_tokens": 16384
+    },
+    {
+      "id": "nomic-embed-text-v1.5",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 8192,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "nomic-embed-text-v2-moe",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 8192,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "o1-mini",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 128000,
+      "max_output_tokens": 65536
+    },
+    {
+      "id": "o3",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 200000,
+      "max_output_tokens": 100000
+    },
+    {
+      "id": "o3-pro",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 200000,
+      "max_output_tokens": 100000
+    },
+    {
+      "id": "o4-mini",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": true,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 200000,
+      "max_output_tokens": 100000
+    },
+    {
+      "id": "re2g-reranker-nq",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": true,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 512,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "text-embedding-3-large",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 8191,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "text-embedding-3-small",
+      "owned_by": "AzureOpenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 8191,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "textembedding-gecko",
+      "owned_by": "VertexGenAI",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 3072,
+      "max_output_tokens": 0
+    }
+  ]
+}

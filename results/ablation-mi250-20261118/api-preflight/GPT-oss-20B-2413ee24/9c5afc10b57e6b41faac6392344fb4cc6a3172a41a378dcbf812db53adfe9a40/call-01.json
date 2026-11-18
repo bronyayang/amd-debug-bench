@@ -1,0 +1,25 @@
+{
+  "request_sha256": "9c5afc10b57e6b41faac6392344fb4cc6a3172a41a378dcbf812db53adfe9a40",
+  "status": "completed",
+  "utc": "2026-11-18T18:39:47.052752+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "READY",
+    "usage": {
+      "prompt_tokens": 72,
+      "completion_tokens": 31
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 72,
+      "total_tokens": 103,
+      "completion_tokens": 31,
+      "prompt_tokens_details": null
+    },
+    "model": "openai/gpt-oss-20b",
+    "id": "chatcmpl-325d1105e4bde8ad46dde05733da61a6",
+    "system_fingerprint": null
+  },
+  "seconds": 2.24042476300383
+}
