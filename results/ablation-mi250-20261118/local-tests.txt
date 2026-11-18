@@ -6,6 +6,10 @@ test_feedback_visible_stop_and_recovery (test_ablation.PolicyTests.test_feedback
 test_hidden_scoring_after_last_call_and_regression_retained (test_ablation.PolicyTests.test_hidden_scoring_after_last_call_and_regression_retained) ... ok
 test_invalid_last_response_does_not_fall_back (test_ablation.PolicyTests.test_invalid_last_response_does_not_fall_back) ... ok
 test_no_report_runs_exactly_one_model_call (test_ablation.PolicyTests.test_no_report_runs_exactly_one_model_call) ... ok
+test_inline_assembly_and_literals_are_preserved (test_ablation_report.PatchTests.test_inline_assembly_and_literals_are_preserved) ... ok
+test_instruction_name_in_comment_does_not_hide_removal (test_ablation_report.PatchTests.test_instruction_name_in_comment_does_not_hide_removal) ... ok
+test_recoveries_and_regressions_are_distinct (test_ablation_report.PatchTests.test_recoveries_and_regressions_are_distinct) ... ok
+test_repair_outside_injected_lines_is_reported (test_ablation_report.PatchTests.test_repair_outside_injected_lines_is_reported) ... ok
 test_completed_response_is_replayed_without_calling_provider (test_challenge.JournalTests.test_completed_response_is_replayed_without_calling_provider) ... ok
 test_exhausted_transport_budget_is_preserved (test_challenge.JournalTests.test_exhausted_transport_budget_is_preserved) ... ok
 test_inflight_request_cannot_be_silently_resampled (test_challenge.JournalTests.test_inflight_request_cannot_be_silently_resampled) ... ok
@@ -90,6 +94,6 @@ test_prepare_preserves_completed_failures (test_resume_evaluation.RecoveryTests.
 test_saved_response_is_reused_without_network_charge (test_resume_evaluation.RecoveryTests.test_saved_response_is_reused_without_network_charge) ... ok
 
 ----------------------------------------------------------------------
-Ran 90 tests in 2.523s
+Ran 94 tests in 2.103s
 
 OK
