@@ -52,7 +52,8 @@ def load_tasks():
 def source_paths():
     paths={ROOT/p for p in bench.SOURCE_FILES}
     paths|={ROOT/p for p in ['harness.py','model_client.py','gateway_sweep.py',
-                            'remote_evaluator.py','evaluate_suite.py']}
+                            'remote_evaluator.py','evaluate_suite.py',
+                            'research/amd-prs-expanded-20261111/catalog.json']}
     paths|=set((ROOT/'operators').rglob('*.hip'))
     paths|={p for p in (ROOT/'challenge').rglob('*') if p.suffix in ('.py','.hip')}
     paths|={ROOT/'ablation'/p for p in ['__init__.py','experiment.py','runner.py','suite.py']}
