@@ -14,6 +14,7 @@ Claude-Sonnet-5-5,one_response,ch002,L3,pipeline,attention,True,True,False,1,,Fa
 GPT-oss-20B,one_response,ch001,L3,pipeline,attention,False,False,False,1,numerical,False,104.86155314100324,episodes/one_response/GPT-oss-20B-2413ee24/ch001
 GPT-oss-20B,one_response,ch002,L3,pipeline,attention,True,True,False,1,,False,48.09117908900953,episodes/one_response/GPT-oss-20B-2413ee24/ch002
 Qwen3.8-Flash-Next,one_response,ch001,L3,pipeline,attention,False,False,False,1,interface,False,363.08214561099885,episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001
+Qwen3.8-Flash-Next,one_response,ch002,L3,pipeline,attention,False,False,False,1,interface,False,304.2918634870002,episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch002
 Claude-Sonnet-5-5,self_review,ch001,L3,pipeline,attention,True,True,False,3,,False,81.33810396600165,episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch001
 Claude-Sonnet-5-5,self_review,ch002,L3,pipeline,attention,True,True,False,3,,False,94.32509364800353,episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch002
 GPT-oss-20B,self_review,ch001,L3,pipeline,attention,False,False,False,3,compilation,False,313.5987556720065,episodes/self_review/GPT-oss-20B-2413ee24/ch001

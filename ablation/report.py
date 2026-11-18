@@ -145,7 +145,7 @@ def report(run,out):
     for name,data in [('episodes.csv',rows),('patch-review.csv',reviews)]:
         with (out/name).open('w',newline='') as f:
             if data:
-                w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
+                w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');w.writeheader();w.writerows(data)
     lines=['# WaveFix information-ablation results','',
         f"Completed **{len(rows)}/{metrics['scheduled']} episodes**; {metrics['overall']['passed']} numerical passes. Updated {metrics['utc']}.",
         f"Fully matched tasks across all 12 settings: {len(fully_paired)}/81. {'Final' if metrics['sealed'] else 'Interim'} results.",'',

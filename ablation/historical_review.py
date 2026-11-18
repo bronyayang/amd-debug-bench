@@ -50,7 +50,7 @@ def main():
     bench.write_json(out/'metrics.json',dict(total_final_sources=len(rows),groups=summaries,
         note='Historical experiments remain separate. Features are lexical source markers, not compiled ISA. Reference-token equality is descriptive, not a correctness metric. Line changes include formatting.'))
     with (out/'patches.csv').open('w',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
     lines=['# Historical patch analysis','',
         'This analysis reuses saved repairs. It makes no model/GPU calls and does not combine the different historical protocols into one accuracy estimate.','',
         '| Experiment | Model | Condition | Passing sources | Same tokens as healthy source | Remove an original GPU feature |',
