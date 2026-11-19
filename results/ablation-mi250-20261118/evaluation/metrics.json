@@ -1,5 +1,5 @@
 {
-  "utc": "2026-11-19T19:07:52.421216+00:00",
+  "utc": "2026-11-19T19:27:54.437782+00:00",
   "source_commit": "d92dd034434409033c1914cf8c96e05f1ec6ba9d",
   "manifest_sha256": "e778230d846fa7427a3e8268a95ab5ad3922b97223b1e36e7790846e03805538",
   "scheduled": 972,
@@ -16,6 +16,17 @@
       "numerical": 16,
       "interface": 42,
       "compilation": 3
+    },
+    "empty_output_limit_proposals": 77,
+    "final_submission_issues": {
+      "empty_at_output_limit": 40,
+      "invalid_submission": 2
+    },
+    "recoveries_by_initial_failure": {
+      "compilation": 1,
+      "numerical": 1,
+      "invalid_submission": 2,
+      "empty_at_output_limit": 2
     }
   },
   "usage": {
@@ -176,7 +187,10 @@
       "regressed": 0,
       "proposals": 11,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -188,7 +202,10 @@
       "regressed": 0,
       "proposals": 11,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -200,7 +217,10 @@
       "regressed": 0,
       "proposals": 30,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -212,7 +232,10 @@
       "regressed": 0,
       "proposals": 11,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -227,7 +250,12 @@
       "failures": {
         "numerical": 6,
         "interface": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 2
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -242,7 +270,10 @@
       "failures": {
         "numerical": 3,
         "compilation": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -257,6 +288,11 @@
       "failures": {
         "compilation": 1,
         "numerical": 3
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 2
       }
     },
     {
@@ -271,6 +307,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 4
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 1,
+        "numerical": 1
       }
     },
     {
@@ -285,7 +327,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 10
-      }
+      },
+      "empty_output_limit_proposals": 10,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -299,7 +346,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 11
-      }
+      },
+      "empty_output_limit_proposals": 11,
+      "final_submission_issues": {
+        "empty_at_output_limit": 11
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -313,6 +365,13 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 9
+      },
+      "empty_output_limit_proposals": 26,
+      "final_submission_issues": {
+        "empty_at_output_limit": 9
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
       }
     },
     {
@@ -327,7 +386,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 10
-      }
+      },
+      "empty_output_limit_proposals": 30,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
     }
   ],
   "by_model_condition_level": [
@@ -342,7 +406,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -355,7 +422,10 @@
       "regressed": 0,
       "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -368,7 +438,10 @@
       "regressed": 0,
       "proposals": 7,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -381,7 +454,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -394,7 +470,10 @@
       "regressed": 0,
       "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -407,7 +486,10 @@
       "regressed": 0,
       "proposals": 7,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -420,7 +502,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -433,7 +518,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -446,7 +534,10 @@
       "regressed": 0,
       "proposals": 21,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -459,7 +550,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -472,7 +566,10 @@
       "regressed": 0,
       "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -485,7 +582,10 @@
       "regressed": 0,
       "proposals": 7,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -498,7 +598,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -514,7 +617,12 @@
       "failures": {
         "numerical": 2,
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -530,7 +638,12 @@
       "failures": {
         "numerical": 4,
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -543,7 +656,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -558,7 +674,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "compilation": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -574,7 +693,10 @@
       "failures": {
         "numerical": 3,
         "compilation": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -587,7 +709,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -602,6 +727,11 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
       }
     },
     {
@@ -618,6 +748,11 @@
       "failures": {
         "compilation": 1,
         "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
       }
     },
     {
@@ -631,7 +766,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -646,7 +784,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -661,6 +802,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 1,
+        "numerical": 1
       }
     },
     {
@@ -674,7 +821,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -689,7 +839,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -704,7 +859,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 7
-      }
+      },
+      "empty_output_limit_proposals": 7,
+      "final_submission_issues": {
+        "empty_at_output_limit": 7
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -717,7 +877,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -732,7 +895,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 4
-      }
+      },
+      "empty_output_limit_proposals": 4,
+      "final_submission_issues": {
+        "empty_at_output_limit": 4
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -747,7 +915,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 7
-      }
+      },
+      "empty_output_limit_proposals": 7,
+      "final_submission_issues": {
+        "empty_at_output_limit": 7
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -760,7 +933,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -775,7 +951,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 4
-      }
+      },
+      "empty_output_limit_proposals": 11,
+      "final_submission_issues": {
+        "empty_at_output_limit": 4
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -790,6 +971,13 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 5
+      },
+      "empty_output_limit_proposals": 15,
+      "final_submission_issues": {
+        "empty_at_output_limit": 5
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
       }
     },
     {
@@ -803,7 +991,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -818,7 +1009,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 4
-      }
+      },
+      "empty_output_limit_proposals": 12,
+      "final_submission_issues": {
+        "empty_at_output_limit": 4
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -833,7 +1029,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 6
-      }
+      },
+      "empty_output_limit_proposals": 18,
+      "final_submission_issues": {
+        "empty_at_output_limit": 6
+      },
+      "recoveries_by_initial_failure": {}
     }
   ],
   "breakdown": [
@@ -849,7 +1050,10 @@
       "regressed": 0,
       "proposals": 11,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -863,7 +1067,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -877,7 +1084,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -891,7 +1101,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -905,7 +1118,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -919,7 +1135,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -933,7 +1152,10 @@
       "regressed": 0,
       "proposals": 2,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -947,7 +1169,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -961,7 +1186,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -975,7 +1203,10 @@
       "regressed": 0,
       "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -989,7 +1220,10 @@
       "regressed": 0,
       "proposals": 7,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1003,7 +1237,10 @@
       "regressed": 0,
       "proposals": 11,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1017,7 +1254,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1031,7 +1271,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1045,7 +1288,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1059,7 +1305,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1073,7 +1322,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1087,7 +1339,10 @@
       "regressed": 0,
       "proposals": 2,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1101,7 +1356,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1115,7 +1373,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1129,7 +1390,10 @@
       "regressed": 0,
       "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1143,7 +1407,10 @@
       "regressed": 0,
       "proposals": 7,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1157,7 +1424,10 @@
       "regressed": 0,
       "proposals": 11,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1171,7 +1441,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1185,7 +1458,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1199,7 +1475,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1213,7 +1492,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1227,7 +1509,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1241,7 +1526,10 @@
       "regressed": 0,
       "proposals": 2,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1255,7 +1543,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1269,7 +1560,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1283,7 +1577,10 @@
       "regressed": 0,
       "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1297,7 +1594,10 @@
       "regressed": 0,
       "proposals": 7,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1311,7 +1611,10 @@
       "regressed": 0,
       "proposals": 30,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1325,7 +1628,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1339,7 +1645,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1353,7 +1662,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1367,7 +1679,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1381,7 +1696,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1395,7 +1713,10 @@
       "regressed": 0,
       "proposals": 27,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1409,7 +1730,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1423,7 +1747,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1437,7 +1764,10 @@
       "regressed": 0,
       "proposals": 21,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1453,6 +1783,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 4
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 1,
+        "numerical": 1
       }
     },
     {
@@ -1467,7 +1803,12 @@
       "regressed": 0,
       "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 1
+      }
     },
     {
       "model": "GPT-oss-20B",
@@ -1483,7 +1824,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 3
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1499,6 +1843,11 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "numerical": 1
       }
     },
     {
@@ -1513,7 +1862,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1527,7 +1879,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1541,7 +1896,10 @@
       "regressed": 0,
       "proposals": 2,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1557,6 +1915,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 4
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 1,
+        "numerical": 1
       }
     },
     {
@@ -1571,7 +1935,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1587,7 +1954,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1603,6 +1973,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 1,
+        "numerical": 1
       }
     },
     {
@@ -1620,7 +1996,12 @@
       "failures": {
         "numerical": 6,
         "interface": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 2
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1636,7 +2017,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1653,7 +2037,12 @@
       "failures": {
         "numerical": 2,
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1670,7 +2059,12 @@
       "failures": {
         "interface": 1,
         "numerical": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1684,7 +2078,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1700,7 +2097,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1716,7 +2116,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1733,7 +2136,12 @@
       "failures": {
         "numerical": 5,
         "interface": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 2
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1747,7 +2155,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1764,7 +2175,12 @@
       "failures": {
         "numerical": 2,
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1781,7 +2197,12 @@
       "failures": {
         "numerical": 4,
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1798,7 +2219,10 @@
       "failures": {
         "numerical": 3,
         "compilation": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1814,7 +2238,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1830,7 +2257,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1846,7 +2276,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "compilation": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1860,7 +2293,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1874,7 +2310,10 @@
       "regressed": 0,
       "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1891,7 +2330,10 @@
       "failures": {
         "numerical": 3,
         "compilation": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1905,7 +2347,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1921,7 +2366,10 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "compilation": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1938,7 +2386,10 @@
       "failures": {
         "numerical": 3,
         "compilation": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1955,6 +2406,11 @@
       "failures": {
         "compilation": 1,
         "numerical": 3
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 2
       }
     },
     {
@@ -1972,7 +2428,10 @@
       "failures": {
         "compilation": 1,
         "numerical": 1
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -1988,6 +2447,11 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
       }
     },
     {
@@ -2002,7 +2466,10 @@
       "regressed": 0,
       "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -2016,7 +2483,12 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
+      }
     },
     {
       "model": "GPT-oss-20B",
@@ -2030,7 +2502,10 @@
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -2044,7 +2519,12 @@
       "regressed": 0,
       "proposals": 6,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
+      }
     },
     {
       "model": "GPT-oss-20B",
@@ -2061,6 +2541,11 @@
       "failures": {
         "compilation": 1,
         "numerical": 3
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
       }
     },
     {
@@ -2075,7 +2560,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -2091,6 +2579,11 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 2
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
       }
     },
     {
@@ -2108,6 +2601,11 @@
       "failures": {
         "compilation": 1,
         "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
       }
     },
     {
@@ -2124,7 +2622,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 10
-      }
+      },
+      "empty_output_limit_proposals": 30,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2140,7 +2643,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 9,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2156,7 +2664,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 2
-      }
+      },
+      "empty_output_limit_proposals": 6,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2172,7 +2685,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 9,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2188,7 +2706,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2204,7 +2727,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2220,7 +2748,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 2
-      }
+      },
+      "empty_output_limit_proposals": 6,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2236,7 +2769,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 8
-      }
+      },
+      "empty_output_limit_proposals": 24,
+      "final_submission_issues": {
+        "empty_at_output_limit": 8
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2250,7 +2788,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2266,7 +2807,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 4
-      }
+      },
+      "empty_output_limit_proposals": 12,
+      "final_submission_issues": {
+        "empty_at_output_limit": 4
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2282,7 +2828,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 6
-      }
+      },
+      "empty_output_limit_proposals": 18,
+      "final_submission_issues": {
+        "empty_at_output_limit": 6
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2298,7 +2849,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 10
-      }
+      },
+      "empty_output_limit_proposals": 10,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2314,7 +2870,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2330,7 +2891,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2346,7 +2912,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2362,7 +2933,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2378,7 +2954,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2394,7 +2975,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 9
-      }
+      },
+      "empty_output_limit_proposals": 9,
+      "final_submission_issues": {
+        "empty_at_output_limit": 9
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2408,7 +2994,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2424,7 +3013,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2440,7 +3034,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 7
-      }
+      },
+      "empty_output_limit_proposals": 7,
+      "final_submission_issues": {
+        "empty_at_output_limit": 7
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2456,7 +3055,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 11
-      }
+      },
+      "empty_output_limit_proposals": 11,
+      "final_submission_issues": {
+        "empty_at_output_limit": 11
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2472,7 +3076,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2488,7 +3097,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2504,7 +3118,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2520,7 +3139,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2536,7 +3160,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2552,7 +3181,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 2
-      }
+      },
+      "empty_output_limit_proposals": 2,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2568,7 +3202,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 9
-      }
+      },
+      "empty_output_limit_proposals": 9,
+      "final_submission_issues": {
+        "empty_at_output_limit": 9
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2582,7 +3221,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2598,7 +3240,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 4
-      }
+      },
+      "empty_output_limit_proposals": 4,
+      "final_submission_issues": {
+        "empty_at_output_limit": 4
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2614,7 +3261,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 7
-      }
+      },
+      "empty_output_limit_proposals": 7,
+      "final_submission_issues": {
+        "empty_at_output_limit": 7
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2630,6 +3282,13 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 9
+      },
+      "empty_output_limit_proposals": 26,
+      "final_submission_issues": {
+        "empty_at_output_limit": 9
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
       }
     },
     {
@@ -2646,7 +3305,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 8,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2662,7 +3326,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 3
-      }
+      },
+      "empty_output_limit_proposals": 8,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2678,6 +3347,13 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
+      },
+      "empty_output_limit_proposals": 5,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
       }
     },
     {
@@ -2694,7 +3370,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2710,7 +3391,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
-      }
+      },
+      "empty_output_limit_proposals": 2,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2726,7 +3412,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 2
-      }
+      },
+      "empty_output_limit_proposals": 5,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2742,6 +3433,13 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 7
+      },
+      "empty_output_limit_proposals": 21,
+      "final_submission_issues": {
+        "empty_at_output_limit": 7
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
       }
     },
     {
@@ -2756,7 +3454,10 @@
       "regressed": 0,
       "proposals": 0,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2772,7 +3473,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 4
-      }
+      },
+      "empty_output_limit_proposals": 11,
+      "final_submission_issues": {
+        "empty_at_output_limit": 4
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2788,6 +3494,13 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 5
+      },
+      "empty_output_limit_proposals": 15,
+      "final_submission_issues": {
+        "empty_at_output_limit": 5
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
       }
     }
   ],
@@ -2802,7 +3515,10 @@
       "regressed": 0,
       "proposals": 10,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2814,7 +3530,10 @@
       "regressed": 0,
       "proposals": 10,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2826,7 +3545,10 @@
       "regressed": 0,
       "proposals": 30,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2838,7 +3560,10 @@
       "regressed": 0,
       "proposals": 10,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -2853,7 +3578,12 @@
       "failures": {
         "numerical": 6,
         "interface": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 2
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -2868,7 +3598,10 @@
       "failures": {
         "numerical": 3,
         "compilation": 2
-      }
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
@@ -2883,6 +3616,11 @@
       "failures": {
         "compilation": 1,
         "numerical": 3
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
       }
     },
     {
@@ -2897,6 +3635,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "numerical": 4
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 1,
+        "numerical": 1
       }
     },
     {
@@ -2911,7 +3655,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 10
-      }
+      },
+      "empty_output_limit_proposals": 10,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2925,7 +3674,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 10
-      }
+      },
+      "empty_output_limit_proposals": 10,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -2939,6 +3693,13 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 8
+      },
+      "empty_output_limit_proposals": 23,
+      "final_submission_issues": {
+        "empty_at_output_limit": 8
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
       }
     },
     {
@@ -2953,7 +3714,12 @@
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 9
-      }
+      },
+      "empty_output_limit_proposals": 27,
+      "final_submission_issues": {
+        "empty_at_output_limit": 9
+      },
+      "recoveries_by_initial_failure": {}
     }
   ],
   "passing_patch_features": {

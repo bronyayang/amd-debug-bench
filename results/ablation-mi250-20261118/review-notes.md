@@ -88,6 +88,19 @@ same initial proposal and are not a controlled branch from one patch.
 
 This inspection uses saved responses and reports only; no patch is rerun.
 
+Across all 129 episodes, the six successful first-to-final recoveries comprise
+two initially empty length-limited responses, two other invalid submissions,
+one compilation failure, and one numerical failure. The derived report now
+records these categories automatically without changing scores.
+
+The numerical recovery is GPT-oss-20B feedback on `ch008`. Its first proposal
+fails visible configurations 01 and 03. The second changes the normalized
+output index from `norm[row * p.pitch + col]` to
+`norm[row * p.cols + col]`, while keeping the padded pitch for workspace
+accesses. This matches the contract's contiguous FP16 output and passes all
+final inputs. The saved diff establishes correction of that indexing error;
+it does not establish a performance benefit or a broader success probability.
+
 - Qwen's two self-review successes (`ch007`, `ch008`) both start with an empty
   response at the 16,384-token cap. Both second proposals contain code, and
   their selected third proposals pass. These are recoveries from a missing

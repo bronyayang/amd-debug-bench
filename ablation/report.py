@@ -57,13 +57,25 @@ def patch_metrics(faulty,healthy,source):
         host_device_transfer=bool(re.search(r'\bhipMemcpy\w*\s*\(',after)))
 
 
+def submission_issue(response):
+    if response.get('finish_reason')=='length' and not response.get('content','').strip():
+        return 'empty_at_output_limit'
+    try:harness.extract_kernel(response.get('content',''))
+    except ValueError:return 'invalid_submission'
+    return None
+
+
 def summarize(rows):
     return dict(completed=len(rows),passed=sum(r['success'] for r in rows),
         first_passed=sum(r['first_response_success'] for r in rows),
         recovered=sum(r['success'] and not r['first_response_success'] for r in rows),
         regressed=sum(r['regressed'] for r in rows),proposals=sum(r['attempts'] for r in rows),
         visible_pass_hidden_fail=sum(r['visible_pass_hidden_fail'] for r in rows),
-        failures=dict(Counter(r['failure'] for r in rows if r['failure'])))
+        failures=dict(Counter(r['failure'] for r in rows if r['failure'])),
+        empty_output_limit_proposals=sum(r.get('empty_output_limit_proposals',0) for r in rows),
+        final_submission_issues=dict(Counter(r['final_submission_issue'] for r in rows if r.get('final_submission_issue'))),
+        recoveries_by_initial_failure=dict(Counter(r.get('first_failure_kind','unclassified') for r in rows
+            if r['success'] and not r['first_response_success'])))
 
 
 def report(run,out):
@@ -81,6 +93,15 @@ def report(run,out):
         if candidate.exists():assert bench.digest(candidate)==r['final_source_sha256'],path
         visible=harness.passed(dict(final,tests=[t for t in final.get('tests',[]) if t['test_id'].startswith('visible-')]),cid,'visible')
         hidden_bad=any(not t['passed'] or not t['stable'] for t in final.get('tests',[]) if t['test_id'].startswith('heldout-'))
+        responses=[json.loads((folder/f'attempt-{i}'/'response.json').read_text())
+                   for i in range(1,r['attempt_count']+1)]
+        first_failure=None
+        if not r['first_response_success']:
+            first_failure=submission_issue(responses[0])
+            if first_failure is None:
+                first_report=(folder/'final.json' if r['attempt_count']==1 else
+                              folder/'attempt-1/visible.json' if r['condition']=='feedback' else folder/'first-posthoc.json')
+                first_failure=failure_kind(json.loads(first_report.read_text()))
         row=dict(model=model_map[folder.parent.name],condition=r['condition'],case_id=cid,
             level=spec.get('proposed_tier','L1'),
             group='pipeline' if cid.startswith('ch') else 'operator' if spec.get('backend')=='operator' else 'compact',
@@ -89,6 +110,8 @@ def report(run,out):
             failure=None if r['success'] else failure_kind(final),
             visible_pass_hidden_fail=visible and hidden_bad,
             elapsed_seconds=r['elapsed_seconds'],evidence=str(folder.relative_to(run)))
+        row.update(final_submission_issue=submission_issue(responses[-1]),first_failure_kind=first_failure,
+                   empty_output_limit_proposals=sum(submission_issue(response)=='empty_at_output_limit' for response in responses))
         rows.append(row)
         if candidate.exists():
             source=candidate.read_text();old,new=spec['mutation'];faulty=spec['source'].replace(old,new,1)
@@ -153,6 +176,14 @@ def report(run,out):
         '|---|---|---:|---:|---:|---:|']
     for g in metrics['by_model_condition']:
         lines.append(f"| {g['model']} | {g['condition']} | {g['passed']}/{g['completed']} | {g['recovered']} | {g['regressed']} | {g['proposals']} |")
+    lines+=['','Submission failures and the starting failure of successful recoveries are recorded separately in `metrics.json`.',
+            'An empty length-limited response is a missing submission under the output budget, not an executed numerical failure.',
+            'Recovery from an invalid first submission does not establish correction of an executed kernel bug.','',
+            '| Model | Completed proposals | Empty length-limited proposals | Final submission issues |',
+            '|---|---:|---:|---:|']
+    for model in models:
+        g=summarize([r for r in rows if r['model']==model])
+        lines.append(f"| {model} | {g['proposals']} | {g['empty_output_limit_proposals']} | {sum(g['final_submission_issues'].values())} |")
     lines+=['','Partial cells can cover different tasks; compare matched task IDs in `metrics.json` before drawing conclusions.',
         'The full experiment uses the same 81 tasks and three repeats per input on MI250. Levels describe repair scope.',
         'One independent episode per cell; aggregate differences do not establish stable probabilities or generalization to independent production bugs.',

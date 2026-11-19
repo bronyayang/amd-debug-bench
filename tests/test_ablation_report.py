@@ -1,8 +1,22 @@
 import unittest
-from ablation.report import patch_metrics, without_comments, tokens, summarize
+from ablation.report import patch_metrics, without_comments, tokens, summarize, submission_issue
 
 
 class PatchTests(unittest.TestCase):
+    def test_empty_token_limited_response_differs_from_invalid_code_format(self):
+        self.assertEqual(submission_issue({'content':'','finish_reason':'length'}),'empty_at_output_limit')
+        self.assertEqual(submission_issue({'content':'I fixed it.','finish_reason':'stop'}),'invalid_submission')
+        self.assertIsNone(submission_issue({'content':'```cpp\nvoid candidate_kernel() {}\n```','finish_reason':'stop'}))
+
+    def test_recovery_breakdown_distinguishes_submission_and_numerical_failures(self):
+        rows=[dict(success=True,first_response_success=False,regressed=False,attempts=3,
+                   visible_pass_hidden_fail=False,failure=None,first_failure_kind=kind)
+              for kind in ['empty_at_output_limit','numerical','invalid_submission']]
+        result=summarize(rows)
+        self.assertEqual(result['recovered'],3)
+        self.assertEqual(result['recoveries_by_initial_failure'],
+                         {'empty_at_output_limit':1,'numerical':1,'invalid_submission':1})
+
     def test_instruction_name_in_comment_does_not_hide_removal(self):
         before='out = __builtin_amdgcn_ds_bpermute(index, x);\n'
         after='// replace __builtin_amdgcn_ds_bpermute\nout = x[index];\n'
