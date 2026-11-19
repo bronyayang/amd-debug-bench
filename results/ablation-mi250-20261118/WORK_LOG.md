@@ -113,3 +113,36 @@ not independent bug counts or measured speed regressions. See
 - Recovery needs an available evaluator and a recorded transport policy;
   rerunning the existing recovery command alone will not reset the exhausted
   retry budget. Model-specific transport failures should not halt other models.
+
+## November 19: authorized continuation
+
+- Added `ablation/resume.py` with independent model queues, two workers per
+  model, bounded journal-preserving transport retries, and a model-specific
+  pause after three consecutive transport-failed episodes. The original
+  scored sources and manifest remain unchanged. The recovery ledger is
+  prepared only after replacement GPU validation and hashes every existing
+  episode artifact plus the new operational sources.
+- Twenty-six targeted tests pass, including preserving empty completed
+  responses, not resetting retries on restart, retaining failed outcomes,
+  isolating model outages, and stopping on GPU/integrity errors. All three
+  Gateway deployments passed neutral connectivity checks with unchanged
+  inference settings; these are not scored repairs.
+- Selected c11-08 devices 0–3 from cached access notes after direct occupancy
+  checks. Exported the exact pinned image from c20-23 using the previously
+  verified 70-layer base/delta procedure. The three additional layers total
+  1,158,923,055 bytes; the archive is 1,160,468,480 bytes with SHA256
+  `720e88c7e378c39f44409c77b5529e3fc65b34afb739375c75c9ce617cf729c5`.
+  All 73 destination image layers match. The exporter removed only its own
+  redundant full archive after verifying the delta. Unrelated images/jobs
+  were not changed.
+- A transient SSH connection failure interrupted source verification after
+  image installation. The replacement now reuses an authenticated connection.
+  All 468 staged source hashes and 384 backend-header hashes pass; the same
+  Torch/HIP versions and four gfx90a devices are confirmed. Healthy/faulty
+  GPU preflight and actual resume status are recorded separately below.
+- Added derived-report categories for empty length-limited responses,
+  invalid submissions, and the initial failure type of recoveries. At the
+  preserved 129-episode checkpoint, the six recoveries comprise two empty
+  initial responses, two other invalid submissions, one compilation failure,
+  and one numerical failure. The latter fixes the contiguous normalized
+  output stride on GPT-oss-20B/ch008. No score changed.

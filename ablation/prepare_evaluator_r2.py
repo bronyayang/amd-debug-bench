@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import bench
-from ablation import remote
+from ablation import remote, transport
 from ablation.runner import install
 from remote_evaluator import RemoteEvaluator
 
@@ -46,6 +46,7 @@ print(json.dumps({'image':image,'layers_verified':len(actual['RootFS']['Layers']
 def main():
     install()
     remote.HOST = HOST
+    remote.ssh = lambda argv, **kwargs: transport.ssh(HOST, argv, **kwargs)
     remote.RESULTS = OUTPUT
     OUTPUT.mkdir(parents=True, exist_ok=True)
     result = remote.ssh(['python3', '-'], input=LOAD, capture_output=True, text=True, timeout=680)
@@ -61,7 +62,7 @@ def main():
     remote.start()
     remote.preflight()
     remote.smoke()
-    commands = [remote.command(i) for i in remote.GPUS]
+    commands = [transport.evaluator_command(remote.command(i)) for i in remote.GPUS]
     devices = [RemoteEvaluator(c).device() for c in commands]
     assert devices == json.loads((bench.HERE / 'runs/ablation-mi250-20261118/devices.json').read_text())
     container = json.loads((OUTPUT / 'container.json').read_text())

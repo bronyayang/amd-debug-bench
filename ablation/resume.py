@@ -14,7 +14,7 @@ import time
 
 import bench
 import harness
-from ablation import experiment, recover, suite
+from ablation import experiment, recover, suite, transport
 from ablation.runner import install
 from evaluate_suite import EvaluatorPool, GATEWAY
 from gateway_sweep import model_route, model_slug
@@ -52,6 +52,8 @@ def prepare(run, hardware):
         original_manifest_sha256=bench.digest(run / 'manifest.json'),
         source_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         adapter_sha256=bench.digest(__file__),
+        operational_source_sha256={name:bench.digest(bench.HERE / name) for name in
+            ['ablation/resume.py', 'ablation/transport.py', 'ablation/prepare_evaluator_r2.py']},
         prior_call_count_by_request=dict(counts), preserved_artifacts=preserved,
         hardware=hardware, attempts_per_request=3, workers_per_model=2,
         consecutive_transport_failures_to_pause_model=3,
@@ -75,6 +77,8 @@ def verify(run):
     ledger = json.loads((run / 'recoveries' / LABEL / 'ledger.json').read_text())
     assert ledger['original_manifest_sha256'] == bench.digest(run / 'manifest.json')
     assert ledger['adapter_sha256'] == bench.digest(__file__)
+    for relative, digest in ledger['operational_source_sha256'].items():
+        assert bench.digest(bench.HERE / relative) == digest, relative
     for relative, digest in ledger['preserved_artifacts'].items():
         assert bench.digest(run / relative) == digest, relative
     first = json.loads((run / 'recoveries' / recover.LABEL / 'ledger.json').read_text())
@@ -213,12 +217,14 @@ def collect(run, ledger):
         if (run / name).exists():
             shutil.copy2(run / name, RESULTS / name)
     from ablation import remote
-    original = remote.HOST
+    original, original_ssh = remote.HOST, remote.ssh
     try:
         remote.HOST = ledger['hardware']['host']
+        remote.ssh = lambda argv, **kwargs: transport.ssh(remote.HOST, argv, **kwargs)
         remote.collect()
     finally:
         remote.HOST = original
+        remote.ssh = original_ssh
 
 
 def supervise(run):
@@ -259,6 +265,7 @@ def supervise(run):
     try:
         from ablation import remote
         remote.HOST = ledger['hardware']['host']
+        remote.ssh = lambda argv, **kwargs: transport.ssh(remote.HOST, argv, **kwargs)
         container = ledger['hardware']['container_id']
         top = remote.ssh(['docker', 'top', container, '-eo', 'pid,comm'],
                          capture_output=True, text=True).stdout.splitlines()

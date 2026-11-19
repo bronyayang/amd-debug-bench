@@ -120,3 +120,6 @@ episode resumes. Actual replacement commands and preflight evidence are
 recorded alongside the original manifest. Successful or stopped execution
 releases the exact evaluator container only after verifying it is idle;
 persistent evidence remains available for recovery.
+Scored evaluator requests reuse an authenticated SSH connection; the exact SSH
+arguments are recorded in the replacement hardware commands. This avoids
+repeating the login handshake for each GPU test request.
