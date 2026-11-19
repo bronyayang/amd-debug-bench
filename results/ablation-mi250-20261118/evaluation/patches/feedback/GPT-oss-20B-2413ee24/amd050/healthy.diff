@@ -1,0 +1,11 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -18,7 +18,7 @@
+ 
+ __device__ double2 finish_pair(double2 acc, double2 old, double alpha, double beta) {
+     acc.x *= alpha;
+-    acc.y *= alpha;
++    acc.y *= alpha;            // Apply alpha to both components
+     acc.x += beta * old.x;
+     acc.y += beta * old.y;
+     return acc;

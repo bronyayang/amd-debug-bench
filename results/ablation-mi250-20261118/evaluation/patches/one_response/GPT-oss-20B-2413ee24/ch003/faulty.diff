@@ -1,0 +1,51 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -20,14 +20,17 @@
+     _Float16* probabilities;
+     static size_t offset(Plan p) { return (size_t(p.m)*p.ss*4+255)&~size_t(255); }
+ };
++
+ __device__ float wave_max(float x) {
+-    for(int delta=16;delta;delta/=2) x=fmaxf(x,__shfl_xor(x,delta,32));
++    // Wave size is 64 on AMD GPUs; reduce across all lanes
++    for(int delta=32; delta; delta/=2) x = fmaxf(x, __shfl_xor(x, delta, 64));
+     return x;
+ }
+ __device__ float wave_sum(float x) {
+-    for(int delta=16;delta;delta/=2) x+=__shfl_xor(x,delta,32);
++    for(int delta=32; delta; delta/=2) x += __shfl_xor(x, delta, 64);
+     return x;
+ }
++
+ __global__ void scores(const _Float16* q,const _Float16* k,float* out,Plan p) {
+     __shared__ _Float16 a[16][16],b[16][16];
+     int lane=threadIdx.x,r0=blockIdx.y*16,c0=blockIdx.x*16;
+@@ -53,6 +56,7 @@
+         if(r<p.m && c<p.n) out[r*p.ss+c]=p.accepts(r,c)?acc[j]/sqrtf(float(p.d)):-INFINITY;
+     }
+ }
++
+ __global__ void normalize(const float* x,_Float16* prob,float* lse,Plan p) {
+     __shared__ float peaks[2],sums[2];
+     int row=blockIdx.x,lane=threadIdx.x%64,wave=threadIdx.x/64;
+@@ -72,6 +76,7 @@
+         prob[row*p.ps+c]=(c<p.n && sum>0)?_Float16(expf(x[row*p.ss+c]-peak)/sum):_Float16(0);
+     if(threadIdx.x==0) lse[row]=sum>0?peak+logf(sum):-INFINITY;
+ }
++
+ __global__ void project(const _Float16* prob,const _Float16* value,_Float16* out,Plan p) {
+     __shared__ _Float16 a[16][16],b[16][16];
+     int lane=threadIdx.x,r0=blockIdx.y*16,c0=blockIdx.x*16;
+@@ -97,10 +102,12 @@
+         if(r<p.m && c<p.v) out[r*p.v+c]=_Float16(acc[j]);
+     }
+ }
++
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+     Plan p(v);
+     return Workspace::offset(p)+size_t(p.m)*p.ss*2;
+ }
++
+ extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+                             void* raw,const int64_t* v,hipStream_t stream) {
+     Plan p(v);

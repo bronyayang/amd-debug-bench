@@ -1,0 +1,12 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -77,7 +77,8 @@
+     out[i]=p.alpha*sum+p.beta*residual[i];
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+-    Plan p(v); return size_t(p.groups)*p.splits*p.m*p.n*4;
++    Plan p(v);
++    return size_t(p.groups) * size_t(p.splits) * size_t(p.m) * size_t(p.n) * size_t(4);
+ }
+ extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+                             void* raw,const int64_t* v,hipStream_t stream) {

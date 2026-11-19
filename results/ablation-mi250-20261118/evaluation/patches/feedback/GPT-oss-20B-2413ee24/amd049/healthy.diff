@@ -1,0 +1,26 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -7,10 +7,7 @@
+ 
+ static GemmPlan make_plan(const int64_t* p) {
+     GemmPlan plan{int(p[0]), int(p[1]), int(p[2]), int(p[3]), int(p[4]), 0};
+-    const int blocks = (plan.k + plan.tile_k - 1) / plan.tile_k;
+-    const int blocks_per_split = (blocks + plan.split_count - 1) / plan.split_count;
+-    plan.split_length = blocks_per_split * plan.tile_k;
+-    plan.split_count = (plan.k + plan.split_length - 1) / plan.split_length;
++    plan.split_length = (plan.k + plan.split_count - 1) / plan.split_count;
+     return plan;
+ }
+ 
+@@ -32,7 +29,10 @@
+     for (int step = 0; step < steps; ++step) {
+         for (int inner = 0; inner < plan.tile_k; ++inner) {
+             const int k = first_k + step * plan.tile_k + inner;
+-            if (k < plan.k) acc += a[row * plan.k + k] * b[k * plan.n + col];
++            /* Only use k values that belong to the current split */
++            if (k >= plan.k) continue;
++            if (k >= first_k + plan.split_length) continue;
++            acc += a[row * plan.k + k] * b[k * plan.n + col];
+         }
+     }
+     atomicAdd(out + index, alpha * acc);

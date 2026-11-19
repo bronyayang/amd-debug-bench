@@ -88,3 +88,28 @@ MFMA source markers; seven of 23 passing ds_bpermute-bearing submissions remove
 that operation. These are repeated submission counts and source-level flags,
 not independent bug counts or measured speed regressions. See
 `historical-patch-analysis/` and `ANALYSIS.md`.
+
+## November 19 progress check
+
+- Confirmed the sweep stopped at 129/972 on November 18, 21:19 UTC after
+  three incomplete Qwen streams exhausted the transport retry allowance.
+  The local driver/supervisor were absent and the GPU container had only
+  `sleep`; this was not an actively progressing experiment.
+- Regenerated reporting and audited all 129 completed episodes, 223 proposals,
+  and 4,428 GPU invocations. All provenance, score, and feedback-boundary checks
+  pass. There are 68 numerical passes. Ten task IDs have all 12 settings;
+  use their matched table rather than uneven partial-model denominators.
+- Counted 77/85 completed Qwen proposals with empty final text at the 16,384
+  output-token cap. Forty of its 43 episodes end without a valid submission.
+  Recorded these separately from the unscored transport failure.
+- Compared all 129 archived result files with the corresponding live run
+  records, byte-for-byte. Preserved the earlier 18-episode snapshot and wrote
+  `checkpoint-20261119.json` and `STATUS-20261119.md` for the new checkpoint.
+- At 19:11 UTC, removed only this experiment's verified-idle container on
+  c11-23 so the user's other queued work could acquire the node. Persistent
+  workspace and local/GPU evidence archives remain intact. See
+  `resource-release-20261119.json`. No model calls, GPU evaluations, prompt
+  changes, result resampling, or new experiment launch occurred in this check.
+- Recovery needs an available evaluator and a recorded transport policy;
+  rerunning the existing recovery command alone will not reset the exhausted
+  retry budget. Model-specific transport failures should not halt other models.

@@ -1,0 +1,12 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -75,7 +75,8 @@
+             float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);
+             value=(v-mean)*inv*affine[col]+affine[p.cols+col];
+         }
+-        work[row*p.cols+col]=_Float16(value);
++        // use pitch stride for the workspace used by quantize
++        work[row*p.pitch+col]=_Float16(value);
+     }
+ }
+ __global__ void quantize(const _Float16* work,int8_t* quant,float* scales,_Float16* norm,Plan p) {

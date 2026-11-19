@@ -1,0 +1,1276 @@
+{
+  "checked_utc": "2026-11-19T19:11:36.231060+00:00",
+  "status": "stopped",
+  "scheduled": 972,
+  "completed": 129,
+  "remaining": 843,
+  "overall": {
+    "completed": 129,
+    "passed": 68,
+    "first_passed": 62,
+    "recovered": 6,
+    "regressed": 0,
+    "proposals": 223,
+    "visible_pass_hidden_fail": 0,
+    "failures": {
+      "numerical": 16,
+      "interface": 42,
+      "compilation": 3
+    }
+  },
+  "fully_matched_task_ids": [
+    "amd049",
+    "ch001",
+    "ch002",
+    "ch003",
+    "ch004",
+    "ch005",
+    "ch006",
+    "ch007",
+    "ch008",
+    "ch009"
+  ],
+  "matched_complete_tasks": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "no_report",
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 30,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "feedback",
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "completed": 10,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 6,
+        "interface": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "completed": 10,
+      "passed": 5,
+      "first_passed": 5,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "completed": 10,
+      "passed": 6,
+      "first_passed": 5,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 30,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1,
+        "numerical": 3
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "completed": 10,
+      "passed": 6,
+      "first_passed": 4,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 20,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 4
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "completed": 10,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "completed": 10,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "completed": 10,
+      "passed": 2,
+      "first_passed": 0,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 30,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 8
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "completed": 10,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 28,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 9
+      }
+    }
+  ],
+  "audit": {
+    "episodes_audited": 129,
+    "scheduled": 972,
+    "complete": false,
+    "proposals_audited": 223,
+    "api_records_audited": 265,
+    "gpu_invocations": 4428,
+    "frozen_inputs": "passed",
+    "score_recomputation": "passed",
+    "feedback_boundary": "passed",
+    "transport_amendment_preservation": "passed"
+  },
+  "proposals_by_model": {
+    "Claude-Sonnet-5-5-e2b61886": {
+      "completed": 63,
+      "empty_final_text": 0,
+      "length_with_empty_final_text": 0
+    },
+    "GPT-oss-20B-2413ee24": {
+      "completed": 75,
+      "empty_final_text": 0,
+      "length_with_empty_final_text": 0
+    },
+    "Qwen3-8-Flash-Next-2827717b": {
+      "completed": 85,
+      "empty_final_text": 77,
+      "length_with_empty_final_text": 77
+    }
+  },
+  "final_submissions": [
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd049",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 1556
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd050",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 1413
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3934
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3619
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch003",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3646
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch004",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 2894
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch005",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3344
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch006",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3315
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch007",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3362
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch008",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 2840
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch009",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 2972
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/amd049",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 2474
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/amd050",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 1915
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3919
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3246
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch003",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 6145
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch004",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 2984
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch005",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 5051
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch006",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 1665
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch007",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4615
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch008",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3456
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/ch009",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 2012
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd049",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd050",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch001",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch002",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch003",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch004",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 13740
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch005",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch006",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch007",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch008",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch009",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd049",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 1581
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd050",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 1652
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3471
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3672
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch003",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3674
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch004",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3129
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch005",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3366
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch006",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3193
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch007",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3240
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch008",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3292
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch009",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3097
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/amd049",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3272
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/amd050",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3206
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch001",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 2614
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4702
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch003",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3889
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch004",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4257
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch005",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3935
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch006",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4061
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch007",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 5864
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch008",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4510
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/ch009",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 5010
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/amd049",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch001",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch002",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch003",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch004",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch005",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch006",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch007",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch008",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch009",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd049",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 1739
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd050",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 1411
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 4099
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3556
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch003",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3728
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch004",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3051
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch005",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3457
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch006",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3452
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch007",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3164
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch008",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 2892
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch009",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3018
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/amd049",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 1437
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch001",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4959
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3565
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch003",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4757
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch004",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 5713
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch005",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 7161
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch006",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 14944
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch007",
+      "success": false,
+      "final_status": "process_failed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4708
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch008",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3123
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/ch009",
+      "success": false,
+      "final_status": "process_failed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 8085
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/amd049",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/amd050",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch002",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch003",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch004",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch005",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch006",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch007",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch008",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch009",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd049",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 1598
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch001",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3869
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3950
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch003",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3994
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch004",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3328
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch005",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3298
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch006",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3424
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch007",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3195
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch008",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 2868
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch009",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "end_turn",
+      "empty_final_text": false,
+      "output_tokens": 3099
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/amd049",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 1348
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/amd050",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 1338
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch001",
+      "success": false,
+      "final_status": "process_failed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3727
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch002",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 2848
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch003",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 2777
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch004",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 5578
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch005",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 4827
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch006",
+      "success": false,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 2350
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch007",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 3992
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch008",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 1966
+    },
+    {
+      "episode": "episodes/self_review/GPT-oss-20B-2413ee24/ch009",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 6636
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd049",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd050",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch001",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch002",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch003",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch004",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch005",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch006",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch007",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 10167
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch008",
+      "success": true,
+      "final_status": "executed",
+      "finish_reason": "stop",
+      "empty_final_text": false,
+      "output_tokens": 5978
+    },
+    {
+      "episode": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch009",
+      "success": false,
+      "final_status": "no_valid_patch",
+      "finish_reason": "length",
+      "empty_final_text": true,
+      "output_tokens": 16384
+    }
+  ],
+  "error": [
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd050",
+      "condition": "no_report",
+      "type": "ModelError",
+      "error": "Model stream ended before a completed response."
+    }
+  ],
+  "archive_sha256": {
+    "episodes-one_response.tar.gz": "8fca054dcfb5265ff1fa1d191e19b424570aa2ee77bcc926a5440b87ba2f9548",
+    "episodes-feedback.tar.gz": "6e14835d50380fa219364e8e2f9aac6d811efb1b73f24d8f870608ff843f3af6",
+    "episodes-no_report.tar.gz": "9455b3436750749293002920f9350473bbb71c5a469b1777c46d5a177e676060",
+    "episodes-self_review.tar.gz": "6c2e8ee200345dd7986f7c739bd7d7246064d829f5a4ddd8b0327d18d93ee80f"
+  }
+}

@@ -1,0 +1,46 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,5 +1,13 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
++
++/* Helper to reinterpret an int64_t bit‑pattern as a double.
++   Using a union is safe in C++ for this purpose. */
++static double int64_to_double(int64_t val) {
++    union { int64_t i; double d; } u;
++    u.i = val;
++    return u.d;
++}
+ 
+ struct GemmPlan {
+     int m, n, k, tile_k, split_count, split_length;
+@@ -25,7 +33,7 @@
+     const int col = index % plan.n;
+     const int first_k = split * plan.split_length;
+     const int steps = (plan.split_length + plan.tile_k - 1) / plan.tile_k;
+-    double acc = 0;
++    double acc = 0.0;
+     for (int step = 0; step < steps; ++step) {
+         for (int inner = 0; inner < plan.tile_k; ++inner) {
+             const int k = first_k + step * plan.tile_k + inner;
+@@ -40,13 +48,18 @@
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                              void*, const int64_t* p, hipStream_t stream) {
+     const auto plan = make_plan(p);
++    const double alpha = int64_to_double(p[5]);   // 4*alpha stored as int64 bit pattern
++    const double beta  = int64_to_double(p[6]);   // 4*beta stored as int64 bit pattern
++
+     auto out = static_cast<double*>(output);
+     const int count = plan.m * plan.n;
++
+     initialize_output<<<(count + 255) / 256, 256, 0, stream>>>(
+-        static_cast<const double*>(z), out, count, double(p[6]) / 4.0);
++        static_cast<const double*>(z), out, count, beta);
+     if (auto e = hipGetLastError()) return int(e);
++
+     candidate_kernel<<<dim3((count + 255) / 256, plan.split_count), 256, 0, stream>>>(
+         static_cast<const double*>(x), static_cast<const double*>(y), out, plan,
+-        double(p[5]) / 4.0);
++        alpha);
+     return int(hipGetLastError());
+ }

@@ -1,0 +1,18 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -69,12 +69,9 @@
+                           const float* stats,_Float16* work,Plan p) {
+     int row=blockIdx.x;
+     float mean=stats[row*2],inv=stats[row*2+1];
+-    for(int col=threadIdx.x;col<p.pitch;col+=256) {
+-        float value=0;
+-        if(col<p.cols) {
+-            float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);
+-            value=(v-mean)*inv*affine[col]+affine[p.cols+col];
+-        }
++    for(int col=threadIdx.x;col<p.cols;col+=256) {
++        float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);
++        float value=(v-mean)*inv*affine[col]+affine[p.cols+col];
+         work[row*p.pitch+col]=_Float16(value);
+     }
+ }

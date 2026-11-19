@@ -1,0 +1,12 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -99,7 +99,8 @@
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t* v) {
+     Plan p(v);
+-    return Workspace::offset(p)+size_t(p.m)*p.ss*2;
++    size_t total=Workspace::offset(p)+size_t(p.m)*p.ss*2;
++    return (total+255)&~size_t(255);
+ }
+ extern "C" int bench_launch(const void* x,const void* y,const void* z,void* out,
+                             void* raw,const int64_t* v,hipStream_t stream) {

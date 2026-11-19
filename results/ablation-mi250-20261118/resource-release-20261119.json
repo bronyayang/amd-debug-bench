@@ -1,0 +1,38 @@
+{
+  "id": "36e4a0669bacb3591d6db83e534fc5d1cb8e86b5f9aef7089859e9b921d1adf6",
+  "name": "wavefix-ablation-20261118",
+  "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+  "mounts": [
+    {
+      "Type": "bind",
+      "Source": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-ablation-20261118",
+      "Destination": "/workspace",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    }
+  ],
+  "state_before": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 2595402,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-18T18:43:14.798943785Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "processes_before": [
+    "PID                 COMMAND",
+    "2595402             sleep"
+  ],
+  "status": "removed",
+  "utc": "2026-11-19T19:11:35.815262+00:00",
+  "reason": "Stopped experiment; sole container process was sleep. Release idle evaluator blocking queued user work.",
+  "completed_episode_archives_verified": 129,
+  "persistent_workspace_preserved": true,
+  "model_calls_made": 0
+}

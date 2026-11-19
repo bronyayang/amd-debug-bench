@@ -1,0 +1,65 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -7,10 +7,7 @@
+ 
+ static GemmPlan make_plan(const int64_t* p) {
+     GemmPlan plan{int(p[0]), int(p[1]), int(p[2]), int(p[3]), int(p[4]), 0};
+-    const int blocks = (plan.k + plan.tile_k - 1) / plan.tile_k;
+-    const int blocks_per_split = (blocks + plan.split_count - 1) / plan.split_count;
+-    plan.split_length = blocks_per_split * plan.tile_k;
+-    plan.split_count = (plan.k + plan.split_length - 1) / plan.split_length;
++    plan.split_length = (plan.k + plan.split_count - 1) / plan.split_count;
+     return plan;
+ }
+ 
+@@ -20,34 +17,40 @@
+ }
+ 
+ __global__ void candidate_kernel(const double* a, const double* b, double* out,
+-                                  GemmPlan plan, double alpha) {
++                                 GemmPlan plan, double alpha) {
+     const int index = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int split = blockIdx.y;
++    const int split  = blockIdx.y;
+     if (index >= plan.m * plan.n) return;
++
+     const int row = index / plan.n;
+     const int col = index % plan.n;
++
+     const int first_k = split * plan.split_length;
+-    const int steps = (plan.split_length + plan.tile_k - 1) / plan.tile_k;
+-    double acc = 0;
+-    for (int step = 0; step < steps; ++step) {
+-        for (int inner = 0; inner < plan.tile_k; ++inner) {
+-            const int k = first_k + step * plan.tile_k + inner;
+-            if (k < plan.k) acc += a[row * plan.k + k] * b[k * plan.n + col];
+-        }
++    int remaining = plan.k - first_k;
++    if (remaining <= 0) return;
++    if (remaining > plan.split_length) remaining = plan.split_length;
++
++    double acc = 0.0;
++    for (int r = 0; r < remaining; ++r) {
++        const int k = first_k + r;
++        acc += a[row * plan.k + k] * b[k * plan.n + col];
+     }
++
+     atomicAdd(out + index, alpha * acc);
+ }
+ 
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }
+ 
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                             void*, const int64_t* p, hipStream_t stream) {
++                            void*, const int64_t* p, hipStream_t stream) {
+     const auto plan = make_plan(p);
+     auto out = static_cast<double*>(output);
+     const int count = plan.m * plan.n;
++
+     initialize_output<<<(count + 255) / 256, 256, 0, stream>>>(
+         static_cast<const double*>(z), out, count, double(p[6]) / 4.0);
+     if (auto e = hipGetLastError()) return int(e);
++
+     candidate_kernel<<<dim3((count + 255) / 256, plan.split_count), 256, 0, stream>>>(
+         static_cast<const double*>(x), static_cast<const double*>(y), out, plan,
+         double(p[5]) / 4.0);

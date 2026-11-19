@@ -1,50 +1,60 @@
 {
-  "utc": "2026-11-18T19:13:11.310045+00:00",
+  "utc": "2026-11-19T19:07:52.421216+00:00",
   "source_commit": "d92dd034434409033c1914cf8c96e05f1ec6ba9d",
   "manifest_sha256": "e778230d846fa7427a3e8268a95ab5ad3922b97223b1e36e7790846e03805538",
   "scheduled": 972,
   "sealed": false,
   "overall": {
-    "completed": 18,
-    "passed": 12,
-    "first_passed": 11,
-    "recovered": 1,
+    "completed": 129,
+    "passed": 68,
+    "first_passed": 62,
+    "recovered": 6,
     "regressed": 0,
-    "proposals": 25,
+    "proposals": 223,
     "visible_pass_hidden_fail": 0,
     "failures": {
-      "numerical": 2,
-      "interface": 3,
-      "compilation": 1
+      "numerical": 16,
+      "interface": 42,
+      "compilation": 3
     }
   },
   "usage": {
-    "api_calls": 50,
-    "completed_calls": 29,
+    "api_calls": 268,
+    "completed_calls": 223,
     "call_statuses": {
-      "completed": 29,
-      "inflight": 6,
-      "api_error": 9,
+      "completed": 223,
+      "api_error": 39,
       "interrupted_unknown": 6
     },
-    "observed_input_tokens": 418449,
-    "observed_output_tokens": 206559,
-    "unknown_usage_calls": 21,
+    "observed_input_tokens": 3178857,
+    "observed_output_tokens": 1871453,
+    "unknown_usage_calls": 45,
     "returned_model_ids": {
-      "claude-sonnet-5-5": 12,
-      "qwen3-8-flash-next": 6,
-      "openai/gpt-oss-20b": 11
+      "claude-sonnet-5-5": 63,
+      "qwen3-8-flash-next": 85,
+      "openai/gpt-oss-20b": 75
     }
   },
-  "fully_paired_task_ids": [],
+  "fully_paired_task_ids": [
+    "amd049",
+    "ch001",
+    "ch002",
+    "ch003",
+    "ch004",
+    "ch005",
+    "ch006",
+    "ch007",
+    "ch008",
+    "ch009"
+  ],
   "incomplete_files": [],
   "paired_conditions": [
     {
       "model": "Claude-Sonnet-5-5",
       "a": "no_report",
       "b": "one_response",
-      "paired_tasks": 2,
-      "both_pass": 2,
+      "paired_tasks": 11,
+      "both_pass": 11,
       "a_only_pass": [],
       "b_only_pass": [],
       "both_fail": 0
@@ -53,8 +63,8 @@
       "model": "Claude-Sonnet-5-5",
       "a": "one_response",
       "b": "feedback",
-      "paired_tasks": 2,
-      "both_pass": 2,
+      "paired_tasks": 11,
+      "both_pass": 11,
       "a_only_pass": [],
       "b_only_pass": [],
       "both_fail": 0
@@ -63,8 +73,8 @@
       "model": "Claude-Sonnet-5-5",
       "a": "self_review",
       "b": "feedback",
-      "paired_tasks": 2,
-      "both_pass": 2,
+      "paired_tasks": 10,
+      "both_pass": 10,
       "a_only_pass": [],
       "b_only_pass": [],
       "both_fail": 0
@@ -73,221 +83,251 @@
       "model": "GPT-oss-20B",
       "a": "no_report",
       "b": "one_response",
-      "paired_tasks": 2,
+      "paired_tasks": 10,
       "both_pass": 1,
-      "a_only_pass": [],
-      "b_only_pass": [],
-      "both_fail": 1
+      "a_only_pass": [
+        "ch007"
+      ],
+      "b_only_pass": [
+        "amd049",
+        "ch003",
+        "ch006",
+        "ch008"
+      ],
+      "both_fail": 4
     },
     {
       "model": "GPT-oss-20B",
       "a": "one_response",
       "b": "feedback",
-      "paired_tasks": 2,
-      "both_pass": 1,
-      "a_only_pass": [],
-      "b_only_pass": [
-        "ch001"
+      "paired_tasks": 10,
+      "both_pass": 4,
+      "a_only_pass": [
+        "ch006"
       ],
-      "both_fail": 0
+      "b_only_pass": [
+        "ch001",
+        "ch007"
+      ],
+      "both_fail": 3
     },
     {
       "model": "GPT-oss-20B",
       "a": "self_review",
       "b": "feedback",
-      "paired_tasks": 1,
-      "both_pass": 0,
-      "a_only_pass": [],
-      "b_only_pass": [
-        "ch001"
+      "paired_tasks": 11,
+      "both_pass": 5,
+      "a_only_pass": [
+        "ch004",
+        "ch009"
       ],
-      "both_fail": 0
+      "b_only_pass": [
+        "ch001",
+        "ch003"
+      ],
+      "both_fail": 2
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "a": "no_report",
       "b": "one_response",
-      "paired_tasks": 1,
+      "paired_tasks": 10,
       "both_pass": 0,
       "a_only_pass": [],
       "b_only_pass": [],
-      "both_fail": 1
+      "both_fail": 10
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "a": "one_response",
       "b": "feedback",
-      "paired_tasks": 0,
+      "paired_tasks": 11,
       "both_pass": 0,
       "a_only_pass": [],
-      "b_only_pass": [],
-      "both_fail": 0
+      "b_only_pass": [
+        "ch004"
+      ],
+      "both_fail": 10
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "a": "self_review",
       "b": "feedback",
-      "paired_tasks": 0,
+      "paired_tasks": 11,
       "both_pass": 0,
-      "a_only_pass": [],
-      "b_only_pass": [],
-      "both_fail": 0
+      "a_only_pass": [
+        "ch007",
+        "ch008"
+      ],
+      "b_only_pass": [
+        "ch004"
+      ],
+      "both_fail": 8
     }
   ],
   "by_model_condition": [
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 11,
+      "passed": 11,
+      "first_passed": 11,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 11,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 11,
+      "passed": 11,
+      "first_passed": 11,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 11,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "self_review",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 6,
+      "proposals": 30,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 11,
+      "passed": 11,
+      "first_passed": 11,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 11,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
       "model": "GPT-oss-20B",
       "condition": "no_report",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 11,
+      "passed": 3,
+      "first_passed": 3,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 11,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "numerical": 1
-      }
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "one_response",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "self_review",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "compilation": 1
-      }
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "feedback",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 1,
-      "recovered": 1,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "completed": 2,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
+        "numerical": 6,
         "interface": 2
       }
     },
     {
-      "model": "Qwen3.8-Flash-Next",
+      "model": "GPT-oss-20B",
       "condition": "one_response",
-      "completed": 1,
+      "completed": 10,
+      "passed": 5,
+      "first_passed": 5,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "completed": 11,
+      "passed": 7,
+      "first_passed": 5,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 33,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1,
+        "numerical": 3
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "completed": 11,
+      "passed": 7,
+      "first_passed": 5,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 21,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 4
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "completed": 10,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 1
+        "interface": 10
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "completed": 11,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 11,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 11
       }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
-      "completed": 0,
-      "passed": 0,
+      "completed": 11,
+      "passed": 2,
       "first_passed": 0,
-      "recovered": 0,
+      "recovered": 2,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 33,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 9
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 11,
+      "passed": 1,
+      "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 31,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 10
+      }
     }
   ],
   "by_model_condition_level": [
@@ -308,12 +348,12 @@
       "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
       "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -321,12 +361,12 @@
       "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
       "level": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -347,12 +387,12 @@
       "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
       "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -360,12 +400,12 @@
       "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
       "level": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -386,12 +426,12 @@
       "model": "Claude-Sonnet-5-5",
       "condition": "self_review",
       "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 9,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -399,12 +439,12 @@
       "model": "Claude-Sonnet-5-5",
       "condition": "self_review",
       "level": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 6,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -425,12 +465,12 @@
       "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
       "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -438,12 +478,12 @@
       "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
       "level": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -464,28 +504,32 @@
       "model": "GPT-oss-20B",
       "condition": "no_report",
       "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "no_report",
-      "level": "L3",
-      "completed": 2,
+      "completed": 4,
       "passed": 1,
       "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "numerical": 1
+        "numerical": 2,
+        "interface": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "level": "L3",
+      "completed": 7,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 7,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 4,
+        "interface": 1
       }
     },
     {
@@ -505,63 +549,9 @@
       "model": "GPT-oss-20B",
       "condition": "one_response",
       "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "one_response",
-      "level": "L3",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "self_review",
-      "level": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "self_review",
-      "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "self_review",
-      "level": "L3",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 2,
       "recovered": 0,
       "regressed": 0,
       "proposals": 3,
@@ -572,7 +562,23 @@
     },
     {
       "model": "GPT-oss-20B",
-      "condition": "feedback",
+      "condition": "one_response",
+      "level": "L3",
+      "completed": 7,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 7,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 3,
+        "compilation": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
       "level": "L1",
       "completed": 0,
       "passed": 0,
@@ -585,69 +591,119 @@
     },
     {
       "model": "GPT-oss-20B",
-      "condition": "feedback",
+      "condition": "self_review",
       "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "feedback",
-      "level": "L3",
-      "completed": 2,
+      "completed": 4,
       "passed": 2,
       "first_passed": 1,
       "recovered": 1,
       "regressed": 0,
+      "proposals": 12,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "level": "L3",
+      "completed": 7,
+      "passed": 5,
+      "first_passed": 4,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 21,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1,
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "level": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "level": "L2",
+      "completed": 4,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 8,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "level": "L3",
+      "completed": 7,
+      "passed": 5,
+      "first_passed": 3,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "level": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "level": "L2",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "level": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "level": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 3
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "no_report",
       "level": "L3",
-      "completed": 2,
+      "completed": 7,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 2
+        "interface": 7
       }
     },
     {
@@ -667,28 +723,30 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "one_response",
       "level": "L2",
-      "completed": 0,
+      "completed": 4,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 4
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "one_response",
       "level": "L3",
-      "completed": 1,
+      "completed": 7,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 1
+        "interface": 7
       }
     },
     {
@@ -708,27 +766,31 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
       "level": "L2",
-      "completed": 0,
+      "completed": 4,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 12,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 4
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
       "level": "L3",
-      "completed": 0,
-      "passed": 0,
+      "completed": 7,
+      "passed": 2,
       "first_passed": 0,
-      "recovered": 0,
+      "recovered": 2,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 5
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -747,27 +809,31 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
       "level": "L2",
-      "completed": 0,
+      "completed": 4,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 12,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 4
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
       "level": "L3",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 7,
+      "passed": 1,
+      "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 19,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 6
+      }
     }
   ],
   "breakdown": [
@@ -776,12 +842,12 @@
       "condition": "feedback",
       "dimension": "all",
       "value": "all",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 11,
+      "passed": 11,
+      "first_passed": 11,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 11,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
@@ -790,367 +856,101 @@
       "condition": "feedback",
       "dimension": "family",
       "value": "attention",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
       "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "feedback",
-      "dimension": "group",
-      "value": "pipeline",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "feedback",
-      "dimension": "level",
-      "value": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "feedback",
-      "dimension": "level",
-      "value": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "feedback",
-      "dimension": "level",
-      "value": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "no_report",
-      "dimension": "all",
-      "value": "all",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "no_report",
-      "dimension": "family",
-      "value": "attention",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "no_report",
-      "dimension": "group",
-      "value": "pipeline",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "no_report",
-      "dimension": "level",
-      "value": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "no_report",
-      "dimension": "level",
-      "value": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "no_report",
-      "dimension": "level",
-      "value": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "one_response",
-      "dimension": "all",
-      "value": "all",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "one_response",
-      "dimension": "family",
-      "value": "attention",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "one_response",
-      "dimension": "group",
-      "value": "pipeline",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "one_response",
-      "dimension": "level",
-      "value": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "one_response",
-      "dimension": "level",
-      "value": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "one_response",
-      "dimension": "level",
-      "value": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 2,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "self_review",
-      "dimension": "all",
-      "value": "all",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 6,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "self_review",
-      "dimension": "family",
-      "value": "attention",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 6,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "self_review",
-      "dimension": "group",
-      "value": "pipeline",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 6,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "self_review",
-      "dimension": "level",
-      "value": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "self_review",
-      "dimension": "level",
-      "value": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "condition": "self_review",
-      "dimension": "level",
-      "value": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 6,
-      "visible_pass_hidden_fail": 0,
-      "failures": {}
-    },
-    {
-      "model": "GPT-oss-20B",
-      "condition": "feedback",
-      "dimension": "all",
-      "value": "all",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 1,
-      "recovered": 1,
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
       "dimension": "family",
-      "value": "attention",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 1,
-      "recovered": 1,
+      "value": "gemm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "feedback",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
       "dimension": "group",
       "value": "pipeline",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 1,
-      "recovered": 1,
+      "completed": 9,
+      "passed": 9,
+      "first_passed": 9,
+      "recovered": 0,
       "regressed": 0,
-      "proposals": 3,
+      "proposals": 9,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
       "dimension": "level",
       "value": "L1",
@@ -1164,83 +964,147 @@
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
       "dimension": "level",
       "value": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
       "dimension": "level",
       "value": "L3",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 1,
-      "recovered": 1,
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
+      "recovered": 0,
       "regressed": 0,
-      "proposals": 3,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
       "dimension": "all",
       "value": "all",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 11,
+      "passed": 11,
+      "first_passed": 11,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 11,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
+      "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
       "dimension": "family",
       "value": "attention",
-      "completed": 2,
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
       "passed": 1,
       "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
+      "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "no_report",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
       "dimension": "group",
       "value": "pipeline",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 9,
+      "passed": 9,
+      "first_passed": 9,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
+      "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
       "dimension": "level",
       "value": "L1",
@@ -1254,85 +1118,147 @@
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
       "dimension": "level",
       "value": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
       "dimension": "level",
       "value": "L3",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
+      "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
       "dimension": "all",
       "value": "all",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 11,
+      "passed": 11,
+      "first_passed": 11,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 11,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
+      "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
       "dimension": "family",
       "value": "attention",
-      "completed": 2,
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
       "passed": 1,
       "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 1,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
+      "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
       "dimension": "group",
       "value": "pipeline",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 9,
+      "passed": 9,
+      "first_passed": 9,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
+      "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
       "dimension": "level",
       "value": "L1",
@@ -1346,43 +1272,649 @@
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
       "dimension": "level",
       "value": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
       "dimension": "level",
       "value": "L3",
-      "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "numerical": 1
-      }
+      "failures": {}
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "condition": "self_review",
       "dimension": "all",
       "value": "all",
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 30,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 9,
+      "first_passed": 9,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 27,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "level",
+      "value": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "level",
+      "value": "L2",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "dimension": "level",
+      "value": "L3",
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 21,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "all",
+      "value": "all",
+      "completed": 11,
+      "passed": 7,
+      "first_passed": 5,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 21,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 4
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 2,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 4,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 3
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 1,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 5,
+      "first_passed": 3,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 19,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 4
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "level",
+      "value": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "level",
+      "value": "L2",
+      "completed": 4,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 8,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "level",
+      "value": "L3",
+      "completed": 7,
+      "passed": 5,
+      "first_passed": 3,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "all",
+      "value": "all",
+      "completed": 11,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 11,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 6,
+        "interface": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2,
+        "interface": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1,
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_partitioning",
       "completed": 1,
       "passed": 0,
       "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 2,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 5,
+        "interface": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "level",
+      "value": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "level",
+      "value": "L2",
+      "completed": 4,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 4,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2,
+        "interface": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "level",
+      "value": "L3",
+      "completed": 7,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 7,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 4,
+        "interface": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "all",
+      "value": "all",
+      "completed": 10,
+      "passed": 5,
+      "first_passed": 5,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 4,
+      "first_passed": 4,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "level",
+      "value": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "level",
+      "value": "L2",
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 2,
       "recovered": 0,
       "regressed": 0,
       "proposals": 3,
@@ -1393,34 +1925,142 @@
     },
     {
       "model": "GPT-oss-20B",
-      "condition": "self_review",
-      "dimension": "family",
-      "value": "attention",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
+      "condition": "one_response",
+      "dimension": "level",
+      "value": "L3",
+      "completed": 7,
+      "passed": 3,
+      "first_passed": 3,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 3,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {
+        "numerical": 3,
         "compilation": 1
       }
     },
     {
       "model": "GPT-oss-20B",
       "condition": "self_review",
-      "dimension": "group",
-      "value": "pipeline",
-      "completed": 1,
-      "passed": 0,
+      "dimension": "all",
+      "value": "all",
+      "completed": 11,
+      "passed": 7,
+      "first_passed": 5,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 33,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1,
+        "numerical": 3
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1,
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 1,
       "first_passed": 0,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 0,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 1,
+      "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 1,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 5,
+      "first_passed": 4,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 27,
+      "visible_pass_hidden_fail": 0,
       "failures": {
-        "compilation": 1
+        "compilation": 1,
+        "numerical": 3
       }
     },
     {
@@ -1442,29 +2082,32 @@
       "condition": "self_review",
       "dimension": "level",
       "value": "L2",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
+      "completed": 4,
+      "passed": 2,
+      "first_passed": 1,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 12,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "numerical": 2
+      }
     },
     {
       "model": "GPT-oss-20B",
       "condition": "self_review",
       "dimension": "level",
       "value": "L3",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
+      "completed": 7,
+      "passed": 5,
+      "first_passed": 4,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 3,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "compilation": 1
+        "compilation": 1,
+        "numerical": 1
       }
     },
     {
@@ -1472,14 +2115,128 @@
       "condition": "feedback",
       "dimension": "all",
       "value": "all",
-      "completed": 0,
+      "completed": 11,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 31,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 7,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 2
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 2,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 2
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 25,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 8
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -1500,43 +2257,47 @@
       "condition": "feedback",
       "dimension": "level",
       "value": "L2",
-      "completed": 0,
+      "completed": 4,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 12,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 4
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
       "dimension": "level",
       "value": "L3",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 7,
+      "passed": 1,
+      "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 19,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 6
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "no_report",
       "dimension": "all",
       "value": "all",
-      "completed": 2,
+      "completed": 10,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 2
+        "interface": 10
       }
     },
     {
@@ -1544,15 +2305,79 @@
       "condition": "no_report",
       "dimension": "family",
       "value": "attention",
-      "completed": 2,
+      "completed": 3,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 2
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
       }
     },
     {
@@ -1560,15 +2385,15 @@
       "condition": "no_report",
       "dimension": "group",
       "value": "pipeline",
-      "completed": 2,
+      "completed": 9,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 9,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 2
+        "interface": 9
       }
     },
     {
@@ -1590,29 +2415,31 @@
       "condition": "no_report",
       "dimension": "level",
       "value": "L2",
-      "completed": 0,
+      "completed": 3,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 3
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "no_report",
       "dimension": "level",
       "value": "L3",
-      "completed": 2,
+      "completed": 7,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 2
+        "interface": 7
       }
     },
     {
@@ -1620,6 +2447,70 @@
       "condition": "one_response",
       "dimension": "all",
       "value": "all",
+      "completed": 11,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 11,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 11
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_epilogue",
       "completed": 1,
       "passed": 0,
       "first_passed": 0,
@@ -1635,7 +2526,7 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "one_response",
       "dimension": "family",
-      "value": "attention",
+      "value": "operator_partitioning",
       "completed": 1,
       "passed": 0,
       "first_passed": 0,
@@ -1651,16 +2542,32 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "one_response",
       "dimension": "group",
-      "value": "pipeline",
-      "completed": 1,
+      "value": "operator",
+      "completed": 2,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 2,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 1
+        "interface": 2
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 9
       }
     },
     {
@@ -1682,29 +2589,31 @@
       "condition": "one_response",
       "dimension": "level",
       "value": "L2",
-      "completed": 0,
+      "completed": 4,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 4
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "one_response",
       "dimension": "level",
       "value": "L3",
-      "completed": 1,
+      "completed": 7,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 7,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 1
+        "interface": 7
       }
     },
     {
@@ -1712,14 +2621,128 @@
       "condition": "self_review",
       "dimension": "all",
       "value": "all",
-      "completed": 0,
+      "completed": 11,
+      "passed": 2,
+      "first_passed": 0,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 33,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 9
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 9,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 0,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 2,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 2
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 2,
+      "first_passed": 0,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 27,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 7
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -1740,177 +2763,201 @@
       "condition": "self_review",
       "dimension": "level",
       "value": "L2",
-      "completed": 0,
+      "completed": 4,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 12,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 4
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
       "dimension": "level",
       "value": "L3",
-      "completed": 0,
-      "passed": 0,
+      "completed": 7,
+      "passed": 2,
       "first_passed": 0,
-      "recovered": 0,
+      "recovered": 2,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 5
+      }
     }
   ],
   "matched_complete_tasks": [
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "self_review",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 30,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 10,
+      "passed": 10,
+      "first_passed": 10,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
       "failures": {}
     },
     {
       "model": "GPT-oss-20B",
       "condition": "no_report",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 10,
+      "passed": 2,
+      "first_passed": 2,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "numerical": 6,
+        "interface": 2
+      }
     },
     {
       "model": "GPT-oss-20B",
       "condition": "one_response",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 10,
+      "passed": 5,
+      "first_passed": 5,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      }
     },
     {
       "model": "GPT-oss-20B",
       "condition": "self_review",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
+      "completed": 10,
+      "passed": 6,
+      "first_passed": 5,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 30,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "compilation": 1,
+        "numerical": 3
+      }
     },
     {
       "model": "GPT-oss-20B",
       "condition": "feedback",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
+      "completed": 10,
+      "passed": 6,
+      "first_passed": 4,
+      "recovered": 2,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 20,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "numerical": 4
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "no_report",
-      "completed": 0,
+      "completed": 10,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 10
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "one_response",
-      "completed": 0,
+      "completed": 10,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 10,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 10
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
-      "completed": 0,
-      "passed": 0,
+      "completed": 10,
+      "passed": 2,
       "first_passed": 0,
-      "recovered": 0,
+      "recovered": 2,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 30,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 8
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 10,
+      "passed": 1,
+      "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 0,
+      "proposals": 28,
       "visible_pass_hidden_fail": 0,
-      "failures": {}
+      "failures": {
+        "interface": 9
+      }
     }
   ],
   "passing_patch_features": {
-    "mfma": 1
+    "ds_bpermute": 9,
+    "mfma": 2
   }
 }

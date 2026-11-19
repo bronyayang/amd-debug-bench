@@ -1,5 +1,11 @@
 # What the experiment measures
 
+**November 19 status:** the sweep stopped at 129/972 completed episodes after
+Qwen exhausted streaming transport retries. The current audited checkpoint,
+matched-task comparison, and output-budget analysis are in
+[STATUS-20261119.md](STATUS-20261119.md). The earlier observations below are
+retained as history, not current progress counts.
+
 The new comparison keeps WaveFix at 81 tasks and varies the model and available
 debugging information. `no_report` versus `one_response` measures the effect of
 the initial visible failure report under a one-proposal policy. `self_review`

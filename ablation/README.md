@@ -1,12 +1,18 @@
 # Running and inspecting the unified WaveFix experiment
 
-The experiment is already frozen and launched. See [the plan](PLAN.md),
+The experiment is frozen. At the November 19 progress check it was stopped at
+129/972 episodes after exhausted Qwen transport retries; see the
+[audited status checkpoint](../results/ablation-mi250-20261118/STATUS-20261119.md).
+See [the plan](PLAN.md),
 [the work log](../results/ablation-mi250-20261118/WORK_LOG.md), and
 [the current result table](../results/ablation-mi250-20261118/evaluation/README.md).
 
 The local supervisor runs on the workstation, with Gateway credentials inherited
-from the existing environment. The evaluator runs in the isolated
+from the existing environment. The evaluator uses the isolated
 `wavefix-ablation-20261118` container on cached MI250 node c11-23, devices 0–3.
+The idle container was removed November 19 after the stopped-run audit to
+release the node for queued work. Recheck allocation and availability before
+recreating it; the remote workspace and saved evidence are preserved.
 Its workspace is
 `/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-ablation-20261118`.
 

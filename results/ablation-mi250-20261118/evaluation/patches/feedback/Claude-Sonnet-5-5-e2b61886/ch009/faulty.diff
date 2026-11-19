@@ -1,0 +1,50 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -18,10 +18,8 @@
+     return x;
+ }
+ __device__ float wave_max(float x) {
+-    int lane=threadIdx.x%64;
+     for(int d=32;d;d/=2) {
+-        int address=(lane^d);
+-        float other=__builtin_bit_cast(float,__builtin_amdgcn_ds_bpermute(address,__builtin_bit_cast(int,x)));
++        float other=__shfl_xor(x,d,64);
+         x=fmaxf(x,other);
+     }
+     return x;
+@@ -49,20 +47,29 @@
+ __global__ void statistics(const uint16_t* x,const uint16_t* residual,float* stats,Plan p) {
+     __shared__ float work[4];
+     int row=blockIdx.x;
+-    float sum=0,squares=0;
++    float sum=0;
+     for(int base=threadIdx.x*8;base<p.cols;base+=256*8) {
+         UShort8 a=*(const UShort8*)(x+row*p.stride+base);
+         UShort8 b=*(const UShort8*)(residual+row*p.stride+base);
+         for(int j=0;j<8;++j) if(base+j<p.cols) {
+-            float v=decode(a[j],p.kind)+decode(b[j],p.kind);
+-            sum+=v;squares+=v*v;
++            sum+=decode(a[j],p.kind)+decode(b[j],p.kind);
+         }
+     }
+-    sum=block_sum(sum,work);squares=block_sum(squares,work);
++    sum=block_sum(sum,work);
++    float mean=sum/p.cols;
++    float squares=0;
++    for(int base=threadIdx.x*8;base<p.cols;base+=256*8) {
++        UShort8 a=*(const UShort8*)(x+row*p.stride+base);
++        UShort8 b=*(const UShort8*)(residual+row*p.stride+base);
++        for(int j=0;j<8;++j) if(base+j<p.cols) {
++            float d=decode(a[j],p.kind)+decode(b[j],p.kind)-mean;
++            squares+=d*d;
++        }
++    }
++    squares=block_sum(squares,work);
+     if(threadIdx.x==0) {
+-        float mean=sum/p.cols;
+         stats[row*2]=mean;
+-        stats[row*2+1]=rsqrtf(fmaxf(squares/p.cols-mean*mean,0.f)+p.epsilon);
++        stats[row*2+1]=rsqrtf(squares/p.cols+p.epsilon);
+     }
+ }
+ __global__ void normalize(const uint16_t* x,const uint16_t* residual,const float* affine,

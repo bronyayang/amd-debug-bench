@@ -1,0 +1,51 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -49,32 +49,31 @@
+ __global__ void statistics(const uint16_t* x,const uint16_t* residual,float* stats,Plan p) {
+     __shared__ float work[4];
+     int row=blockIdx.x;
+-    float sum=0,squares=0;
+-    for(int base=threadIdx.x*8;base<p.cols;base+=256*8) {
+-        UShort8 a=*(const UShort8*)(x+row*p.stride+base);
+-        UShort8 b=*(const UShort8*)(residual+row*p.stride+base);
+-        for(int j=0;j<8;++j) if(base+j<p.cols) {
+-            float v=decode(a[j],p.kind)+decode(b[j],p.kind);
+-            sum+=v;squares+=v*v;
+-        }
++    float sum=0;
++    for(int col=threadIdx.x;col<p.cols;col+=256) {
++        sum+=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);
+     }
+-    sum=block_sum(sum,work);squares=block_sum(squares,work);
++    sum=block_sum(sum,work);
++    float mean=sum/p.cols;
++    float sq=0;
++    for(int col=threadIdx.x;col<p.cols;col+=256) {
++        float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);
++        float d=v-mean;
++        sq+=d*d;
++    }
++    sq=block_sum(sq,work);
+     if(threadIdx.x==0) {
+-        float mean=sum/p.cols;
+         stats[row*2]=mean;
+-        stats[row*2+1]=rsqrtf(fmaxf(squares/p.cols-mean*mean,0.f)+p.epsilon);
++        stats[row*2+1]=1.0f/sqrtf(sq/p.cols+p.epsilon);
+     }
+ }
+ __global__ void normalize(const uint16_t* x,const uint16_t* residual,const float* affine,
+                           const float* stats,_Float16* work,Plan p) {
+     int row=blockIdx.x;
+     float mean=stats[row*2],inv=stats[row*2+1];
+-    for(int col=threadIdx.x;col<p.pitch;col+=256) {
+-        float value=0;
+-        if(col<p.cols) {
+-            float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);
+-            value=(v-mean)*inv*affine[col]+affine[p.cols+col];
+-        }
++    for(int col=threadIdx.x;col<p.cols;col+=256) {
++        float v=decode(x[row*p.stride+col],p.kind)+decode(residual[row*p.stride+col],p.kind);
++        float value=(v-mean)*inv*affine[col]+affine[p.cols+col];
+         work[row*p.pitch+col]=_Float16(value);
+     }
+ }

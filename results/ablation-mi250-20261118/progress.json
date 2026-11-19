@@ -1,17 +1,17 @@
 {
-  "utc": "2026-11-18T18:54:56.690904+00:00",
-  "completed": 8,
+  "utc": "2026-11-18T21:19:06.189309+00:00",
+  "completed": 129,
   "scheduled": 972,
-  "errors": [],
-  "results": [
+  "errors": [
     {
-      "model": "GPT-oss-20B",
-      "case_id": "ch001",
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd050",
       "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
+      "type": "ModelError",
+      "error": "Model stream ended before a completed response."
+    }
+  ],
+  "results": [
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "ch001",
@@ -21,25 +21,9 @@
       "attempts": 3
     },
     {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "ch001",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "ch001",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
       "model": "GPT-oss-20B",
       "case_id": "ch001",
-      "condition": "one_response",
+      "condition": "no_report",
       "status": "completed",
       "success": false,
       "attempts": 1
@@ -55,7 +39,15 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "ch001",
-      "condition": "feedback",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch001",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -63,6 +55,990 @@
     {
       "model": "GPT-oss-20B",
       "case_id": "ch001",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch001",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch001",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch002",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch001",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch002",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch002",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch002",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch002",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch002",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch002",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch002",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch002",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch002",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch003",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch003",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch003",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch001",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch002",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch003",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch003",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch003",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch003",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch003",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch003",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch004",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch003",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch004",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch004",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch004",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch004",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch003",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch004",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch003",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch004",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch004",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch004",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch004",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch004",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch005",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch004",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch005",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch002",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch005",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch005",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch005",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch005",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch005",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch005",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch006",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch005",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch005",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch006",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch006",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch006",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch006",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch006",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch006",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch006",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch006",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch006",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch007",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch005",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch007",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch005",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch007",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch007",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch007",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch007",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch007",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch007",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch007",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch008",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch007",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch007",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch006",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch008",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch008",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch008",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch006",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch008",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch008",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch008",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch008",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch008",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch007",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch008",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch009",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch009",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch009",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch008",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch009",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch009",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch009",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "ch009",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch009",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch009",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd049",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd049",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd049",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd049",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd049",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "ch009",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd049",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch008",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd049",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd049",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd049",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd049",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd050",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch009",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd050",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd049",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "ch009",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd050",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd050",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd050",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd050",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd050",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd049",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd050",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd050",
       "condition": "self_review",
       "status": "completed",
       "success": false,
