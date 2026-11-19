@@ -28,6 +28,10 @@ def audit(run,require_complete=False):
             assert bench.digest(run/item['path'])==item['sha256']
         for item in ledger['prior_call_records']:
             assert bench.digest(amendment.parent/item['path'])==item['sha256']
+    independent_queues=run/'recoveries/independent-queues-r2/ledger.json'
+    if independent_queues.exists():
+        from ablation.resume import verify
+        verify(run)
     if require_complete:
         assert actual==expected
         sealed=json.loads((run/'sealed.json').read_text())
@@ -107,7 +111,8 @@ def audit(run,require_complete=False):
     return dict(episodes_audited=len(actual),scheduled=len(expected),complete=len(actual)==len(expected),
         proposals_audited=proposals,api_records_audited=calls,gpu_invocations=invocations,
         frozen_inputs='passed',score_recomputation='passed',feedback_boundary='passed',
-        transport_amendment_preservation='passed' if amendment.exists() else 'not applicable')
+        transport_amendment_preservation='passed' if amendment.exists() else 'not applicable',
+        independent_queue_recovery_preservation='passed' if independent_queues.exists() else 'not applicable')
 
 
 if __name__=='__main__':

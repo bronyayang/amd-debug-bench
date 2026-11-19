@@ -38,8 +38,8 @@ actual saved final reports. Reports distinguish scheduled, completed, and
 fully matched task subsets. Never count unattempted cells as failed repairs.
 
 To resume after resolving an infrastructure problem, first verify that no old
-supervisor, model call, or GPU request is still active. Then run the same
-`python3 -m ablation.monitor` from the unchanged source tree. The file lock
+supervisor, model call, or GPU request is still active. After the November 19
+recovery is prepared, run `python3 -m ablation.resume supervise`. The file lock
 prevents concurrent supervisors; the frozen manifest rejects changed inputs.
 Saved responses and completed outcomes are reused, including failed repairs.
 An `inflight` API journal deliberately blocks replay if the original request's
@@ -53,4 +53,17 @@ The Qwen delivery amendment uses `python3 -m ablation.monitor
 --transport-recovery` after preparation with `python3 -m ablation.recover
 --prepare-only`. The latter is a one-time operation after the original driver
 has stopped; its archived journals and ledger must never be overwritten.
-Ordinary resumes after this amendment should include `--transport-recovery`.
+This was the original amendment; its exhausted retries are superseded by the
+November 19 `independent-queues-r2` ledger. Do not rerun preparation to silently
+reset retries.
+
+The new adapter uses two workers per model and continues other episodes after
+an API transport failure. Three consecutive transport-failed episodes pause
+only that model; GPU/integrity failures stop all new work. API failures remain
+unscored. The replacement evaluator is on c11-08, devices 0–3, with the same
+image and shared workspace; see `results/ablation-mi250-20261118/evaluator-r2/`.
+The original c11-23 commands stay in the frozen manifest for provenance, while
+the recovery ledger records the actual replacement commands. Verify live
+processes and the newest progress timestamps rather than relying on this note
+as proof of liveness or availability. The supervisor releases its verified-idle
+container on either completed or stopped exit, preserving persistent evidence.

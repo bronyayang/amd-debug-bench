@@ -84,3 +84,30 @@ to replace the original layout-dependent implementation. No numerical behavior
 is measured for that final patch. The absence of execution feedback matters
 for interpreting this trace, but these independent policies do not share the
 same initial proposal and are not a controlled branch from one patch.
+# November 19: recovery interpretation at the 129-episode checkpoint
+
+This inspection uses saved responses and reports only; no patch is rerun.
+
+- Qwen's two self-review successes (`ch007`, `ch008`) both start with an empty
+  response at the 16,384-token cap. Both second proposals contain code, and
+  their selected third proposals pass. These are recoveries from a missing
+  initial submission; the first-to-final metric alone does not demonstrate
+  correction of an executed numerical bug. The second proposals were not
+  scored by this policy, so no claim is made about their correctness.
+- GPT-oss-20B's `ch004` self-review success likewise starts with an invalid
+  submission. By contrast, its independent feedback episode on the same task
+  remains numerically wrong after three proposals (all 14 final configurations
+  fail). This illustrates why matching tasks is necessary but does not turn
+  independent starting generations into a controlled branch comparison.
+- GPT-oss-20B `ch003` succeeds on the first proposal in its feedback episode;
+  its separate self-review episode fails nine final configurations. The
+  feedback episode's win did not require an execution-feedback revision.
+- GPT-oss-20B `ch009` self-review passes on both the first and selected third
+  proposals. Its independent feedback episode has an invalid first submission,
+  a failed process on proposal two, and numerical failure on proposal three
+  (12 of 14 configurations). The aggregate policy totals should be accompanied
+  by these different failure paths.
+
+Evidence: `runs/ablation-mi250-20261118/episodes/{self_review,feedback}/`
+under the corresponding model slug and case ID, especially `result.json`,
+`attempt-*/{attempt,response}.json`, and `final.json`.

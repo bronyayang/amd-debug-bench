@@ -1,5 +1,8 @@
 # WaveFix: model, information, and feedback comparison
 
+Operational amendments are recorded at the end of this plan. They preserve
+the scored task, prompt, proposal-selection, and numerical-checking definitions.
+
 The benchmark is fixed at 81 tasks: 48 L1, 15 L2, and 18 L3. No task or test is
 added, removed, or retuned using the new responses. The task packages match
 published commit `57ea11c` byte for byte. The earlier experiments are unchanged.
@@ -90,3 +93,30 @@ Interrupted requests retain unknown completion/billing. Each pending request
 gets at most three streaming transport attempts; this extends transport retries,
 not the number of repair proposals. This amendment is based on transport
 failures, not selection among scored repairs.
+
+## Recorded operational amendment: independent model queues
+
+On November 19, `independent-queues-r2` resumes the 843 unfinished episodes
+after the audited 129-episode checkpoint. The old manifest, schedule, scored
+source files, and all completed successes and failures remain intact. The new
+ledger hashes every existing episode artifact and the recovery adapter. Each
+pending request receives at most three additional transport attempts; this
+allowance does not reset if the adapter is restarted. Completed responses,
+including empty responses at the output budget, are always replayed.
+
+The scheduler preserves the original relative task/condition order within
+each model and allocates two episode workers per model, six in total. An
+exhausted API request leaves its episode pending and allows other episodes to
+continue. Three consecutive transport-failed episodes pause that model; its
+remaining cells stay unscored. GPU transport or artifact-integrity failures
+still stop new scheduling globally. No interrupted stream is accepted as a
+complete response. Qwen retains streaming delivery and the original 16,384
+token cap, provider defaults, and timeout. No scored failed repair is retried.
+
+The evaluator moves from c11-23 to cached node c11-08, devices 0–3, retaining
+the exact pinned image and shared workspace. The replacement must pass source
+hash, backend-header, device, and healthy/faulty GPU checks before any model
+episode resumes. Actual replacement commands and preflight evidence are
+recorded alongside the original manifest. Successful or stopped execution
+releases the exact evaluator container only after verifying it is idle;
+persistent evidence remains available for recovery.
