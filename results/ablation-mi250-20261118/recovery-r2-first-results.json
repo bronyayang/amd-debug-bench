@@ -1,0 +1,101 @@
+{
+  "utc": "2026-11-19T19:37:04.403582+00:00",
+  "preserved_completed": 129,
+  "new_completed_in_archive": 11,
+  "new_passed_in_archive": 10,
+  "total_completed_at_snapshot": 140,
+  "episodes": [
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd051",
+      "success": true,
+      "case_id": "amd051",
+      "condition": "feedback",
+      "result_sha256": "9950286650e266f5698ebfaab2e4431e0cb861b0924a9a74bde935e6b8f58f6e"
+    },
+    {
+      "episode": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd052",
+      "success": true,
+      "case_id": "amd052",
+      "condition": "feedback",
+      "result_sha256": "48e649fa751fdcad13d26cd488e8822c2f57f63f6d31e8f65660e5d558ab97fe"
+    },
+    {
+      "episode": "episodes/feedback/GPT-oss-20B-2413ee24/amd051",
+      "success": true,
+      "case_id": "amd051",
+      "condition": "feedback",
+      "result_sha256": "f0c5524fbbb70c4c069eff395c28d320f9b115b7747eb73a5c4dfad59bc0f2c8"
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd051",
+      "success": true,
+      "case_id": "amd051",
+      "condition": "no_report",
+      "result_sha256": "5caac3430946c4d33e621b4eed8e2d4b743b80a0d045f828c85bf2bf06bbf50f"
+    },
+    {
+      "episode": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd052",
+      "success": true,
+      "case_id": "amd052",
+      "condition": "no_report",
+      "result_sha256": "3333033fcea135af7192821aa8ebe63fce96576f60162300240d1531260803d3"
+    },
+    {
+      "episode": "episodes/no_report/GPT-oss-20B-2413ee24/amd051",
+      "success": false,
+      "case_id": "amd051",
+      "condition": "no_report",
+      "result_sha256": "7e172b9cd1b9b697ff60c2a907b9765c8163ad1fce43615273063ff63cb50fe6"
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd051",
+      "success": true,
+      "case_id": "amd051",
+      "condition": "one_response",
+      "result_sha256": "7309409e3af5c7ceb6d64aec8802280b15273ac16571ea4312868bcb2501a7e7"
+    },
+    {
+      "episode": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd052",
+      "success": true,
+      "case_id": "amd052",
+      "condition": "one_response",
+      "result_sha256": "8b15af573859fd449748e5d7ec17552c286d319d7e9ce5dcfafe6859bcf6a473"
+    },
+    {
+      "episode": "episodes/one_response/GPT-oss-20B-2413ee24/amd050",
+      "success": true,
+      "case_id": "amd050",
+      "condition": "one_response",
+      "result_sha256": "021b62192505f916e0685034d7246c38009eff8956ea1eba47c0249296028cff"
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd050",
+      "success": true,
+      "case_id": "amd050",
+      "condition": "self_review",
+      "result_sha256": "a4b3723ad2a5298b8011ed598ffd090448a7c09f9107a692233acf3dc61e2a68"
+    },
+    {
+      "episode": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd051",
+      "success": true,
+      "case_id": "amd051",
+      "condition": "self_review",
+      "result_sha256": "97707059d0e4cce3d61e25a7e87ba36866f818e2595cda2a56cca6635895ab63"
+    }
+  ],
+  "archive": "recovery-r2-first-results.tar.gz",
+  "archive_sha256": "abaaf0180b7046ea5ee9825515616c9c2fbdb9eaa8715ae6f339f9c2559ad80f",
+  "audit": {
+    "episodes_audited": 137,
+    "scheduled": 972,
+    "complete": false,
+    "proposals_audited": 233,
+    "api_records_audited": 275,
+    "gpu_invocations": 4722,
+    "frozen_inputs": "passed",
+    "score_recomputation": "passed",
+    "feedback_boundary": "passed",
+    "transport_amendment_preservation": "passed",
+    "independent_queue_recovery_preservation": "passed"
+  }
+}

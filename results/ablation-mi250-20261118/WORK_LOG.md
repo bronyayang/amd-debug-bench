@@ -165,3 +165,12 @@ These PIDs and counts are observations, not substitutes for subsequent live
 checks. `launch-r2.json`, `supervisor.json`, and the run's `progress.json`
 provide current launch/progress evidence. New completed results are reported
 separately from the 129 preserved outcomes.
+
+At 19:37 UTC the resumed sweep reached **140/972**, with **11 new completed
+episodes, ten passing**. No infrastructure errors or model pauses were recorded.
+The first post-resume audit covered 137 completed episodes and passed all
+checks; three more completed while the checkpoint was assembled. The eleven
+new episode folders are preserved in `recovery-r2-first-results.tar.gz`, with
+their result hashes and the audit coverage recorded in
+`recovery-r2-first-results.json`. This snapshot does not imply completion of
+the full matrix. The detached supervisor continues updating local reports.
