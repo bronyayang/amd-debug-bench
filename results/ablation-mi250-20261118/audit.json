@@ -9,5 +9,5 @@
   "score_recomputation": "passed",
   "feedback_boundary": "passed",
   "transport_amendment_preservation": "passed",
-  "independent_queue_recovery_preservation": "not applicable"
+  "independent_queue_recovery_preservation": "passed"
 }

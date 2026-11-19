@@ -146,3 +146,22 @@ not independent bug counts or measured speed regressions. See
   initial responses, two other invalid submissions, one compilation failure,
   and one numerical failure. The latter fixes the contiguous normalized
   output stride on GPT-oss-20B/ch008. No score changed.
+
+### Replacement validated and sweep resumed
+
+All 14 healthy/faulty GPU preflight submissions match their expected outcomes:
+162 configurations, three repetitions each, 486 invocations. The new evaluator
+also reports the same four public device identities as the frozen run.
+`evaluator-r2/` records the image, source checks, environment, GPU checks,
+container ID, and actual commands.
+
+Recovery preparation preserved and hashed 1,798 existing episode artifacts,
+including all 129 completed results. The extended audit passed, including both
+transport-recovery preservation checks. At **November 19, 19:35 UTC / 11:35
+PST**, detached supervisor PID 13522 started driver 13539. Direct process
+inspection confirmed both live; the new progress record listed six active
+episodes, two per model, with no infrastructure errors or paused model.
+These PIDs and counts are observations, not substitutes for subsequent live
+checks. `launch-r2.json`, `supervisor.json`, and the run's `progress.json`
+provide current launch/progress evidence. New completed results are reported
+separately from the 129 preserved outcomes.

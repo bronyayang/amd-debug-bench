@@ -1,0 +1,14 @@
+{
+  "pid": 13522,
+  "started_utc": "2026-11-19T19:35:00.483367+00:00",
+  "command": [
+    "python3",
+    "-m",
+    "ablation.resume",
+    "supervise"
+  ],
+  "recovery": "independent-queues-r2",
+  "preserved_completed": 129,
+  "unfinished_at_launch": 843,
+  "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu"
+}

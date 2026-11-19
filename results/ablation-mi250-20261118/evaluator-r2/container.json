@@ -1,0 +1,13 @@
+{
+  "id": "8f29b9fae5fd19677bedcbb057e3401f2635ca2af5d8c07b5275caadc354f375",
+  "name": "wavefix-ablation-20261118",
+  "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+  "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-ablation-20261118",
+  "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ]
+}
