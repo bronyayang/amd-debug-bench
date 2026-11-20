@@ -3,6 +3,33 @@
 These are observations of saved episodes, not new scoring rules. Every episode
 is retained; no patch or prompt is retuned after inspecting these results.
 
+## November 20: Sonnet's sole final failure, amd041
+
+All 324 Sonnet episodes are complete, with one numerical failure in
+`one_response / amd041`. Its final source compiles and executes, but fails
+visible configurations 02 and 03 and all three held-out configurations.
+Only the constant-input visible configuration passes. All three repetitions
+agree; for example, visible-02 has 56 mismatched elements in each repetition,
+including an actual difference of −3 where the CPU reference expects +3.
+
+The task specifies the previous-lane difference within each 16-lane row,
+with zero at both endpoints. The proposal changes the faulty DPP control
+from `0x101` to the healthy source's `0x111`, but also changes the final
+`__builtin_amdgcn_mov_dpp` argument from `false` to `true`. The separate,
+passing self-review proposal uses `0x111` with `false`. The passing no-report
+and feedback proposals instead compute `x[tid] - x[tid - 1]` for interior
+lanes, removing DPP from the source.
+
+This is a concrete case where source-level resemblance to the reference repair
+does not guarantee a numerical pass. The observed difference warrants later
+compiler/ISA inspection; these saved traces alone do not prove why the final
+boolean argument or instruction lowering changes the result. Keep the scored
+failure unchanged. No new GPU execution or performance measurement was made.
+
+Evidence: the four `Claude-Sonnet-5-5-e2b61886/amd041` episode folders and
+their `evaluation/patches/` diffs; failed source SHA-256
+`9c320a4e74d397422d708ce1ac9c4064acd648cd3749dc485b5db072e8a3bcce`.
+
 ## ch001: localization failure versus an alternative layout repair
 
 **GPT-oss-20B / no_report / ch001:** final patch compiles and executes, but fails

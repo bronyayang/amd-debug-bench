@@ -1,0 +1,107 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,50 +3,76 @@
+ 
+ struct GatedPlan { int tokens, k, hidden, padded, outputs, layout, tile_rows; };
+ 
+-__device__ int weight_row(int column, bool up, GatedPlan p) {
++__device__ int weight_row(int column, bool up, GatedPlan p)
++{
++    // layout 0: separate rows [gate][up]
++    // layout 1: interleaved [gate0,up0,gate1,up1,…]
+     return p.layout ? column * 2 + int(up) : column + int(up) * p.hidden;
+ }
+ 
+-__global__ void candidate_kernel(const double* x, const double* weights, double* hidden,
+-                                  GatedPlan p) {
+-    const int tile = blockIdx.x;
+-    const int column = tile * (p.tile_rows / 2) + threadIdx.x;
+-    const int token = blockIdx.y;
+-    if (threadIdx.x >= p.tile_rows / 2 || column >= p.padded) return;
+-    double gate = 0, up = 0;
+-    if (column < p.hidden) {
++__global__ void candidate_kernel(const double* x, const double* weights,
++                                 double* hidden, GatedPlan p)
++{
++    const int tile          = blockIdx.x;
++    const int thread_col    = threadIdx.x;
++    const int col           = tile * (p.tile_rows / 2) + thread_col;
++    const int token         = blockIdx.y;
++
++    if (thread_col >= p.tile_rows / 2 || col >= p.padded) return;
++
++    double hidden_val = 0.0;
++    if (col < p.hidden) {
++        double gate = 0.0, up = 0.0;
+         for (int k = 0; k < p.k; ++k) {
+-            const double value = x[token * p.k + k];
+-            gate += value * weights[weight_row(column, false, p) * p.k + k];
+-            up += value * weights[weight_row(column, true, p) * p.k + k];
++            const double val = x[token * p.k + k];
++            gate += val * weights[weight_row(col, false, p) * p.k + k];
++            up   += val * weights[weight_row(col, true , p) * p.k + k];
+         }
++        hidden_val = (gate > 0.0 ? gate : 0.0) * up;
+     }
+-    hidden[token * p.padded + column] = (gate > 0 ? gate : 0) * up;
++    hidden[token * p.padded + col] = hidden_val;
+ }
+ 
+-__global__ void down_projection(const double* hidden, const double* down, double* out,
+-                                 GatedPlan p) {
+-    const int col = blockIdx.x * blockDim.x + threadIdx.x;
++__global__ void down_projection(const double* hidden, const double* down,
++                                double* out, GatedPlan p)
++{
++    const int col   = blockIdx.x * blockDim.x + threadIdx.x;
+     const int token = blockIdx.y;
+     if (col >= p.outputs) return;
+-    double acc = 0;
+-    for (int k = 0; k < p.padded; ++k) acc += hidden[token * p.padded + k] * down[k * p.outputs + col];
++
++    double acc = 0.0;
++    for (int k = 0; k < p.padded; ++k)
++        acc += hidden[token * p.padded + k] * down[k * p.outputs + col];
+     out[token * p.outputs + col] = acc;
+ }
+ 
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) {
+-    return size_t(p[0]) * p[3] * sizeof(double);
++extern "C" size_t bench_workspace_bytes(const int64_t* p)
++{
++    return static_cast<size_t>(p[0]) * static_cast<size_t>(p[3]) * sizeof(double);
+ }
+ 
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                             void* workspace, const int64_t* p, hipStream_t stream) {
+-    GatedPlan plan{int(p[0]), int(p[1]), int(p[2]), int(p[3]), int(p[4]), int(p[5]), int(p[6])};
+-    const int physical_rows = 2 * plan.hidden + (plan.padded - plan.hidden);
+-    const int tiles = (physical_rows + plan.tile_rows - 1) / plan.tile_rows;
++extern "C" int bench_launch(const void* x, const void* y, const void* z,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream)
++{
++    GatedPlan plan{int(p[0]), int(p[1]), int(p[2]), int(p[3]),
++                   int(p[4]), int(p[5]), int(p[6])};
++
++    const int tile_rows_half = plan.tile_rows / 2;
++    const int tiles = (plan.padded + tile_rows_half - 1) / tile_rows_half;
++
+     candidate_kernel<<<dim3(tiles, plan.tokens), 128, 0, stream>>>(
+-        static_cast<const double*>(x), static_cast<const double*>(y), static_cast<double*>(workspace), plan);
++        static_cast<const double*>(x),
++        static_cast<const double*>(y),
++        static_cast<double*>(workspace),
++        plan);
+     if (auto e = hipGetLastError()) return int(e);
+-    down_projection<<<dim3((plan.outputs + 127) / 128, plan.tokens), 128, 0, stream>>>(
+-        static_cast<const double*>(workspace), static_cast<const double*>(z), static_cast<double*>(output), plan);
++
++    down_projection<<<dim3((plan.outputs + 127) / 128, plan.tokens),
++                      128, 0, stream>>>(
++        static_cast<const double*>(workspace),
++        static_cast<const double*>(z),
++        static_cast<double*>(output),
++        plan);
+     return int(hipGetLastError());
+ }

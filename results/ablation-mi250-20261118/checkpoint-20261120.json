@@ -1,0 +1,925 @@
+{
+  "checked_utc": "2026-11-20T23:02:29.556495+00:00",
+  "source_commit": "62c623915bd4d6c2e087fe1535067f685fef5b47",
+  "status": "stopped",
+  "scheduled": 972,
+  "completed": 511,
+  "remaining": 461,
+  "overall": {
+    "completed": 511,
+    "passed": 415,
+    "first_passed": 395,
+    "recovered": 20,
+    "regressed": 0,
+    "proposals": 814,
+    "visible_pass_hidden_fail": 0,
+    "failures": {
+      "execution": 2,
+      "numerical": 28,
+      "interface": 55,
+      "compilation": 10,
+      "integrity": 1
+    },
+    "empty_output_limit_proposals": 96,
+    "final_submission_issues": {
+      "empty_at_output_limit": 51,
+      "invalid_submission": 4
+    },
+    "recoveries_by_initial_failure": {
+      "invalid_submission": 5,
+      "compilation": 4,
+      "numerical": 8,
+      "execution": 1,
+      "empty_at_output_limit": 2
+    }
+  },
+  "by_model_condition": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "no_report",
+      "completed": 81,
+      "passed": 81,
+      "first_passed": 81,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 81,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "completed": 81,
+      "passed": 80,
+      "first_passed": 80,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 81,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "completed": 81,
+      "passed": 81,
+      "first_passed": 81,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 243,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "feedback",
+      "completed": 81,
+      "passed": 81,
+      "first_passed": 79,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 83,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "completed": 33,
+      "passed": 17,
+      "first_passed": 17,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 33,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 12,
+        "interface": 3,
+        "compilation": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 3
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "completed": 33,
+      "passed": 22,
+      "first_passed": 22,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 33,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "integrity": 1,
+        "interface": 1,
+        "compilation": 4,
+        "execution": 1,
+        "numerical": 4
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "completed": 33,
+      "passed": 23,
+      "first_passed": 14,
+      "recovered": 9,
+      "regressed": 0,
+      "proposals": 99,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 5,
+        "numerical": 5
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 3,
+        "compilation": 2,
+        "numerical": 3,
+        "execution": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "completed": 34,
+      "passed": 27,
+      "first_passed": 20,
+      "recovered": 7,
+      "regressed": 0,
+      "proposals": 57,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "execution": 1,
+        "numerical": 6
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 2,
+        "numerical": 5
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "completed": 14,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 14,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 14
+      },
+      "empty_output_limit_proposals": 14,
+      "final_submission_issues": {
+        "empty_at_output_limit": 14
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "completed": 14,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 14,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 14
+      },
+      "empty_output_limit_proposals": 14,
+      "final_submission_issues": {
+        "empty_at_output_limit": 14
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "completed": 13,
+      "passed": 2,
+      "first_passed": 0,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 39,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 11
+      },
+      "empty_output_limit_proposals": 32,
+      "final_submission_issues": {
+        "empty_at_output_limit": 11
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "completed": 13,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 37,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 12
+      },
+      "empty_output_limit_proposals": 36,
+      "final_submission_issues": {
+        "empty_at_output_limit": 12
+      },
+      "recoveries_by_initial_failure": {}
+    }
+  ],
+  "matched_within_model": [
+    {
+      "model_slug": "Claude-Sonnet-5-5-e2b61886",
+      "task_ids": [
+        "amd001",
+        "amd002",
+        "amd003",
+        "amd004",
+        "amd005",
+        "amd006",
+        "amd007",
+        "amd008",
+        "amd009",
+        "amd010",
+        "amd011",
+        "amd012",
+        "amd013",
+        "amd014",
+        "amd015",
+        "amd016",
+        "amd017",
+        "amd018",
+        "amd019",
+        "amd020",
+        "amd021",
+        "amd022",
+        "amd023",
+        "amd024",
+        "amd025",
+        "amd026",
+        "amd027",
+        "amd028",
+        "amd029",
+        "amd030",
+        "amd031",
+        "amd032",
+        "amd033",
+        "amd034",
+        "amd035",
+        "amd036",
+        "amd037",
+        "amd038",
+        "amd039",
+        "amd040",
+        "amd041",
+        "amd042",
+        "amd043",
+        "amd044",
+        "amd045",
+        "amd046",
+        "amd047",
+        "amd048",
+        "amd049",
+        "amd050",
+        "amd051",
+        "amd052",
+        "amd053",
+        "amd054",
+        "amd055",
+        "amd056",
+        "amd057",
+        "amd058",
+        "amd059",
+        "amd060",
+        "amd061",
+        "amd062",
+        "amd063",
+        "amd064",
+        "amd065",
+        "amd066",
+        "amd067",
+        "amd068",
+        "amd069",
+        "amd070",
+        "amd071",
+        "amd072",
+        "ch001",
+        "ch002",
+        "ch003",
+        "ch004",
+        "ch005",
+        "ch006",
+        "ch007",
+        "ch008",
+        "ch009"
+      ],
+      "passed_by_condition": {
+        "no_report": 81,
+        "one_response": 80,
+        "self_review": 81,
+        "feedback": 81
+      },
+      "tasks": 81
+    },
+    {
+      "model_slug": "GPT-oss-20B-2413ee24",
+      "task_ids": [
+        "amd049",
+        "amd050",
+        "amd051",
+        "amd052",
+        "amd053",
+        "amd054",
+        "amd055",
+        "amd056",
+        "amd057",
+        "amd058",
+        "amd059",
+        "amd060",
+        "amd061",
+        "amd062",
+        "amd063",
+        "amd064",
+        "amd065",
+        "amd066",
+        "amd067",
+        "amd068",
+        "amd069",
+        "amd070",
+        "amd071",
+        "amd072",
+        "ch001",
+        "ch002",
+        "ch003",
+        "ch004",
+        "ch005",
+        "ch006",
+        "ch007",
+        "ch008",
+        "ch009"
+      ],
+      "passed_by_condition": {
+        "no_report": 17,
+        "one_response": 22,
+        "self_review": 23,
+        "feedback": 26
+      },
+      "tasks": 33
+    },
+    {
+      "model_slug": "Qwen3-8-Flash-Next-2827717b",
+      "task_ids": [
+        "amd049",
+        "amd050",
+        "amd051",
+        "amd052",
+        "ch001",
+        "ch002",
+        "ch003",
+        "ch004",
+        "ch005",
+        "ch006",
+        "ch007",
+        "ch008",
+        "ch009"
+      ],
+      "passed_by_condition": {
+        "no_report": 0,
+        "one_response": 0,
+        "self_review": 2,
+        "feedback": 1
+      },
+      "tasks": 13
+    }
+  ],
+  "fully_matched_task_ids": [
+    "amd049",
+    "amd050",
+    "amd051",
+    "amd052",
+    "ch001",
+    "ch002",
+    "ch003",
+    "ch004",
+    "ch005",
+    "ch006",
+    "ch007",
+    "ch008",
+    "ch009"
+  ],
+  "matched_complete_tasks": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "no_report",
+      "completed": 13,
+      "passed": 13,
+      "first_passed": 13,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "one_response",
+      "completed": 13,
+      "passed": 13,
+      "first_passed": 13,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "self_review",
+      "completed": 13,
+      "passed": 13,
+      "first_passed": 13,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 39,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "condition": "feedback",
+      "completed": 13,
+      "passed": 13,
+      "first_passed": 13,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "completed": 13,
+      "passed": 4,
+      "first_passed": 4,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 7,
+        "interface": 2
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 2
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "completed": 13,
+      "passed": 8,
+      "first_passed": 8,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "completed": 13,
+      "passed": 9,
+      "first_passed": 7,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 39,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1,
+        "numerical": 3
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "completed": 13,
+      "passed": 9,
+      "first_passed": 7,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 23,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 4
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 1,
+        "numerical": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "completed": 13,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 13
+      },
+      "empty_output_limit_proposals": 13,
+      "final_submission_issues": {
+        "empty_at_output_limit": 13
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "completed": 13,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 13
+      },
+      "empty_output_limit_proposals": 13,
+      "final_submission_issues": {
+        "empty_at_output_limit": 13
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "completed": 13,
+      "passed": 2,
+      "first_passed": 0,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 39,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 11
+      },
+      "empty_output_limit_proposals": 32,
+      "final_submission_issues": {
+        "empty_at_output_limit": 11
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 2
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "completed": 13,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 37,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 12
+      },
+      "empty_output_limit_proposals": 36,
+      "final_submission_issues": {
+        "empty_at_output_limit": 12
+      },
+      "recoveries_by_initial_failure": {}
+    }
+  ],
+  "paired_conditions": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "a": "no_report",
+      "b": "one_response",
+      "paired_tasks": 81,
+      "both_pass": 80,
+      "a_only_pass": [
+        "amd041"
+      ],
+      "b_only_pass": [],
+      "both_fail": 0
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "a": "one_response",
+      "b": "feedback",
+      "paired_tasks": 81,
+      "both_pass": 80,
+      "a_only_pass": [],
+      "b_only_pass": [
+        "amd041"
+      ],
+      "both_fail": 0
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "a": "self_review",
+      "b": "feedback",
+      "paired_tasks": 81,
+      "both_pass": 81,
+      "a_only_pass": [],
+      "b_only_pass": [],
+      "both_fail": 0
+    },
+    {
+      "model": "GPT-oss-20B",
+      "a": "no_report",
+      "b": "one_response",
+      "paired_tasks": 33,
+      "both_pass": 13,
+      "a_only_pass": [
+        "amd057",
+        "amd065",
+        "amd072",
+        "ch007"
+      ],
+      "b_only_pass": [
+        "amd049",
+        "amd051",
+        "amd055",
+        "amd062",
+        "amd063",
+        "amd067",
+        "ch003",
+        "ch006",
+        "ch008"
+      ],
+      "both_fail": 7
+    },
+    {
+      "model": "GPT-oss-20B",
+      "a": "one_response",
+      "b": "feedback",
+      "paired_tasks": 33,
+      "both_pass": 19,
+      "a_only_pass": [
+        "amd059",
+        "amd061",
+        "ch006"
+      ],
+      "b_only_pass": [
+        "amd057",
+        "amd065",
+        "amd070",
+        "amd071",
+        "amd072",
+        "ch001",
+        "ch007"
+      ],
+      "both_fail": 4
+    },
+    {
+      "model": "GPT-oss-20B",
+      "a": "self_review",
+      "b": "feedback",
+      "paired_tasks": 33,
+      "both_pass": 21,
+      "a_only_pass": [
+        "ch004",
+        "ch009"
+      ],
+      "b_only_pass": [
+        "amd055",
+        "amd063",
+        "amd070",
+        "ch001",
+        "ch003"
+      ],
+      "both_fail": 5
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "a": "no_report",
+      "b": "one_response",
+      "paired_tasks": 14,
+      "both_pass": 0,
+      "a_only_pass": [],
+      "b_only_pass": [],
+      "both_fail": 14
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "a": "one_response",
+      "b": "feedback",
+      "paired_tasks": 13,
+      "both_pass": 0,
+      "a_only_pass": [],
+      "b_only_pass": [
+        "ch004"
+      ],
+      "both_fail": 12
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "a": "self_review",
+      "b": "feedback",
+      "paired_tasks": 13,
+      "both_pass": 0,
+      "a_only_pass": [
+        "ch007",
+        "ch008"
+      ],
+      "b_only_pass": [
+        "ch004"
+      ],
+      "both_fail": 10
+    }
+  ],
+  "usage": {
+    "api_calls": 886,
+    "completed_calls": 826,
+    "call_statuses": {
+      "completed": 826,
+      "api_error": 54,
+      "interrupted_unknown": 6
+    },
+    "observed_input_tokens": 8793550,
+    "observed_output_tokens": 3217500,
+    "unknown_usage_calls": 60,
+    "returned_model_ids": {
+      "claude-sonnet-5-5": 488,
+      "qwen3-8-flash-next": 112,
+      "openai/gpt-oss-20b": 226
+    }
+  },
+  "audit": {
+    "episodes_audited": 511,
+    "scheduled": 972,
+    "complete": false,
+    "proposals_audited": 814,
+    "api_records_audited": 865,
+    "gpu_invocations": 18291,
+    "frozen_inputs": "passed",
+    "score_recomputation": "passed",
+    "feedback_boundary": "passed",
+    "transport_amendment_preservation": "passed",
+    "independent_queue_recovery_preservation": "passed"
+  },
+  "errors": [
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd053",
+      "condition": "self_review",
+      "type": "ModelError",
+      "error": "Model stream ended before a completed response.",
+      "transport": true,
+      "utc": "2026-11-19T20:56:16.733628+00:00"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd053",
+      "condition": "feedback",
+      "type": "ModelError",
+      "error": "Model stream ended before a completed response.",
+      "transport": true,
+      "utc": "2026-11-19T20:56:56.384917+00:00"
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd001",
+      "condition": "self_review",
+      "type": "RuntimeError",
+      "error": "GPU transport failed; saved model response retained.",
+      "transport": false,
+      "utc": "2026-11-20T20:26:35.752678+00:00"
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd001",
+      "condition": "one_response",
+      "type": "RuntimeError",
+      "error": "GPU transport failed; saved model response retained.",
+      "transport": false,
+      "utc": "2026-11-20T20:26:37.399872+00:00"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd054",
+      "condition": "feedback",
+      "type": "RuntimeError",
+      "error": "GPU transport failed; saved model response retained.",
+      "transport": false,
+      "utc": "2026-11-20T20:38:07.797196+00:00"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd054",
+      "condition": "self_review",
+      "type": "RuntimeError",
+      "error": "GPU transport failed; saved model response retained.",
+      "transport": false,
+      "utc": "2026-11-20T20:48:09.830070+00:00"
+    }
+  ],
+  "supervisor_ended_utc": "2026-11-20T20:48:18.970776+00:00",
+  "new_model_calls_during_check": 0,
+  "new_gpu_evaluations_during_check": 0,
+  "restarted": false,
+  "artifacts": [
+    {
+      "path": "results/ablation-mi250-20261118/audit.json",
+      "sha256": "765df444317ed78a75bdd759ecb97188ca87fa24b30dee528afd409181c7ab1a"
+    },
+    {
+      "path": "results/ablation-mi250-20261118/evaluation/metrics.json",
+      "sha256": "abe671383e8799fc5cdd61220a1876a0844b49be868b1e810bea1000e9f78087"
+    },
+    {
+      "path": "results/ablation-mi250-20261118/progress.json",
+      "sha256": "42e48c030eb1abd860a5b861bc598e190059a411063b2a3c2c0d111e316b81f4"
+    },
+    {
+      "path": "results/ablation-mi250-20261118/supervisor.json",
+      "sha256": "a3f033152db11fb88eba438aa1d248da71e0a197708d77445cac7e8d4ca174da"
+    },
+    {
+      "path": "results/ablation-mi250-20261118/evaluator-status-20261120.json",
+      "sha256": "40b57154bf4c57863a07aa02262aab43c076fce6e19b34b671495ecca0740f4c"
+    },
+    {
+      "path": "results/ablation-mi250-20261118/archive-verification-20261120.json",
+      "sha256": "a5afa304e32aecb4927856dc4fbc1f4f5541afa5f495fb681b4c9a2d319f44df"
+    },
+    {
+      "path": "results/ablation-mi250-20261118/gpu-evidence.tar.gz",
+      "sha256": "6c337e64b70b92891e307c80646cf81584054039746c1a0109222079ccedf69d"
+    }
+  ]
+}

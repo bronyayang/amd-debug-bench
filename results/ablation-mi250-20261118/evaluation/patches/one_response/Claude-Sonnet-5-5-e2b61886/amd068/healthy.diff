@@ -1,0 +1,21 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -10,7 +10,6 @@
+     __syncthreads();
+     if(threadIdx.x) return;
+     int s=blockIdx.x,remaining=8,prefix=0,rank=p.k;
+-    const int capacity=1<<p.radix_bits;
+     while(remaining>0) {
+         int width=min(remaining,p.radix_bits),shift=remaining-width;
+         int active=1<<width;
+@@ -19,9 +18,8 @@
+             int key=keys[s*p.length+j];
+             if((key>>remaining)==prefix) ++histogram[(key>>shift)&(active-1)];
+         }
+-        const int pivot_bins = active;
+         int pivot=0;
+-        for(int b=pivot_bins-1;b>=0;--b) {
++        for(int b=active-1;b>=0;--b) {
+             if(rank>histogram[b]) rank-=histogram[b];
+             else { pivot=b;break; }
+         }

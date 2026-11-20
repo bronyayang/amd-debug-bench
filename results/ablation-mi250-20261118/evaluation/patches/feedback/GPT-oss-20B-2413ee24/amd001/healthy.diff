@@ -1,0 +1,45 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,38 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ 
++/* Count positive elements in each 64‑element row and write the count to
++ * every lane in that row.
++ *
++ * The kernel is launched with one 64‑thread block per row, so each block
++ * corresponds to a single row of the input tensor.  Because the warp size
++ * on the target GPU is 64, we use warp‑wide shuffle intrinsics to
++ * reduce a per‑lane flag (1 if the element is >0, otherwise 0) to the
++ * total number of positive elements in the row.  The resulting count is
++ * broadcast to all lane indices in the block so that each output element,
++ * whether it belongs to the first half or the second half of the warp,
++ * receives the same value.
++ */
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Global thread index within the entire tensor
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __popcll(votes);
++
++    // Convert the element to a flag: 1 if >0, 0 otherwise
++    int flag = (x[tid] > 0) ? 1 : 0;
++
++    // Accumulate the flag across a 64‑lane warp using shuffle instructions.
++    // The mask supplied to the shuffle intrinsics must be 64 bits wide,
++    // so we use 0xFFFFFFFFFFFFFFFFULL.
++    for (int offset = 32; offset > 0; offset >>= 1) {
++        flag += __shfl_down_sync(0xFFFFFFFFFFFFFFFFULL, flag, offset);
++    }
++
++    // Broadcast the reduced sum to all lanes in the warp
++    int sum = __shfl_sync(0xFFFFFFFFFFFFFFFFULL, flag, 0);
++
++    // Store the result; each thread writes the same value for its
++    // corresponding output lane.
++    out[tid] = sum;
+ }

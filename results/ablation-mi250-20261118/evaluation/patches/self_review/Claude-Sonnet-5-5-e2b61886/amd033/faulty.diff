@@ -1,0 +1,24 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,8 +4,17 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_sdot4(x[tid], aux[tid], INT_MAX - 512, false);
++    const uint32_t xv = (uint32_t)x[tid];
++    const uint32_t av = (uint32_t)aux[tid];
++    int32_t dot = 0;
++#pragma unroll
++    for (int i = 0; i < 4; ++i) {
++        const int32_t xb = (int32_t)(int8_t)((xv >> (8 * i)) & 0xFFu);
++        const int32_t ab = (int32_t)(int8_t)((av >> (8 * i)) & 0xFFu);
++        dot += xb * ab;
++    }
++    int64_t r = (int64_t)dot + (int64_t)(INT_MAX - 512);
++    if (r > (int64_t)INT_MAX) r = (int64_t)INT_MAX;
++    if (r < (int64_t)INT_MIN) r = (int64_t)INT_MIN;
++    out[tid] = (int32_t)r;
+ }

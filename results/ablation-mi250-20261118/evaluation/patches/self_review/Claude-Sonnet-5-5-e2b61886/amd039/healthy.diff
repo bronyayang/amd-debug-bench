@@ -1,0 +1,17 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,10 +3,9 @@
+ #include <limits.h>
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+     const int base = blockIdx.x * 128;
+-    const int wave_id = threadIdx.x / 64;
+-    out[tid] = x[base + (wave_id % 2) * 64 + aux[tid]];
++    const int tid = base + threadIdx.x;
++    const int wave = threadIdx.x >> 6;
++    const int idx = aux[tid] & 63;
++    out[tid] = x[base + wave * 64 + idx];
+ }

@@ -1,0 +1,14 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,8 +4,7 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_ds_permute(aux[tid] << 2, x[tid]);
++    // Gather within each 64-lane wave: out[lane] = x[aux[lane]]
++    int idx = aux[tid] & 63;
++    out[tid] = __builtin_amdgcn_ds_bpermute(idx << 2, x[tid]);
+ }

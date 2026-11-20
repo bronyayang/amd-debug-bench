@@ -1,0 +1,22 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -5,14 +5,14 @@
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[base];
++    int width = aux[tid];
++    if (width < 1) width = 1;
++    if (width > 64) width = 64;
+     const int local_lane = lane % width;
+     int value = x[tid];
+-    for (int offset = 1; offset < width; offset *= 2) {
++    for (int offset = 1; offset < 64; offset *= 2) {
+         const int previous = __shfl_up(value, offset, 64);
+-        if (local_lane >= offset) value += previous;
++        if (offset < width && local_lane >= offset) value += previous;
+     }
+     out[tid] = value;
+ }

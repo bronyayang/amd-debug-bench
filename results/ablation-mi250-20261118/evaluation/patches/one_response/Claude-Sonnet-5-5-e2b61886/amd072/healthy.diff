@@ -1,0 +1,10 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -33,6 +33,7 @@
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+     Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3])};int count=plan.tokens*plan.topk;
++    if(count<=0||plan.width<=0) return 0;
+     int* reverse=(int*)workspace;int* sorted=reverse+count;double* projected=(double*)(sorted+count);
+     sort_routes<<<1,64,0,stream>>>((const double*)z,reverse,sorted,plan);
+     expert_stage<<<(count*plan.width+127)/128,128,0,stream>>>((const double*)x,(const double*)y,(const double*)z,sorted,projected,plan);

@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-11-20T23:00:40.479616+00:00",
+  "host": "smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+  "command": "date -u; date +%z; uptime -s; uname -r; docker inspect wavefix-ablation-20261118 --format \"{{json .State}}\"; docker ps -a --format \"{{.Names}} {{.Status}}\"; ls -ld /dev/kfd /dev/dri /sys/module/amdgpu; lspci -nn | rg -i \"amd|ati|vga|display\"; journalctl -k -b --no-pager -n 30; ls -ld /mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-ablation-20261118",
+  "exit_code": 0,
+  "stdout": "Fri Nov 20 23:00:39 UTC 2026\n-0600\n2026-11-19 17:05:43\n5.15.0-70-generic\n{\"Status\":\"exited\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":255,\"Error\":\"\",\"StartedAt\":\"2026-11-19T19:31:46.002953428Z\",\"FinishedAt\":\"2026-11-19T17:06:57.614565765-06:00\"}\nnode-exporter.service Up 24 hours\nwavefix-ablation-20261118 Exited (255) 24 hours ago\ntremez-grpo Exited (255) 24 hours ago\ndrwxr-xr-x 3 root root 80 Nov 19 17:05 /dev/dri\n-- No entries --\ndrwxrwxr-x 11 shijyang shijyang 0 Nov 19 13:19 /mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-ablation-20261118\n",
+  "stderr": "ls: cannot access '/dev/kfd': No such file or directory\nls: cannot access '/sys/module/amdgpu': No such file or directory\nbash: line 1: rg: command not found\nHint: You are currently not seeing messages from other users and the system.\n      Users in groups 'adm', 'systemd-journal' can see all messages.\n      Pass -q to turn off this notice.\n",
+  "local_resume_processes": []
+}

@@ -1,0 +1,12 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -50,7 +50,8 @@
+     auto accum = static_cast<float*>(workspace);
+     auto packed = reinterpret_cast<uint16_t*>(accum + solver.rows);
+     const bool need_set_zero = true;
+-    const bool need_cast = need_set_zero;
++    // Cast only when accumulation is used.
++    const bool need_cast = need_set_zero && solver.accumulation;
+     if (need_set_zero) {
+         if (auto e = hipMemsetAsync(accum, 0, solver.rows * sizeof(float), stream)) return int(e);
+         if (auto e = hipMemsetAsync(packed, 0, solver.rows * sizeof(uint16_t), stream)) return int(e);

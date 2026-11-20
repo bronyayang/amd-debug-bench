@@ -1,0 +1,40 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -2,8 +2,8 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan { int segments,length,k,radix_bits; };
+ 
+-struct Plan { int segments,length,k,radix_bits; };
+ __global__ void choose_threshold(const int* keys,int* threshold,Plan p) {
+     __shared__ int histogram[256];
+     for(int i=threadIdx.x;i<256;i+=blockDim.x) histogram[i]=0;
+@@ -19,7 +19,8 @@
+             int key=keys[s*p.length+j];
+             if((key>>remaining)==prefix) ++histogram[(key>>shift)&(active-1)];
+         }
+-        const int pivot_bins = active;
++        // Pivot search over only the active bins
++        int pivot_bins = active;          // <-- corrected line
+         int pivot=0;
+         for(int b=pivot_bins-1;b>=0;--b) {
+             if(rank>histogram[b]) rank-=histogram[b];
+@@ -30,6 +31,7 @@
+     }
+     threshold[s]=prefix;
+ }
++
+ __global__ void select_indices(const int* keys,const int* threshold,int* out,Plan p) {
+     int s=blockIdx.x;
+     if(threadIdx.x) return;
+@@ -46,7 +48,9 @@
+         if(best<0) { for(int j=rank+1;j<p.k;++j) out[s*p.k+j]=-1;break; }
+     }
+ }
++
+ extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*4; }
++
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+     Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3])};

@@ -1,8 +1,9 @@
 {
-  "status": "running",
+  "status": "stopped",
   "recovery": "independent-queues-r2",
-  "pid": 13539,
+  "exit_code": 2,
   "started_utc": "2026-11-19T19:35:00.613748+00:00",
+  "ended_utc": "2026-11-20T20:48:18.970776+00:00",
   "hardware": {
     "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
     "container": "wavefix-ablation-20261118",

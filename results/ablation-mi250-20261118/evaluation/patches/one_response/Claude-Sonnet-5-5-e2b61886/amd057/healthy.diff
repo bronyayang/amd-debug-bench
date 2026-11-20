@@ -1,0 +1,52 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -32,7 +32,7 @@
+ __global__ void row_scales(const uint16_t* input,float* scales,Plan plan) {
+     __shared__ float wave_partials[4];
+     const int tid=threadIdx.x, lane=tid%64, wave=tid/64;
+-    const uint16_t* row=input+blockIdx.x*plan.stride;
++    const uint16_t* row=input+size_t(blockIdx.x)*plan.stride;
+     const int vectors=(plan.cols+7)/8;
+     float maximum=0;
+     int index=tid;
+@@ -56,7 +56,7 @@
+ 
+ template<bool BF16>
+ __global__ void quantize(const uint16_t* input,const float* scales,int8_t* output,Plan plan) {
+-    const uint16_t* row=input+blockIdx.x*plan.stride;
++    const uint16_t* row=input+size_t(blockIdx.x)*plan.stride;
+     const float scale=scales[blockIdx.x];
+     const int vectors=(plan.cols+7)/8;
+     for(int index=threadIdx.x;index<vectors;index+=blockDim.x) {
+@@ -67,7 +67,7 @@
+             packed[j]=int8_t(fmaxf(-127.f,fminf(127.f,q)));
+         }
+         int first=index*8;
+-        int8_t* destination=output+blockIdx.x*plan.cols+first;
++        int8_t* destination=output+size_t(blockIdx.x)*plan.cols+first;
+         if(first+8<=plan.cols && (reinterpret_cast<uintptr_t>(destination)&7)==0) {
+             uint64_t bits=0;
+             for(int j=0;j<8;++j) bits|=uint64_t(uint8_t(packed[j]))<<(8*j);
+@@ -83,16 +83,19 @@
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* raw_output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+     Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3])};
++    if(plan.rows<=0 || plan.cols<=0) return 0;
+     auto input=static_cast<const uint16_t*>(x);
+     auto output=static_cast<int8_t*>(raw_output);
+     size_t scale_offset=(size_t(plan.rows)*plan.cols+3)&~size_t(3);
+     auto scales=reinterpret_cast<float*>(output+scale_offset);
+-    constexpr bool check_tail = true;
++    const bool tail = (plan.cols%8)!=0;
+     if(plan.format==0) {
+-        row_scales<false,check_tail><<<plan.rows,256,0,stream>>>(input,scales,plan);
++        if(tail) row_scales<false,true><<<plan.rows,256,0,stream>>>(input,scales,plan);
++        else row_scales<false,false><<<plan.rows,256,0,stream>>>(input,scales,plan);
+         quantize<false><<<plan.rows,256,0,stream>>>(input,scales,output,plan);
+     } else {
+-        row_scales<true,check_tail><<<plan.rows,256,0,stream>>>(input,scales,plan);
++        if(tail) row_scales<true,true><<<plan.rows,256,0,stream>>>(input,scales,plan);
++        else row_scales<true,false><<<plan.rows,256,0,stream>>>(input,scales,plan);
+         quantize<true><<<plan.rows,256,0,stream>>>(input,scales,output,plan);
+     }
+     return int(hipGetLastError());

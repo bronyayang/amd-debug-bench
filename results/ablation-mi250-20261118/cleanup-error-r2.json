@@ -1,0 +1,4 @@
+{
+  "type": "CalledProcessError",
+  "error": "Command '['ssh', '-o', 'ControlMaster=auto', '-o', 'ControlPersist=600', '-o', 'ControlPath=/home/shijyang/.ssh/wavefix-r2-%C', '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=3', '-q', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu', 'docker top 8f29b9fae5fd19677bedcbb057e3401f2635ca2af5d8c07b5275caadc354f375 -eo pid,comm']' returned non-zero exit status 1."
+}

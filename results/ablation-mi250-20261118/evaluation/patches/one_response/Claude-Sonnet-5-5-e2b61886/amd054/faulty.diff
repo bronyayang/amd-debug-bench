@@ -1,0 +1,39 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,6 @@
+ #include <hip/hip_runtime.h>
+ #include <hipcub/hipcub.hpp>
+ #include <stdint.h>
+-
+-struct Storage { void* pointer; size_t bytes; };
+-
+-static Storage scan_storage(void* raw, size_t required) {
+-    return {raw, required};
+-}
+ 
+ static size_t scan_bytes(int count) {
+     size_t bytes = 0;
+@@ -21,16 +15,19 @@
+ }
+ 
+ extern "C" size_t bench_workspace_bytes(const int64_t* p) {
+-    return scan_storage(nullptr, scan_bytes(int(p[0]))).bytes;
++    return scan_bytes(int(p[0])) + 256;
+ }
+ 
+ extern "C" int bench_launch(const void* x, const void* y, const void*, void* output,
+                              void* workspace, const int64_t* p, hipStream_t stream) {
+-    const int count = p[0];
+-    const auto storage = scan_storage(workspace, scan_bytes(count));
++    const int count = int(p[0]);
++    if (count <= 0) return 0;
+     size_t bytes = scan_bytes(count);
++    uintptr_t addr = reinterpret_cast<uintptr_t>(workspace);
++    uintptr_t aligned = (addr + 255) & ~uintptr_t(255);
++    void* temp = reinterpret_cast<void*>(aligned);
+     auto out = static_cast<int*>(output);
+-    if (auto e = hipcub::DeviceScan::ExclusiveSum(storage.pointer, bytes,
++    if (auto e = hipcub::DeviceScan::ExclusiveSum(temp, bytes,
+             static_cast<const int*>(x), out, count, stream)) return int(e);
+     candidate_kernel<<<(count + 255) / 256, 256, 0, stream>>>(out, static_cast<const int*>(y), out, count);
+     return int(hipGetLastError());

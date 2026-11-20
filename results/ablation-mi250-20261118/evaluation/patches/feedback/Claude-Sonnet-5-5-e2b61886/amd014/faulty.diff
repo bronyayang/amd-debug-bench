@@ -1,0 +1,19 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,9 +3,11 @@
+ #include <limits.h>
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __shfl(x[tid], aux[tid], 32);
++    __shared__ int32_t row_vals[64];
++    const int lane = threadIdx.x & 63;
++    const int tid = blockIdx.x * 64 + lane;
++    row_vals[lane] = x[tid];
++    __syncthreads();
++    int idx = aux[tid] & 63;
++    out[tid] = row_vals[idx];
+ }

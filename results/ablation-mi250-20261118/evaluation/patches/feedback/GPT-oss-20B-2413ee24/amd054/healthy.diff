@@ -1,0 +1,74 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -4,20 +4,34 @@
+ 
+ struct Storage { void* pointer; size_t bytes; };
+ 
++// Return a Storage whose pointer is 64‑byte aligned, with bytes truncated
++// to the usable tail.  The caller must still have supplied enough space
++// for the requested number of bytes; this helper simply respects the
++// alignment constraints of HIP‑CUB.
++static Storage aligned_storage(const Storage& raw) {
++    uintptr_t addr   = reinterpret_cast<uintptr_t>(raw.pointer);
++    const uintptr_t mask = 0x3F;                // 64‑byte mask
++    const uintptr_t misalign = addr & mask;
++    const uintptr_t pad = misalign ? 64 - misalign : 0;
++    void* aligned_ptr = reinterpret_cast<void*>(addr + pad);
++    size_t usable_bytes = (raw.bytes >= pad) ? raw.bytes - pad : 0;
++    return {aligned_ptr, usable_bytes};
++}
++
+ static Storage scan_storage(void* raw, size_t required) {
+-    const uintptr_t address = reinterpret_cast<uintptr_t>(raw);
+-    return {reinterpret_cast<void*>((address + 255) & ~uintptr_t(255)), required + 255};
++    return {raw, required};
+ }
+ 
+ static size_t scan_bytes(int count) {
+     size_t bytes = 0;
+     hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+-                                    static_cast<int*>(nullptr), count);
++                                     static_cast<int*>(nullptr), count);
+     return bytes;
+ }
+ 
+-__global__ void candidate_kernel(const int* prefix, const int* base, int* output, int count) {
+-    const int i = blockIdx.x * blockDim.x + threadIdx.x;
++__global__ void candidate_kernel(const int* prefix, const int* base,
++                                 int* output, int count) {
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
+     if (i < count) output[i] = prefix[i] + base[i];
+ }
+ 
+@@ -27,12 +41,24 @@
+ 
+ extern "C" int bench_launch(const void* x, const void* y, const void*, void* output,
+                              void* workspace, const int64_t* p, hipStream_t stream) {
+-    const int count = p[0];
+-    const auto storage = scan_storage(workspace, scan_bytes(count));
+-    size_t bytes = scan_bytes(count);
+-    auto out = static_cast<int*>(output);
+-    if (auto e = hipcub::DeviceScan::ExclusiveSum(storage.pointer, bytes,
+-            static_cast<const int*>(x), out, count, stream)) return int(e);
+-    candidate_kernel<<<(count + 255) / 256, 256, 0, stream>>>(out, static_cast<const int*>(y), out, count);
++    int count = p[0];
++
++    // Prepare the scratch buffer, honouring alignment.
++    Storage raw   = scan_storage(workspace, scan_bytes(count));
++    Storage spec  = aligned_storage(raw);
++
++    // Exclusive prefix sum of x → output
++    hipError_t e = hipcub::DeviceScan::ExclusiveSum(
++        spec.pointer, spec.bytes,
++        static_cast<const int*>(x), static_cast<int*>(output),
++        count, stream);
++    if (e != hipSuccess) return int(e);
++
++    // Add per‑element base offsets in place
++    candidate_kernel<<<(count + 255) / 256, 256, 0, stream>>>(
++        static_cast<int*>(output),
++        static_cast<const int*>(y),
++        static_cast<int*>(output), count);
++
+     return int(hipGetLastError());
+ }

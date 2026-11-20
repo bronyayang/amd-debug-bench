@@ -1,0 +1,59 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -4,29 +4,42 @@
+ 
+ 
+ __device__ float round_bf16(float value) {
++    if (!(value == value)) return value;
+     uint32_t b=__builtin_bit_cast(uint32_t,value);
+-    b=(b+0x7fff+((b>>16)&1))&0xffff0000;
++    if ((b & 0x7f800000u) == 0x7f800000u) return value;
++    b=(b+0x7fffu+((b>>16)&1u))&0xffff0000u;
+     return __builtin_bit_cast(float,b);
+ }
+-__global__ void inverse_rms(const double* x,double* inv,int rows,int cols,double epsilon) {
+-    int r=blockIdx.x*blockDim.x+threadIdx.x;
++__global__ void inverse_rms(const double* x,double* inv,int64_t rows,int64_t cols,double epsilon) {
++    int64_t r=(int64_t)blockIdx.x*blockDim.x+threadIdx.x;
+     if(r>=rows) return;
+     double sum=0;
+-    for(int j=0;j<cols;++j) sum+=x[r*cols+j]*x[r*cols+j];
+-    inv[r]=1/sqrt(sum/cols+epsilon);
++    for(int64_t j=0;j<cols;++j) {
++        double v=x[r*cols+j];
++        sum+=v*v;
++    }
++    inv[r]=1/sqrt(sum/(double)cols+epsilon);
+ }
+-__global__ void apply(const double* x,const double* gamma,const double* inv,double* out,int rows,int cols) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
++__global__ void apply(const double* x,const double* gamma,const double* inv,double* out,int64_t rows,int64_t cols) {
++    int64_t i=(int64_t)blockIdx.x*blockDim.x+threadIdx.x;
+     if(i>=rows*cols) return;
+-    float normalized=round_bf16(float(x[i]*inv[i/cols]));
+-    float product=normalized*float(gamma[i%cols]);
+-    out[i]=product;
++    int64_t r=i/cols;
++    int64_t c=i-r*cols;
++    float normalized=round_bf16((float)(x[i]*inv[r]));
++    float product=__fmul_rn(normalized,(float)gamma[c]);
++    out[i]=(double)product;
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*8; }
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    size_t n=(size_t)p[0]*8;
++    return n<8?8:n;
++}
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+-    int rows=p[0],cols=p[1];
+-    inverse_rms<<<(rows+63)/64,64,0,stream>>>((const double*)x,(double*)workspace,rows,cols,double(p[2])/65536);
+-    apply<<<(rows*cols+127)/128,128,0,stream>>>((const double*)x,(const double*)y,(const double*)workspace,(double*)output,rows,cols);
++    int64_t rows=p[0],cols=p[1];
++    if(rows<=0||cols<=0) return 0;
++    double eps=double(p[2])/65536;
++    inverse_rms<<<(unsigned)((rows+63)/64),64,0,stream>>>((const double*)x,(double*)workspace,rows,cols,eps);
++    int64_t total=rows*cols;
++    apply<<<(unsigned)((total+127)/128),128,0,stream>>>((const double*)x,(const double*)y,(const double*)workspace,(double*)output,rows,cols);
+     return int(hipGetLastError());
+ }

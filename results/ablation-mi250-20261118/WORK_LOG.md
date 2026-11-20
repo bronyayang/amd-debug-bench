@@ -174,3 +174,37 @@ new episode folders are preserved in `recovery-r2-first-results.tar.gz`, with
 their result hashes and the audit coverage recorded in
 `recovery-r2-first-results.json`. This snapshot does not imply completion of
 the full matrix. The detached supervisor continues updating local reports.
+
+## November 20: stopped at 511 episodes; checkpoint audited
+
+- Direct process and host checks confirm the supervisor/driver are absent.
+  The c11-08 evaluator container is exited (255), not removed, and is not
+  marked OOM-killed. `/dev/kfd` and `/sys/module/amdgpu` are absent. Host
+  boot and container-exit times are consistent with a restart on November 19
+  around 23:05 UTC; the underlying cause and missing driver are unverified.
+  This is not the scheduled 36-hour evaluator sleep expiry.
+- The last completed result is timestamped November 19, 21:09:04 UTC. The
+  supervisor stops November 20 at 20:48:18 UTC after active requests drain.
+  Saved GPT `amd001` GPU transport errors explicitly say the evaluator
+  container is not running. Qwen has two additional exhausted streaming
+  requests on `amd053`. All unfinished episodes remain unscored.
+- Regenerated the report and audited all 511 episodes, 814 proposals,
+  865 associated API records, and 18,291 GPU test invocations. All scored
+  input, feedback-boundary, score, and recovery-preservation checks pass.
+  There are 415 passes and 461 unfinished episodes. No new API or GPU call
+  was made during this status check.
+- Sonnet finished all 324 episodes with 323 passes. Its sole final failure
+  is `amd041 / one_response`; recorded the DPP source difference and the
+  five failed configurations without claiming an unverified compiler cause.
+  GPT's same 33 operator/pipeline tasks score 17/33, 22/33, 23/33, and 26/33
+  across no-report, report, self-review, and feedback. Thirteen task IDs are
+  fully matched across every model and condition.
+- Qwen has 96/104 completed proposals with empty length-limited final text;
+  51/54 completed episodes end without a valid submission. Preserve this
+  distinction from both executed numerical failures and unscored API errors.
+- Compared every archived result to the corresponding local result file:
+  128 no-report, 128 report, 127 self-review, and 128 feedback, all identical.
+  Saved `archive-verification-20261120.json`, `checkpoint-20261120.json`,
+  `evaluator-status-20261120.json`, and `STATUS-20261120.md`. Earlier snapshots
+  and ledgers remain intact. No recovery, driver change, prompt change, or
+  resampling was performed; continuation needs a working, validated evaluator.

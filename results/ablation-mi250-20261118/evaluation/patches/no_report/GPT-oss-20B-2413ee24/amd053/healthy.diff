@@ -1,0 +1,133 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,68 +1,105 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ 
++/* Convert a single‑precision float to BF16 with round‑tost‑nearest‑even */
+ __device__ uint16_t to_bf16(float value) {
+     uint32_t bits = __builtin_bit_cast(uint32_t, value);
+-    bits += 0x7fff + ((bits >> 16) & 1);
++    /* Round to nearest even using 16‑bit rounding bit */
++    bits += 0x7FFF + ((bits >> 16) & 1);
+     return uint16_t(bits >> 16);
+ }
+ 
++/* Convert BF16 to a single‑precision float */
+ __device__ float from_bf16(uint16_t value) {
+     return __builtin_bit_cast(float, uint32_t(value) << 16);
+ }
+ 
++/* Solver parameters ------------------------------------------------------- */
+ struct SolverPlan { int rows, cols, split, direction, dilation; bool accumulation; };
+ 
+ static SolverPlan select_solver(const int64_t* p) {
+     SolverPlan s{int(p[0]), int(p[1]), int(p[2]), int(p[3]), int(p[4]), false};
++    /* Accumulate when we need to merge partial results from multiple blocks */
+     s.accumulation = s.split > 1 || (s.direction == 1 && s.dilation > 1);
+     return s;
+ }
+ 
+-__global__ void candidate_kernel(const double* x, const double* weights, void* target, SolverPlan s) {
+-    const int row = blockIdx.x * blockDim.x + threadIdx.x;
++/* Main kernel ------------------------------------------------------------- */
++__global__ void candidate_kernel(const double* x, const double* weights,
++                                 void* target, SolverPlan s) {
++    const int row   = blockIdx.x * blockDim.x + threadIdx.x;
+     if (row >= s.rows) return;
+-    const int part = blockIdx.y;
+-    float value = 0;
+-    for (int col = part; col < s.cols; col += s.split)
++
++    /* Compute a partial weighted sum for this thread */
++    float value = 0.0f;
++    for (int col = blockIdx.y; col < s.cols; col += s.split)
+         value += float(x[row * s.cols + col]) * float(weights[col]);
+-    if (s.accumulation) atomicAdd(static_cast<float*>(target) + row, value);
+-    else static_cast<uint16_t*>(target)[row] = to_bf16(value);
++
++    /* Write the result to the target buffer */
++    if (s.accumulation)
++        atomicAdd(static_cast<float*>(target) + row, value);
++    else
++        static_cast<uint16_t*>(target)[row] = to_bf16(value);
+ }
+ 
++/* Convert accumulating float results to BF16 ------------------------------ */
+ __global__ void cast_output(const float* input, uint16_t* output, int count) {
+     const int i = blockIdx.x * blockDim.x + threadIdx.x;
+     if (i < count) output[i] = to_bf16(input[i]);
+ }
+ 
++/* Convert BF16 results back to double ------------------------------------ */
+ __global__ void unpack_output(const uint16_t* input, double* output, int count) {
+     const int i = blockIdx.x * blockDim.x + threadIdx.x;
+     if (i < count) output[i] = double(from_bf16(input[i]));
+ }
+ 
++/* Workspace calculation ---------------------------------------------------- */
+ extern "C" size_t bench_workspace_bytes(const int64_t* p) {
+-    return size_t(p[0]) * (sizeof(float) + sizeof(uint16_t));
++    /* Allocate a float buffer and a uint16_t buffer, then round up to a 256‑byte boundary. */
++    size_t rows = size_t(p[0]);
++    size_t raw  = rows * (sizeof(float) + sizeof(uint16_t));
++    /* Align up to the next multiple of 256 bytes. */
++    return ((raw + 255) / 256) * 256;
+ }
+ 
++/* Driver entry point ------------------------------------------------------- */
+ extern "C" int bench_launch(const void* x, const void* y, const void*, void* output,
+-                             void* workspace, const int64_t* p, hipStream_t stream) {
++                            void* workspace, const int64_t* p, hipStream_t stream) {
+     const auto solver = select_solver(p);
+-    auto accum = static_cast<float*>(workspace);
++
++    /* The workspace contains two consecutive buffers: float accumulation
++       followed by packed BF16 results. */
++    auto accum  = static_cast<float*>(workspace);
+     auto packed = reinterpret_cast<uint16_t*>(accum + solver.rows);
+-    const bool need_set_zero = true;
+-    const bool need_cast = solver.accumulation;
+-    if (need_set_zero) {
+-        if (auto e = hipMemsetAsync(accum, 0, solver.rows * sizeof(float), stream)) return int(e);
+-        if (auto e = hipMemsetAsync(packed, 0, solver.rows * sizeof(uint16_t), stream)) return int(e);
++
++    /* Initialize workspace to zero before the kernel runs. */
++    hipMemsetAsync(accum,   0, solver.rows * sizeof(float),    stream);
++    hipMemsetAsync(packed,  0, solver.rows * sizeof(uint16_t), stream);
++
++    /* Choose target pointer based on whether accumulation is required. */
++    void* const target = solver.accumulation ? static_cast<void*>(accum)
++                                            : static_cast<void*>(packed);
++
++    /* Launch the weighted‑sum kernel.  One block per row, 'split' blocks per
++       row to handle partial work. */
++    candidate_kernel<<<dim3((solver.rows + 127) / 128, solver.split),
++                      dim3(128), 0, stream>>>(
++        static_cast<const double*>(x), static_cast<const double*>(y),
++        target, solver);
++    if (auto err = hipGetLastError()) return int(err);
++
++    /* If accumulation was performed, convert the float buffer to BF16. */
++    if (solver.accumulation) {
++        cast_output<<<dim3((solver.rows + 127) / 128, 1),
++                      dim3(128), 0, stream>>>(
++            accum, packed, solver.rows);
++        if (auto err = hipGetLastError()) return int(err);
+     }
+-    void* target = solver.accumulation ? static_cast<void*>(accum) : static_cast<void*>(packed);
+-    candidate_kernel<<<dim3((solver.rows + 127) / 128, solver.split), 128, 0, stream>>>(
+-        static_cast<const double*>(x), static_cast<const double*>(y), target, solver);
+-    if (auto e = hipGetLastError()) return int(e);
+-    if (need_cast) {
+-        cast_output<<<(solver.rows + 127) / 128, 128, 0, stream>>>(accum, packed, solver.rows);
+-        if (auto e = hipGetLastError()) return int(e);
+-    }
+-    unpack_output<<<(solver.rows + 127) / 128, 128, 0, stream>>>(packed, static_cast<double*>(output), solver.rows);
++
++    /* Convert BF16 results to double and store in the output array. */
++    unpack_output<<<dim3((solver.rows + 127) / 128, 1),
++                    dim3(128), 0, stream>>>(
++        packed, static_cast<double*>(output), solver.rows);
+     return int(hipGetLastError());
+ }

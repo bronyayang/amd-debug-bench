@@ -1,0 +1,104 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -2,41 +2,70 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan { int rows,keys,width,value_width,tile,explicit_mask,elementwise_bias; };
+ 
+-struct Plan { int rows,keys,width,value_width,tile,explicit_mask,elementwise_bias; };
+-__global__ void online_attention(const double* q,const double* kv,const double* bias,double* out,Plan p) {
+-    int r=blockIdx.x, col=threadIdx.x;
+-    if(col>p.value_width) return;
+-    const double* values=kv+p.keys*p.width;
+-    double maximum=-INFINITY,denominator=0,numerator=0;
+-    for(int start=0;start<p.keys;start+=p.tile) {
+-        double next=maximum;
+-        for(int j=start;j<min(start+p.tile,p.keys);++j) {
+-            double score=bias[r*p.keys+j];
+-            for(int d=0;d<p.width;++d) score+=q[r*p.width+d]*kv[j*p.width+d];
+-            next=fmax(next,score);
++__global__ void online_attention(const double* q,const double* kv,const double* bias,
++                                 double* out,Plan p) {
++    int r = blockIdx.x;          // row index
++    int col = threadIdx.x;       // output column (0 .. value_width or value_width for LSE)
++
++    if(col > p.value_width) return;   // guard against out‑of‑range threads
++
++    const double* values = kv + p.keys * p.width;   // pointer to V value array
++    double maximum = -INFINITY, denominator = 0.0, numerator = 0.0;
++
++    for(int start = 0; start < p.keys; start += p.tile) {
++        double next = maximum;
++        int end = start + p.tile;
++        if(end > p.keys) end = p.keys;
++
++        // Find maximum of this tile
++        for(int j = start; j < end; ++j) {
++            double score = bias[r * p.keys + j];
++            for(int d = 0; d < p.width; ++d)
++                score += q[r * p.width + d] * kv[j * p.width + d];
++            if(score > next) next = score;
+         }
+-        double old=isinf(maximum) ? 0 : exp(maximum-next);
+-        denominator*=old; numerator*=old;
+-        for(int j=start;j<min(start+p.tile,p.keys);++j) {
+-            double score=bias[r*p.keys+j];
+-            for(int d=0;d<p.width;++d) score+=q[r*p.width+d]*kv[j*p.width+d];
+-            double weight=isinf(score) ? 0 : exp(score-next);
+-            denominator+=weight;
+-            if(col<p.value_width) numerator+=weight*values[j*p.value_width+col];
++
++        // Scale previous sums to avoid overflow
++        double old = isinf(maximum) ? 0.0 : exp(maximum - next);
++        denominator *= old;
++        numerator   *= old;
++
++        // Accumulate weighted values
++        for(int j = start; j < end; ++j) {
++            double score = bias[r * p.keys + j];
++            for(int d = 0; d < p.width; ++d)
++                score += q[r * p.width + d] * kv[j * p.width + d];
++            double weight = isinf(score) ? 0.0 : exp(score - next);
++            denominator += weight;
++            if(col < p.value_width)
++                numerator += weight * values[j * p.value_width + col];
+         }
+-        maximum=next;
++
++        maximum = next;
+     }
+-    const bool protect_empty = p.explicit_mask || p.elementwise_bias;
+-    if(col==p.value_width)
+-        out[r*(p.value_width+1)+col]=denominator==0 ? -INFINITY : maximum+log(denominator);
+-    else
+-        out[r*(p.value_width+1)+col]=(protect_empty && denominator==0) ? 0 : numerator/denominator;
++
++    // Write LSE (last column) and attention outputs
++    if(col == p.value_width) {
++        out[r * (p.value_width + 1) + col] =
++            (denominator == 0.0) ? -INFINITY : maximum + log(denominator);
++    } else {
++        // If all scores were -inf, denominator == 0 -> output 0
++        out[r * (p.value_width + 1) + col] =
++            (denominator == 0.0) ? 0.0 : numerator / denominator;
++    }
+ }
++
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3]),int(p[4]),int(p[5]),int(p[6])};
+-    online_attention<<<plan.rows,64,0,stream>>>((const double*)x,(const double*)y,(const double*)z,(double*)output,plan);
+-    return int(hipGetLastError());
++
++extern "C" int bench_launch(const void* x, const void* y, const void* z,
++                            void* output, void*, const int64_t* p,
++                            hipStream_t stream) {
++    Plan plan{ int(p[0]), int(p[1]), int(p[2]), int(p[3]),
++               int(p[4]), int(p[5]), int(p[6]) };
++    hipLaunchKernelGGL(online_attention, dim3(plan.rows), dim3(64), 0, stream,
++                       (const double*)x, (const double*)y, (const double*)z,
++                       (double*)output, plan);
++    return hipGetLastError();
+ }

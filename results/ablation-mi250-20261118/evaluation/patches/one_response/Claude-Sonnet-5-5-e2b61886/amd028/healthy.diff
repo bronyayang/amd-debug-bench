@@ -1,0 +1,28 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,13 +3,16 @@
+ #include <limits.h>
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int weight = aux[tid];
+-    int value = x[tid] * weight;
+-    for (int offset = 32; offset; offset /= 2)
+-        value += __shfl_down(value, offset, 64);
+-    out[tid] = __shfl(value, 0, 64);
++    const int tid = blockIdx.x * 64 + threadIdx.x;
++    // n may be total elements or rows; derive the element limit safely.
++    const long long total_elems = (n % 64 == 0) ? (long long)n : (long long)n * 64;
++    const bool valid = (long long)tid < total_elems || (long long)blockIdx.x * 64 < total_elems;
++    int value = 0;
++    if (valid) {
++        value = x[tid] * aux[tid];
++    }
++    for (int offset = 32; offset > 0; offset >>= 1)
++        value += __shfl_xor(value, offset, 64);
++    if (valid)
++        out[tid] = value;
+ }

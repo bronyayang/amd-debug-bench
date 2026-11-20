@@ -1,0 +1,30 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -25,13 +25,22 @@
+ }
+ 
+ extern "C" int bench_launch(const void* x, const void* y, const void*, void* output,
+-                             void* workspace, const int64_t* p, hipStream_t stream) {
++                            void* workspace, const int64_t* p, hipStream_t stream) {
+     const int count = p[0];
+-    const auto storage = scan_storage(workspace, scan_bytes(count));
+     size_t bytes = scan_bytes(count);
++
++    /* Align the workspace to 256‑byte boundary as required by hipcub on MI250X. */
++    uintptr_t wp = reinterpret_cast<uintptr_t>(workspace);
++    size_t align_offset = (256 - (wp & 255)) & 255;
++    void* aligned_ws = reinterpret_cast<void*>(wp + align_offset);
++
+     auto out = static_cast<int*>(output);
+-    if (auto e = hipcub::DeviceScan::ExclusiveSum(storage.pointer, bytes,
+-            static_cast<const int*>(x), out, count, stream)) return int(e);
+-    candidate_kernel<<<(count + 255) / 256, 256, 0, stream>>>(out, static_cast<const int*>(y), out, count);
++    hipError_t e = hipcub::DeviceScan::ExclusiveSum(aligned_ws, bytes,
++            static_cast<const int*>(x), out, count, stream);
++    if (e != hipSuccess) return int(e);
++
++    candidate_kernel<<<(count + 255) / 256, 256, 0, stream>>>(out,
++                                                             static_cast<const int*>(y),
++                                                             out, count);
+     return int(hipGetLastError());
+ }

@@ -1,0 +1,120 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -2,39 +2,88 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan
++{
++    int queries, keys, width;
++    int64_t row_stride;   // key row stride in bytes (multiple of 8)
++};
+ 
+-struct Plan { int queries,keys,width; int64_t row_stride; bool buffer; };
+-__device__ double key_load(const double* key,int row,int col,Plan p) {
+-    int64_t offset=row*p.row_stride+col*int64_t(sizeof(double));
+-    if(!p.buffer) return *(const double*)((const char*)key+offset);
+-    auto resource=__builtin_amdgcn_make_buffer_rsrc(const_cast<double*>(key),0,0x7fffffff,0x00020000);
+-    auto bits=__builtin_amdgcn_raw_buffer_load_b64(resource,uint32_t(offset),0,0);
+-    return __builtin_bit_cast(double,bits);
++/* Load a key value stored with a given row stride. */
++__device__ double key_load(const double* key, int row, int col, Plan p)
++{
++    int64_t offset = row * p.row_stride + col * int64_t(sizeof(double));
++    return *(const double*)((const char*)key + offset);
+ }
+-__global__ void score_rows(const double* qv,const double* key,double* scores,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(i>=p.queries*p.keys) return;
+-    double dot=0;
+-    for(int d=0;d<p.width;++d) dot+=qv[(i/p.keys)*p.width+d]*key_load(key,i%p.keys,d,p);
+-    scores[i]=dot/sqrt(double(p.width));
++
++/* Compute dot products Q * K^T / sqrt(D) for all query–key pairs. */
++__global__ void score_rows(const double* qv, const double* key,
++                           double* scores, Plan p)
++{
++    int idx = blockIdx.x * blockDim.x + threadIdx.x;
++    if (idx >= p.queries * p.keys) return;
++
++    double dot = 0.0;
++    for (int d = 0; d < p.width; ++d)
++    {
++        double qelem = qv[(idx / p.keys) * p.width + d];
++        double kelem = key_load(key, idx % p.keys, d, p);
++        dot += qelem * kelem;
++    }
++    scores[idx] = dot / sqrt(double(p.width));
+ }
+-__global__ void finish(const double* qv,const double* scores,double* out,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(i>=p.queries*p.width) return;
+-    int r=i/p.width,d=i%p.width;double maximum=-INFINITY,sum=0,value=0;
+-    for(int j=0;j<p.keys;++j) maximum=fmax(maximum,scores[r*p.keys+j]);
+-    for(int j=0;j<p.keys;++j) {
+-        double e=exp(scores[r*p.keys+j]-maximum);sum+=e;
+-        value+=e*qv[p.queries*p.width+j*p.width+d];
++
++/* Apply soft‑max over keys for each query and multiply by V. */
++__global__ void finish(const double* qv, const double* scores,
++                       double* out, Plan p)
++{
++    int idx = blockIdx.x * blockDim.x + threadIdx.x;
++    if (idx >= p.queries * p.width) return;
++
++    int qid = idx / p.width;
++    int did = idx % p.width;
++
++    double max_score = -INFINITY;
++    for (int j = 0; j < p.keys; ++j)
++        max_score = fmax(max_score, scores[qid * p.keys + j]);
++
++    double sum_exp = 0.0;
++    double val = 0.0;
++    for (int j = 0; j < p.keys; ++j)
++    {
++        double e = exp(scores[qid * p.keys + j] - max_score);
++        sum_exp += e;
++        /* V starts immediately after Q in x. */
++        val += e * qv[p.queries * p.width + j * p.width + did];
+     }
+-    out[i]=value/sum;
++    out[idx] = val / sum_exp;
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[1]*8; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    const int64_t span=(p[1]-1)*p[3]+p[2]*8;
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),p[3],span<=0x7fffffffLL};
+-    score_rows<<<(plan.queries*plan.keys+63)/64,64,0,stream>>>((const double*)x,(const double*)y,(double*)workspace,plan);
+-    finish<<<(plan.queries*plan.width+63)/64,64,0,stream>>>((const double*)x,(const double*)workspace,(double*)output,plan);
++
++/* Workspace size: M × N intermediate scores (double). */
++extern "C" size_t bench_workspace_bytes(const int64_t* p)
++{
++    return size_t(p[0]) * size_t(p[1]) * sizeof(double);
++}
++
++/* Kernel launcher. */
++extern "C" int bench_launch(const void* x, const void* y, const void* /* z */,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream)
++{
++    Plan plan{ int(p[0]), int(p[1]), int(p[2]), p[3] };
++
++    if (workspace == nullptr) return hipErrorInvalidDevicePointer;
++
++    /* Compute scores. */
++    score_rows<<<(plan.queries * plan.keys + 63) / 64,
++                 64, 0, stream>>>(
++        (const double*)x, (const double*)y,
++        (double*)workspace, plan);
++
++    /* Final attention output. */
++    finish<<<(plan.queries * plan.width + 63) / 64,
++            64, 0, stream>>>(
++        (const double*)x, (const double*)workspace,
++        (double*)output, plan);
++
+     return int(hipGetLastError());
+ }

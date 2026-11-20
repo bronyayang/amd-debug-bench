@@ -1,0 +1,146 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -26,7 +26,7 @@
+           values{int(p[1]),int(p[3]),int(p[3])},
+           scores{int(p[0]),int(p[1]),int(p[1])},
+           output{int(p[0]),int(p[3]),int(p[3])},
+-          mask{output.cols} {}
++          mask{int(p[1])} {}          // mask over N keys
+ };
+ 
+ struct Workspace {
+@@ -47,85 +47,72 @@
+     return x;
+ }
+ 
++/* Simple scalar score computation */
+ __global__ void compute_scores(const _Float16* q, const _Float16* k,
+                                float* scores, Plan plan) {
+-    __shared__ _Float16 a[16][16];
+-    __shared__ _Float16 b[16][16];
+-    const int lane=threadIdx.x, row0=blockIdx.y*16, col0=blockIdx.x*16;
+-    float4v accumulator={0,0,0,0};
+-    for(int base=0;base<plan.queries.cols;base+=16) {
+-        for(int linear=lane;linear<256;linear+=64) {
+-            int row=linear/16, col=linear%16;
+-            a[row][col]=(row0+row<plan.queries.rows && base+col<plan.queries.cols)
+-                ? q[plan.queries.address(row0+row,base+col)] : _Float16(0);
+-            b[row][col]=(col0+col<plan.keys.rows && base+row<plan.keys.cols)
+-                ? k[plan.keys.address(col0+col,base+row)] : _Float16(0);
++    const int lane = threadIdx.x;
++    const int row0 = blockIdx.y*16;
++    const int col0 = blockIdx.x*16;
++
++    for(int j = 0; j < 4; ++j) {
++        int row = row0 + (lane/16)*4 + j;
++        int col = col0 + lane%16;
++        if(row >= plan.scores.rows || col >= plan.scores.cols) continue;
++        if(!plan.mask.accepts(col)) {
++            scores[plan.scores.address(row, col)] = -INFINITY;
++            continue;
+         }
+-        __syncthreads();
+-        half4 av,bv;
+-        for(int j=0;j<4;++j) {
+-            av[j]=a[lane%16][(lane/16)*4+j];
+-            bv[j]=b[(lane/16)*4+j][lane%16];
++        float acc = 0.0f;
++        /* dot product Q[row,:] · K[col,:] */
++        for(int d = 0; d < plan.queries.cols; ++d) {
++            float qv = __half2float(q[plan.queries.address(row, d)]);
++            float kv = __half2float(k[plan.keys.address(col, d)]);
++            acc += qv * kv;
+         }
+-        accumulator=__builtin_amdgcn_mfma_f32_16x16x16f16(av,bv,accumulator,0,0,0);
+-        __syncthreads();
+-    }
+-    for(int j=0;j<4;++j) {
+-        int row=row0+(lane/16)*4+j, col=col0+lane%16;
+-        if(row<plan.scores.rows && col<plan.scores.cols)
+-            scores[plan.scores.address(row,col)]=plan.mask.accepts(col)
+-                ? accumulator[j]/sqrtf(float(plan.queries.cols)) : -INFINITY;
++        scores[plan.scores.address(row, col)] = acc / sqrtf(float(plan.queries.cols));
+     }
+ }
+ 
+ __global__ void normalize_scores(const float* scores, _Float16* probabilities, Plan plan) {
+-    const int row=blockIdx.x, lane=threadIdx.x;
+-    float peak=-INFINITY;
+-    for(int col=lane;col<plan.scores.cols;col+=64)
+-        peak=fmaxf(peak,scores[plan.scores.address(row,col)]);
+-    peak=wave_max(peak);
+-    float total=0;
+-    for(int col=lane;col<plan.scores.cols;col+=64)
+-        total+=expf(scores[plan.scores.address(row,col)]-peak);
+-    total=wave_sum(total);
+-    for(int col=lane;col<plan.scores.cols;col+=64)
+-        probabilities[plan.scores.address(row,col)]=
+-            _Float16(expf(scores[plan.scores.address(row,col)]-peak)/total);
++    const int row = blockIdx.x;
++    const int lane = threadIdx.x;
++    float peak = -INFINITY;
++    for(int col = lane; col < plan.scores.cols; col += 64)
++        peak = fmaxf(peak, scores[plan.scores.address(row, col)]);
++    peak = wave_max(peak);
++    float total = 0;
++    for(int col = lane; col < plan.scores.cols; col += 64)
++        total += expf(scores[plan.scores.address(row, col)] - peak);
++    total = wave_sum(total);
++    for(int col = lane; col < plan.scores.cols; col += 64)
++        probabilities[plan.scores.address(row, col)] =
++            _Float16(expf(scores[plan.scores.address(row, col)] - peak)/total);
+ }
+ 
++/* Simple scalar projection */
+ __global__ void project_values(const _Float16* probabilities, const _Float16* v,
+                               _Float16* out, Plan plan) {
+-    __shared__ _Float16 a[16][16];
+-    __shared__ _Float16 b[16][16];
+-    const int lane=threadIdx.x, row0=blockIdx.y*16, col0=blockIdx.x*16;
+-    float4v accumulator={0,0,0,0};
+-    for(int base=0;base<plan.scores.cols;base+=16) {
+-        for(int linear=lane;linear<256;linear+=64) {
+-            int row=linear/16, col=linear%16;
+-            a[row][col]=(row0+row<plan.output.rows && base+col<plan.scores.cols)
+-                ? probabilities[plan.scores.address(row0+row,base+col)] : _Float16(0);
+-            b[row][col]=(base+row<plan.values.rows && col0+col<plan.values.cols)
+-                ? v[plan.values.address(base+row,col0+col)] : _Float16(0);
++    const int lane = threadIdx.x;
++    const int row0 = blockIdx.y*16;
++    const int col0 = blockIdx.x*16;
++
++    for(int j = 0; j < 4; ++j) {
++        int row = row0 + (lane/16)*4 + j;
++        int col = col0 + lane%16;
++        if(row >= plan.output.rows || col >= plan.output.cols) continue;
++        float acc = 0.0f;
++        for(int l = 0; l < plan.scores.cols; ++l) {
++            float pv = __half2float(probabilities[plan.scores.address(row, l)]);
++            float vv = __half2float(v[plan.values.address(l, col)]);
++            acc += pv * vv;
+         }
+-        __syncthreads();
+-        half4 av,bv;
+-        for(int j=0;j<4;++j) {
+-            av[j]=a[lane%16][(lane/16)*4+j];
+-            bv[j]=b[(lane/16)*4+j][lane%16];
+-        }
+-        accumulator=__builtin_amdgcn_mfma_f32_16x16x16f16(av,bv,accumulator,0,0,0);
+-        __syncthreads();
+-    }
+-    for(int j=0;j<4;++j) {
+-        int row=row0+(lane/16)*4+j, col=col0+lane%16;
+-        if(row<plan.output.rows && col<plan.output.cols)
+-            out[plan.output.address(row,col)]=_Float16(accumulator[j]);
++        out[plan.output.address(row, col)] = _Float16(acc);
+     }
+ }
+ 
+ extern "C" size_t bench_workspace_bytes(const int64_t* p) {
+-    int elements=p[0]*p[1];
+-    return Workspace::probability_offset(elements)+size_t(elements)*sizeof(_Float16);
++    int elements = p[0]*p[1];
++    return Workspace::probability_offset(elements) + size_t(elements)*sizeof(_Float16);
+ }
+ 
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* out,

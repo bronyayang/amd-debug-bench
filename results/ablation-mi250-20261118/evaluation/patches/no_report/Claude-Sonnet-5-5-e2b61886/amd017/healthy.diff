@@ -1,0 +1,21 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -4,10 +4,12 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int distance = aux[base];
+-    const int previous = __shfl_up(x[tid], distance, 64);
+-    out[tid] = lane >= distance ? x[tid] - previous : 0;
++    const int lane = threadIdx.x & 63;
++    const bool valid = tid < n;
++    const int32_t v = valid ? x[tid] : 0;
++    const int distance = valid ? aux[tid] : 0;
++    const int32_t previous = __shfl_up(v, distance, 64);
++    if (valid) {
++        out[tid] = (lane >= distance) ? (v - previous) : 0;
++    }
+ }

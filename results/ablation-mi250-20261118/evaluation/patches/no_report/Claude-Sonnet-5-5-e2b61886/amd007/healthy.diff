@@ -1,0 +1,19 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -4,9 +4,11 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __popcll(votes);
++    const bool valid = tid < n;
++    const int32_t v = valid ? x[tid] : 0;
++    const unsigned long long votes = __ballot(v > 0);
++    const int cnt = __popcll(votes);
++    if (valid) {
++        out[tid] = cnt;
++    }
+ }

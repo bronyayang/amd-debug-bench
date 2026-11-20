@@ -1,0 +1,59 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -7,36 +7,42 @@
+ __global__ void online_attention(const double* q,const double* kv,const double* bias,double* out,Plan p) {
+     int r=blockIdx.x, col=threadIdx.x;
+     if(col>p.value_width) return;
+-    const double* values=kv+p.keys*p.width;
++    const size_t keys=(size_t)p.keys, width=(size_t)p.width, vw=(size_t)p.value_width;
++    const double* values=kv+keys*width;
++    const double* qrow=q+(size_t)r*width;
++    const double* brow=bias+(size_t)r*keys;
++    int tile=p.tile>0?p.tile:(p.keys>0?p.keys:1);
+     double maximum=-INFINITY,denominator=0,numerator=0;
+-    for(int start=0;start<p.keys;start+=p.tile) {
++    for(int start=0;start<p.keys;start+=tile) {
++        int end=min(start+tile,p.keys);
+         double next=maximum;
+-        for(int j=start;j<min(start+p.tile,p.keys);++j) {
+-            double score=bias[r*p.keys+j];
+-            for(int d=0;d<p.width;++d) score+=q[r*p.width+d]*kv[j*p.width+d];
++        for(int j=start;j<end;++j) {
++            double score=brow[j];
++            for(int d=0;d<p.width;++d) score+=qrow[d]*kv[(size_t)j*width+d];
+             next=fmax(next,score);
+         }
+-        double old=isinf(maximum) ? 0 : exp(maximum-next);
++        double old=(maximum==-INFINITY) ? 0.0 : exp(maximum-next);
+         denominator*=old; numerator*=old;
+-        for(int j=start;j<min(start+p.tile,p.keys);++j) {
+-            double score=bias[r*p.keys+j];
+-            for(int d=0;d<p.width;++d) score+=q[r*p.width+d]*kv[j*p.width+d];
+-            double weight=isinf(score) ? 0 : exp(score-next);
++        for(int j=start;j<end;++j) {
++            double score=brow[j];
++            for(int d=0;d<p.width;++d) score+=qrow[d]*kv[(size_t)j*width+d];
++            double weight=(score==-INFINITY || next==-INFINITY) ? 0.0 : exp(score-next);
+             denominator+=weight;
+-            if(col<p.value_width) numerator+=weight*values[j*p.value_width+col];
++            if(col<p.value_width) numerator+=weight*values[(size_t)j*vw+col];
+         }
+         maximum=next;
+     }
+-    const bool protect_empty = p.explicit_mask;
++    double* orow=out+(size_t)r*(vw+1);
+     if(col==p.value_width)
+-        out[r*(p.value_width+1)+col]=denominator==0 ? -INFINITY : maximum+log(denominator);
++        orow[col]=denominator==0 ? -INFINITY : maximum+log(denominator);
+     else
+-        out[r*(p.value_width+1)+col]=(protect_empty && denominator==0) ? 0 : numerator/denominator;
++        orow[col]=(denominator==0) ? 0.0 : numerator/denominator;
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+     Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3]),int(p[4]),int(p[5]),int(p[6])};
++    if(plan.rows<=0) return 0;
+     online_attention<<<plan.rows,64,0,stream>>>((const double*)x,(const double*)y,(const double*)z,(double*)output,plan);
+     return int(hipGetLastError());
+ }

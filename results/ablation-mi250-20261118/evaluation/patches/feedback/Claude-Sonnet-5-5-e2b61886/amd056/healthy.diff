@@ -1,0 +1,53 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -7,31 +7,35 @@
+ __global__ void online_attention(const double* q,const double* kv,const double* bias,double* out,Plan p) {
+     int r=blockIdx.x, col=threadIdx.x;
+     if(col>p.value_width) return;
+-    const double* values=kv+p.keys*p.width;
++    const double* values=kv+(size_t)p.keys*p.width;
++    int tile = p.tile > 0 ? p.tile : p.keys;
+     double maximum=-INFINITY,denominator=0,numerator=0;
+-    for(int start=0;start<p.keys;start+=p.tile) {
++    for(int start=0;start<p.keys;start+=tile) {
++        int end=min(start+tile,p.keys);
+         double next=maximum;
+-        for(int j=start;j<min(start+p.tile,p.keys);++j) {
+-            double score=bias[r*p.keys+j];
+-            for(int d=0;d<p.width;++d) score+=q[r*p.width+d]*kv[j*p.width+d];
++        for(int j=start;j<end;++j) {
++            double score=bias[(size_t)r*p.keys+j];
++            for(int d=0;d<p.width;++d) score+=q[(size_t)r*p.width+d]*kv[(size_t)j*p.width+d];
+             next=fmax(next,score);
+         }
+-        double old=isinf(maximum) ? 0 : exp(maximum-next);
++        double old=(maximum==-INFINITY || next==-INFINITY) ? 0.0 : exp(maximum-next);
+         denominator*=old; numerator*=old;
+-        for(int j=start;j<min(start+p.tile,p.keys);++j) {
+-            double score=bias[r*p.keys+j];
+-            for(int d=0;d<p.width;++d) score+=q[r*p.width+d]*kv[j*p.width+d];
+-            double weight=isinf(score) ? 0 : exp(score-next);
+-            denominator+=weight;
+-            if(col<p.value_width) numerator+=weight*values[j*p.value_width+col];
++        if(next!=-INFINITY) {
++            for(int j=start;j<end;++j) {
++                double score=bias[(size_t)r*p.keys+j];
++                for(int d=0;d<p.width;++d) score+=q[(size_t)r*p.width+d]*kv[(size_t)j*p.width+d];
++                double weight=(score==-INFINITY) ? 0.0 : exp(score-next);
++                denominator+=weight;
++                if(col<p.value_width) numerator+=weight*values[(size_t)j*p.value_width+col];
++            }
+         }
+         maximum=next;
+     }
+-    const bool protect_empty = p.explicit_mask || p.elementwise_bias;
++    size_t o=(size_t)r*(p.value_width+1)+col;
+     if(col==p.value_width)
+-        out[r*(p.value_width+1)+col]=denominator==0 ? -INFINITY : maximum+log(denominator);
++        out[o]=denominator==0 ? -INFINITY : maximum+log(denominator);
+     else
+-        out[r*(p.value_width+1)+col]=(protect_empty && denominator==0) ? 0 : numerator/denominator;
++        out[o]=(denominator==0) ? 0.0 : numerator/denominator;
+ }
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,

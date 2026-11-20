@@ -1,0 +1,31 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -6,8 +6,8 @@
+ __device__ int wave_sum(int value) {
+     value+=__shfl_xor(value,1,64);
+     value+=__shfl_xor(value,2,64);
+-    value+=__builtin_amdgcn_mov_dpp(value,0x124,0xf,0xf,true);
+-    value+=__builtin_amdgcn_mov_dpp(value,0x128,0xf,0xf,true);
++    value+=__shfl_xor(value,4,64);
++    value+=__shfl_xor(value,8,64);
+     value+=__shfl_xor(value,16,64);
+     value+=__shfl_xor(value,32,64);
+     return value;
+@@ -16,7 +16,8 @@
+     __shared__ int wave_partials[16];
+     int t=threadIdx.x,row=blockIdx.x,lane=t%64,wave=t/64;
+     int sum=0;
+-    for(int j=t;j<cols;j+=blockDim.x) sum+=x[row*cols+j]*y[j];
++    const int* xr = x + (size_t)row*(size_t)cols;
++    for(int j=t;j<cols;j+=blockDim.x) sum+=xr[j]*y[j];
+     if(blockDim.x<64) {
+         for(int delta=blockDim.x/2;delta;delta/=2) sum+=__shfl_xor(sum,delta,blockDim.x);
+         if(t==0) out[row]=sum;
+@@ -34,6 +35,7 @@
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
++    if(p[0]<=0) return 0;
+     dot_rows<<<int(p[0]),int(p[2]),0,stream>>>((const int*)x,(const int*)y,(int*)output,int(p[1]));
+     return int(hipGetLastError());
+ }

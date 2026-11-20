@@ -1,0 +1,65 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -5,30 +5,46 @@
+ 
+ struct Plan { int m,n,k,tile,requested,actual,blocks_per_split,physical; };
+ __global__ void produce(const double* a,const double* b,double* partial,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x,split=blockIdx.y;
+-    if(i>=p.m*p.n) return;
++    long long count=(long long)p.m*p.n;
++    long long i=(long long)blockIdx.x*blockDim.x+threadIdx.x;
++    int split=blockIdx.y;
++    if(i>=count) return;
++    long long row=i/p.n, col=i%p.n;
+     double value=0;
+-    int first=split*p.blocks_per_split*p.tile;
+-    for(int block=0;block<p.blocks_per_split;++block)
+-        for(int j=0;j<p.tile;++j) {
+-            int q=first+block*p.tile+j;
+-            if(q<p.k) value+=a[(i/p.n)*p.physical+q]*b[q*p.n+i%p.n];
+-        }
+-    partial[split*p.m*p.n+i]=value;
++    long long first=(long long)split*p.blocks_per_split*p.tile;
++    long long last=first+(long long)p.blocks_per_split*p.tile;
++    if(last>p.k) last=p.k;
++    for(long long q=first;q<last;++q)
++        value+=a[row*p.physical+q]*b[q*p.n+col];
++    partial[(long long)split*count+i]=value;
+ }
+ __global__ void reduce_epilogue(const double* partial,const double* extras,double* out,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x,count=p.m*p.n;
++    long long count=(long long)p.m*p.n;
++    long long i=(long long)blockIdx.x*blockDim.x+threadIdx.x;
+     if(i>=count) return;
+     double value=0;
+-    for(int split=0;split<p.actual;++split) value+=partial[split*count+i];
++    for(int split=0;split<p.actual;++split) value+=partial[(long long)split*count+i];
+     out[i]=value*extras[count+i]+extras[i];
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[1]*p[4]*8; }
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    int64_t r=p[4]<1?1:p[4];
++    size_t s=(size_t)p[0]*p[1]*r*8;
++    return s<8?8:s;
++}
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+-    int blocks=(p[2]+p[3]-1)/p[3],per=(blocks+p[4]-1)/p[4];
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3]),int(p[4]),(blocks+per-1)/per,per,int((blocks+p[4])*p[3])};
+-    produce<<<dim3((plan.m*plan.n+63)/64,plan.actual),64,0,stream>>>((const double*)x,(const double*)y,(double*)workspace,plan);
+-    reduce_epilogue<<<(plan.m*plan.n+63)/64,64,0,stream>>>((const double*)workspace,(const double*)z,(double*)output,plan);
++    int64_t req=p[4]<1?1:p[4];
++    int64_t tile=p[3]<1?1:p[3];
++    int64_t blocks=(p[2]+tile-1)/tile;
++    int64_t per=(blocks+req-1)/req;
++    if(per<1) per=1;
++    int64_t actual=(blocks+per-1)/per;
++    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(tile),int(req),int(actual),int(per),int((blocks+req)*tile)};
++    long long count=(long long)plan.m*plan.n;
++    if(count<=0) return 0;
++    int gx=int((count+63)/64);
++    if(plan.actual>0)
++        produce<<<dim3(gx,plan.actual),64,0,stream>>>((const double*)x,(const double*)y,(double*)workspace,plan);
++    reduce_epilogue<<<gx,64,0,stream>>>((const double*)workspace,(const double*)z,(double*)output,plan);
+     return int(hipGetLastError());
+ }

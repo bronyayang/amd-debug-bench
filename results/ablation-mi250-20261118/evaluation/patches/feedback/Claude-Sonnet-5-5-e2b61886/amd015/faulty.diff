@@ -1,0 +1,15 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,8 +4,9 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+     const int base = blockIdx.x * 64;
+-    out[tid] = x[tid] + __shfl_xor(x[tid], aux[base], 32);
++    const int mask = aux[base] & 63;
++    const int32_t v = x[tid];
++    const int32_t other = __shfl_xor(v, mask, 64);
++    out[tid] = v + other;
+ }

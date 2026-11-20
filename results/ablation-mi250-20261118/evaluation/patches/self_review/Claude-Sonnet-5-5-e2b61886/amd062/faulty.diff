@@ -1,0 +1,99 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,32 +4,75 @@
+ 
+ 
+ struct Plan { int rows,cols,splits,padded; };
+-__global__ void partials(const double* x,double* scratch,Plan p) {
+-    int r=blockIdx.x,split=threadIdx.x;
+-    if(split>=p.splits) return;
+-    double sum=0,squared=0;
+-    for(int j=split;j<p.cols;j+=p.splits) { double v=x[r*p.cols+j]; sum+=v; squared+=v*v; }
+-    scratch[(r*p.padded+split)*2]=sum;
+-    scratch[(r*p.padded+split)*2+1]=squared;
++
++// Pass 1: per-split first moments (padded slots zeroed).
++__global__ void partial_sums(const double* x,double* scratch,Plan p) {
++    int r=blockIdx.x;
++    for(int split=threadIdx.x;split<p.padded;split+=blockDim.x) {
++        double sum=0;
++        if(split<p.splits) {
++            for(int j=split;j<p.cols;j+=p.splits) sum+=x[(size_t)r*p.cols+j];
++        }
++        size_t base=((size_t)r*p.padded+split)*2;
++        scratch[base]=sum;
++        scratch[base+1]=0.0;
++    }
+ }
++
++// Pass 2: per-split centered second moments.
++__global__ void partial_sq(const double* x,double* scratch,Plan p) {
++    int r=blockIdx.x;
++    double total=0;
++    for(int s=0;s<p.splits;++s) total+=scratch[((size_t)r*p.padded+s)*2];
++    double mean=total/p.cols;
++    for(int split=threadIdx.x;split<p.padded;split+=blockDim.x) {
++        double sq=0;
++        if(split<p.splits) {
++            for(int j=split;j<p.cols;j+=p.splits) {
++                double d=x[(size_t)r*p.cols+j]-mean;
++                sq+=d*d;
++            }
++        }
++        scratch[((size_t)r*p.padded+split)*2+1]=sq;
++    }
++}
++
++// Pass 3: per-row finalize -> slot0 = mean, slot0+1 = std denominator.
++__global__ void finalize(double* scratch,Plan p) {
++    int r=blockIdx.x*blockDim.x+threadIdx.x;
++    if(r>=p.rows) return;
++    double total=0,sq=0;
++    for(int s=0;s<p.splits;++s) {
++        total+=scratch[((size_t)r*p.padded+s)*2];
++        sq+=scratch[((size_t)r*p.padded+s)*2+1];
++    }
++    double mean=total/p.cols;
++    double var=sq/p.cols;
++    size_t base=(size_t)r*p.padded*2;
++    scratch[base]=mean;
++    scratch[base+1]=sqrt(var+1.0/16);
++}
++
+ __global__ void apply(const double* x,const double* gamma,const double* scratch,double* out,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(i>=p.rows*p.cols) return;
+-    int r=i/p.cols; double sum=0,squared=0;
+-    for(int split=0;split<p.padded;++split) {
+-        if(split<p.padded) {
+-            sum+=scratch[(r*p.padded+split)*2];
+-            squared+=scratch[(r*p.padded+split)*2+1];
+-        }
+-    }
+-    double mean=sum/p.cols;
+-    out[i]=(x[i]-mean)*gamma[i%p.cols]/sqrt(fmax(0.,squared/p.cols-mean*mean)+1.0/16);
++    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
++    if(i>=(size_t)p.rows*p.cols) return;
++    size_t r=i/p.cols;
++    size_t c=i%p.cols;
++    double mean=scratch[r*p.padded*2];
++    double den=scratch[r*p.padded*2+1];
++    out[i]=(x[i]-mean)*gamma[c]/den;
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[3]*16; }
++
++extern "C" size_t bench_workspace_bytes(const int64_t* p) { return (size_t)p[0]*(size_t)p[3]*16; }
++
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+     Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3])};
+-    partials<<<plan.rows,64,0,stream>>>((const double*)x,(double*)workspace,plan);
+-    apply<<<(plan.rows*plan.cols+127)/128,128,0,stream>>>((const double*)x,(const double*)y,(const double*)workspace,(double*)output,plan);
++    size_t total=(size_t)plan.rows*plan.cols;
++    if(total==0 || plan.splits<1 || plan.padded<plan.splits) return int(hipSuccess);
++    partial_sums<<<plan.rows,64,0,stream>>>((const double*)x,(double*)workspace,plan);
++    partial_sq<<<plan.rows,64,0,stream>>>((const double*)x,(double*)workspace,plan);
++    finalize<<<(plan.rows+63)/64,64,0,stream>>>((double*)workspace,plan);
++    apply<<<(unsigned)((total+127)/128),128,0,stream>>>((const double*)x,(const double*)y,(const double*)workspace,(double*)output,plan);
+     return int(hipGetLastError());
+ }

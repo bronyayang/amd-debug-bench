@@ -1,15 +1,21 @@
 # Running and inspecting the unified WaveFix experiment
 
-The frozen experiment resumed November 19 at 19:35 UTC on c11-08 from the
-129/972-episode checkpoint, using `independent-queues-r2`. See
+**Current status, November 20:** stopped at **511/972**, all completed episodes
+audited. The c11-08 container is exited and the host has no initialized AMD
+GPU driver. See [the current checkpoint](../results/ablation-mi250-20261118/STATUS-20261120.md).
+Revalidate or replace the evaluator before attempting continuation; a bare
+supervisor restart cannot repair this host or reset exhausted API retries.
+
+The frozen experiment previously resumed November 19 at 19:35 UTC on c11-08
+from the 129/972-episode checkpoint, using `independent-queues-r2`. See
 [the launch record](../results/ablation-mi250-20261118/launch-r2.json) and
 [the earlier audited checkpoint](../results/ablation-mi250-20261118/STATUS-20261119.md).
 See [the plan](PLAN.md),
 [the work log](../results/ablation-mi250-20261118/WORK_LOG.md), and
 [the current result table](../results/ablation-mi250-20261118/evaluation/README.md).
 
-The local supervisor runs on the workstation, with Gateway credentials inherited
-from the existing environment. The evaluator uses the isolated
+When active, the local supervisor runs on the workstation, with Gateway credentials
+inherited from the existing environment. The recorded evaluator uses the isolated
 `wavefix-ablation-20261118` container on cached MI250 node c11-08, devices 0–3.
 The earlier c11-23 container was removed after the stopped-run audit to release
 that node for queued work. Recheck allocation and availability before any

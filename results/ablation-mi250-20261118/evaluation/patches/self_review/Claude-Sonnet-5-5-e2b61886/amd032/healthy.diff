@@ -1,0 +1,16 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -4,9 +4,8 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int bias = static_cast<uint32_t>(x[tid]) >> 24;
+-    out[tid] = __builtin_amdgcn_sdot4(x[tid], aux[tid], bias, false);
++    const int32_t xv = x[tid];
++    const int32_t bias = static_cast<int32_t>(static_cast<uint32_t>(xv) >> 24);
++    const int32_t dot = __builtin_amdgcn_sdot4(xv, aux[tid], 0, false);
++    out[tid] = dot + bias;
+ }

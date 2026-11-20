@@ -1,0 +1,16 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,9 +4,8 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __popc(static_cast<uint32_t>(votes));
++    // Full 64-lane wave ballot: one wave == one 64-element row.
++    const unsigned long long votes = __ballot(x[tid] > 0);
++    // Count over all 64 bits (not truncated to 32).
++    out[tid] = static_cast<int32_t>(__popcll(votes));
+ }

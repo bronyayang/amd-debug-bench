@@ -1,0 +1,17 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -5,9 +5,9 @@
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int distance = aux[base];
+-    const int next = __shfl_down(x[tid], distance, 32);
+-    out[tid] = lane + distance < 64 ? next - x[tid] : 0;
++    const int base = tid - lane;          // first element of this wave's row
++    const int distance = aux[base];       // row-uniform distance (1..31)
++    const int v = x[tid];
++    const int next = __shfl_down(v, distance, 64);
++    out[tid] = (lane + distance < 64) ? (next - v) : 0;
+ }

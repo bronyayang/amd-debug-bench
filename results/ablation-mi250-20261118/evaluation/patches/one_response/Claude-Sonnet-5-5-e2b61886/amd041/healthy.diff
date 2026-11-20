@@ -1,0 +1,16 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -5,9 +5,9 @@
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int previous = __builtin_amdgcn_mov_dpp(x[tid], 0x111, 0xf, 0xf, false);
++    const int v = x[tid];
++    // row_shr:1 -> each lane receives value from lane-1 within its 16-lane row
++    const int previous = __builtin_amdgcn_mov_dpp(v, 0x111, 0xf, 0xf, true);
+     const int local = lane % 16;
+-    out[tid] = local > 0 && local < 15 ? x[tid] - previous : 0;
++    out[tid] = (local > 0 && local < 15) ? (v - previous) : 0;
+ }

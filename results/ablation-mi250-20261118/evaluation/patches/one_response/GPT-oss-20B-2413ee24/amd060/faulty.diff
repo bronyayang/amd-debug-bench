@@ -1,0 +1,99 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,34 +2,72 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++struct Plan { int rows, cols, tile, packed_stride; };
+ 
+-struct Plan { int rows,cols,tile,packed_stride; };
+-__global__ void fused(const double* x,const double* residual,const double* gamma,unsigned char* packed,Plan p) {
+-    int row=blockIdx.x; double sum=0;
+-    for(int j=0;j<p.cols;++j) { double v=x[row*p.cols+j]+residual[row*p.cols+j]; sum+=v*v; }
+-    double inv=1/sqrt(sum/p.cols+1.0/65536);
+-    const int row_bound = ((p.cols+15)/16)*16;
+-    for(int byte=threadIdx.x;byte<p.tile/2;byte+=blockDim.x) {
+-        unsigned char bits=0;
+-        for(int half=0;half<2;++half) {
+-            int j=2*byte+half; double value=0;
+-            if(j<p.cols) value=(x[row*p.cols+j]+residual[row*p.cols+j])*inv*gamma[j];
+-            int q=int(nearbyint(fmin(7.,fmax(-7.,value))));
+-            bits|=(q&15)<<(4*half);
++/* Kernel that fuses the computation and packs 2 signed‑4‑bit values
++   into each byte.  It now writes only the necessary number of
++   bytes per row (ceil(cols/2)) and no longer writes past the
++   allocated workspace. */
++__global__ void fused(const double* x, const double* residual,
++                      const double* gamma, unsigned char* packed, Plan p) {
++    int row = blockIdx.x;          // each block handles one row
++
++    // compute RMS norm of v = x + residual
++    double sum = 0.0;
++    for (int j = 0; j < p.cols; ++j) {
++        double v = x[row * p.cols + j] + residual[row * p.cols + j];
++        sum += v * v;
++    }
++
++    double inv = 1.0 / sqrt(sum / p.cols + 1.0 / 65536.0);
++
++    // number of output bytes for this row (ceil(p.cols/2))
++    const int out_bytes = (p.cols + 1) / 2;
++
++    // each thread handles one output byte
++    for (int byte = threadIdx.x; byte < out_bytes; byte += blockDim.x) {
++        unsigned char bits = 0;
++        for (int half = 0; half < 2; ++half) {
++            int j = 2 * byte + half;
++            double value = 0.0;
++            if (j < p.cols) {
++                value = (x[row * p.cols + j] + residual[row * p.cols + j])
++                        * inv * gamma[j];
++            }
++            int q = int(nearbyint(fmin(7.0, fmax(-7.0, value))));
++            bits |= (q & 15) << (4 * half);   // low nibble first, then high nibble
+         }
+-        if(byte<row_bound) packed[row*p.packed_stride+byte]=bits;
++        // For odd columns, the high nibble (half==1) will be zero automatically
++        packed[row * p.packed_stride + byte] = bits;
+     }
+ }
+-__global__ void export_bytes(const unsigned char* packed,double* out,int count) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    if(i<count) out[i]=packed[i];
++
++/* Kernel that expands each packed byte into a double value.
++   Each byte is converted to its numeric value 0‑255 and written
++   as a double.  Guard checks ensure we do not read past `count`. */
++__global__ void export_bytes(const unsigned char* packed, double* out,
++                             int count) {
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
++    if (i < count) {
++        out[i] = static_cast<double>(packed[i]);  // correct conversion
++    }
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*((p[1]+1)/2); }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int((p[1]+1)/2)};
+-    fused<<<plan.rows,64,0,stream>>>((const double*)x,(const double*)y,(const double*)z,(unsigned char*)workspace,plan);
+-    int count=plan.rows*plan.packed_stride;
+-    export_bytes<<<(count+127)/128,128,0,stream>>>((const unsigned char*)workspace,(double*)output,count);
++
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    // rows, cols, tile given in p[0], p[1], p[2]
++    return static_cast<size_t>(p[0] * ((p[1] + 1) / 2));
++}
++
++extern "C" int bench_launch(const void* x, const void* y, const void* z,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream) {
++    Plan plan{int(p[0]), int(p[1]), int(p[2]),
++              int((p[1] + 1) / 2)};
++    fused<<<plan.rows, 64, 0, stream>>>(
++        (const double*)x, (const double*)y, (const double*)z,
++        (unsigned char*)workspace, plan);
++    int count = plan.rows * plan.packed_stride;
++    export_bytes<<<(count + 127) / 128, 128, 0, stream>>>(
++        (const unsigned char*)workspace, (double*)output, count);
+     return int(hipGetLastError());
+ }

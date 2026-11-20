@@ -1,0 +1,31 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -7,11 +7,10 @@
+ __global__ void sort_routes(const double* routes,int* reverse,int* sorted,Plan p) {
+     if(threadIdx.x) return;
+     int count=p.tokens*p.topk,slot=0;
+-    for(int i=0;i<count;++i) reverse[i]=-1;
++    for(int i=0;i<count;++i) { reverse[i]=-1; sorted[i]=-1; }
+     for(int e=0;e<p.experts;++e)
+         for(int i=0;i<count;++i)
+             if(int(routes[i])==e && routes[count+i]!=0) { reverse[i]=slot;sorted[slot++]=i; }
+-    for(int i=slot;i<count;++i) sorted[i]=-1;
+ }
+ __global__ void expert_stage(const double* x,const double* weights,const double* routes,const int* sorted,double* projected,Plan p) {
+     int index=blockIdx.x*blockDim.x+threadIdx.x,count=p.tokens*p.topk;
+@@ -34,8 +33,12 @@
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+     Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3])};int count=plan.tokens*plan.topk;
+     int* reverse=(int*)workspace;int* sorted=reverse+count;double* projected=(double*)(sorted+count);
+-    sort_routes<<<1,64,0,stream>>>((const double*)z,reverse,sorted,plan);
+-    expert_stage<<<(count*plan.width+127)/128,128,0,stream>>>((const double*)x,(const double*)y,(const double*)z,sorted,projected,plan);
+-    scatter<<<(plan.tokens*plan.width+127)/128,128,0,stream>>>(reverse,projected,(double*)output,plan);
++    if(count>0) {
++        sort_routes<<<1,64,0,stream>>>((const double*)z,reverse,sorted,plan);
++        if(plan.width>0)
++            expert_stage<<<(count*plan.width+127)/128,128,0,stream>>>((const double*)x,(const double*)y,(const double*)z,sorted,projected,plan);
++    }
++    if(plan.tokens*plan.width>0)
++        scatter<<<(plan.tokens*plan.width+127)/128,128,0,stream>>>(reverse,projected,(double*)output,plan);
+     return int(hipGetLastError());
+ }

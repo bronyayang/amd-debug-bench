@@ -1,0 +1,15 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -4,8 +4,9 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+     const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 128;
+-    out[tid] = x[base + wave * 64 + aux[tid]];
++    const int base = blockIdx.x * 128 + wave * 64;
++    if (tid < n * 128 || tid < n) {
++        out[tid] = x[base + (aux[tid] & 63)];
++    }
+ }

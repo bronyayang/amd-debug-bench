@@ -1,0 +1,109 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,33 +1,80 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <math.h>
+ 
++/* Plan holds all needed dimensions and strides */
++struct Plan {
++    int batch, seq, heads, groups, width;
++    int64_t row_stride;   // stride between successive batch*seq rows (elements)
++    int64_t head_stride;  // stride between successive head*group entries (elements)
++};
+ 
+-struct Plan { int batch,seq,heads,groups,width; int64_t row_stride,head_stride; };
+-__global__ void reorder(const double* query,const double* scale,double* packed,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    int count=p.batch*p.heads*p.seq*p.groups*p.width;
+-    if(i>=count) return;
+-    int d=i%p.width,g=(i/p.width)%p.groups,s=(i/p.width/p.groups)%p.seq;
+-    int h=(i/p.width/p.groups/p.seq)%p.heads,b=i/p.width/p.groups/p.seq/p.heads;
+-    int64_t address=(b*p.seq+s)*p.row_stride+(h*p.groups+g)*p.head_stride+d;
+-    packed[i]=query[address]*scale[(b*p.seq+s)*p.heads*p.groups+h*p.groups+g];
++/* Single kernel computing the scaled group sums */
++__global__ void compute_output(const double* __restrict__ query,
++                               const double* __restrict__ scale,
++                               double* __restrict__ out,
++                               Plan p)
++{
++    /* global index over all output elements */
++    uint64_t gid = (uint64_t)blockIdx.x * blockDim.x + threadIdx.x;
++    uint64_t total_out = (uint64_t)p.batch * p.heads * p.seq * p.width;
++    if (gid >= total_out) return;
++
++    /* decode linear index into b, h, s, d */
++    uint64_t d    = gid % p.width;
++    uint64_t tmp  = gid / p.width;
++    uint64_t s    = tmp % p.seq;
++    tmp /= p.seq;
++    uint64_t h    = tmp % p.heads;
++    uint64_t b    = tmp / p.heads;
++
++    /* base indices for the current b,s pair */
++    uint64_t base_row = ((uint64_t)b * p.seq + s) * p.row_stride;
++    uint64_t base_hg  = (uint64_t)h * p.groups;
++
++    double sum = 0.0;
++    for (int g = 0; g < p.groups; ++g) {
++        /* query address: [(b*seq+s)*row_stride + (h*groups+g)*head_stride + d] */
++        uint64_t q_idx = base_row + (base_hg + g) * p.head_stride + d;
++        /* scale address: [(b*seq+s)*heads*groups + h*groups + g] */
++        uint64_t s_idx = ((uint64_t)b * p.seq + s) * p.heads * p.groups + base_hg + g;
++        sum += query[q_idx] * scale[s_idx];
++    }
++    out[gid] = sum;
+ }
+-__global__ void reduce_groups(const double* packed,double* out,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x;
+-    int count=p.batch*p.heads*p.seq*p.width;
+-    if(i>=count) return;
+-    int d=i%p.width,base=(i/p.width)*p.groups*p.width;
+-    double sum=0;
+-    for(int g=0;g<p.groups;++g) sum+=packed[base+g*p.width+d];
+-    out[i]=sum;
+-}
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[1]*p[2]*p[3]*p[4]*8; }
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3]),int(p[4]),p[5],p[6]};
+-    int count=plan.batch*plan.seq*plan.heads*plan.groups*plan.width;
+-    reorder<<<(count+127)/128,128,0,stream>>>((const double*)x,(const double*)y,(double*)workspace,plan);
+-    reduce_groups<<<(count/plan.groups+127)/128,128,0,stream>>>((const double*)workspace,(double*)output,plan);
++
++/* Workspace size query – no workspace is needed */
++extern "C" size_t bench_workspace_bytes(const int64_t* p) { return 0; }
++
++/* Host interface launching the kernel */
++extern "C" int bench_launch(const void* x, const void* y, const void* z,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream)
++{
++    /* build the plan from parameters */
++    Plan plan{
++        /* batch, seq, heads, groups, width */
++        static_cast<int>(p[0]), static_cast<int>(p[1]),
++        static_cast<int>(p[2]), static_cast<int>(p[3]),
++        static_cast<int>(p[4]),
++        /* row_stride, head_stride (given in parameters 5 and 6) */
++        static_cast<int64_t>(p[5]), static_cast<int64_t>(p[6])
++    };
++
++    /* total number of output elements */
++    uint64_t count = (uint64_t)plan.batch * plan.heads * plan.seq * plan.width;
++
++    /* choose block size 256, grid as needed */
++    const int block = 256;
++    uint64_t grid = (count + block - 1) / block;
++
++    /* launch the kernel */
++    compute_output<<<grid, block, 0, stream>>>(
++        static_cast<const double*>(x),
++        static_cast<const double*>(y),
++        static_cast<double*>(output),
++        plan
++    );
++
++    /* propagate the last error code */
+     return int(hipGetLastError());
+ }

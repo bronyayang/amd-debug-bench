@@ -1,0 +1,11 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -87,7 +87,7 @@
+     auto output=static_cast<int8_t*>(raw_output);
+     size_t scale_offset=(size_t(plan.rows)*plan.cols+3)&~size_t(3);
+     auto scales=reinterpret_cast<float*>(output+scale_offset);
+-    constexpr bool check_tail = true;
++    constexpr bool check_tail = true;   // enable tail check
+     if(plan.format==0) {
+         row_scales<false,check_tail><<<plan.rows,256,0,stream>>>(input,scales,plan);
+         quantize<false><<<plan.rows,256,0,stream>>>(input,scales,output,plan);

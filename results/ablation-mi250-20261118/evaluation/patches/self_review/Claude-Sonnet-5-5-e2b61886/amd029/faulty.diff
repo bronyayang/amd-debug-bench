@@ -1,0 +1,18 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,10 +3,10 @@
+ #include <limits.h>
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    (void)n;
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int flag = __builtin_amdgcn_readfirstlane(aux[tid]);
+-    out[tid] = flag > 0 ? x[tid] : -x[tid];
++    const int32_t flag = aux[tid];
++    const int32_t v = x[tid];
++    const int32_t neg = (int32_t)(0u - (uint32_t)v);
++    out[tid] = flag > 0 ? v : neg;
+ }

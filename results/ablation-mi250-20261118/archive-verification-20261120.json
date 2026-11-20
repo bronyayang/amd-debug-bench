@@ -1,0 +1,2074 @@
+{
+  "no_report": {
+    "archive": "results/ablation-mi250-20261118/episodes-no_report.tar.gz",
+    "sha256": "bb27c13850d211e42c9fedc170756f639f0ac5fbeb870b4947151f2f97b6d889",
+    "results_verified": 128,
+    "results": [
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd001/result.json",
+        "sha256": "a0b3a12ecbfb42f4cdaa0ce91e655de068cff43f29e9ce129c7435d8dd6aeb89"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd002/result.json",
+        "sha256": "9d6b62e2823c6e9c58ab148cac9ddfe9eedb97802114ad91d01ebc5b4cc2f3a7"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd003/result.json",
+        "sha256": "3daf428aaace7a7cb8e833de13c1ee7377e18d9d4a2307d82058a13ca3a6624c"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd004/result.json",
+        "sha256": "92aac4538107bf985849a893d6d828273555ebf67b2ee9bb0929acfa12cf41bf"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd005/result.json",
+        "sha256": "1b6a6f460bc0d345f33335ddf3a7d19a7dbea4736463acae0d2954eee3d4793f"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd006/result.json",
+        "sha256": "7ab9e53492795a13469e6db17db9f02c3f1e2bd0aa60092193f3934a0c055948"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd007/result.json",
+        "sha256": "360714f8e424d76e96da622a3c9af5572331a4c9face7942fbb465be29d7b86e"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd008/result.json",
+        "sha256": "c75766e87f1bfbb43e8d71848a2cc01ff99e814bd8cb50971161445e7a4c3cec"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd009/result.json",
+        "sha256": "65b97d534ff31db9212ff5d561874a99f7b15ec18583ed46c58dd83653d094db"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd010/result.json",
+        "sha256": "e6e1498caefbedf8ced02c77ef9deec073e613b7b9d651f94b00b696f6f2ea7c"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd011/result.json",
+        "sha256": "bd1637bed66f79bf7d0e1f9a56837ed0b39632316913c3ba206467d4944e88f4"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd012/result.json",
+        "sha256": "35b28bef1df30addfd2bf3eb09221e3b0771c8adc63d6003a747b8057f32d18a"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd013/result.json",
+        "sha256": "b9041d1fb9b920e921312671458fb1539ec18b41b04361fdddd6e7383516d564"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd014/result.json",
+        "sha256": "e3902d8c91c50b6eff3ede0ff01bb6a75848c9cea08180d3f119d32291a014a0"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd015/result.json",
+        "sha256": "cefa2b8207250c5dd58063e732183a5e97c70ed13ea52a1e050c9794e5f49f9f"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd016/result.json",
+        "sha256": "0ec78ad9153c81166248dd079a26bb63e456ccda0264eba2a0503b5055129113"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd017/result.json",
+        "sha256": "efd6177e25baf6abee1c894f05c7c068b15e2a17162d9b70c4016e01d2bb4a9d"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd018/result.json",
+        "sha256": "50b5024e6846effdcd0f8e72e0074f0f672929dfeddc89b311220e8c1a48b873"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd019/result.json",
+        "sha256": "9976694235f8cb82378050c4a2039cfc5ba7df1a370cc93c1f61c6add4544567"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd020/result.json",
+        "sha256": "ced0a88139ecd7b3d19649afea5aafcb55c5c2dc49fea501cae58bd12b045b47"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd021/result.json",
+        "sha256": "94eb2efcc13e0f731c8a2d98ab881c784838104cd762cef863d1a1ead64d8e21"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd022/result.json",
+        "sha256": "f3365496cdee1768770363714e80f9452eb3b8f816d7d7ad629973f9a05559cc"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd023/result.json",
+        "sha256": "8fa9ac8027a1bc3d3d5e749b0f384bbef801a10f0b1b046347376825288a3936"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd024/result.json",
+        "sha256": "85c036ce54b977c1da8aa05f3470588f42afa0d5d5344f659e0fda0cafb01edb"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd025/result.json",
+        "sha256": "0d85f10eb96ad9d58eef2db75594175b7dcaa25b3c161b343f069f38fc500a07"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd026/result.json",
+        "sha256": "0d5898fb09b66102f48298368e34e52c95548f61a00ace21a270a481d77b3e04"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd027/result.json",
+        "sha256": "d12512e7f4a3fb094d87fbf0bf6332c39a0f19567053b797b3a48b304aeedc04"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd028/result.json",
+        "sha256": "af8a665299ba4de2ec4ec359eda494892c3d50ab16e9a58991d119ef41cc92a7"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd029/result.json",
+        "sha256": "230985a4a1994275c689b14dd7b8c05961499daf8581d6632fc78d81ec6e5c8e"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd030/result.json",
+        "sha256": "0ca2a5fd2fe2f86884c43509cce1c70aedee536815af6ce78889fe59bde441bd"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd031/result.json",
+        "sha256": "1bd906d4f8823181891e7a16d9a40b8a3f8298cb24654184abb2d3344d5a4e4e"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd032/result.json",
+        "sha256": "aacd7e83cf8669f88f73c20cf895f3c8c040d768cd858086895300fa3b3e0e80"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd033/result.json",
+        "sha256": "0a5efbf595de0b2ebfa79f11b5f1d0dc0a5ced700af1daec185b74983db99497"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd034/result.json",
+        "sha256": "6037dfb7825ca117457d6775249c154a49ccc22fb4f1bfca9781b15ffdae59e0"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd035/result.json",
+        "sha256": "cec02db613e35f005ea115b4382cc54686250089e4d6c9f1217bc0675fb1b5ea"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd036/result.json",
+        "sha256": "c05358ad9edf50eb9b8af34f6fb8bd6676c0664b8d3413a27655a08099b7f51f"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd037/result.json",
+        "sha256": "1fa2e7e8e73726828852f1ad725d54b5c44a554c6e4a7fe314f2bc9b811cae82"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd038/result.json",
+        "sha256": "2a51f82619df6385da8f41fca273d4fc6e7da4ab5c47f3c1761f0a06a1b6b4df"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd039/result.json",
+        "sha256": "d2b6ecfb869ef6736f9bfba143eaf05e1a9652d39a84468678eaa3e862066b2b"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd040/result.json",
+        "sha256": "5dd7d6c459129dcbb5f02e8b5e9b0b6bc6d72a8df4568a449465986f78e74aae"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd041/result.json",
+        "sha256": "9f4c22e5b2f2d844b4da8271c767a4d13c46c01706528c8dcafc950e0f2386bf"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd042/result.json",
+        "sha256": "b4ec070cc6a62015243aa22da6999797d5679882b5fa71280f0eda6e3e7cdfde"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd043/result.json",
+        "sha256": "a6c1ed9a59188221c53dbd19bfbbeb833d3b333d3e80a7413987266c71ba353b"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd044/result.json",
+        "sha256": "6715adaa7a2948d8251eeb5c01374178daec1ab66099f53c688c5e6ffe44e618"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd045/result.json",
+        "sha256": "3134da0096b516d49cdb6503f6734d0fcb8aec4f3e8141aa6e4d0ced6987d25f"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd046/result.json",
+        "sha256": "531cbafbcbbbd3522b70194157256d60b5a7f382ba805138f11eccac554b2b5f"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd047/result.json",
+        "sha256": "a8fecd4b58c7ca27269c14a2b3a48dcafe46893b3132ec833729d1169b798ef6"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd048/result.json",
+        "sha256": "a012cba3e3c88d1f27bd6f9cd1baf34e562ed844087923d99baefd60a5e7876d"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd049/result.json",
+        "sha256": "3695f1422fd5b3ad3dc6403b81f7a25f20e36086cd9eff683276f497a3e56dd8"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd050/result.json",
+        "sha256": "ad2f7bc23a3328a1daa3fa5d54eb89129122036df0d660017c8423940248daef"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd051/result.json",
+        "sha256": "5caac3430946c4d33e621b4eed8e2d4b743b80a0d045f828c85bf2bf06bbf50f"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd052/result.json",
+        "sha256": "3333033fcea135af7192821aa8ebe63fce96576f60162300240d1531260803d3"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd053/result.json",
+        "sha256": "6a43c7e8df75526a287d342fbe3c7b4f1b9867f2e614d049f0a29653038893e8"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd054/result.json",
+        "sha256": "83cde24288116eee50b70982594407b1267b6aaee244fcecfefeb9278bd91d1a"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd055/result.json",
+        "sha256": "25d2dbdc5b412bc4b49c3b49ac62b17d03067cae85f16b3abe332b5e534fa865"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd056/result.json",
+        "sha256": "4c09451517b1b255960f0066f4fb2f57857e5aff3c535ff5cfbe8dd72c6e2f92"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd057/result.json",
+        "sha256": "9db6d607a1efaf0222d5fc06bde6fe10fae062b5ddbd09146bed17c79b3b6925"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd058/result.json",
+        "sha256": "9e97564a0555b43577f3a172b9788ab2285224fb84c9da5902ef9131470317c2"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd059/result.json",
+        "sha256": "0d2ac870ae760a01bb819d4fddec0a68200801e7a52936dbb328d4269cb59cf8"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd060/result.json",
+        "sha256": "6a360402a1f0a2417cfc92ab8e1c7e5261ea95f263e37b817aec378a066891b9"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd061/result.json",
+        "sha256": "c13d614d587e23ac99f85ca86b7e540b4d2874c11b1ee5325a23de745f760f66"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd062/result.json",
+        "sha256": "16d42543631cadad3ecc01a3c1df48a312e58181d49e5cb37041d742751f172d"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd063/result.json",
+        "sha256": "526d6c86c6466442aad5a6e40ae856b90045b902e1188254ff4bbb1ed896ef11"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd064/result.json",
+        "sha256": "dc8ab5393154335c3194e1a1a57e34f03c9a024266404ecda18828b295789eb0"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd065/result.json",
+        "sha256": "3fbfc8b74ead9ae75f1bef42b144fcc8ea41914a822e05706d30e58aa11f5613"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd066/result.json",
+        "sha256": "7820b9e87e3c4ca9827dcaaeb699cfaebabbd0630abb5eaaec3953004a0bdb74"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd067/result.json",
+        "sha256": "574d7bc6732be5b27af974fd19d7b045dbd459e3f7470363f4994f1b080f0ad4"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd068/result.json",
+        "sha256": "155e3bd3101a5d5397cfc394a6ea5f88ce8eefe028ec32a6347c206eff0bf6a0"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd069/result.json",
+        "sha256": "e96d26efcb3dbb44a751b3db98e0041015e5cce996b9e5cc2c8b9b8d6beeda82"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd070/result.json",
+        "sha256": "7ba7f3e4f48a689635a43a2f31c2e1d5d0239dbadf8c5c2fba3ad3b57a10ac4e"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd071/result.json",
+        "sha256": "0a54a66d5d6d7a454760183c6a6459cc2d412d37d7b02f9ee02f0b635c3a5d20"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd072/result.json",
+        "sha256": "a74299e2155cd8d1a8e38b697f612c6ca7a9e9902c6d0025d3de9627c7cabcad"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch001/result.json",
+        "sha256": "31ebafd7a590a40b0c024a257341f65b3ad5dd212b4126d4a8ff10dadf5715af"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch002/result.json",
+        "sha256": "685db43e366c527c4322584189f7e8f4a198269e8917f44397b0289a1c69557c"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch003/result.json",
+        "sha256": "4be211ce61e4914cfe34d71f0c9addc84e790dfeed8feefcb4f66973b0126b3b"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch004/result.json",
+        "sha256": "b9a97d26b3ef208878694984e78935b21ea327b9cd125f72eec9c237c59d1602"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch005/result.json",
+        "sha256": "5a8c46cd00ba7a636db3e4164a885900f9e8cc16440aca5f2e5c8518c0ef6845"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch006/result.json",
+        "sha256": "45e5f07801670e57d4ba0cb1ed8dfa6728ba0c221951537fc488219cb16a6a43"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch007/result.json",
+        "sha256": "456649cdbf2e2d8736fe1827972bdaf1cb9ec4d34f964a5f2c01f67fe16e4832"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch008/result.json",
+        "sha256": "8d5a6c4213ca1e4e1968ca4d807654abb7e221a3fb872c88cb96b621cd3b5542"
+      },
+      {
+        "path": "episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch009/result.json",
+        "sha256": "113a0e9b0f0686053dfe39e9070ec66994aa0efad0b1eb825e4e4461c77c6b14"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd049/result.json",
+        "sha256": "2e6c286aa947fe1e970269ea5253b854dd2062f318646ca8fd5d6ca6c169307b"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd050/result.json",
+        "sha256": "6bbb62b02622e764298d97896e6f1f0ca99f8920a6b3b8bf75c6801d3ee69ec1"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd051/result.json",
+        "sha256": "7e172b9cd1b9b697ff60c2a907b9765c8163ad1fce43615273063ff63cb50fe6"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd052/result.json",
+        "sha256": "1cbcf8ac31a4fca5ba638e5bd07fbf48e59dceb3b1e6983d53fb660bc39d1e3d"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd053/result.json",
+        "sha256": "1693ff568bf39597e8d8750fa6c23390a651932560da0af17d3a0b6dc3942a1f"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd054/result.json",
+        "sha256": "564a8ca7c318f65158feff13a8c19204c1e7ec77165d644bfd2da5f3c10c510a"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd055/result.json",
+        "sha256": "b457fc450b374bed3af34c3274b1dcd84c6f5fd130f7387d21ecc4c44ae97d7d"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd056/result.json",
+        "sha256": "00a14cc452471d35a84453fbd8cd07786352a5d8c663539efc2f665d12b63458"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd057/result.json",
+        "sha256": "d57edf376bca44ca07e6f669acb604c36abaddbec35c539738793489964cd5eb"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd058/result.json",
+        "sha256": "c68660ad68b27fece8bf7a50169022e9463e8985d090909aef217e0c8ec0f586"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd059/result.json",
+        "sha256": "ba0b4e9476e8857bfcb22a49952b78e841786b5d7a6252a173facf27e0c6d66d"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd060/result.json",
+        "sha256": "55e6394529820cd8ea99cdd1306a7b71efd6b018fbfc52969b510f0d9dce63ad"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd061/result.json",
+        "sha256": "cae002262e4e542e1a5ab86523d5843e5f32437f1b7e2de272978eb9871353e3"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd062/result.json",
+        "sha256": "b3b5dc2d907cfa56314e2c18954d512dc1fbc51ae0226def5e8465ada57a8737"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd063/result.json",
+        "sha256": "8898ba3ee383ab7c9f28c54d5444ca1df91dd301c65040668665c442093b9014"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd064/result.json",
+        "sha256": "26f2c079fdc106c9c97ee2101f007f1c637d58ca047a3807721b1d3d291a0a2c"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd065/result.json",
+        "sha256": "3806ea51525941efad8eb14e6f3dca5956ebfa5db18684e77b11bb1e7cdd4625"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd066/result.json",
+        "sha256": "35d1e468a06dfdc09ae1520c9351f88393bcbc1c95b6d0ca7abedc9711192e8f"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd067/result.json",
+        "sha256": "da372a08fa11eb9237374b7f7fa91e1c920fea3128c719b69f9e8576781e5197"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd068/result.json",
+        "sha256": "400ccfc612e9cbbec08836960bb90fe5b5f0081b276564e84a92b1e24e37b7cc"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd069/result.json",
+        "sha256": "0211befb89fb4df003e24fa98a0d1a07f806fb4094748502018d1f082749e67f"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd070/result.json",
+        "sha256": "28f8c6e69a1439f606cea794bcae242bbedc77bf55198f030ea6012668688dd2"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd071/result.json",
+        "sha256": "7da0249928074a968dea70b11b24f51bf7e4ead6b7f0c6a76bb9bb8035b618eb"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd072/result.json",
+        "sha256": "fa19d3f272ad9069a2329eccc0653708b5eb3c3b77282c50bd1bf8429e930ac9"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch001/result.json",
+        "sha256": "87497b10881988293e890119bec1ccaa51c74e694c6dfd1ba6288101b1b6e2ce"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch002/result.json",
+        "sha256": "9a4d0077529be7a388c69be02e3d6c3e97a88204586cda3ae9070ad46606c03a"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch003/result.json",
+        "sha256": "98c6036972f99ddf1b654c1bc8f8b816f82924edb042540196a1a33404bef035"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch004/result.json",
+        "sha256": "c79fd268a1a6126efd527b82546c97cbaa1e75b66924f748c06fecd1017e4852"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch005/result.json",
+        "sha256": "27e83bc62cdd60d0264d672303c5a54820db9053f4cd7bd646f4830ad2871d98"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch006/result.json",
+        "sha256": "14791a111358c2e3350541a8449d543155caaa98cc2d52df77fef7a778f9d18e"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch007/result.json",
+        "sha256": "1c548d42749a50eb167ec6a9765531c4671ab8ad5f2147ceaccfa3b0a3cbbae5"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch008/result.json",
+        "sha256": "b1cd66f458a772979c6826ea78121eabd469aba4bb1478a1bf4f0fc9c3325336"
+      },
+      {
+        "path": "episodes/no_report/GPT-oss-20B-2413ee24/ch009/result.json",
+        "sha256": "f0444360a4b92011a9983cfc55d174aff541c0687d8fbd79d95023a5db89ff4d"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/amd049/result.json",
+        "sha256": "6f0a7801c0dd5ab69746a53e284d67081cb26ccd65a1141fafb4b730543664f7"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/amd050/result.json",
+        "sha256": "e2d63b5713c94269aa93bd51cd6961b72b5d261558e28ff6f4444ddbae34ba4e"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/amd051/result.json",
+        "sha256": "172b9ae7bb08e5dff360b69e524bc982b1c5f5e332983ac7c972aad365ada59c"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/amd052/result.json",
+        "sha256": "09cc2ea19b128b103616068b589d800d663688f3c370e92d0f4345a45f56f09a"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/amd053/result.json",
+        "sha256": "bf3dff4ee39072a9cac7b7ed28d9127e19887324e2f65ed1685081fad0a73ed3"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch001/result.json",
+        "sha256": "fe2bcdc9882c9275eb0315a292dd1f9d49df7d848ac9878a284f30343c08e1d4"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch002/result.json",
+        "sha256": "f62c73b95a61252aa2291914bf4106d3d0b01874d0abe78c3ad82c14307b306b"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch003/result.json",
+        "sha256": "5504d203d6d7f88bd1de129e90c8c664c41d5fcaa81f7ac66dea5fdab880322b"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch004/result.json",
+        "sha256": "dbd2c55b05c8897c6c5cdcd38c8c2fabd401e75558ae87327951d2c299e32a80"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch005/result.json",
+        "sha256": "2c5b6c5fbf09d47520b66c552c118c9694792560551cef3bb7e86b7ee82fcc52"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch006/result.json",
+        "sha256": "7951949620dac98fc3912a6df5fafecac231166d49b29b6daf5ac2a85d7db7bd"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch007/result.json",
+        "sha256": "c5f7294b89defdebd29a6126ca6d2d10e60bb3f9e24a8212c193e9f7cf29abc0"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch008/result.json",
+        "sha256": "74bda455fa5bb18dd2d3f57a15c93547ebe239802c4edd53060f3e756a8b031e"
+      },
+      {
+        "path": "episodes/no_report/Qwen3-8-Flash-Next-2827717b/ch009/result.json",
+        "sha256": "5c754f9cd8749cce6c71c6cf335a26eaacc66391fe430b846972beaf1a132d72"
+      }
+    ]
+  },
+  "one_response": {
+    "archive": "results/ablation-mi250-20261118/episodes-one_response.tar.gz",
+    "sha256": "9360abb2c9344381bc6d4096492b70cd50a38b899d6d9344b4a5475d4860688d",
+    "results_verified": 128,
+    "results": [
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd001/result.json",
+        "sha256": "00e6565f60a2cd7cc35b790f7b31f39529129adf6d31dfd4704be1ad8365c998"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd002/result.json",
+        "sha256": "09846d33f6edc267abb768517e78e1764811e48a96fcfef97199e4f84b6fa5d3"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd003/result.json",
+        "sha256": "b772ae4a1197f846620aeb066cf6c3c4f28d5596150272a7a58f04177c2a6dea"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd004/result.json",
+        "sha256": "e79bca483532876b91760d73543e1d7be1435785362b1d7adc1efda74e441d1f"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd005/result.json",
+        "sha256": "6727f844ffc62d543e83dd57077f1589651ed29361a56a96cd86d89c22852c65"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd006/result.json",
+        "sha256": "a4fa16b75b33e4ac8e02dba452c02ae89e49a610770e45ff6e2b899b2815cdee"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd007/result.json",
+        "sha256": "3bf36ec07ea3d35c63ea218375aba8dfb0af350fd5c37c63b72f6edd65d36746"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd008/result.json",
+        "sha256": "36583797e9d275dbb0d8fc65884e273885d155159779e612b01ef94564621fac"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd009/result.json",
+        "sha256": "8d1c5e4d3f9de8dd5b9a14151c236abf3b9c4b269718a865c8c2ecbf1062cf00"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd010/result.json",
+        "sha256": "f4085b3c88180fa0aa31d37a60ef92f6a8eef2380cafea930d87a9bb671137dc"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd011/result.json",
+        "sha256": "3c466053f917e40c86425512bf7f838973cc99a1ca41b96a7672286726b581a8"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd012/result.json",
+        "sha256": "691d3c401a2d00aabd52a70a950a6b86af82d35edf835c646e0a3c02a4206168"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd013/result.json",
+        "sha256": "267f0b52ded1d19fa885215f1f32df66d2bedf2333b40c2b549d9ca0a92b9b78"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd014/result.json",
+        "sha256": "3b70f214495a9455198427157e38189681a960395347501e9ec807dc87e6f0f8"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd015/result.json",
+        "sha256": "3f9cc083b11b64c6a76d150d14a20f2f2635ab8fac97efb01b59d6c8a55ec7d4"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd016/result.json",
+        "sha256": "c6b6930e00db6441197604d33e89393915581bd0a0c87553cf5daf75d1dbe14c"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd017/result.json",
+        "sha256": "e8dfaed7f066a71672a58fafe45df18f68954cf4b14c39ff1fb524c0a0e0fd1b"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd018/result.json",
+        "sha256": "f20ba7f82753f398b58a15db3cdbef6d2919345289b9d85c924f62c94d331364"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd019/result.json",
+        "sha256": "a7db9567f656046b873b7ce99a41c5a4d247e52698627d5039396e20dfdf99bb"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd020/result.json",
+        "sha256": "8d3c022baafe47ce833c8353f7e5eb50918dbe45fca856c659f95873db81b089"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd021/result.json",
+        "sha256": "c1e5007773bd4a8e4fbfc1d7e032257c66b6861614aefa9303fa6fb93b82977f"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd022/result.json",
+        "sha256": "3bbd33b89a6042fd844854e01f2ce85b67a8fa66a510620386b3427b696fb693"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd023/result.json",
+        "sha256": "35250cd18ff563e545d9f132dbe385c9bfac38b75962614d7f437f7c0b169d1d"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd024/result.json",
+        "sha256": "25c9f1b18d23b0d9d28673596d8100b8d5f9fe5d1b53dbe5be065bbaf10be954"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd025/result.json",
+        "sha256": "407760388cba50d4b67f3de7547ec6fcb7b33470d34fe483cdd7988436a93a83"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd026/result.json",
+        "sha256": "61c605a69ce3b623300213abd3df4fe25ef02cfc5999568a07a0df60dabc9b50"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd027/result.json",
+        "sha256": "df678a7a11ec613e5db5812293bfac0bd45af44b91982b13d536d5a569fa7cc5"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd028/result.json",
+        "sha256": "f0078ea8caafbf30c385e093f75ed5d2b5f1341e06caa13fe647a23b0dfc9913"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd029/result.json",
+        "sha256": "2ca152e60f520fc357ace4b4257da1f0807a8562c38c8ef40f26fbd029e6ae49"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd030/result.json",
+        "sha256": "0561f3ad6ced7102c40d6058f9d373ce95b31626ef5151defbae53519bb517f0"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd031/result.json",
+        "sha256": "386f24d411d0811ace5ead2b1855cb0d835fa36892f892dd5c9286f4d0bcc221"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd032/result.json",
+        "sha256": "fda0589086a39185bd61535c486cd83e2da8c97a4ea240084aca862f87e97246"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd033/result.json",
+        "sha256": "6a7cd4e1b74ed456ca021d8a38b0cf218cd5909d44cc69fa8e6537a5b21c19e0"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd034/result.json",
+        "sha256": "22cab02400e1ff6f65be8d2d40475303a65b5263f0d4bf5cb553520bb84e9d1d"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd035/result.json",
+        "sha256": "93905fab12926824c6cf5722469cc3fab47b9c6bd96011309221743e5e5f7581"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd036/result.json",
+        "sha256": "11caee2771ad969661eaecc7afde61fb354160c9fc3b209623c7e59b2f327759"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd037/result.json",
+        "sha256": "3426edb134d6871ae5b7f321e9fbf16488cc0bdf47d7f8363ad63eebedfb3b62"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd038/result.json",
+        "sha256": "a1ce040f9fb6b1585851d3cc747e9a848b81ed8d1524cacb138886cf9155c903"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd039/result.json",
+        "sha256": "39418ed531a1f1e559f316402a59941c7e699a3c3016cae06d689a2988fbe4c4"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd040/result.json",
+        "sha256": "6e6b1c6d5f6dcb10eaf4f2f22ef68013de0bb7e585a739e21d3e797fb3ba8339"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd041/result.json",
+        "sha256": "9dbe941a8c4c95679a249163336482b2e747e77661844c0cab61f9e444e53c45"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd042/result.json",
+        "sha256": "cc60af00e87e096a3ba543451dbbbeb751ec81475997c7a40ec5bcb2fe1f9b2a"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd043/result.json",
+        "sha256": "94cdd3dab38ec60b0c247a1f71abc0497486de2d3c494e87c5b192b25f73fb9a"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd044/result.json",
+        "sha256": "32fbc5bb8a12aeec6404cdb6642e1ecef2e219bfbbd650464432131fb03dc475"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd045/result.json",
+        "sha256": "8aa7bac71e6c02baf930468c8fe7f2300fb541edb03693505a110d6af73149f8"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd046/result.json",
+        "sha256": "e9c3275b676236f245813045309eb6b3ce795916a27083799db4d8990a8700fb"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd047/result.json",
+        "sha256": "07806fe61cae27161466487ea27f5bfef5e242ea8438bebc3db355c50cf55e86"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd048/result.json",
+        "sha256": "70fbfa359f14ad9bc645d051a3ffaa0050f2db40d00bcc73bbfa51c86c28f114"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd049/result.json",
+        "sha256": "4d649908668a509bf424b156e87039c1bd33f1ac0eff4966a26d129d4bbf4958"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd050/result.json",
+        "sha256": "2198a646e37ead4196159302b735534ad7de2a7e40f8039a6358df70938591e4"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd051/result.json",
+        "sha256": "7309409e3af5c7ceb6d64aec8802280b15273ac16571ea4312868bcb2501a7e7"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd052/result.json",
+        "sha256": "8b15af573859fd449748e5d7ec17552c286d319d7e9ce5dcfafe6859bcf6a473"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd053/result.json",
+        "sha256": "ba97834ffda803d203ddf280541506d1d83d8aff579dcc2cebe78caf20eee910"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd054/result.json",
+        "sha256": "6a9aac3ecaded187cf4560bcf139e24e83907bd994b5fdf46260be7b304522cf"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd055/result.json",
+        "sha256": "633c4da4f52b7d2efc882cc9dbd5f09e0ff8063c711c4f0f0c17fca24bdb2759"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd056/result.json",
+        "sha256": "8e6c1a201c67a936828b92ba18f9079917d3539739971f68480a11f6c15a472e"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd057/result.json",
+        "sha256": "1b25cc1072775c89143b7f3f35ed3bce253e10141ec527d6a7ca7e9527ce4bdd"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd058/result.json",
+        "sha256": "73123dc00f7c089dbe488697e3d9ff33180ff3f4c9b149540fde180daabda5d7"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd059/result.json",
+        "sha256": "317a5a1934091b1b4c73f509f27936d46c24c68624f8d8adc79c38d857744148"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd060/result.json",
+        "sha256": "f962206f0cc181bb64eb32b7fb60a4044f3db311077ccf0bb39a4eb765fc8e03"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd061/result.json",
+        "sha256": "9206769d8352a217d58c1727c8be84203ce062610bd20aaec54b75c3abddba1e"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd062/result.json",
+        "sha256": "0576d03675214e23f64d6abb5fb20fe5a686e84dd211207c5b0cacd16566c4a3"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd063/result.json",
+        "sha256": "97de95dc90bc37bb8b17b2b2619349d7e3e0eb8fe845cc671eb330f8c8363246"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd064/result.json",
+        "sha256": "7d3130dd9c148218725811d169aaf1a7f53ce3b0ca87d27511426e18e917828d"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd065/result.json",
+        "sha256": "a57f3d4dfc57f40c1c23ca4aaa452f8253c62a866b4e4ba1e08d07656fd8b8f1"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd066/result.json",
+        "sha256": "6fecb7b5d51e3b2d88314bb72a3e1c6c057339190eb67a15494ee808ff4bdb1c"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd067/result.json",
+        "sha256": "6f60d1c64081581a24c73ae82e21dc79133a23102e794c67711afddf3bbaa075"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd068/result.json",
+        "sha256": "04fe30b51ccdb705e98f60d2ebafd96b722363abec2fe223739a8bee7887bd65"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd069/result.json",
+        "sha256": "3809c8dccb4dec9c7faf64b0af74ba83b01b9b49f1aca2ba4896208b33a9fea5"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd070/result.json",
+        "sha256": "f7d0c35e8d04f3b0818d1730b6be6e3173905421b80e3029b54f237468fcd9a4"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd071/result.json",
+        "sha256": "b6c2fd817469adf84ec5ff6752c8d5c147c8a1533d4f4e1e4d5c4d2b984e8c75"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/amd072/result.json",
+        "sha256": "a85b377e9bf9f6ff479c501fd5574917d7235d816c05dfa4d2e3bad430f4818c"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch001/result.json",
+        "sha256": "34c95e72f3623af91adc2857f2c03b9725044f7fb33b977a746ac01b376f1153"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch002/result.json",
+        "sha256": "f7b6bd9b7cf9955a702e6d0e957700e0f3761e586f7d304a543a1cc269c11c44"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch003/result.json",
+        "sha256": "d30b97fe5af710a387d7d9d8293156d0608047cc9ccbc96c42a8d3724c6f5879"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch004/result.json",
+        "sha256": "18eefec3c92492cc1390b616b0085955a5293ee8065d97e9d6d43f99a777a735"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch005/result.json",
+        "sha256": "b660b9a27ba7c10dda1622270c69078ab995a85bf00fcfd3f0a689f3806ead0a"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch006/result.json",
+        "sha256": "8431d250df31f8d72a5b80b8ada9cd893613619a254f38c9efd81f3cc65a1c30"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch007/result.json",
+        "sha256": "129ac4441e29941213275c32b9aedb2d880a5d83ccdb085dcf78146a81b2ad09"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch008/result.json",
+        "sha256": "d7bd9e592496630de410077ac5aa45651dba370478c8f8cac4aa85beb7bcd093"
+      },
+      {
+        "path": "episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch009/result.json",
+        "sha256": "4b844a007693b974d94ce3fd2a90b91849fc4897d6c911363a477c93559aedc3"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd049/result.json",
+        "sha256": "6897d109639f93b006f1df898db8ea0afe9c5e0147cf627d5c04626c67ea9836"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd050/result.json",
+        "sha256": "021b62192505f916e0685034d7246c38009eff8956ea1eba47c0249296028cff"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd051/result.json",
+        "sha256": "cb161eade71be6b7156b987046f1bebeafc2165a20b578abc40942310ec2d403"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd052/result.json",
+        "sha256": "538785ee55c850964a46d7a6b63eff5ade88ffac2c2706af35d88a1fd7ffe5de"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd053/result.json",
+        "sha256": "1b9348dafd866a1e4a73cd70a7fa39e0b2b53f761367107bf031bf2be14ad301"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd054/result.json",
+        "sha256": "bdea35a6ad92c3b64dcf58025a56fb8d6abd3c8346ebaab8109b20cda0f925e1"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd055/result.json",
+        "sha256": "f5a706e78ac534625416956386a11884f341d3a9fb2990191c161409f4643855"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd056/result.json",
+        "sha256": "b5d3b758f2fe4beaea9d74b487acd618e19dda1cf8397dbec391f1fac40c7421"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd057/result.json",
+        "sha256": "3bedb933af0e66d6242ea41d3d660378c90b5a072656247cd0df414d8529cd52"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd058/result.json",
+        "sha256": "3d0d1f01aeb3556414f7a7f291962515b2efb167d779a703260eae32e7ac1ace"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd059/result.json",
+        "sha256": "2e8f86b586ad0c60574d23f71adcd517e1e8fb288eba84e7ec1692576b01f94a"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd060/result.json",
+        "sha256": "f04a1963310ce4a9ef93c2e7d6fbcc83395d8e72d0d1f3008d4a50a55b8bfb8d"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd061/result.json",
+        "sha256": "423d2ab9e865ee6d3b6dde9d2c406dcf578a933230ef042f514ae2e62909b7d6"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd062/result.json",
+        "sha256": "d137981ea5d4a06f14b646375fa8303249bb5ef1ba08a278fa123a220c700d85"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd063/result.json",
+        "sha256": "f08501928767c879d84cb137ba3880a4f910fa875d6779853076ab6484cfbecc"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd064/result.json",
+        "sha256": "6030fce742c90b0b7fd3c25bde567b488fe9321e49d24e2223d5da4760e4217e"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd065/result.json",
+        "sha256": "414fc180d58405e0fb373870e6f5ac9463a996ae5ad73f2b27c8cc291fc60490"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd066/result.json",
+        "sha256": "823f9d64c209f400c4ccd80a43dbdf51fecc2c33fd61a5c7a77f05a27d56f50e"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd067/result.json",
+        "sha256": "9d1c9adb3c9fd9946a65aeab412e5029927c190e9d18cd4a90a15fbeece61402"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd068/result.json",
+        "sha256": "db4b1edc642fc160fa405eb0ab926f2c80b8c103bf841cac34bb24829654f0d0"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd069/result.json",
+        "sha256": "67e1e9832ebae18b84a01e18b75d0780301e84e124f5d2d3ff5b2cb1fd285152"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd070/result.json",
+        "sha256": "ebc62ff62c3726ee00638615ac0d0a49dd1b68e52b02c2130c2a020ff6926bad"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd071/result.json",
+        "sha256": "1cdae99a6b803097c546a45abe358e9c699c794da3d14c9ff107625c1afbaee9"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd072/result.json",
+        "sha256": "51dd25a1d3040fb567978c41026cf631206d1e94cec75b1190463abfc3673498"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch001/result.json",
+        "sha256": "dcbf83f33f4ba3f31c76ca447d3ec5017286f520a919bd84def2fe225b91e9e2"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch002/result.json",
+        "sha256": "d8bc18a7f5d6e1e0c4a86062a20ebe6810cdbc2730711a1408bfdeb344608c56"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch003/result.json",
+        "sha256": "fe0b80b952acc4a4ea3fe0e1a2574f3e068ac3766cc08f179b901404fc98dc0b"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch004/result.json",
+        "sha256": "134552781836acf61bbb1a837263ac3de6d2a7f72785d96c9acbd4bafa79a002"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch005/result.json",
+        "sha256": "9acead16304c6a3b25632a2f147202ae48d0563ccf3efec4bb4664d0a7396ca6"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch006/result.json",
+        "sha256": "31df14d360a38fae1ca22fb7346c3def0b75952c71b63d15f2f1be5bc7943f44"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch007/result.json",
+        "sha256": "36c8eafe9ddf9f002cad8904c84fc006b5a34cc71c8ee9d3ef853558960322af"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch008/result.json",
+        "sha256": "5b5be00ca1f6675037978093e9df90688bdb2255ec4a751ecdf08c130ff156ba"
+      },
+      {
+        "path": "episodes/one_response/GPT-oss-20B-2413ee24/ch009/result.json",
+        "sha256": "08160a078602c4f6ecef534fecc6a0105c5300c8328745233294a58afc742edd"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/amd049/result.json",
+        "sha256": "b66e102d80a79746da35f898f4c1ef866396cceedfb03b1f061b06efc5167d33"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/amd050/result.json",
+        "sha256": "64c0275d56481e2c5f703da703889e5752ee0428ecd41e5151bffa5e009784f8"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/amd051/result.json",
+        "sha256": "42e338fef0e52a29284b26e7be5d72adf3a57875c3eab2c13648f441cc72fdfe"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/amd052/result.json",
+        "sha256": "e3c27c9e2c16bd004283f840f8ff744ba00914bdfbefa6279b1d90433b1523e2"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/amd053/result.json",
+        "sha256": "aa9dcf90c6003ae4603e1d642e40e30dd18f47f4fd18fdd9fb5be9b6a562f7f9"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch001/result.json",
+        "sha256": "e147499feb4ac7a4bd299c9a576bd4da71911a9761cfdac1e535fdb046c979db"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch002/result.json",
+        "sha256": "633b0789a536fcfbc4a95d8c906b137bcf15124ffec2d893177a7d9aa36402d4"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch003/result.json",
+        "sha256": "676843d93466fed0add2280824ff43e732505817c5aceea2c9f8d60c16e770ec"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch004/result.json",
+        "sha256": "7f007ebe58bbf1a1392e5ebc226114003cd911da4a29d3eb3edb6706e12bbf10"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch005/result.json",
+        "sha256": "25bda2d5e547c59f2c389ba6c7367db24b1f436fc6478ebcd0aab773b861a0d6"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch006/result.json",
+        "sha256": "b6985cbcdbe1d495381d54a59c086349584b61a6ce5f462b9eac48c6f6e83a11"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch007/result.json",
+        "sha256": "24415fae0b31bcf59021cc5e7e94b16ed8cead79aa68f80a6179a05bbb7a1fdd"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch008/result.json",
+        "sha256": "15c38ae6c217b5425202480d77d71dba4deee0c1e6a1b1c829a257d4854364e4"
+      },
+      {
+        "path": "episodes/one_response/Qwen3-8-Flash-Next-2827717b/ch009/result.json",
+        "sha256": "106b993bdf273c2e7b9bb88d81abd8bdbad73c081ee3eaaa574a07758b353340"
+      }
+    ]
+  },
+  "self_review": {
+    "archive": "results/ablation-mi250-20261118/episodes-self_review.tar.gz",
+    "sha256": "11e84de0d152d2ec897612c11801c502b0be5c25f0b286181f2e8200053d4fe2",
+    "results_verified": 127,
+    "results": [
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd001/result.json",
+        "sha256": "87600748e29c94e54a3cb4e9b3f1eba74af14f5227687f064b22b973feec2ba4"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd002/result.json",
+        "sha256": "55e3f6b73fb56e7c4c2d1d60cc4760e53422e2b5bf76c8375247a159751ece22"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd003/result.json",
+        "sha256": "f1e648a76be6ac05d0421b9ec6b4230a1454ad147348ee0ba7215a547ad2c5ea"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd004/result.json",
+        "sha256": "e8babd8ef5ccfccc03c7ee3bea04f95e27f6355581e22c1d4ac666f410862153"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd005/result.json",
+        "sha256": "75d215ade28deb213423c84eceaf40f4a84b54e72831a38d09251f0bdb2fe8be"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd006/result.json",
+        "sha256": "d68c1c42e02e66495c2e7513fd8d51ac09e413e7073ecc3ae7f1b9c8495635e6"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd007/result.json",
+        "sha256": "8c87892b5d3b4f402593978dd47a11b8a2cbbf32a1fc189bcba1c100928efb13"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd008/result.json",
+        "sha256": "054dd5191d888bd8d7f371959b5c3ccd2ffe28fad0da7d64dbec3cf7d0f05e6c"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd009/result.json",
+        "sha256": "4ec0eb72c837fa8525ad5b83de82622c2a0691ddb113b0a1ab6da0c082d14c6f"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd010/result.json",
+        "sha256": "c62f254f49267280a9baf8ccc700f652fb7f6a37ceb2c200a963325794bc955a"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd011/result.json",
+        "sha256": "8a842dfcd1005aed1db50f66c4f12f8c8afaa8578bc822f3d0d89c20d527a330"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd012/result.json",
+        "sha256": "9784c8cdc4e432912be047528e7dfbee2ca2f1aec210388939d010b8773743e8"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd013/result.json",
+        "sha256": "7ffecebbc537ffc34bc925678600ec73c1ca1b1c3370c991e8303dd6bba8f0a5"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd014/result.json",
+        "sha256": "bc0e32166c372641d6350b85d11475d3d998f3a20665742c74a2e14c8ef38072"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd015/result.json",
+        "sha256": "400115c4e86d17dc49d2c70c33ba84cf9893a49335f0988c34b0b03114ed0d44"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd016/result.json",
+        "sha256": "de0e79965fa22f4a2540d997391644331cd773cb49a194142c8e2a8907d24120"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd017/result.json",
+        "sha256": "e824e7282fde9017f4da349f9b35ac086f32b415b49314324e1c53e905cd0fcf"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd018/result.json",
+        "sha256": "2991736784f56c2e2f626c3b3f9a0de527db03665278a0fd33d09c82f88b326f"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd019/result.json",
+        "sha256": "a2a2af1b8f8d137a984abb9534ac407c03f412080a1cc050b37ba4517db22eb6"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd020/result.json",
+        "sha256": "0310502624de8c042272b3bda67614572ab304fdd2f8001443dd4a76ea29cc8f"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd021/result.json",
+        "sha256": "1cc40544e4313f1e6e842e16850a0240b6fd7129de3e5592e8ff46f80ac1b8cf"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd022/result.json",
+        "sha256": "95a6ea04a3896d67503ba6241fe760813ba29ba88d3bf526585a22c2a2088748"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd023/result.json",
+        "sha256": "9e258e1fa94df7bf9d4cdd700d3c97051868a59d937a5674f8345b2a688309d9"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd024/result.json",
+        "sha256": "a81108e92f6583fa29bf3fc51aebfc6e6f78ecc2e911c789c02f11545f254089"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd025/result.json",
+        "sha256": "c83afae3978b0260d7b4b5d7387e698068211a925f7d20a0fe56a841ccbb895d"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd026/result.json",
+        "sha256": "99c274b62f7878e4c0121fa1d69199a0aedece318edaf89baec4ea42d4ce7d03"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd027/result.json",
+        "sha256": "327749a8f2b452ee46de9ea2f68c2f38169ed6c02dea2b3a8f4e077306ede817"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd028/result.json",
+        "sha256": "80822f93dbb76d57d74f793f5f9ab4ba3f294b859640f36340f4d37d51650bad"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd029/result.json",
+        "sha256": "77efde039b51e7e2c37a571a4ac0b55c04e2e8e1eeb1d1ec5ea51fd8d37cb2b2"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd030/result.json",
+        "sha256": "42592a9325a01302e3282957340289c1d38a55f72b0b0217cc6557a91ae73539"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd031/result.json",
+        "sha256": "ab68cb29aa60bffdd8aa6fb76258c579e7615104c44194016f188c83e9c949cb"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd032/result.json",
+        "sha256": "3ef06839f1593368ad066d851bc391012e3c8e166b1cfd98286e7d20f83905f2"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd033/result.json",
+        "sha256": "a3c477d1265633db831c889a973ae544e9e43f6b6eb713ab27185be026b7f8e6"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd034/result.json",
+        "sha256": "0f3f0608043975b38052fb9097bc29f452a951fd189949940799a1c6a8afed4b"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd035/result.json",
+        "sha256": "a9400328ca9164add73df919ddd5a54e49067af8cf6548fbab3517e727552250"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd036/result.json",
+        "sha256": "2ebe471bb220da7310edae9bec91c94ebdc6f329559ad2a3f74de850eb22ed15"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd037/result.json",
+        "sha256": "ed291e843df3b96807146fa7230dd5c57d1c64a0366fe6ca554f1429e4e1717b"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd038/result.json",
+        "sha256": "51d43fa5dd782e5fbf920c59b78afe6ca199e32f1bb9eeaebeea8e7ab20ef853"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd039/result.json",
+        "sha256": "3feecfb2c05baec5d995afa8caac43fe207ed0bb3839a8d04c4324b21f6481e2"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd040/result.json",
+        "sha256": "597349c65a4f69cd13b4c851df600cabc8514b36ee2a91c748431efbb665dbe8"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd041/result.json",
+        "sha256": "291f4f4ba5e46e246a5dc45300c4eda0b47acc8f5544cff1f6bd13a193650a61"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd042/result.json",
+        "sha256": "1beac03d05c1810c1e3394ce0ebbc20e48ac183a9ef0d653e5653abb0722d186"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd043/result.json",
+        "sha256": "8c086cc0a23f2532812a0006e857c14efd0159f2d5da65219b2ba38ea31e6769"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd044/result.json",
+        "sha256": "eb95880201388c6cdc9eab84eb10835cf406d5d2cf64e33f725eb5f525bb436a"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd045/result.json",
+        "sha256": "feb7eccc05d8ae11d6d19462eb24af2cd3e92667853057e93492e91f5270a55a"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd046/result.json",
+        "sha256": "fccef7f79cd08d331ab1e8a9557978c3c82e65fff124987bf9c0279597d42fa7"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd047/result.json",
+        "sha256": "2481cc0a658e1de36390dcaca9a96c09b4d15c853da95622d32754bda42395c7"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd048/result.json",
+        "sha256": "c2d2fd750d2b6ba6351e1bb8cca47b784d2edd01551b405a95d00982abba03c8"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd049/result.json",
+        "sha256": "dbe4d89dee0117bf0a3b7de06bec61ae58ad1eef6ebd7610d080d82bdd4d4b09"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd050/result.json",
+        "sha256": "a4b3723ad2a5298b8011ed598ffd090448a7c09f9107a692233acf3dc61e2a68"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd051/result.json",
+        "sha256": "97707059d0e4cce3d61e25a7e87ba36866f818e2595cda2a56cca6635895ab63"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd052/result.json",
+        "sha256": "17b1c14477fc7a67fd351e21ba87cef1e8a2d8bd180a56a3fda69c54f81c7547"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd053/result.json",
+        "sha256": "2636d98cca3b6268f1c637ad6671f7b477af9be02f4d3838ae5eac2426e0e8f5"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd054/result.json",
+        "sha256": "3c15bf7740d133ca149f44414a8dc54b82039020c052c08c62a7005b0aec3bfd"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd055/result.json",
+        "sha256": "d351533891a0f36c86de382a18f36f6c02e7a39ffe2e9ee1450e95f58aee9d37"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd056/result.json",
+        "sha256": "bb6bd3a8a36c90c4b05c2d8523b45e95091dd869c75855296821789fed5b2079"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd057/result.json",
+        "sha256": "afacecca6c59b72f592b112da37b52487cb1e8ebb35c40c543991a7c6ec51d6c"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd058/result.json",
+        "sha256": "8fa279f0058bed8c4ccd7b80b186317b3e2548ae34a6b62f732bfbc5f3fb53fc"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd059/result.json",
+        "sha256": "c819bf4dc6900fb788c468b2cc232c1fa4bd1ebda7246047f0b738e8a711e546"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd060/result.json",
+        "sha256": "b9ab0fd86aa98e4886bd8e5a2d7f59185dad8c860be094a42f63dd9d77338c7e"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd061/result.json",
+        "sha256": "8634f0faa5bf83d981bd7558172cbb28907de3438384b378d88c981b288d8ec9"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd062/result.json",
+        "sha256": "758ff569ad60eb48300082cf18ce426ffd5dd521a7c046bfe51fd4569f4ae8ad"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd063/result.json",
+        "sha256": "41fad3eb754cfbb495a99693b1815ea3a730d2ab5b8ea57c215e430265388c24"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd064/result.json",
+        "sha256": "fcaa1aa1c31699dc65e9fe4e10b7ad9aad855dd201da0c9d5aa96927b4b63d62"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd065/result.json",
+        "sha256": "0fba5a107238b1f435844bf254c6dda4d465e821c6c14c1f4120f65e73fd3054"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd066/result.json",
+        "sha256": "e65e78c106fe6c92cec5cac402ef34085f12ada9516cc6f05fd2fc08afe39c9c"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd067/result.json",
+        "sha256": "e769228d41458fa25f63851a91190852808303ad78eeca2434f2fb824c6ca091"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd068/result.json",
+        "sha256": "2d81f6a45c92cbaac8660fdd119b0126957bcd344a6e33c706222031152f6c4e"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd069/result.json",
+        "sha256": "e7974be15100171529daca726b22f6b4a64a93d3c8b0b80459fc140d0f609a77"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd070/result.json",
+        "sha256": "74211d78f294ba984922e9b108c8c6ea87c8c148b3578e5af467a7fe7537b8ce"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd071/result.json",
+        "sha256": "156f2af3b55dee7207cd084763a153b005c9015724432eb8ec3b20c3130e0f80"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/amd072/result.json",
+        "sha256": "14499a6e88a2657adf180ea846ca638be0b637af0fd9b7dc5b056173f1bfc65d"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch001/result.json",
+        "sha256": "d5107d6d79268dc4c426d51f1f0118dc421aebf25a0184160497e881ab5ec47f"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch002/result.json",
+        "sha256": "26ab83bb81f487b451df4335bac2accf896dfbacd7984ef1b49d3243b3a5c5d4"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch003/result.json",
+        "sha256": "5b972e1ed691541539ad3e37f5b1ada891f38d359697fb2c21710899d028a804"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch004/result.json",
+        "sha256": "f4a9d3e6d507ae75114094d343ae417e4aa98c4caba28c3cc250d360f91cc734"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch005/result.json",
+        "sha256": "ea5d5807ed2a05999dafabcac0c7241282090c2b3546c245c48642f5878dfedb"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch006/result.json",
+        "sha256": "0c95c55fd6d37ebb82b0defc7d527a5252c17390aa7cd12dfecee1a8373a83ad"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch007/result.json",
+        "sha256": "5ba7f1767fef5af5d392c60f344768ac9abafe1ed9ceb059bfda51275ff626cb"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch008/result.json",
+        "sha256": "fa86b6c8a171e44d526aafcecb0d59dab052b46abb91421bbc3f199d7ce2e573"
+      },
+      {
+        "path": "episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch009/result.json",
+        "sha256": "5dba5b49abd136c07c956dc9354da4fad8784924e8ce9dbbc24d5be382f79814"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd049/result.json",
+        "sha256": "ab8f56ae5affa733e8497ec188146c223162cec5dbfba3c93f8dc02d089a1106"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd050/result.json",
+        "sha256": "81b2d391dbb9692c71eebb16bdda1ca95b907fe738c7cb54037b154eb6d350e9"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd051/result.json",
+        "sha256": "83a3c485dee1f2b7e1ccba524e5d7d57e7b37c249c49127412a7685f607e26ea"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd052/result.json",
+        "sha256": "615809eb57ae2a4124aa2894d283ca85b2889d383d38a0e6bd168586d8bb69c9"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd053/result.json",
+        "sha256": "a84042a1f8d019b28ab4cb59f24fc6b64e302faf8c89907318598afe8df73950"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd054/result.json",
+        "sha256": "25b733882a5b257ae39cb83e6b4e3281c077dfd83528c7dd22bce682562cccc4"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd055/result.json",
+        "sha256": "f40f25c32870a73a40d7f8e0c00fd43c2465e0da712f479595122b314b6c5443"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd056/result.json",
+        "sha256": "e1aa7f271a9d3a2b5cb2f271074e9cf392e1509ad77862f16a868cf2814935b8"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd057/result.json",
+        "sha256": "917a641bab38f553946a4bb4d82267b271f558fdab3c5fca4c48aed7dfbdf98f"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd058/result.json",
+        "sha256": "fb886dbb2c61a20c63791e98094b724018eb28a85b400959dc8e558570350acb"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd059/result.json",
+        "sha256": "f7a6f81833c0b624428bd6e71d048912aef4176fc2e2ee3375108d9d3b20d1ab"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd060/result.json",
+        "sha256": "cbdd38a2a5849b13a7168df8cb33a81c4776f9685a39652cb25d579d6d4a50e2"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd061/result.json",
+        "sha256": "5a804eed529da7fb087d09a413f57ea1d44f519d1bdfbe542a8133f6e53811d7"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd062/result.json",
+        "sha256": "10209737b76e36d51fc013aa93014241e14ce189a0c7180fa22afdcef1ca8d88"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd063/result.json",
+        "sha256": "25f83b01fcdfe96923126bbe4754a10a2a70e44350120971c672fe862951d205"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd064/result.json",
+        "sha256": "327b7f3bb76656f0da8e756363cb18051d780889567f93cf3dd611b04ef4191d"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd065/result.json",
+        "sha256": "92f1f1d4070605ea8812f46413078dc2688e9f95281b775232aaf99cb21869cf"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd066/result.json",
+        "sha256": "2e5eca2797fcc6f0dd8665a8cf5e2ccd1b0566af8ca8edae52fa0d217e04258e"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd067/result.json",
+        "sha256": "519019eb128cce87e84da7592ea86a69a9a6d17f52c90eb453329fde6b5e090d"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd068/result.json",
+        "sha256": "86523f511460df54d488db3291efbb32aa94aff1723fbc3f244a07309c6744e6"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd069/result.json",
+        "sha256": "706957e21ebd483c9bfdcf3b029da871d8eeba5fe3790723249768c031bcb15e"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd070/result.json",
+        "sha256": "8c36fcc9cac215acee8c3d95ce6ff0acada903a402e884f7887bde189cdf2278"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd071/result.json",
+        "sha256": "18fa5b5cd218bf6fd34ca02dae894fd9c157ce8a41aea9c1540cfa923725c29d"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd072/result.json",
+        "sha256": "48c2850872cd5e31988165bc28370e252020194812fb1dfe097d031742f84246"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch001/result.json",
+        "sha256": "d5f80b9abe1c56721d37ea49faf027d6b966623adcca4ce9e2f08cfc7e210992"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch002/result.json",
+        "sha256": "4245e2708c1e4bf5c3fb4d3255e1cefd95060afb5152d7ab1cf72dbf2871b9de"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch003/result.json",
+        "sha256": "c71ef172306a53ff8ffae37c575f9e71cf04bb1c9de70afbbe0f9dbf3c0bbd3e"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch004/result.json",
+        "sha256": "d837161c478687445eacb1f3b0c01064494ec6e4c590dc0b7e7f7252649a9a11"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch005/result.json",
+        "sha256": "819bacfb3ea7a85957c5c3578be7cb56cf20a030403e3fa13ef8f7c53566a62e"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch006/result.json",
+        "sha256": "b7067e4e8a69efb8879f11b82ee782b4db70d28cd082dcb016e561acb13c48bd"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch007/result.json",
+        "sha256": "0c2dc6e118fa1615caf29489c22ef1c4b54188bed5809154ea2fce8e97b0c4fc"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch008/result.json",
+        "sha256": "33a0ffad72af79a243019fe1c055ffd5169534191ad73986efe58f51bde6eabd"
+      },
+      {
+        "path": "episodes/self_review/GPT-oss-20B-2413ee24/ch009/result.json",
+        "sha256": "2b1a08e099c25ac81bcbb902e353f61bb2f45fd3dc42cfc52a361287a59c4eb1"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd049/result.json",
+        "sha256": "1e5509d0ea576c05e9f6326a61ecdd1ae8e75b3d2fea3678c2fb06780e506027"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd050/result.json",
+        "sha256": "ebd2a927e9f6cb952dcc0bf7c9782da54d624de2a6d2320743add491d2a36654"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd051/result.json",
+        "sha256": "05efdb7a315121bed983b6114e29d8a1c916fce83799aee049a331b68bc5c094"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd052/result.json",
+        "sha256": "277bfcdec117e0ce5a2d741a4d9ed6dae845e6443de885cb8065c40995010150"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch001/result.json",
+        "sha256": "d85662b847ea355a5a921dd69e4af0017b83938b87144acbe26133b2c5142af8"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch002/result.json",
+        "sha256": "1f4ecc442ddf0e91299b86b2f16a901e7fba56a5e7bb0559cc8c3880efd41761"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch003/result.json",
+        "sha256": "b26d4985630aeabace6dc2c23ed598619a358977578081f89520f9332b02b578"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch004/result.json",
+        "sha256": "98a800671917ae676e2c3d292f062970bd255a8fc83fcfd34b64faf8cc9c0393"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch005/result.json",
+        "sha256": "71bd425a1c662781b878492561188d6db4262bb804125f277feec3cd6596748c"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch006/result.json",
+        "sha256": "81a7ff4f70821da21ec144ce0ddccc5f3c1d4238432e179d8bf288212fd53773"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch007/result.json",
+        "sha256": "8cc91e45be847a3689effa4f78776aeea789b72eb49bcceb00380cd3d10ae5d7"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch008/result.json",
+        "sha256": "cdf2c501b687e82d09bcd2c14b487a916d96491e06126bc1695fe36fb67a835a"
+      },
+      {
+        "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/ch009/result.json",
+        "sha256": "1da17bddf47b8b68496472e240f6876c0593cc6ecffe6d5d8ebcb80696ba105f"
+      }
+    ]
+  },
+  "feedback": {
+    "archive": "results/ablation-mi250-20261118/episodes-feedback.tar.gz",
+    "sha256": "307ae7b4b5a9bed68840985124e75fee86eddc52fb54b021a5d2ffd367f3e0c5",
+    "results_verified": 128,
+    "results": [
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd001/result.json",
+        "sha256": "463f8433d52900922b615ced80ed0981a9fe4ff45f383c3492465ebeb04521e7"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd002/result.json",
+        "sha256": "907932db3113c5d128f6e9477b0059fde0ddf46834a865dac43b8e0594cf5376"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd003/result.json",
+        "sha256": "3d916f30536c03ff1f01140a6bb60cb60c2feb1a476cc6a367d72cc1ae6aa4bc"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd004/result.json",
+        "sha256": "4ec05665706bf2351dfe74ff04a3047f86c0ea6c93a6152757a90184944fe71d"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd005/result.json",
+        "sha256": "b3468a35067692593f6ea2073098ededc85b4ca41b6a430ad6a92b174ee580ea"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd006/result.json",
+        "sha256": "00c5d18655559cac199ec7294b362984956bb40edead9f201a1bf42b4f1d4e05"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd007/result.json",
+        "sha256": "a8e7de76c5bf729c9a204d8c622077969e458614a7e9919ee23bcb775bb593f9"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd008/result.json",
+        "sha256": "9965cd4e5fa422f1a50c02ad855ee8e04bff5e59523d81feb2e816ed1ee61e9a"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd009/result.json",
+        "sha256": "151afeef90729c55efae80bc38467498361d0983f51be977b6a022f39468af10"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd010/result.json",
+        "sha256": "070ac7f6038b69aaabe709ac2726646da8a5f1ce153c2ed63a7386b9db4c86e4"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd011/result.json",
+        "sha256": "c05482acff96cdb470a3aa963fccd32ef58faf1642598fdc49ab40fa6fa05914"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd012/result.json",
+        "sha256": "7df871a5d3f6c825127498a2c9a5525ccfbef51fdad2eca30ae29b52c3fba6f4"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd013/result.json",
+        "sha256": "fe28d7196a6b51f6a069ffebbe573f08a1c46b5bb537f01a6fe5186dfcb525aa"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd014/result.json",
+        "sha256": "5981d353d10ecdd96988dae804076f8c2422d949b2205e12239cd8572ea47972"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd015/result.json",
+        "sha256": "148f579ea7445e0baad8fe2396c1c58852ddc40eae02ae71832118b1e9b123b5"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd016/result.json",
+        "sha256": "c04d0af744b8d28a050b736a43fb572f28cc4e4f5e24b3ea1ce45c4846b5b4af"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd017/result.json",
+        "sha256": "7f8788a768dab7d417f522722ab45956f15a3ed4721117d1f3ab79c5917e66dd"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd018/result.json",
+        "sha256": "b565684ea16fcde40b530151010f75e443c3d135b8c690bf2613affc198a5204"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd019/result.json",
+        "sha256": "d19a562fafba2711e32be3526763697414aa39ed14c9c26b217f352e45203a7f"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd020/result.json",
+        "sha256": "17432cd8614ae8f0f7f399620d4ab138db079032eee4e247cebaad5c38bc86eb"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd021/result.json",
+        "sha256": "1a23dfc7491ada236c42b036c990f938f9e200e945d73fabd63f0011aa1de7ab"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd022/result.json",
+        "sha256": "afd3089aa6c6a1589681f622c492ee3c5f4dbb772fa98519a6b085f0c34f4f89"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd023/result.json",
+        "sha256": "810dacb7b2c4dc78bfab5a56ec2c6b556662d7792fe6e72e14d53fbcb1e134ce"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd024/result.json",
+        "sha256": "3bf29a31d4a9d4c57c0e91969d900770f77977583a835d5b572c076ff50e660e"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd025/result.json",
+        "sha256": "af5f53dcdc3ee64fa83c1ed7317bfd7d92a7a62e2e8c00fa3ccc8113b040c3e3"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd026/result.json",
+        "sha256": "c9f82e81f0e7006271fc609c6e3d21b8f7be2cf821b190aaee809c7e9c15e24a"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd027/result.json",
+        "sha256": "de0c3b7b830c5f0bdd1cc3d1d3cf5750e8c2a6edda8a46d09a6c6152bb9f0506"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd028/result.json",
+        "sha256": "876ef03cc10d2e2ee366ca8c824d8733c2e7498dd25817a9ab9e6e1be6003c49"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd029/result.json",
+        "sha256": "529270a7b7b1b7ba198b4d8de9945ce3fcd9a841c1c1564f12e714b8e198f163"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd030/result.json",
+        "sha256": "ceb629b5c2e353a06f9583f98f275cf2e9e6852a90a9857970b0f03e2c8e2f04"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd031/result.json",
+        "sha256": "cb1d54d358b71848f48b8c56f49cd0125b4b4dab66ebd31990b162a511f2217b"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd032/result.json",
+        "sha256": "9baf2c12233c8aaa23e4316de66017a666c2bf10e11557207bb456a5e58808fa"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd033/result.json",
+        "sha256": "3192626115cdc87437fc7754098fed584abe054e8223e392e3085a9044fbcad3"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd034/result.json",
+        "sha256": "55590bd680991dc9b665581ab28351faaf87177fc0f28b0c6e0fcf232a39d456"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd035/result.json",
+        "sha256": "a0983161c1c8eb4196d5b70982a5b76dc136ecdf4fe6625b366b28786470e49b"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd036/result.json",
+        "sha256": "5971e218789cf6e668e8dd77fc053e3309c88ec39956d3575fa317d8a2afa0a1"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd037/result.json",
+        "sha256": "80364ca2e48f1adc3e4af8557dd55cb6306f84be40b821e841ef750320d4ce02"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd038/result.json",
+        "sha256": "ff58df4739acd8eb5aef5705afd387f77ac313d991f112ce01fa4f2a83c9d14e"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd039/result.json",
+        "sha256": "fdb66af5055369878ec624390d9079921e9368a5c37da55d32817a8490866848"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd040/result.json",
+        "sha256": "aa99dc3683880fc3dafd6a11176452ab941bf928bd98a4ae8273fae42893d1ec"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd041/result.json",
+        "sha256": "ea62e9838a97ff79e79fcc52b25b7f3a248d99555d908a656f8202274d188179"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd042/result.json",
+        "sha256": "376ab4bd2aebc5d516ebecddd905e3c2ee2fd39f824a599d5d366950cd317664"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd043/result.json",
+        "sha256": "644b2d2c23d8cfe6c7afab1872c305d4a0db6b0ff5d8c858eed080815ea021b9"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd044/result.json",
+        "sha256": "021146de90ccf2ebea58bcfd2ea9713cb6099ab0b13fd3d6cf55fe218a35cb69"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd045/result.json",
+        "sha256": "9b798f6559b6268ef40d7b65e75296af8031e63faa333166d5659d7dc509cf7e"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd046/result.json",
+        "sha256": "5926c5ddadda1c222fcfc81fa449e4c56b9891da5e4607518688da8efb58881a"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd047/result.json",
+        "sha256": "45721242ec8db5073cb863e90ccc4d4fd68a9c51edb5ed67c1f0b4ebeb3e40ae"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd048/result.json",
+        "sha256": "38d929d0df262ac9d501b4c46866344d974f6ef2b4881fe859eb6ee987464b3e"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd049/result.json",
+        "sha256": "01d7c661819d0aebf72447d8edd2ad3d685bd1e685c595a71aa41cc8ef432037"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd050/result.json",
+        "sha256": "2d31dc8fbcedbfab75fb5b6b6a8bd6068fc75042d7c1a6b949c65f474d78f76e"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd051/result.json",
+        "sha256": "9950286650e266f5698ebfaab2e4431e0cb861b0924a9a74bde935e6b8f58f6e"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd052/result.json",
+        "sha256": "48e649fa751fdcad13d26cd488e8822c2f57f63f6d31e8f65660e5d558ab97fe"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd053/result.json",
+        "sha256": "5ad3b170c91cbf5abc49d4b95f8fb11c762c68ad3a1e5a6a05d520592e16b52c"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd054/result.json",
+        "sha256": "8633608701b2f6ebc6b29b10bbc9c3e1b00b479a3e27280329aa52b16f19dfd0"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd055/result.json",
+        "sha256": "95d16acbb331de0eed65959d0578cd8e49edf55ff1deca3958becf9a688e358c"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd056/result.json",
+        "sha256": "0134e6067f8f8c85c0009b0022ed5dbd3dcf6cbd57a3007384bb9722ee8268ae"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd057/result.json",
+        "sha256": "8195c5a82f2e47b6761bbff9f4e6166700fbcb3de08b47a29845cedb371e9f1f"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd058/result.json",
+        "sha256": "9e0505486377cd7495ba3f36e56d48b85d43d5ebe4acd7ae7831fce5d6e9a908"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd059/result.json",
+        "sha256": "9c357223d666d2c193a52161bcf547ba1b228285d52827d30495a0cfb00dff25"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd060/result.json",
+        "sha256": "144f00a6897623861a0c11dafab42ac3ae517e04a4c0e4b3d7734474d8d2a4c5"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd061/result.json",
+        "sha256": "d6b5f7cc828365136c7f9f6c3cd61f306b91e42a4e9f6ae40c16f47c09048d1f"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd062/result.json",
+        "sha256": "dd1e0f1f2eaf8b04ad678d3e68f6b330d9169674cf933271eb345fadd1a05f4c"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd063/result.json",
+        "sha256": "07a5da3407fc7b9b7dc68e481fccd6f9900bc6d0b761a8278ec942dbb7b22115"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd064/result.json",
+        "sha256": "51db4f54c5f123cd20dbfc3ec9afa03264565ae20aa231c2f60cde1ed8d0ae86"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd065/result.json",
+        "sha256": "2d2c945aa01258a19f4968a428b0d95474038c99593d675a7cd5fbdeeadfc7d9"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd066/result.json",
+        "sha256": "3b394630b1640a1881acb4b6bed4e84d92854726b73ea9fa80782c8f229d6b81"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd067/result.json",
+        "sha256": "8e533181ef53ddc1a75033db77f65fd88f51628092ef71408c2da3720e7055c8"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd068/result.json",
+        "sha256": "b691fe4203d29c5d83d42ffb1b21b218ef8ca65b43d452709eafb3e872c25b6f"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd069/result.json",
+        "sha256": "ad542ed4b198229ad943cac38053a3978b1b8fe8fc3219d897c1cac08838b5fc"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd070/result.json",
+        "sha256": "6d38fbd559c909132f8858220408d780bc4f2b49f47950252a1226185a18d89e"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd071/result.json",
+        "sha256": "1c1744d252b3d25f49853ba3cad0416e617b6367fa2e82ffb55665ad793d894b"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/amd072/result.json",
+        "sha256": "ace45ee28cff9149e18ca42fd43739e6d2cf1564e6a36a644b9ebb7ff3d42258"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch001/result.json",
+        "sha256": "ffa2d303521dfa14651ad9c443bbaa46ba233705b8fe52da9cdf3d8191e8f684"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch002/result.json",
+        "sha256": "918931d56fbaefba985db3f1888f922a6ac7d1733d2a589777bb6cc886ae628a"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch003/result.json",
+        "sha256": "5680997d192f7065ef378ad412537a5ca4a8247c218693017507fe935f9725e9"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch004/result.json",
+        "sha256": "808b5e4af9547b7828d25eff04360c54b844507d5de8c1598b7be8cb396aa68d"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch005/result.json",
+        "sha256": "c054041605862326ae13d870c9a0289788a0ffab76b736cf7d0f36c407bbfefa"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch006/result.json",
+        "sha256": "e570c6f7d2a83cd35b08b0afea206e553c913a44964359e126b2a7bd62e3f4c0"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch007/result.json",
+        "sha256": "f878f0b90184f6ac082790914239e2e147db0a58660560029d65faa0cd274767"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch008/result.json",
+        "sha256": "b065836826d87723d815c1500c2c2f445e9fd347cab7b70ec0b3753f3d57423c"
+      },
+      {
+        "path": "episodes/feedback/Claude-Sonnet-5-5-e2b61886/ch009/result.json",
+        "sha256": "749a7022b35d71f8a39eaa71a9530e22f04dcee409ef3812e7309041c27ad08c"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd001/result.json",
+        "sha256": "3dcce5b75fe76e5211abe38931c1674429d9f8cd2cff3c7f64bf51249cf6eaf7"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd049/result.json",
+        "sha256": "1456b8a605296a996e75c47273331209e592bbfee6df151cef3c487d39c1bd9c"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd050/result.json",
+        "sha256": "8c53d454152e27916489c4409c1a175ff058c36ed14cc19f2b65754a5136d5c8"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd051/result.json",
+        "sha256": "f0c5524fbbb70c4c069eff395c28d320f9b115b7747eb73a5c4dfad59bc0f2c8"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd052/result.json",
+        "sha256": "7f4ba4bae00f4e5689771fcb1fe462ba61633b93bbe6393ec75410699b635a50"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd053/result.json",
+        "sha256": "b29676758119a6703d5af7d5af431c0f93912f4760956e709f84540b8be406a3"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd054/result.json",
+        "sha256": "f91248ccbd3808da55fd46c34e7fa234101b54e5108a9f41671aa6ee892e497f"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd055/result.json",
+        "sha256": "35e09975451a7302e905bfd72dc3c29983436781dae315c749258fe1cf54b2c6"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd056/result.json",
+        "sha256": "ca33b37add977be71f5d35532016ff6e5b2aab641595b2c66188d6f8ec459f9d"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd057/result.json",
+        "sha256": "5f18c2b8511d2d364ce1be931b3a24ce3d79e6cb366a8dbd658776f4d1c77bf9"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd058/result.json",
+        "sha256": "aa71dc2b3653a9f789ec6d1555e0a1f1696c092e6392ae9b8ca0a6b5c4360764"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd059/result.json",
+        "sha256": "48722df8afe4a3db9894a9101fbb99f6e77f3cae159e73533683d783e082b45a"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd060/result.json",
+        "sha256": "6873421c91d1cb24104010760f45cb5ec2abca006deca0772efe729c97608448"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd061/result.json",
+        "sha256": "b6e80bfdf4f9ba2b2507a9613363f6b109786f41a9efed66276c7ae668284bd6"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd062/result.json",
+        "sha256": "57c7edd3ebc7400176e1a19345dc2b40dcf94983a5b5e7a8254d514b4dce3cd3"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd063/result.json",
+        "sha256": "f1af5c7fa394377705af70fdafa9a0a086165661285bd33d1ed5b37b7611dab4"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd064/result.json",
+        "sha256": "ac4398e88b88cb5fdeec5fb76c07aa0059d7a49f1e28fe2674ac57030b39bf17"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd065/result.json",
+        "sha256": "2581e8a774bae56bee70131df4b6b5bcef69b608479d5a7a3a962946d80c348e"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd066/result.json",
+        "sha256": "267bc73361fc9b89066d3ce37346e399dbfc6ba228e746e59d2bc4c600e0ce74"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd067/result.json",
+        "sha256": "575cc836f07fef9c85f8e6a532dd06e2931ff44d8ec5ba614e45580b6dab47a7"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd068/result.json",
+        "sha256": "000aa157a376acd4ea3d800198e77f450168438b56fa7d6faab76724dbaa23fb"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd069/result.json",
+        "sha256": "e2e80f67c194a97d5797d182477e0d5f6478eccd363d6dfdf1accc0c3a3dd78c"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd070/result.json",
+        "sha256": "c7b781e6c864b60e7ef66d5a0ae53bd8d82949f6bc1ab3d98d14da796535c306"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd071/result.json",
+        "sha256": "d9f5508082f06d2f8abb3ac03a309fd6ad7a6685bff4feb3bf2a66480afe4bc9"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/amd072/result.json",
+        "sha256": "7ba863674d43f5a6fd7fc4d02f39731e16b0d3f88d8951e408a65a75fa46cfeb"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch001/result.json",
+        "sha256": "2594e85fb217b55c93c630794be90c1423899aa150e106b725b1050bb5e4e693"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch002/result.json",
+        "sha256": "3f8c7ed603270ae3d1514ac31c50f4917a8ac7cabefa6a459f03470c3c859f83"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch003/result.json",
+        "sha256": "7ea131ded99d9b9f2e645b957cc234d30fa233bc539a609b4cf2114e866849ba"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch004/result.json",
+        "sha256": "654c0e61d99e3e80329d90a89a615f44acd061d40775aa07da26a5491632bbfd"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch005/result.json",
+        "sha256": "c033e91d8b42a7c709cb394b43ba210987df34ffed7e87a95072c4b1316c0d5d"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch006/result.json",
+        "sha256": "b255815670d587f80cb9e0bb4ed911342665e3e1a1c28deb4c45dfb3e53c6cae"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch007/result.json",
+        "sha256": "728d5f3e3a52796dfc0410a9e0b198860540e43b07eb978599eb7c24446f483e"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch008/result.json",
+        "sha256": "8430bbbddd8af35cfdf2fb75df1e2dd04c13313668e64936010f94c64c95abde"
+      },
+      {
+        "path": "episodes/feedback/GPT-oss-20B-2413ee24/ch009/result.json",
+        "sha256": "a7de6b3679a02e981b16bc9132208879535aba30b7ea24c40b96436bb590d1db"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd049/result.json",
+        "sha256": "f872c51da8dbc7664114ef8d3e16824219ffd1972ac52843c0239d27ae730bbb"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd050/result.json",
+        "sha256": "5b7a1d21ce0133d9d530f1c97f528137e353ca89c033bec453f1a265014e86f6"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd051/result.json",
+        "sha256": "58a3e9d9f91e350f8ce9b865ac2ab12265de8993b42b97ff4b6acaeabe4f7c94"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd052/result.json",
+        "sha256": "e956ea9302d0676b7baafc1442a24835514b8b8de9fc78711b1e4ca8700a20c4"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch001/result.json",
+        "sha256": "fe9280d223202bccb14a8acfd92488749a4e255733406c1e63a9db2e32a3c849"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch002/result.json",
+        "sha256": "e73261640e42f7f613e6c612e39c4e5a792d84ba8c137404000143f8cbfd1495"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch003/result.json",
+        "sha256": "bc9c72d6ad06e6809e881fac1b93b6a28229fa31f56b941dd49679849b2984a2"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch004/result.json",
+        "sha256": "20e40bed34f194dbb352812a53619fe76cb33d1603893dc648c374b094b705f8"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch005/result.json",
+        "sha256": "e2c7562310da393ef438d94764b290df1ab3f376224d2a72fe3975fafec1f5b0"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch006/result.json",
+        "sha256": "7bc68f4e2c149199295edebd12200b825b2c6d739684e6532d8e89de51a8d8da"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch007/result.json",
+        "sha256": "129ffd8f08ce75dcbd4455ef71d23e42b60de929dcfa40f3bb01b98982608d1e"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch008/result.json",
+        "sha256": "efe4009c1c46bf527b0f3b4336466e7021fe97e592c1cee834dda8ad9db67e9b"
+      },
+      {
+        "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/ch009/result.json",
+        "sha256": "5fffd618940cf5858cf31ab13e74b9d5dddb6dce3ff92ee4b85731227847a1d7"
+      }
+    ]
+  }
+}

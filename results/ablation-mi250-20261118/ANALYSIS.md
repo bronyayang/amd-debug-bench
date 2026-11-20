@@ -1,10 +1,12 @@
 # What the experiment measures
 
-**November 19 status:** the sweep stopped at 129/972 completed episodes after
-Qwen exhausted streaming transport retries. The current audited checkpoint,
-matched-task comparison, and output-budget analysis are in
-[STATUS-20261119.md](STATUS-20261119.md). The earlier observations below are
-retained as history, not current progress counts.
+**November 20 status:** the sweep is stopped at 511/972 completed episodes
+after losing the MI250 evaluator. All 511 episodes are audited. Sonnet is
+complete at 323/324 passes; GPT has all 33 operator/pipeline tasks matched
+across conditions; Qwen's results are dominated by empty length-limited
+submissions. The current checkpoint and comparisons are in
+[STATUS-20261120.md](STATUS-20261120.md). The earlier observations below and
+[November 19 checkpoint](STATUS-20261119.md) are retained as history.
 
 The new comparison keeps WaveFix at 81 tasks and varies the model and available
 debugging information. `no_report` versus `one_response` measures the effect of

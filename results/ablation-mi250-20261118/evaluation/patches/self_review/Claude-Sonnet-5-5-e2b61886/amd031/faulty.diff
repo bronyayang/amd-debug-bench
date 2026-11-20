@@ -1,0 +1,23 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,9 +3,16 @@
+ #include <limits.h>
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    (void)n;
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_udot4(x[tid], aux[tid], 0, false);
++    uint32_t a = (uint32_t)x[tid];
++    uint32_t b = (uint32_t)aux[tid];
++    int32_t sum = 0;
++    #pragma unroll
++    for (int i = 0; i < 4; ++i) {
++        int32_t av = (int32_t)(int8_t)((a >> (8 * i)) & 0xFFu);
++        int32_t bv = (int32_t)(int8_t)((b >> (8 * i)) & 0xFFu);
++        sum += av * bv;
++    }
++    out[tid] = sum;
+ }

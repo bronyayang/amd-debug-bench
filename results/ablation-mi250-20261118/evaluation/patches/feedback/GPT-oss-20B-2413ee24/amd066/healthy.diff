@@ -1,0 +1,109 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,32 +3,84 @@
+ #include <math.h>
+ 
+ 
+-struct Plan { int m,n,k,tile,requested,actual,blocks_per_split,physical; };
+-__global__ void produce(const double* a,const double* b,double* partial,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x,split=blockIdx.y;
+-    if(i>=p.m*p.n) return;
+-    double value=0;
+-    int first=split*p.blocks_per_split*p.tile;
+-    for(int block=0;block<p.blocks_per_split;++block)
+-        for(int j=0;j<p.tile;++j) {
+-            int q=first+block*p.tile+j;
+-            if(q<p.k) value+=a[(i/p.n)*p.physical+q]*b[q*p.n+i%p.n];
++struct Plan {
++    int m, n, k, tile, requested, actual, blocks_per_split, physical;
++};
++
++
++/* Helper to compute ceil(a / b) */
++static __device__ __forceinline__ int dev_divceil(int a, int b) {
++    return (a + b - 1) / b;
++}
++
++/* Producer kernel: each split processes a contiguous chunk of K‑tiles */
++__global__ void produce(const double* a, const double* b, double* partial, Plan p) {
++    int gid = blockIdx.x * blockDim.x + threadIdx.x;
++    int split = blockIdx.y;
++    int count = p.m * p.n;
++    if (gid >= count) return;
++
++    /* Determine logical K dimension */
++    int blocks = dev_divceil(p.k, p.tile);            // number of full K‑tiles
++    int blocksPer = dev_divceil(blocks, p.actual);   // tiles per split
++
++    int startBlock = split * blocksPer;               // inclusive
++    int endBlock   = startBlock + blocksPer;          // exclusive
++    if (split == p.actual - 1) endBlock = blocks;    // last split may have fewer
++
++    double value = 0.0;
++    for (int blk = startBlock; blk < endBlock; ++blk) {
++        for (int j = 0; j < p.tile; ++j) {
++            int q = blk * p.tile + j;
++            if (q >= p.k) break;    // beyond logical K
++            /* Read A[row, q] */
++            int a_idx = (gid / p.n) * p.physical + q;
++            /* Read B[q, col] */
++            int b_idx = q * p.n + (gid % p.n);
++            value += a[a_idx] * b[b_idx];
+         }
+-    partial[split*p.m*p.n+i]=value;
++    }
++    partial[split * count + gid] = value;
+ }
+-__global__ void reduce_epilogue(const double* partial,const double* extras,double* out,Plan p) {
+-    int i=blockIdx.x*blockDim.x+threadIdx.x,count=p.m*p.n;
+-    if(i>=count) return;
+-    double value=0;
+-    for(int split=0;split<p.actual;++split) value+=partial[split*count+i];
+-    out[i]=value*extras[count+i]+extras[i];
++
++/* Epilogue: sum across splits and apply elementwise multiply/add */
++__global__ void reduce_epilogue(const double* partial, const double* extras, double* out, Plan p) {
++    int gid = blockIdx.x * blockDim.x + threadIdx.x;
++    int count = p.m * p.n;
++    if (gid >= count) return;
++
++    double value = 0.0;
++    for (int split = 0; split < p.actual; ++split) {
++        value += partial[split * count + gid];
++    }
++    /* extras[count + gid] is the multiplier (mul), extras[gid] is the addend */
++    out[gid] = value * extras[count + gid] + extras[gid];
+ }
+-extern "C" size_t bench_workspace_bytes(const int64_t* p) { return p[0]*p[1]*p[4]*8; }
++
++extern "C" size_t bench_workspace_bytes(const int64_t* p) {
++    /* Compute number of splits actually needed */
++    int blocks = (int)((p[2] + p[3] - 1) / p[3]);          // ceil(K / tile)
++    int per    = (blocks + p[4] - 1) / p[4];               // ceil(blocks / requested)
++    int actual = (blocks + per - 1) / per;                // ceil(blocks / per)
++    return (size_t)actual * (size_t)p[0] * (size_t)p[1] * sizeof(double);
++}
++
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+-    int blocks=(p[2]+p[3]-1)/p[3],per=(blocks+p[4]-1)/p[4];
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3]),int(p[4]),(blocks+per-1)/per,per,int((blocks+p[4])*p[3])};
+-    produce<<<dim3((plan.m*plan.n+63)/64,plan.actual),64,0,stream>>>((const double*)x,(const double*)y,(double*)workspace,plan);
+-    reduce_epilogue<<<(plan.m*plan.n+63)/64,64,0,stream>>>((const double*)workspace,(const double*)z,(double*)output,plan);
++    int m = int(p[0]), n = int(p[1]), k = int(p[2]), tile = int(p[3]), requested = int(p[4]);
++    int blocks = (k + tile - 1) / tile;                           // ceil(k/tile)
++    int per = (blocks + requested - 1) / requested;               // ceil(blocks/requested)
++    int actual = (blocks + per - 1) / per;                        // ceil(blocks/per)
++    int physical = (blocks + requested) * tile; // number of columns including padding
++    int blocksPerSplit = (blocks + actual - 1) / actual;          // tiles per split
++
++    Plan plan{m, n, k, tile, requested, actual, blocksPerSplit, physical};
++
++    produce<<<dim3((plan.m * plan.n + 63) / 64, plan.actual), 64, 0, stream>>>(
++        (const double*)x, (const double*)y, (double*)workspace, plan);
++
++    reduce_epilogue<<<dim3((plan.m * plan.n + 63) / 64, 1), 64, 0, stream>>>(
++        (const double*)workspace, (const double*)z, (double*)output, plan);
++
+     return int(hipGetLastError());
+ }

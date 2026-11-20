@@ -1,0 +1,23 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,13 +3,13 @@
+ #include <limits.h>
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int weight = aux[tid];
+-    int value = x[tid] * weight;
+-    for (int offset = 32; offset; offset /= 2)
++    (void)n;
++    // Launch: one 64-thread block per row, so the grid exactly covers the tensor.
++    const int tid = blockIdx.x * 64 + threadIdx.x;
++    int value = x[tid] * aux[tid];
++    // Full-wave (64-lane) sum reduction; all lanes participate.
++    for (int offset = 32; offset > 0; offset >>= 1)
+         value += __shfl_down(value, offset, 64);
++    // Lane 0 holds the row sum; repeat it in every lane.
+     out[tid] = __shfl(value, 0, 64);
+ }

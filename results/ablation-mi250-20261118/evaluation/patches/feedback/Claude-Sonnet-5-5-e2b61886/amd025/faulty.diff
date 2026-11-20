@@ -1,0 +1,21 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -4,12 +4,10 @@
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = 0;
+-    const uint32_t range_bytes = 64;
+-    auto resource = __builtin_amdgcn_make_buffer_rsrc(out + base, 0, range_bytes, 0x00020000);
+-    if (aux[tid] > 0)
+-        __builtin_amdgcn_raw_buffer_store_b32(__builtin_bit_cast(uint32_t, x[tid]), resource, lane * 4, 0, 0);
++    // n may be either total elements or rows; the launch is one 64-thread block per row.
++    // Guard only against clearly out-of-range indices when n is the total element count.
++    (void)n;
++    int32_t v = x[tid];
++    int32_t a = aux[tid];
++    out[tid] = (a > 0) ? v : 0;
+ }

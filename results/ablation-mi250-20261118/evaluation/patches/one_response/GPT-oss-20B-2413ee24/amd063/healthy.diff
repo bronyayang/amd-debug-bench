@@ -1,0 +1,80 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -2,38 +2,52 @@
+ #include <stdint.h>
+ #include <math.h>
+ 
++/* Dot product of each row of *x with *y, result in *out.
++   *x is [rows,cols], *y is [cols], *out is [rows] */
++__global__ void dot_rows(const int* x, const int* y, int* out, int cols) {
++    int row = blockIdx.x;
++    int tid = threadIdx.x;
++    int sum = 0;
+ 
+-__device__ int wave_sum(int value) {
+-    value+=__shfl_xor(value,1,64);
+-    value+=__shfl_xor(value,2,64);
+-    value+=__builtin_amdgcn_mov_dpp(value,0x124,0xf,0xf,true);
+-    value+=__builtin_amdgcn_mov_dpp(value,0x128,0xf,0xf,true);
+-    value+=__shfl_xor(value,16,64);
+-    value+=__shfl_xor(value,32,64);
+-    return value;
+-}
+-__global__ void dot_rows(const int* x,const int* y,int* out,int cols) {
+-    __shared__ int wave_partials[16];
+-    int t=threadIdx.x,row=blockIdx.x,lane=t%64,wave=t/64;
+-    int sum=0;
+-    for(int j=t;j<cols;j+=blockDim.x) sum+=x[row*cols+j]*y[j];
+-    if(blockDim.x<64) {
+-        for(int delta=blockDim.x/2;delta;delta/=2) sum+=__shfl_xor(sum,delta,blockDim.x);
+-        if(t==0) out[row]=sum;
+-        return;
++    /* partial sum over columns for this thread */
++    for (int j = tid; j < cols; j += blockDim.x) {
++        sum += x[row * cols + j] * y[j];
+     }
+-    sum=wave_sum(sum);
+-    if(lane==0) wave_partials[wave]=sum;
++
++    /* reduce within the block using dynamic shared memory */
++    extern __shared__ int partial[];
++    partial[tid] = sum;
+     __syncthreads();
+-    if(wave==0) {
+-        int v=lane<int(blockDim.x/64) ? wave_partials[lane] : 0;
+-        v=wave_sum(v);
+-        if(lane==0) out[row]=v;
++
++    for (int s = blockDim.x / 2; s > 0; s >>= 1) {
++        if (tid < s) {
++            partial[tid] += partial[tid + s];
++        }
++        __syncthreads();
++    }
++
++    if (tid == 0) {
++        out[row] = partial[0];
+     }
+ }
++
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }
++
++/* Launch the kernel.  Dynamic shared memory of
++   blockDim.x * sizeof(int) bytes is allocated. */
+ extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+                             void* workspace, const int64_t* p, hipStream_t stream) {
+-    dot_rows<<<int(p[0]),int(p[2]),0,stream>>>((const int*)x,(const int*)y,(int*)output,int(p[1]));
++    int rows     = int(p[0]);
++    int cols     = int(p[1]);
++    int threads  = int(p[2]);
++
++    size_t shared_mem = static_cast<size_t>(threads) * sizeof(int);
++
++    dot_rows<<<rows, threads, shared_mem, stream>>>(
++        static_cast<const int*>(x),
++        static_cast<const int*>(y),
++        static_cast<int*>(output),
++        cols);
++
+     return int(hipGetLastError());
+ }

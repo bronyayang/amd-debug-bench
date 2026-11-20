@@ -1,0 +1,63 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -20,23 +20,25 @@
+ }
+ 
+ __global__ void candidate_kernel(const double* x, const double* weights, void* target, SolverPlan s) {
+-    const int row = blockIdx.x * blockDim.x + threadIdx.x;
++    int row = blockIdx.x * blockDim.x + threadIdx.x;
+     if (row >= s.rows) return;
+-    const int part = blockIdx.y;
+-    float value = 0;
++    int part = blockIdx.y;
++    float value = 0.0f;
+     for (int col = part; col < s.cols; col += s.split)
+         value += float(x[row * s.cols + col]) * float(weights[col]);
+-    if (s.accumulation) atomicAdd(static_cast<float*>(target) + row, value);
+-    else static_cast<uint16_t*>(target)[row] = to_bf16(value);
++    if (s.accumulation)
++        atomicAdd(static_cast<float*>(target) + row, value);
++    else
++        static_cast<uint16_t*>(target)[row] = to_bf16(value);
+ }
+ 
+ __global__ void cast_output(const float* input, uint16_t* output, int count) {
+-    const int i = blockIdx.x * blockDim.x + threadIdx.x;
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
+     if (i < count) output[i] = to_bf16(input[i]);
+ }
+ 
+ __global__ void unpack_output(const uint16_t* input, double* output, int count) {
+-    const int i = blockIdx.x * blockDim.x + threadIdx.x;
++    int i = blockIdx.x * blockDim.x + threadIdx.x;
+     if (i < count) output[i] = double(from_bf16(input[i]));
+ }
+ 
+@@ -46,20 +48,17 @@
+ 
+ extern "C" int bench_launch(const void* x, const void* y, const void*, void* output,
+                              void* workspace, const int64_t* p, hipStream_t stream) {
+-    const auto solver = select_solver(p);
+-    auto accum = static_cast<float*>(workspace);
+-    auto packed = reinterpret_cast<uint16_t*>(accum + solver.rows);
+-    const bool need_set_zero = true;
+-    const bool need_cast = need_set_zero;
+-    if (need_set_zero) {
+-        if (auto e = hipMemsetAsync(accum, 0, solver.rows * sizeof(float), stream)) return int(e);
+-        if (auto e = hipMemsetAsync(packed, 0, solver.rows * sizeof(uint16_t), stream)) return int(e);
+-    }
++    SolverPlan solver = select_solver(p);
++    float* accum = static_cast<float*>(workspace);
++    uint16_t* packed = reinterpret_cast<uint16_t*>(accum + solver.rows);
++    // zero buffers
++    if (auto e = hipMemsetAsync(accum, 0, solver.rows * sizeof(float), stream)) return int(e);
++    if (auto e = hipMemsetAsync(packed, 0, solver.rows * sizeof(uint16_t), stream)) return int(e);
+     void* target = solver.accumulation ? static_cast<void*>(accum) : static_cast<void*>(packed);
+     candidate_kernel<<<dim3((solver.rows + 127) / 128, solver.split), 128, 0, stream>>>(
+         static_cast<const double*>(x), static_cast<const double*>(y), target, solver);
+     if (auto e = hipGetLastError()) return int(e);
+-    if (need_cast) {
++    if (solver.accumulation) {
+         cast_output<<<(solver.rows + 127) / 128, 128, 0, stream>>>(accum, packed, solver.rows);
+         if (auto e = hipGetLastError()) return int(e);
+     }

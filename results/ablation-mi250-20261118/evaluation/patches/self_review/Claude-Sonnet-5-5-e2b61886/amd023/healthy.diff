@@ -1,0 +1,16 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -5,12 +5,7 @@
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+     const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64 * sizeof(int32_t);
+-    auto resource = __builtin_amdgcn_make_buffer_rsrc(
+-        const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+     const int window = aux[base];
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, (lane % 32) * 4, window * 4, 0);
+-    out[tid] = __builtin_bit_cast(int32_t, value);
++    out[tid] = x[base + window + (lane % 32)];
+ }

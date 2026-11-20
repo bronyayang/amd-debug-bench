@@ -1,0 +1,153 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,8 +1,6 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-
+-using short4v = short __attribute__((ext_vector_type(4)));
+-using float4v = float __attribute__((ext_vector_type(4)));
++#include <limits>
+ 
+ struct Plan { int groups,m,n,k0,k1,tile0,delta; };
+ struct Descriptor {
+@@ -21,84 +19,70 @@
+     return result;
+ }
+ 
+-__device__ void load_stage(const uint16_t* a,const uint16_t* b,
+-                           uint16_t* a_shared,uint16_t* b_shared,
+-                           int first,int row0,int col0,int tile,
+-                           Plan plan,Descriptor descriptor) {
+-    int k=descriptor.length();
+-    for(int linear=threadIdx.x;linear<16*tile;linear+=64) {
+-        int row=linear/tile, col=linear%tile;
+-        a_shared[linear]=(row0+row<plan.m && first+col<k)
+-            ? a[descriptor.a_offset+(row0+row)*k+first+col] : uint16_t(0);
+-    }
+-    for(int linear=threadIdx.x;linear<tile*16;linear+=64) {
+-        int row=linear/16, col=linear%16;
+-        b_shared[linear]=(first+row<k && col0+col<plan.n)
+-            ? b[descriptor.b_offset+(first+row)*plan.n+col0+col] : uint16_t(0);
+-    }
++// Convert a 16‑bit BF16 value to float32.  
++// The BF16 is stored as the high‑16 bits of a normal 32‑bit float.
++// Simply shift the unsigned 16‑bit value left 16 bits and reinterpret
++// the resulting 32‑bit pattern as a float.
++__device__ float bf16_to_float(uint16_t bf) {
++    uint32_t bits = static_cast<uint32_t>(bf) << 16;
++    return __uint2float_rn(bits);
+ }
+ 
+-__device__ float4v compute_stage(const uint16_t* a,const uint16_t* b,
+-                                int tile,float4v accumulator) {
+-    int lane=threadIdx.x;
+-    for(int base=0;base<tile;base+=16) {
+-        short4v av,bv;
+-        for(int j=0;j<4;++j) {
+-            int k=base+(lane/16)*4+j;
+-            av[j]=__builtin_bit_cast(short,a[(lane%16)*tile+k]);
+-            bv[j]=__builtin_bit_cast(short,b[k*16+lane%16]);
++__global__ void grouped_gemm(const uint16_t* __restrict__ a,
++                            const uint16_t* __restrict__ b,
++                            const float*      residual,
++                            float*            out,
++                            Plan              plan) {
++    const int group = blockIdx.z;
++    const int row0  = blockIdx.y * 16;
++    const int col0  = blockIdx.x * 16;
++
++    const Descriptor desc = describe(plan, group);
++    const int k = desc.length();
++
++    const int lane = threadIdx.x;          // 0..255
++    const int row  = row0 + lane / 16;     // 0..15
++    const int col  = col0 + lane % 16;     // 0..15
++
++    if (row >= plan.m || col >= plan.n) return;  // guard against boundary tiles
++
++    float acc = 0.0f;
++    int offset = 0;
++    const int step = plan.tile0 * plan.k1;        // chunk size
++
++    while (offset < k) {
++        int remaining = k - offset;
++        int chunk = remaining < step ? remaining : step;
++        for (int kk = 0; kk < chunk; ++kk) {
++            int a_idx = desc.a_offset + row * k + offset + kk;
++            int b_idx = desc.b_offset + (offset + kk) * plan.n + col;
++            acc += bf16_to_float(a[a_idx]) * bf16_to_float(b[b_idx]);
+         }
+-        accumulator=__builtin_amdgcn_mfma_f32_16x16x16bf16_1k(av,bv,accumulator,0,0,0);
++        offset += chunk;
+     }
+-    return accumulator;
+-}
+ 
+-__global__ void grouped_gemm(const uint16_t* a,const uint16_t* b,
+-                            const float* residual,float* out,Plan plan) {
+-    __shared__ uint16_t a_tiles[2][16*128];
+-    __shared__ uint16_t b_tiles[2][128*16];
+-    const int group=blockIdx.z, row0=blockIdx.y*16, col0=blockIdx.x*16;
+-    const Descriptor descriptor=describe(plan,group);
+-    const int tile=plan.tile0*plan.k1;
+-    const bool main_loop = descriptor.k0 > plan.tile0;
+-    const int k=descriptor.length();
+-    int slot=0;
+-    float4v accumulator={0,0,0,0};
+-    load_stage(a,b,a_tiles[slot],b_tiles[slot],0,row0,col0,tile,plan,descriptor);
+-    __syncthreads();
+-    if(main_loop) {
+-        int cursor=0;
+-        do {
+-            const int next=1-slot;
+-            load_stage(a,b,a_tiles[next],b_tiles[next],cursor+tile,row0,col0,tile,plan,descriptor);
+-            accumulator=compute_stage(a_tiles[slot],b_tiles[slot],tile,accumulator);
+-            __syncthreads();
+-            slot=next;
+-            cursor+=tile;
+-        } while(cursor+tile<k);
+-    }
+-    // The tail is reloaded because short groups can have less than one full tile.
+-    __syncthreads();
+-    load_stage(a,b,a_tiles[slot],b_tiles[slot],max(0,k-tile),row0,col0,tile,plan,descriptor);
+-    __syncthreads();
+-    accumulator=compute_stage(a_tiles[slot],b_tiles[slot],tile,accumulator);
+-    const int lane=threadIdx.x;
+-    for(int j=0;j<4;++j) {
+-        int row=row0+(lane/16)*4+j,col=col0+lane%16;
+-        if(row<plan.m && col<plan.n) {
+-            int index=(group*plan.m+row)*plan.n+col;
+-            out[index]=accumulator[j]+residual[index];
+-        }
+-    }
++    int out_idx = (group * plan.m + row) * plan.n + col;
++    out[out_idx] = acc + residual[out_idx];
+ }
+ 
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }
+ 
+-extern "C" int bench_launch(const void* x, const void* y, const void* z, void* output,
+-                            void* workspace, const int64_t* p, hipStream_t stream) {
+-    Plan plan{int(p[0]),int(p[1]),int(p[2]),int(p[3]),int(p[4]),int(p[5]),int(p[6])};
+-    grouped_gemm<<<dim3((plan.n+15)/16,(plan.m+15)/16,plan.groups),64,0,stream>>>(
+-        static_cast<const uint16_t*>(x),static_cast<const uint16_t*>(y),
+-        static_cast<const float*>(z),static_cast<float*>(output),plan);
++extern "C" int bench_launch(const void* x, const void* y, const void* z,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream) {
++    Plan plan{int(p[0]), int(p[1]), int(p[2]),
++              int(p[3]), int(p[4]), int(p[5]), int(p[6])};
++
++    dim3 blockDim(256);                                          // 256 threads per block
++    dim3 gridDim((plan.n + 15) / 16, (plan.m + 15) / 16,
++                 plan.groups);                                     // one block per 16×16 tile per group
++
++    grouped_gemm<<<gridDim, blockDim, 0, stream>>>(
++        static_cast<const uint16_t*>(x),
++        static_cast<const uint16_t*>(y),
++        static_cast<const float*>(z),
++        static_cast<float*>(output),
++        plan);
++
+     return int(hipGetLastError());
+ }

@@ -1,0 +1,73 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -14,7 +14,7 @@
+ __device__ Descriptor describe(Plan plan,int group) {
+     Descriptor result{plan.k0+(group%2)*plan.delta,plan.k1,0,0};
+     for(int g=0;g<group;++g) {
+-        int k=(plan.k0+(g%2)*plan.delta)*plan.k1;
++        size_t k=size_t(plan.k0+(g%2)*plan.delta)*plan.k1;
+         result.a_offset+=size_t(plan.m)*k;
+         result.b_offset+=size_t(plan.n)*k;
+     }
+@@ -29,12 +29,12 @@
+     for(int linear=threadIdx.x;linear<16*tile;linear+=64) {
+         int row=linear/tile, col=linear%tile;
+         a_shared[linear]=(row0+row<plan.m && first+col<k)
+-            ? a[descriptor.a_offset+(row0+row)*k+first+col] : uint16_t(0);
++            ? a[descriptor.a_offset+size_t(row0+row)*k+first+col] : uint16_t(0);
+     }
+     for(int linear=threadIdx.x;linear<tile*16;linear+=64) {
+         int row=linear/16, col=linear%16;
+         b_shared[linear]=(first+row<k && col0+col<plan.n)
+-            ? b[descriptor.b_offset+(first+row)*plan.n+col0+col] : uint16_t(0);
++            ? b[descriptor.b_offset+size_t(first+row)*plan.n+col0+col] : uint16_t(0);
+     }
+ }
+ 
+@@ -55,38 +55,24 @@
+ 
+ __global__ void grouped_gemm(const uint16_t* a,const uint16_t* b,
+                             const float* residual,float* out,Plan plan) {
+-    __shared__ uint16_t a_tiles[2][16*128];
+-    __shared__ uint16_t b_tiles[2][128*16];
++    __shared__ uint16_t a_tile[16*128];
++    __shared__ uint16_t b_tile[128*16];
+     const int group=blockIdx.z, row0=blockIdx.y*16, col0=blockIdx.x*16;
+     const Descriptor descriptor=describe(plan,group);
+     const int tile=plan.tile0*plan.k1;
+-    const bool main_loop = descriptor.k0 > plan.tile0;
+     const int k=descriptor.length();
+-    int slot=0;
+     float4v accumulator={0,0,0,0};
+-    load_stage(a,b,a_tiles[slot],b_tiles[slot],0,row0,col0,tile,plan,descriptor);
+-    __syncthreads();
+-    if(main_loop) {
+-        int cursor=0;
+-        do {
+-            const int next=1-slot;
+-            load_stage(a,b,a_tiles[next],b_tiles[next],cursor+tile,row0,col0,tile,plan,descriptor);
+-            accumulator=compute_stage(a_tiles[slot],b_tiles[slot],tile,accumulator);
+-            __syncthreads();
+-            slot=next;
+-            cursor+=tile;
+-        } while(cursor+tile<k);
++    for(int first=0;first<k;first+=tile) {
++        __syncthreads();
++        load_stage(a,b,a_tile,b_tile,first,row0,col0,tile,plan,descriptor);
++        __syncthreads();
++        accumulator=compute_stage(a_tile,b_tile,tile,accumulator);
+     }
+-    // The tail is reloaded because short groups can have less than one full tile.
+-    __syncthreads();
+-    load_stage(a,b,a_tiles[slot],b_tiles[slot],max(0,k-tile),row0,col0,tile,plan,descriptor);
+-    __syncthreads();
+-    accumulator=compute_stage(a_tiles[slot],b_tiles[slot],tile,accumulator);
+     const int lane=threadIdx.x;
+     for(int j=0;j<4;++j) {
+         int row=row0+(lane/16)*4+j,col=col0+lane%16;
+         if(row<plan.m && col<plan.n) {
+-            int index=(group*plan.m+row)*plan.n+col;
++            size_t index=(size_t(group)*plan.m+row)*plan.n+col;
+             out[index]=accumulator[j]+residual[index];
+         }
+     }

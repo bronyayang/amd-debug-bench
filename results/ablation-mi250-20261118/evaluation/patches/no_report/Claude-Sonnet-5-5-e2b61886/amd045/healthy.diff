@@ -1,0 +1,16 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,9 +3,9 @@
+ #include <limits.h>
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
++    const int lane = threadIdx.x & 63;
+     const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_mov_dpp(x[tid], 0x140, 0xf, 0xf, false);
++    const int group = lane & ~15;
++    const int src = base + group + (15 - (lane & 15));
++    out[base + lane] = x[src];
+ }
