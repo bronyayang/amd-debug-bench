@@ -208,3 +208,21 @@ the full matrix. The detached supervisor continues updating local reports.
   `evaluator-status-20261120.json`, and `STATUS-20261120.md`. Earlier snapshots
   and ledgers remain intact. No recovery, driver change, prompt change, or
   resampling was performed; continuation needs a working, validated evaluator.
+
+## November 23: status rechecked; no new completed episodes
+
+- Direct SSH check at 23:24 UTC (15:24 PST) confirms c11-08 still lacks
+  `/dev/kfd` and `/sys/module/amdgpu`; `rocm-smi` reports an uninitialized
+  driver. The recorded evaluator container remains exited (255), with the
+  same November 19 exit time. The shared experiment workspace is present.
+- No local experiment supervisor or driver is running. Progress remains
+  **511/972 completed, 415 passes, 461 unfinished**. No result has been
+  completed since November 19 at 21:09:04 UTC; the supervisor's recorded stop
+  time remains November 20 at 20:48:18 UTC.
+- Verified the hashes of the November 20 checkpoint artifacts, four episode
+  archives, and all 511 completed result files. They are unchanged, so the
+  previous 511-episode audit remains applicable; no fresh GPU evaluation or
+  repeat full artifact audit was needed.
+- Saved `evaluator-status-20261123.json`. This check makes no model call,
+  starts no GPU work, and does not restart the experiment. Continuation still
+  requires restoring or replacing the evaluator and validating its environment.
