@@ -1,0 +1,28 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,10 +2,19 @@
+ #include <stdint.h>
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int src = aux[tid];
+-    out[tid] = __builtin_amdgcn_ds_bpermute(src, x[tid]);
++                                 int32_t* out, int n)
++{
++    // Each block processes one row.  blockDim.x is 64 (wave size).
++    const int base = blockIdx.x * 64;          // start index of the row
++    const int lane = threadIdx.x;              // lane within the row
++
++    // Guard against out-of-bounds block indices (should not happen if launch config is correct)
++    if (blockIdx.x >= n) return;
++
++    const int src_idx = aux[base + lane];      // index into the row of x
++    // Optional bounds check for robustness (aux values are assumed valid)
++    if (src_idx < 0 || src_idx >= 64) return;
++
++    const int src_val = x[base + src_idx];     // gather from x using aux index
++    out[base + lane] = src_val;                // write to output
+ }

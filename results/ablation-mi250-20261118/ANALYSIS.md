@@ -1,10 +1,11 @@
 # What the experiment measures
 
-**November 20 status:** the sweep is stopped at 511/972 completed episodes
-after losing the MI250 evaluator. All 511 episodes are audited. Sonnet is
-complete at 323/324 passes; GPT has all 33 operator/pipeline tasks matched
-across conditions; Qwen's results are dominated by empty length-limited
-submissions. The current checkpoint and comparisons are in
+**November 23 continuation:** the sweep resumed on validated c11-23 at
+16:20 PST from the audited 511/972 checkpoint. See [launch-r3.json](launch-r3.json)
+and the live `evaluation/README.md` for subsequent outcomes. At that checkpoint,
+Sonnet was complete at 323/324 passes; GPT had all 33 operator/pipeline tasks
+matched across conditions; Qwen's results were dominated by empty length-limited
+submissions. Those fixed checkpoint comparisons are in
 [STATUS-20261120.md](STATUS-20261120.md). The earlier observations below and
 [November 19 checkpoint](STATUS-20261119.md) are retained as history.
 

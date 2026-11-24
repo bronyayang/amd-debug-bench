@@ -252,3 +252,27 @@ the full matrix. The detached supervisor continues updating local reports.
   independent queues, preservation of failed outcomes and transport evidence,
   refusal to silently resolve inflight calls, and existing report/client tests.
   Actual launch and first resumed outcomes are recorded below when observed.
+
+R3 preparation preserved **7,212 immutable episode artifacts**, archived four
+canonical GPU transport-error reports, and passed the extended audit on all
+511 completed episodes. Both unfinished Gateway deployments responded to
+neutral connectivity prompts. The recovery ledger and archived prior-error
+bytes are published in `recovery-r3.json` and `recovery-r3-evidence.tar.gz`.
+
+At **November 23, 16:20 PST / November 24, 00:20 UTC**, detached supervisor
+PID **37045** started driver **37062**. Direct process inspection confirmed
+both live. Initial R3 progress lists four active episodes, two each for GPT
+and Qwen, with no infrastructure errors or paused model. Sonnet's completed
+324 episodes are reused. `launch-r3.json` records the launch; subsequent
+progress and first outcomes are separate observations below.
+
+At 16:21:48 PST, the first R3 snapshot contains **three new completed episodes,
+all passing**, taking the total to **514/972**. These are GPT `amd001` in
+one-response, self-review, and no-report conditions. The first two reuse
+responses blocked by the old evaluator; the no-report response is newly
+generated. All **514 episodes, 819 proposals, and 18,399 GPU invocations**
+pass the extended audit, including preservation of both prior recoveries and
+R3's archived transport errors. The three completed folders are preserved in
+`recovery-r3-first-results.tar.gz`; hashes and audit coverage are in the
+matching JSON. Later progress remains live and is not part of that fixed
+snapshot. No errors or model pauses were recorded at this checkpoint.

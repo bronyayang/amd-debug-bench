@@ -1,0 +1,24 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,9 +3,17 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    uint32_t votes = __ballot(x[tid] > 0);
++    // Bail out if the block corresponds to a non‑existent row
++    if (blockIdx.x >= n) return;
++
++    // Compute the global index of the element this thread processes
++    const int tid = blockIdx.x * blockDim.x + threadIdx.x;   // base + lane
++
++    // Count the number of positive elements in this 64‑element row.
++    // __ballot returns a 64‑bit mask, so use uint64_t to avoid truncation.
++    uint64_t votes = __ballot(x[tid] > 0);
++
++    // The popcount of that mask is the same for every lane in the wave,
++    // so write it to every output element in the row.
+     out[tid] = __popcll(votes);
+ }

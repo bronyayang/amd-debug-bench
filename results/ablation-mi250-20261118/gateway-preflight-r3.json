@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-24T00:18:28.592081+00:00",
+  "purpose": "Neutral connectivity calls, not scored repair episodes; 128-token diagnostic budget.",
+  "results": [
+    {
+      "model": "GPT-oss-20B",
+      "status": "responded",
+      "seconds": 2.119654198999342,
+      "content_length": 3,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 69,
+        "completion_tokens": 30
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "status": "responded",
+      "seconds": 2.4852965800018865,
+      "content_length": 5,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 29
+      }
+    }
+  ]
+}

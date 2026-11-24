@@ -208,6 +208,8 @@ Claude-Sonnet-5-5,no_report,ch006,L2,pipeline,gemm,True,True,False,1,,False,45.9
 Claude-Sonnet-5-5,no_report,ch007,L3,pipeline,norm,True,True,False,1,,False,25.051572506999946,episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch007,,,0
 Claude-Sonnet-5-5,no_report,ch008,L3,pipeline,norm,True,True,False,1,,False,24.38134103199991,episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch008,,,0
 Claude-Sonnet-5-5,no_report,ch009,L2,pipeline,norm,True,True,False,1,,False,35.474136030999944,episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch009,,,0
+GPT-oss-20B,no_report,amd001,L1,compact,wave_collectives,True,True,False,1,,False,56.143072537997796,episodes/no_report/GPT-oss-20B-2413ee24/amd001,,,0
+GPT-oss-20B,no_report,amd002,L1,compact,lane_permutation,True,True,False,1,,False,29.326439386000857,episodes/no_report/GPT-oss-20B-2413ee24/amd002,,,0
 GPT-oss-20B,no_report,amd049,L3,operator,operator_partitioning,False,False,False,1,numerical,False,109.8428655769967,episodes/no_report/GPT-oss-20B-2413ee24/amd049,,numerical,0
 GPT-oss-20B,no_report,amd050,L2,operator,operator_epilogue,True,True,False,1,,False,136.2361066829908,episodes/no_report/GPT-oss-20B-2413ee24/amd050,,,0
 GPT-oss-20B,no_report,amd051,L3,operator,operator_scheduling,False,False,False,1,numerical,False,33.43320543399932,episodes/no_report/GPT-oss-20B-2413ee24/amd051,,numerical,0
@@ -336,6 +338,7 @@ Claude-Sonnet-5-5,one_response,ch006,L2,pipeline,gemm,True,True,False,1,,False,4
 Claude-Sonnet-5-5,one_response,ch007,L3,pipeline,norm,True,True,False,1,,False,29.143073056009598,episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch007,,,0
 Claude-Sonnet-5-5,one_response,ch008,L3,pipeline,norm,True,True,False,1,,False,22.13358506100485,episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch008,,,0
 Claude-Sonnet-5-5,one_response,ch009,L2,pipeline,norm,True,True,False,1,,False,39.51879406601074,episodes/one_response/Claude-Sonnet-5-5-e2b61886/ch009,,,0
+GPT-oss-20B,one_response,amd001,L1,compact,wave_collectives,True,True,False,1,,False,4.546537695998268,episodes/one_response/GPT-oss-20B-2413ee24/amd001,,,0
 GPT-oss-20B,one_response,amd049,L3,operator,operator_partitioning,True,True,False,1,,False,67.39157211600104,episodes/one_response/GPT-oss-20B-2413ee24/amd049,,,0
 GPT-oss-20B,one_response,amd050,L2,operator,operator_epilogue,True,True,False,1,,False,58.67360123799881,episodes/one_response/GPT-oss-20B-2413ee24/amd050,,,0
 GPT-oss-20B,one_response,amd051,L3,operator,operator_scheduling,True,True,False,1,,False,61.75078571499944,episodes/one_response/GPT-oss-20B-2413ee24/amd051,,,0
@@ -464,6 +467,8 @@ Claude-Sonnet-5-5,self_review,ch006,L2,pipeline,gemm,True,True,False,3,,False,10
 Claude-Sonnet-5-5,self_review,ch007,L3,pipeline,norm,True,True,False,3,,False,197.02153030899353,episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch007,,,0
 Claude-Sonnet-5-5,self_review,ch008,L3,pipeline,norm,True,True,False,3,,False,76.76024688901089,episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch008,,,0
 Claude-Sonnet-5-5,self_review,ch009,L2,pipeline,norm,True,True,False,3,,False,65.25644996500341,episodes/self_review/Claude-Sonnet-5-5-e2b61886/ch009,,,0
+GPT-oss-20B,self_review,amd001,L1,compact,wave_collectives,True,True,False,3,,False,9.054697819003195,episodes/self_review/GPT-oss-20B-2413ee24/amd001,,,0
+GPT-oss-20B,self_review,amd002,L1,compact,lane_permutation,True,True,False,3,,False,75.06951858699904,episodes/self_review/GPT-oss-20B-2413ee24/amd002,,,0
 GPT-oss-20B,self_review,amd049,L3,operator,operator_partitioning,True,True,False,3,,False,133.9128893770103,episodes/self_review/GPT-oss-20B-2413ee24/amd049,,,0
 GPT-oss-20B,self_review,amd050,L2,operator,operator_epilogue,True,False,False,3,,False,76.51687034600764,episodes/self_review/GPT-oss-20B-2413ee24/amd050,,invalid_submission,0
 GPT-oss-20B,self_review,amd051,L3,operator,operator_scheduling,True,True,False,3,,False,244.910528168999,episodes/self_review/GPT-oss-20B-2413ee24/amd051,,,0

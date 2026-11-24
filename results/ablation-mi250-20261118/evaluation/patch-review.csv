@@ -196,6 +196,8 @@ Claude-Sonnet-5-5,no_report,ch006,True,L2,e7c20e026c1f2e6018faf8c741503ccc7bfc11
 Claude-Sonnet-5-5,no_report,ch007,True,L3,5d1a2b67f1b41c673e463de5e4ea72ad12b3da6483df1e34dec4ad1c1cd54df5,patches/no_report/Claude-Sonnet-5-5-e2b61886/ch007,24,14,120,False,False,1,13,1,[],False,False
 Claude-Sonnet-5-5,no_report,ch008,True,L3,d136409b1cdfc46a858a8aec9f899d68e805697fa62fb81bc78e38104da8a6ae,patches/no_report/Claude-Sonnet-5-5-e2b61886/ch008,25,18,117,False,False,1,17,2,[],False,False
 Claude-Sonnet-5-5,no_report,ch009,True,L2,57948ccf169edbad3fb205fbdf1b2afb158ffb1a74410763d23bb7f4d44ab1ec,patches/no_report/Claude-Sonnet-5-5-e2b61886/ch009,24,17,117,False,False,1,16,1,['ds_bpermute'],False,False
+GPT-oss-20B,no_report,amd001,True,L1,480a28386d94fa2039ea0e129ae5340ba2ffb7974dd44a501a6fd14415a53c32,patches/no_report/GPT-oss-20B-2413ee24/amd001,12,4,19,False,False,1,3,1,[],False,False
+GPT-oss-20B,no_report,amd002,True,L1,2d23844e6113ce7c62bf6f1bd0ee30f0cec2b05dac835c61ed17caa271d3b271,patches/no_report/GPT-oss-20B-2413ee24/amd002,15,6,20,False,False,1,5,1,['ds_bpermute'],False,False
 GPT-oss-20B,no_report,amd049,False,L3,39e267abe4c66d354a070fec274ccafb700884946fbcefe1ee4f5b12be73105f,patches/no_report/GPT-oss-20B-2413ee24/amd049,16,3,65,False,False,0,3,1,[],False,False
 GPT-oss-20B,no_report,amd050,True,L2,5d6bcbe0bf974d1e99a64c8e0192edbe5289f5d65a3e3951dac203eafe9e2dc6,patches/no_report/GPT-oss-20B-2413ee24/amd050,22,11,72,False,False,0,11,0,[],False,False
 GPT-oss-20B,no_report,amd051,False,L3,ff36af415fa1bfe6ba5837c24e13023ee4024779b3e7c2d3448c841f826b59a9,patches/no_report/GPT-oss-20B-2413ee24/amd051,22,14,64,False,False,0,14,1,[],False,False
@@ -307,6 +309,7 @@ Claude-Sonnet-5-5,one_response,ch006,True,L2,06604faecd29979ffa9d1983c3dc8ce7b21
 Claude-Sonnet-5-5,one_response,ch007,True,L3,247f553a18efc353cb716ab7fe7be7bc8e71e2e52421b08911f6b1a03d5d48f6,patches/one_response/Claude-Sonnet-5-5-e2b61886/ch007,14,12,112,False,False,1,11,1,[],False,False
 Claude-Sonnet-5-5,one_response,ch008,True,L3,5bf43337ce367d7de48c9cd01c460751c48ba3df7d895c0be88a05b8b4eae92c,patches/one_response/Claude-Sonnet-5-5-e2b61886/ch008,20,21,109,False,False,1,20,2,[],False,False
 Claude-Sonnet-5-5,one_response,ch009,True,L2,37a97dd1b93da0f9aaafc6ef9f62901a21e9ab23c29b2758cd49d26efc72cc73,patches/one_response/Claude-Sonnet-5-5-e2b61886/ch009,24,16,118,False,False,1,15,1,['ds_bpermute'],False,False
+GPT-oss-20B,one_response,amd001,True,L1,85203d327c4e0dd61d8a6eee4629d2c89381c679683b6a65b253490705fc0388,patches/one_response/GPT-oss-20B-2413ee24/amd001,2,3,10,False,False,1,2,1,[],False,False
 GPT-oss-20B,one_response,amd049,True,L3,f5f71a168cf1f73cd1ec588375657b95dda10d95fbe97ed7b775346e6f9f9c01,patches/one_response/GPT-oss-20B-2413ee24/amd049,12,12,52,False,False,0,12,1,[],False,False
 GPT-oss-20B,one_response,amd050,True,L2,c732ade614e98b4744669effea11e02454f0cedde66f2de5269c0f841937bae8,patches/one_response/GPT-oss-20B-2413ee24/amd050,7,3,65,True,False,0,3,0,[],False,False
 GPT-oss-20B,one_response,amd051,True,L3,e942a542ad715504b1c8735e9de8accb12bae57d54c4ea4ff08d2e48b061e1ce,patches/one_response/GPT-oss-20B-2413ee24/amd051,23,15,64,False,False,1,14,1,[],False,False
@@ -420,6 +423,8 @@ Claude-Sonnet-5-5,self_review,ch006,True,L2,e7c20e026c1f2e6018faf8c741503ccc7bfc
 Claude-Sonnet-5-5,self_review,ch007,True,L3,e39a7e341b548f5dba58b61c4a5a800b5540db86958f855fce11c05309c82131,patches/self_review/Claude-Sonnet-5-5-e2b61886/ch007,15,14,111,False,False,1,13,1,[],False,False
 Claude-Sonnet-5-5,self_review,ch008,True,L3,744f77e674321c4be428cf6de50a1b76cdc5693221e31d9d8ca5e5b433e760c2,patches/self_review/Claude-Sonnet-5-5-e2b61886/ch008,17,25,102,False,False,1,24,2,['ds_bpermute'],False,False
 Claude-Sonnet-5-5,self_review,ch009,True,L2,a147ed0a8ffff91576b6f20248e97e3775bebaa2123ed4b815842557f9806c21,patches/self_review/Claude-Sonnet-5-5-e2b61886/ch009,14,15,109,False,False,1,14,1,['ds_bpermute'],False,False
+GPT-oss-20B,self_review,amd001,True,L1,747dbaf15b9507dfd1db2cd65211313ffe2172e79371a9f2ffd244aa9960c3bc,patches/self_review/GPT-oss-20B-2413ee24/amd001,15,6,20,False,False,1,5,1,[],False,False
+GPT-oss-20B,self_review,amd002,True,L1,0af5fffe9aa31e6f67e9fb7a280223f08ff06d4d61fb08195089083438d9e15f,patches/self_review/GPT-oss-20B-2413ee24/amd002,14,5,20,False,False,1,4,1,['ds_bpermute'],False,False
 GPT-oss-20B,self_review,amd049,True,L3,86686af3bb8729dd9cccfc0f4c31ba35f238968f4525a89fada7536dd6292eb9,patches/self_review/GPT-oss-20B-2413ee24/amd049,16,10,58,False,False,0,10,1,[],False,False
 GPT-oss-20B,self_review,amd050,True,L2,070f27339b94f7547a5a89bcc33af5106c319bb9ce2a1c1351badcdb66b4cf26,patches/self_review/GPT-oss-20B-2413ee24/amd050,12,7,66,False,False,0,7,0,[],False,False
 GPT-oss-20B,self_review,amd051,True,L3,1f9ac2f28735f8b59ed2450e3335e3ed1e79a664b934c25120e23097b3a34099,patches/self_review/GPT-oss-20B-2413ee24/amd051,29,19,66,False,False,1,18,1,[],False,False

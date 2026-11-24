@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-24T00:19:33.626488+00:00",
+  "completed_before_resume": 511,
+  "preserved_artifacts": 7212,
+  "archived_transport_errors": 4,
+  "audit": {
+    "episodes_audited": 511,
+    "scheduled": 972,
+    "complete": false,
+    "proposals_audited": 814,
+    "api_records_audited": 865,
+    "gpu_invocations": 18291,
+    "frozen_inputs": "passed",
+    "score_recomputation": "passed",
+    "feedback_boundary": "passed",
+    "transport_amendment_preservation": "passed",
+    "independent_queue_recovery_preservation": "passed",
+    "replacement_evaluator_preservation": "passed"
+  },
+  "ledger_sha256": "a0a837426e11998ec432b9721f663853238e987b9f27ca6d149af4f8e15b394b",
+  "evidence_archive_sha256": "d67f219b8db799b277cedc6ecc12f8133ecab27ae3bc7d1379fb9dba56105c31"
+}

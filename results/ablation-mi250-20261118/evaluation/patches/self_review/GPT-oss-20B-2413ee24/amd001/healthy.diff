@@ -1,0 +1,29 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,20 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ 
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    uint64_t votes = __ballot(x[tid] > 0);
++/*  Count the number of positive elements in each 64‑element row.
++    The count is written into every element of that row in the output.
++    Each block processes exactly one row (64 threads).              */
++__global__ void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
++                                 int32_t* out, int n)
++{
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;   // global index
++    const int nTot  = n * 64;                                 // total elements
++
++    if (tid >= nTot) return;   // safety check (in case of a grid with surplus blocks)
++
++    // Create a 64‑bit ballot mask – one bit per lane (threadIdx.x)
++    unsigned long long votes = __ballot(x[tid] > 0);
++
++    // Count the set bits: number of positives in the row
+     out[tid] = __popcll(votes);
+ }

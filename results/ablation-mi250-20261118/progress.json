@@ -1,66 +1,32 @@
 {
-  "utc": "2026-11-20T20:48:09.830139+00:00",
-  "recovery": "independent-queues-r2",
-  "completed": 511,
+  "utc": "2026-11-24T00:21:56.161519+00:00",
+  "recovery": "replacement-evaluator-r3",
+  "completed": 516,
   "scheduled": 972,
-  "errors": [
+  "errors": [],
+  "paused_models": [],
+  "active": [
     {
       "model": "Qwen3.8-Flash-Next",
       "case_id": "amd053",
-      "condition": "self_review",
-      "type": "ModelError",
-      "error": "Model stream ended before a completed response.",
-      "transport": true,
-      "utc": "2026-11-19T20:56:16.733628+00:00"
+      "condition": "feedback"
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "case_id": "amd053",
-      "condition": "feedback",
-      "type": "ModelError",
-      "error": "Model stream ended before a completed response.",
-      "transport": true,
-      "utc": "2026-11-19T20:56:56.384917+00:00"
+      "condition": "self_review"
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd001",
-      "condition": "self_review",
-      "type": "RuntimeError",
-      "error": "GPU transport failed; saved model response retained.",
-      "transport": false,
-      "utc": "2026-11-20T20:26:35.752678+00:00"
+      "case_id": "amd002",
+      "condition": "feedback"
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd001",
-      "condition": "one_response",
-      "type": "RuntimeError",
-      "error": "GPU transport failed; saved model response retained.",
-      "transport": false,
-      "utc": "2026-11-20T20:26:37.399872+00:00"
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd054",
-      "condition": "feedback",
-      "type": "RuntimeError",
-      "error": "GPU transport failed; saved model response retained.",
-      "transport": false,
-      "utc": "2026-11-20T20:38:07.797196+00:00"
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd054",
-      "condition": "self_review",
-      "type": "RuntimeError",
-      "error": "GPU transport failed; saved model response retained.",
-      "transport": false,
-      "utc": "2026-11-20T20:48:09.830070+00:00"
+      "case_id": "amd002",
+      "condition": "one_response"
     }
   ],
-  "paused_models": [],
-  "active": [],
   "results": [
     {
       "model": "Qwen3.8-Flash-Next",
@@ -1039,6 +1005,14 @@
       "attempts": 1
     },
     {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd050",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd050",
       "condition": "feedback",
@@ -1095,16 +1069,8 @@
       "attempts": 3
     },
     {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd051",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd051",
+      "model": "GPT-oss-20B",
+      "case_id": "amd050",
       "condition": "one_response",
       "status": "completed",
       "success": true,
@@ -1119,9 +1085,9 @@
       "attempts": 3
     },
     {
-      "model": "GPT-oss-20B",
+      "model": "Claude-Sonnet-5-5",
       "case_id": "amd051",
-      "condition": "feedback",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -1129,22 +1095,6 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd051",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd050",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd052",
       "condition": "one_response",
       "status": "completed",
       "success": true,
@@ -1153,311 +1103,31 @@
     {
       "model": "GPT-oss-20B",
       "case_id": "amd051",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd051",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd052",
       "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd052",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd051",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd052",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd053",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd053",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd052",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd053",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd053",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd054",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd054",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd054",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd050",
+      "case_id": "amd051",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd051",
       "condition": "no_report",
       "status": "completed",
       "success": false,
       "attempts": 1
     },
     {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd055",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd054",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd055",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd055",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd052",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd056",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd055",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd056",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
       "model": "GPT-oss-20B",
       "case_id": "amd051",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd056",
       "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd056",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd057",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd057",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd057",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd052",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd058",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd058",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd057",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd058",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd058",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd053",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd052",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd059",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd059",
-      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -1471,6 +1141,590 @@
       "attempts": 1
     },
     {
+      "model": "GPT-oss-20B",
+      "case_id": "amd051",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd051",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd051",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd051",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd051",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd052",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd052",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd052",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd052",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd052",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd052",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd052",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd052",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd052",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd052",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd052",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd052",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd053",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd053",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd053",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd053",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd053",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd053",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd053",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd053",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd053",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd053",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd054",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd054",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd054",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd054",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd054",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd054",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd054",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd054",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd055",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd055",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd055",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd055",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd055",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd055",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd055",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd055",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd056",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd056",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd056",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd056",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd056",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd056",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd056",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd056",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd057",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd057",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd057",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd057",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd057",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd057",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd057",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd057",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd058",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd058",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd058",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd058",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd058",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd058",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd058",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd058",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd059",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd059",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd059",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd059",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd059",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd059",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd059",
       "condition": "no_report",
@@ -1480,23 +1734,47 @@
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd053",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd060",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
       "case_id": "amd059",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd060",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd060",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd060",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd060",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd060",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -1504,19 +1782,11 @@
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd053",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
       "case_id": "amd060",
-      "condition": "feedback",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1528,18 +1798,18 @@
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd053",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
       "case_id": "amd060",
-      "condition": "self_review",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd061",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
       "attempts": 3
     },
     {
@@ -1559,8 +1829,48 @@
       "attempts": 1
     },
     {
+      "model": "GPT-oss-20B",
+      "case_id": "amd061",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd061",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd061",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd061",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd061",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd062",
       "condition": "one_response",
       "status": "completed",
       "success": true,
@@ -1576,7 +1886,15 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd061",
+      "case_id": "amd062",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd062",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -1599,12 +1917,36 @@
       "attempts": 1
     },
     {
-      "model": "Claude-Sonnet-5-5",
+      "model": "GPT-oss-20B",
       "case_id": "amd062",
-      "condition": "self_review",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd062",
+      "condition": "feedback",
       "status": "completed",
       "success": true,
-      "attempts": 3
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd063",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd063",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1613,6 +1955,22 @@
       "status": "completed",
       "success": true,
       "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd063",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd063",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1625,14 +1983,46 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd063",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd063",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd064",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd064",
       "condition": "self_review",
       "status": "completed",
       "success": true,
       "attempts": 3
     },
     {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd063",
+      "model": "GPT-oss-20B",
+      "case_id": "amd064",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd064",
       "condition": "no_report",
       "status": "completed",
       "success": true,
@@ -1655,28 +2045,28 @@
       "attempts": 1
     },
     {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd051",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd064",
       "condition": "one_response",
       "status": "completed",
-      "success": false,
+      "success": true,
       "attempts": 1
     },
     {
-      "model": "Claude-Sonnet-5-5",
+      "model": "GPT-oss-20B",
       "case_id": "amd064",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd065",
       "condition": "self_review",
       "status": "completed",
       "success": true,
       "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd064",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1687,12 +2077,12 @@
       "attempts": 1
     },
     {
-      "model": "Claude-Sonnet-5-5",
+      "model": "GPT-oss-20B",
       "case_id": "amd065",
-      "condition": "self_review",
+      "condition": "one_response",
       "status": "completed",
-      "success": true,
-      "attempts": 3
+      "success": false,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1704,10 +2094,18 @@
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd054",
+      "case_id": "amd065",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd065",
       "condition": "self_review",
       "status": "completed",
-      "success": false,
+      "success": true,
       "attempts": 3
     },
     {
@@ -1719,9 +2117,41 @@
       "attempts": 1
     },
     {
+      "model": "GPT-oss-20B",
+      "case_id": "amd065",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd066",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd066",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd066",
       "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd066",
+      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -1735,7 +2165,15 @@
       "attempts": 1
     },
     {
-      "model": "Claude-Sonnet-5-5",
+      "model": "GPT-oss-20B",
+      "case_id": "amd066",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
       "case_id": "amd066",
       "condition": "self_review",
       "status": "completed",
@@ -1751,6 +2189,22 @@
       "attempts": 1
     },
     {
+      "model": "GPT-oss-20B",
+      "case_id": "amd067",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd067",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd067",
       "condition": "feedback",
@@ -1759,32 +2213,16 @@
       "attempts": 1
     },
     {
-      "model": "Claude-Sonnet-5-5",
+      "model": "GPT-oss-20B",
       "case_id": "amd067",
-      "condition": "one_response",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd067",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd068",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd054",
+      "case_id": "amd067",
       "condition": "no_report",
       "status": "completed",
       "success": false,
@@ -1793,6 +2231,22 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd067",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd067",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd067",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -1801,7 +2255,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd068",
-      "condition": "one_response",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -1815,9 +2269,57 @@
       "attempts": 3
     },
     {
+      "model": "GPT-oss-20B",
+      "case_id": "amd068",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd068",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd068",
       "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd068",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd068",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd068",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd069",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -1831,6 +2333,14 @@
       "attempts": 1
     },
     {
+      "model": "GPT-oss-20B",
+      "case_id": "amd069",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd069",
       "condition": "feedback",
@@ -1839,9 +2349,9 @@
       "attempts": 1
     },
     {
-      "model": "Claude-Sonnet-5-5",
+      "model": "GPT-oss-20B",
       "case_id": "amd069",
-      "condition": "one_response",
+      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -1853,6 +2363,46 @@
       "status": "completed",
       "success": true,
       "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd069",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd069",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd070",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd070",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd070",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1863,20 +2413,28 @@
       "attempts": 1
     },
     {
+      "model": "GPT-oss-20B",
+      "case_id": "amd070",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd070",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd070",
       "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd070",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1904,35 +2462,51 @@
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd054",
-      "condition": "feedback",
+      "case_id": "amd071",
+      "condition": "one_response",
       "status": "completed",
       "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd071",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd071",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd071",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
       "attempts": 3
     },
     {
       "model": "GPT-oss-20B",
-      "case_id": "amd054",
-      "condition": "one_response",
+      "case_id": "amd071",
+      "condition": "feedback",
       "status": "completed",
-      "success": false,
-      "attempts": 1
+      "success": true,
+      "attempts": 2
     },
     {
-      "model": "Claude-Sonnet-5-5",
+      "model": "GPT-oss-20B",
       "case_id": "amd071",
       "condition": "no_report",
       "status": "completed",
-      "success": true,
+      "success": false,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd071",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1943,6 +2517,38 @@
       "attempts": 1
     },
     {
+      "model": "GPT-oss-20B",
+      "case_id": "amd072",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd072",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd072",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd072",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd072",
       "condition": "no_report",
@@ -1959,12 +2565,20 @@
       "attempts": 1
     },
     {
-      "model": "Claude-Sonnet-5-5",
+      "model": "GPT-oss-20B",
       "case_id": "amd072",
-      "condition": "self_review",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
-      "attempts": 3
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd001",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -1977,7 +2591,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd001",
-      "condition": "one_response",
+      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -1985,7 +2599,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd001",
-      "condition": "feedback",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2007,14 +2621,6 @@
       "attempts": 1
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd055",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd002",
       "condition": "no_report",
@@ -2031,11 +2637,11 @@
       "attempts": 1
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd055",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd002",
       "condition": "self_review",
       "status": "completed",
-      "success": false,
+      "success": true,
       "attempts": 3
     },
     {
@@ -2045,14 +2651,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd002",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2104,14 +2702,6 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd005",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
       "case_id": "amd004",
       "condition": "self_review",
       "status": "completed",
@@ -2121,7 +2711,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd005",
-      "condition": "one_response",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2136,7 +2726,7 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd006",
+      "case_id": "amd005",
       "condition": "one_response",
       "status": "completed",
       "success": true,
@@ -2153,6 +2743,14 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd006",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd006",
       "condition": "feedback",
       "status": "completed",
       "success": true,
@@ -2167,14 +2765,6 @@
       "attempts": 3
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd055",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd006",
       "condition": "no_report",
@@ -2191,9 +2781,9 @@
       "attempts": 1
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd055",
-      "condition": "feedback",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd007",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
       "attempts": 3
@@ -2205,14 +2795,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd007",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2225,22 +2807,6 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd008",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd056",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd008",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -2249,7 +2815,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd008",
-      "condition": "no_report",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2264,8 +2830,8 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd009",
-      "condition": "one_response",
+      "case_id": "amd008",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2277,6 +2843,14 @@
       "status": "completed",
       "success": true,
       "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd009",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2295,11 +2869,11 @@
       "attempts": 1
     },
     {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd051",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd010",
       "condition": "self_review",
       "status": "completed",
-      "success": false,
+      "success": true,
       "attempts": 3
     },
     {
@@ -2309,14 +2883,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd010",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2345,26 +2911,18 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd011",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd056",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd011",
       "condition": "self_review",
       "status": "completed",
       "success": true,
       "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd011",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2383,8 +2941,8 @@
       "attempts": 1
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd056",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd012",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -2408,15 +2966,7 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd012",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd056",
+      "case_id": "amd013",
       "condition": "one_response",
       "status": "completed",
       "success": true,
@@ -2425,10 +2975,10 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd013",
-      "condition": "one_response",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2441,18 +2991,18 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd013",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd013",
       "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd014",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2469,22 +3019,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd057",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd014",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2513,6 +3047,14 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd015",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd015",
       "condition": "no_report",
       "status": "completed",
       "success": true,
@@ -2528,7 +3070,7 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd015",
+      "case_id": "amd016",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -2549,30 +3091,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd057",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd057",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd016",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2597,6 +3115,14 @@
       "status": "completed",
       "success": true,
       "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd017",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2605,14 +3131,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd017",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2647,9 +3165,9 @@
       "attempts": 3
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd058",
-      "condition": "no_report",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd019",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2660,36 +3178,12 @@
       "condition": "no_report",
       "status": "completed",
       "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd019",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd057",
-      "condition": "one_response",
-      "status": "completed",
-      "success": false,
       "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd019",
       "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd058",
-      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2713,14 +3207,6 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd020",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd021",
       "condition": "one_response",
       "status": "completed",
       "success": true,
@@ -2737,7 +3223,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd021",
-      "condition": "no_report",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2751,12 +3237,20 @@
       "attempts": 1
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd058",
-      "condition": "feedback",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd021",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd021",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2765,22 +3259,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd021",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd058",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2825,7 +3303,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd023",
-      "condition": "no_report",
+      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2833,15 +3311,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd023",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd024",
-      "condition": "one_response",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2853,6 +3323,14 @@
       "status": "completed",
       "success": true,
       "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd024",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2873,14 +3351,6 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd025",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd025",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -2889,7 +3359,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd025",
-      "condition": "no_report",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2898,6 +3368,14 @@
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd025",
       "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd025",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -2921,18 +3399,18 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd026",
-      "condition": "one_response",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd026",
-      "condition": "self_review",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2953,34 +3431,26 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd027",
-      "condition": "one_response",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd059",
-      "condition": "feedback",
-      "status": "completed",
-      "success": false,
       "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd028",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd027",
-      "condition": "self_review",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
-      "attempts": 3
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd028",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -2999,22 +3469,6 @@
       "attempts": 1
     },
     {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd051",
-      "condition": "feedback",
-      "status": "completed",
-      "success": false,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd029",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd028",
       "condition": "self_review",
@@ -3025,6 +3479,14 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd029",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd029",
       "condition": "feedback",
       "status": "completed",
       "success": true,
@@ -3040,19 +3502,19 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd030",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
       "case_id": "amd029",
       "condition": "self_review",
       "status": "completed",
       "success": true,
       "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd030",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -3063,12 +3525,12 @@
       "attempts": 1
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd059",
-      "condition": "no_report",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd030",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -3077,30 +3539,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd030",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd031",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd059",
-      "condition": "self_review",
-      "status": "completed",
-      "success": false,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -3113,7 +3551,23 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd031",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd031",
       "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd031",
+      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3128,16 +3582,8 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd031",
+      "case_id": "amd032",
       "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd059",
-      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3153,18 +3599,10 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd032",
-      "condition": "feedback",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd060",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -3184,19 +3622,19 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd032",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
       "case_id": "amd033",
       "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd033",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -3205,14 +3643,6 @@
       "status": "completed",
       "success": true,
       "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd033",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -3257,7 +3687,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd035",
-      "condition": "one_response",
+      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3265,7 +3695,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd035",
-      "condition": "feedback",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3274,14 +3704,6 @@
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd036",
       "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd036",
-      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3295,8 +3717,8 @@
       "attempts": 2
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd060",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd036",
       "condition": "one_response",
       "status": "completed",
       "success": true,
@@ -3313,14 +3735,6 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd037",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd037",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -3329,7 +3743,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd037",
-      "condition": "one_response",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3344,6 +3758,14 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
+      "case_id": "amd037",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
       "case_id": "amd038",
       "condition": "one_response",
       "status": "completed",
@@ -3362,22 +3784,6 @@
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd038",
       "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd039",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd039",
-      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3393,15 +3799,23 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd039",
-      "condition": "one_response",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd060",
-      "condition": "no_report",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd039",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd039",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3425,7 +3839,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd040",
-      "condition": "one_response",
+      "condition": "feedback",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3433,7 +3847,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd040",
-      "condition": "feedback",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3465,54 +3879,14 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd041",
-      "condition": "one_response",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd042",
-      "condition": "feedback",
+      "condition": "self_review",
       "status": "completed",
       "success": true,
-      "attempts": 1
+      "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd041",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd042",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd042",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd042",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd052",
       "condition": "one_response",
       "status": "completed",
       "success": false,
@@ -3520,7 +3894,31 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd043",
+      "case_id": "amd042",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd042",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd042",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd042",
       "condition": "no_report",
       "status": "completed",
       "success": true,
@@ -3533,6 +3931,14 @@
       "status": "completed",
       "success": true,
       "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd043",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -3561,26 +3967,18 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd044",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd061",
       "condition": "self_review",
       "status": "completed",
-      "success": false,
+      "success": true,
       "attempts": 3
     },
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd044",
-      "condition": "self_review",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
-      "attempts": 3
+      "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
@@ -3593,14 +3991,6 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd045",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd045",
       "condition": "feedback",
       "status": "completed",
       "success": true,
@@ -3609,15 +3999,15 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd045",
-      "condition": "one_response",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd046",
-      "condition": "no_report",
+      "case_id": "amd045",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3633,7 +4023,7 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd046",
-      "condition": "feedback",
+      "condition": "no_report",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3641,22 +4031,6 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd046",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd060",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd047",
       "condition": "feedback",
       "status": "completed",
       "success": true,
@@ -3672,15 +4046,31 @@
     },
     {
       "model": "Claude-Sonnet-5-5",
-      "case_id": "amd047",
+      "case_id": "amd046",
       "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd061",
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd047",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd047",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd047",
       "condition": "one_response",
       "status": "completed",
       "success": true,
@@ -3690,22 +4080,6 @@
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd047",
       "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd047",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Claude-Sonnet-5-5",
-      "case_id": "amd048",
-      "condition": "one_response",
       "status": "completed",
       "success": true,
       "attempts": 1
@@ -3721,6 +4095,14 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd048",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Claude-Sonnet-5-5",
+      "case_id": "amd048",
       "condition": "no_report",
       "status": "completed",
       "success": true,
@@ -3729,414 +4111,6 @@
     {
       "model": "Claude-Sonnet-5-5",
       "case_id": "amd048",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd052",
-      "condition": "feedback",
-      "status": "completed",
-      "success": false,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd061",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd062",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd061",
-      "condition": "feedback",
-      "status": "completed",
-      "success": false,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd062",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd062",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd062",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd063",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd052",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd063",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd063",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd064",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd063",
-      "condition": "self_review",
-      "status": "completed",
-      "success": false,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd064",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd064",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd065",
-      "condition": "one_response",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd065",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd064",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 2
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd065",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd066",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd065",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd066",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd066",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd067",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd053",
-      "condition": "one_response",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd066",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd052",
-      "condition": "self_review",
-      "status": "completed",
-      "success": false,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd067",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd067",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd067",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd068",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd068",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd068",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd069",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd068",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd069",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd069",
-      "condition": "one_response",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd070",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd069",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd070",
-      "condition": "one_response",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd070",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd071",
-      "condition": "one_response",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd070",
-      "condition": "self_review",
-      "status": "completed",
-      "success": false,
-      "attempts": 3
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd071",
-      "condition": "self_review",
-      "status": "completed",
-      "success": true,
-      "attempts": 3
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd053",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd071",
-      "condition": "no_report",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd071",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 2
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd072",
-      "condition": "one_response",
-      "status": "completed",
-      "success": false,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd072",
-      "condition": "feedback",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd072",
-      "condition": "no_report",
-      "status": "completed",
-      "success": true,
-      "attempts": 1
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd072",
       "condition": "self_review",
       "status": "completed",
       "success": true,
@@ -4145,10 +4119,42 @@
     {
       "model": "GPT-oss-20B",
       "case_id": "amd001",
-      "condition": "feedback",
+      "condition": "one_response",
       "status": "completed",
       "success": true,
-      "attempts": 2
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd001",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd001",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd002",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd002",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
     }
   ]
 }

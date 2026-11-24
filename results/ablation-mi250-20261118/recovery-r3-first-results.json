@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-24T00:21:48.723649+00:00",
+  "preserved_completed": 511,
+  "new_completed": 3,
+  "new_passed": 3,
+  "completed_at_snapshot": 514,
+  "audit": {
+    "episodes_audited": 514,
+    "scheduled": 972,
+    "complete": false,
+    "proposals_audited": 819,
+    "api_records_audited": 870,
+    "gpu_invocations": 18399,
+    "frozen_inputs": "passed",
+    "score_recomputation": "passed",
+    "feedback_boundary": "passed",
+    "transport_amendment_preservation": "passed",
+    "independent_queue_recovery_preservation": "passed",
+    "replacement_evaluator_preservation": "passed"
+  },
+  "episodes": [
+    {
+      "path": "episodes/no_report/GPT-oss-20B-2413ee24/amd001/result.json",
+      "sha256": "d9603d4f708d9a8782756f56a9c24804cff5ab7d4857d847abc63ccfa39a56f3",
+      "success": true
+    },
+    {
+      "path": "episodes/one_response/GPT-oss-20B-2413ee24/amd001/result.json",
+      "sha256": "d078e9b5318d585e2c4d814fd65f263e374003adc99a0320be8beeef73eb7c41",
+      "success": true
+    },
+    {
+      "path": "episodes/self_review/GPT-oss-20B-2413ee24/amd001/result.json",
+      "sha256": "0bfb276f02730c092676ef8b08d89a6443331e46ac276d3f3bf7518c590c4517",
+      "success": true
+    }
+  ],
+  "archive_sha256": "8030ac2163bacf2c6e709483f8643511b06c5cfac7fbd518f1a424482d109fe3",
+  "note": "The driver remains active. Snapshot episode count may exceed the audit count if another episode completed during collection."
+}

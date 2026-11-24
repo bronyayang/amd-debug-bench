@@ -1,10 +1,13 @@
 # Running and inspecting the unified WaveFix experiment
 
-**Current status, November 20:** stopped at **511/972**, all completed episodes
-audited. The c11-08 container is exited and the host has no initialized AMD
-GPU driver. See [the current checkpoint](../results/ablation-mi250-20261118/STATUS-20261120.md).
-Revalidate or replace the evaluator before attempting continuation; a bare
-supervisor restart cannot repair this host or reset exhausted API retries.
+**Current launch, November 23 at 16:20 PST:** resumed on **c11-23 devices 0–3**
+from the audited **511/972** checkpoint, using `replacement-evaluator-r3`.
+The new isolated container is `wavefix-ablation-20261123-r3`. See
+[the launch record](../results/ablation-mi250-20261118/launch-r3.json),
+[replacement validation](../results/ablation-mi250-20261118/evaluator-r3/hardware.json),
+and [the preserved stopped checkpoint](../results/ablation-mi250-20261118/STATUS-20261120.md).
+Check current processes and progress; a launch record does not establish
+continued liveness. c11-08 still lacks its AMD driver and is not used.
 
 The frozen experiment previously resumed November 19 at 19:35 UTC on c11-08
 from the 129/972-episode checkpoint, using `independent-queues-r2`. See
@@ -15,8 +18,8 @@ See [the plan](PLAN.md),
 [the current result table](../results/ablation-mi250-20261118/evaluation/README.md).
 
 When active, the local supervisor runs on the workstation, with Gateway credentials
-inherited from the existing environment. The recorded evaluator uses the isolated
-`wavefix-ablation-20261118` container on cached MI250 node c11-08, devices 0–3.
+inherited from the existing environment. The current evaluator uses the isolated
+`wavefix-ablation-20261123-r3` container on cached MI250 node c11-23, devices 0–3.
 The earlier c11-23 container was removed after the stopped-run audit to release
 that node for queued work. Recheck allocation and availability before any
 future recreation; the remote workspace and saved evidence are preserved.
@@ -45,8 +48,8 @@ actual saved final reports. Reports distinguish scheduled, completed, and
 fully matched task subsets. Never count unattempted cells as failed repairs.
 
 To resume after resolving an infrastructure problem, first verify that no old
-supervisor, model call, or GPU request is still active. After the November 19
-recovery is prepared, run `python3 -m ablation.resume supervise`. The file lock
+supervisor, model call, or GPU request is still active. After the November 23
+recovery is prepared, run `python3 -m ablation.resume_r3 supervise`. The file lock
 prevents concurrent supervisors; the frozen manifest rejects changed inputs.
 Saved responses and completed outcomes are reused, including failed repairs.
 An `inflight` API journal deliberately blocks replay if the original request's
@@ -72,5 +75,14 @@ image and shared workspace; see `results/ablation-mi250-20261118/evaluator-r2/`.
 The original c11-23 commands stay in the frozen manifest for provenance, while
 the recovery ledger records the actual replacement commands. Verify live
 processes and the newest progress timestamps rather than relying on this note
-as proof of liveness or availability. The supervisor releases its verified-idle
-container on either completed or stopped exit, preserving persistent evidence.
+as proof of liveness or availability. That R2 host is superseded by R3 above.
+The supervisor releases its verified-idle container on either completed or
+stopped exit, preserving persistent evidence.
+
+R3 preserves all 7,212 immutable episode artifacts at preparation and archives
+four replaceable canonical GPU transport-error reports. New numbered GPU
+attempts append without overwriting older logs. It records a new bounded API
+transport allowance for pending requests; restarting never resets that allowance.
+Both prior recovery sources and ledgers remain unchanged. See `recovery-r3.json`
+and `recovery-r3-evidence.tar.gz` under the results directory. The replacement
+passed 14 healthy/faulty checks (486 invocations) before scored continuation.

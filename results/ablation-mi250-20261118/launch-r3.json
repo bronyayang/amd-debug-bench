@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-24T00:20:15.537111+00:00",
+  "supervisor_pid": 37045,
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "ablation.resume_r3",
+    "supervise"
+  ],
+  "started_from_completed": 511,
+  "remaining_at_launch": 461,
+  "host": "smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+  "container": "wavefix-ablation-20261123-r3",
+  "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957"
+}
