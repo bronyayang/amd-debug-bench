@@ -1,0 +1,57 @@
+{
+  "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+  "layers_verified": 73,
+  "source_hashes_verified": 468,
+  "kernel": "5.15.0-70-generic",
+  "driver": "6.16.6",
+  "gpu": {
+    "card0": {
+      "GPU use (%)": "0",
+      "GFX Activity": "1656692502",
+      "VRAM Total Memory (B)": "68702699520",
+      "VRAM Total Used Memory (B)": "13090816"
+    },
+    "card1": {
+      "GPU use (%)": "0",
+      "GFX Activity": "2143361270",
+      "VRAM Total Memory (B)": "68702699520",
+      "VRAM Total Used Memory (B)": "13090816"
+    },
+    "card2": {
+      "GPU use (%)": "0",
+      "GFX Activity": "1684818197",
+      "VRAM Total Memory (B)": "68702699520",
+      "VRAM Total Used Memory (B)": "13090816"
+    },
+    "card3": {
+      "GPU use (%)": "0",
+      "GFX Activity": "1056193987",
+      "VRAM Total Memory (B)": "68702699520",
+      "VRAM Total Used Memory (B)": "13090816"
+    },
+    "card4": {
+      "GPU use (%)": "0",
+      "GFX Activity": "967325952",
+      "VRAM Total Memory (B)": "68702699520",
+      "VRAM Total Used Memory (B)": "13090816"
+    },
+    "card5": {
+      "GPU use (%)": "0",
+      "GFX Activity": "1849578899",
+      "VRAM Total Memory (B)": "68702699520",
+      "VRAM Total Used Memory (B)": "13090816"
+    },
+    "card6": {
+      "GPU use (%)": "0",
+      "GFX Activity": "1702781966",
+      "VRAM Total Memory (B)": "68702699520",
+      "VRAM Total Used Memory (B)": "13090816"
+    },
+    "card7": {
+      "GPU use (%)": "0",
+      "GFX Activity": "1032073544",
+      "VRAM Total Memory (B)": "68702699520",
+      "VRAM Total Used Memory (B)": "13090816"
+    }
+  }
+}

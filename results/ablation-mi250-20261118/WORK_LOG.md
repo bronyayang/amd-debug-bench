@@ -226,3 +226,29 @@ the full matrix. The detached supervisor continues updating local reports.
 - Saved `evaluator-status-20261123.json`. This check makes no model call,
   starts no GPU work, and does not restart the experiment. Continuation still
   requires restoring or replacing the evaluator and validating its environment.
+
+## November 23: authorized replacement and continuation
+
+- User explicitly asked to resume on other nodes. Direct checks of cached
+  c11-23, c14-08, and c10-33 found idle GPUs; c11-23 already has the exact
+  pinned image. Selected c11-23 devices 0–3. No Conductor rediscovery, driver
+  reload, or changes to unrelated containers were needed.
+- New container `wavefix-ablation-20261123-r3`, ID
+  `77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957`.
+  Same isolated network, 48 GiB memory, 16 CPU limit and shared workspace.
+  Container lifetime is bounded to seven days; the supervisor releases it
+  after the driver drains. No Gateway credentials are copied to the container.
+- Verified 73 image layers, 468 staged source hashes, 384 backend headers,
+  matching Torch/HIP versions and four gfx90a public device identities.
+  All 14 healthy/faulty checks have expected outcomes: 162 configurations,
+  three repeats each, 486 GPU invocations. See `evaluator-r3/`.
+- Added a separate R3 recovery adapter; both previous adapters remain frozen.
+  It archives the four replaceable canonical GPU transport errors and appends
+  new numbered transport attempts. All completed outcomes and saved responses
+  are reused. A bounded three-attempt API transport allowance is recorded once
+  for unfinished requests; restarting does not reset it. Scored model settings,
+  prompts, tests, and repair budgets are unchanged.
+- All 38 targeted tests passed, including response replay, retry bounds,
+  independent queues, preservation of failed outcomes and transport evidence,
+  refusal to silently resolve inflight calls, and existing report/client tests.
+  Actual launch and first resumed outcomes are recorded below when observed.

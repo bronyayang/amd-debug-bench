@@ -123,3 +123,31 @@ persistent evidence remains available for recovery.
 Scored evaluator requests reuse an authenticated SSH connection; the exact SSH
 arguments are recorded in the replacement hardware commands. This avoids
 repeating the login handshake for each GPU test request.
+
+## Recorded operational amendment: replacement evaluator, November 23
+
+`replacement-evaluator-r3` resumes the 461 unfinished cells after the audited
+511-episode checkpoint. c11-08 remains without an initialized AMD driver.
+Direct checks select c11-23 devices 0–3, where the original pinned image is
+already present and GPU processes are absent. The new isolated container is
+`wavefix-ablation-20261123-r3`; the shared source/evidence workspace is retained.
+All 73 image layers, 468 staged source hashes, 384 backend headers, Torch/HIP
+versions, and public GPU identities match. Fourteen healthy/faulty submissions
+produce the expected outcomes across 486 GPU invocations before scored work.
+
+The new adapter retains both older recovery sources and ledgers unchanged.
+It preserves every existing episode artifact except four canonical reports
+whose status is `remote_error` in unfinished episodes. Their original bytes
+are archived before reevaluation; their numbered transport records remain
+immutable. New GPU transport records append after the highest existing number.
+Completed model responses, completed unsuccessful outcomes, and all prior
+API errors are preserved. Each pending API request gets at most three new
+transport attempts recorded by this amendment, with no reset on restart.
+
+The scored prompts, output-token limits, model parameters, proposal policies,
+tests, and hidden-feedback boundary stay frozen. The two-worker-per-model
+scheduler and model-specific outage pauses are reused. SSH connection setup
+allows 60 seconds for the node's authorization handshake. The container has a
+bounded seven-day idle lifetime and is released after the driver finishes or
+stops and its processes have drained. This is operational recovery, not a new
+model condition or another sample of any completed repair.

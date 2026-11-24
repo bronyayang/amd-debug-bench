@@ -32,6 +32,10 @@ def audit(run,require_complete=False):
     if independent_queues.exists():
         from ablation.resume import verify
         verify(run)
+    replacement=run/'recoveries/replacement-evaluator-r3/ledger.json'
+    if replacement.exists():
+        from ablation.resume_r3 import verify
+        verify(run)
     if require_complete:
         assert actual==expected
         sealed=json.loads((run/'sealed.json').read_text())
@@ -95,7 +99,8 @@ def audit(run,require_complete=False):
             result=json.loads(p.read_text())
             if result['status']=='no_valid_patch':continue
             source=folder/'final.hip' if p.name=='final.json' else folder/'attempt-1/kernel.hip' if p.name=='first-posthoc.json' else p.parent/'kernel.hip'
-            transports=[json.loads(t.read_text()) for t in sorted(p.parent.glob(p.stem+'.transport-*.json'))]
+            transports=[json.loads(t.read_text()) for t in sorted(p.parent.glob(p.stem+'.transport-*.json'),
+                key=lambda t:int(t.stem.rsplit('-',1)[1]))]
             assert transports and transports[-1]==result
             if result['status']=='executed':
                 assert result['source_sha256']==bench.digest(source)
@@ -112,7 +117,8 @@ def audit(run,require_complete=False):
         proposals_audited=proposals,api_records_audited=calls,gpu_invocations=invocations,
         frozen_inputs='passed',score_recomputation='passed',feedback_boundary='passed',
         transport_amendment_preservation='passed' if amendment.exists() else 'not applicable',
-        independent_queue_recovery_preservation='passed' if independent_queues.exists() else 'not applicable')
+        independent_queue_recovery_preservation='passed' if independent_queues.exists() else 'not applicable',
+        replacement_evaluator_preservation='passed' if replacement.exists() else 'not applicable')
 
 
 if __name__=='__main__':

@@ -1,0 +1,104 @@
+{
+  "utc": "2026-11-24T00:14:55.476173+00:00",
+  "nodes": [
+    {
+      "node": "c11-23",
+      "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+      "exit_code": 0,
+      "stderr": "",
+      "evidence": {
+        "kernel": "5.15.0-70-generic",
+        "kfd_device": true,
+        "driver": "6.16.6",
+        "gpu_processes": [],
+        "gpu": {
+          "returncode": 0,
+          "stdout": "{\"card0\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"1656692502\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card1\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"2143361270\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card2\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"1684818197\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card3\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"1056193987\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card4\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"967325952\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card5\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"1849578899\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card6\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"1702781966\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card7\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"1032073544\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}}\n",
+          "stderr": "WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status\n\n"
+        },
+        "containers": {
+          "returncode": 0,
+          "stdout": "node-exporter.service Up 2 weeks\ntremez-grpo Up 12 days\n",
+          "stderr": ""
+        },
+        "image": {
+          "returncode": 0,
+          "stdout": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d\n",
+          "stderr": ""
+        },
+        "workspace": true,
+        "storage": {
+          "returncode": 0,
+          "stdout": "Filesystem                                   1B-blocks            Used     Available Use% Mounted on\n/dev/nvme0n1p2                           1888595329024   1742814986240   49780097024  98% /\nstorage-jax.cs-aus.dcgpu:/GroupStorage 164926744166400 154979286384640 9947457781760  94% /mnt/groupstorage\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "node": "c14-08",
+      "host": "shijyang@smci250-ccs-aus-c14-08.cs-aus.dcgpu",
+      "exit_code": 0,
+      "stderr": "",
+      "evidence": {
+        "kernel": "5.15.0-70-generic",
+        "kfd_device": true,
+        "driver": "6.16.6",
+        "gpu_processes": [],
+        "gpu": {
+          "returncode": 0,
+          "stdout": "{\"card0\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"2151857577\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card1\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"1812864106\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card2\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"3147872708\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13115392\"}, \"card3\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"1945148676\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13090816\"}, \"card4\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"450629129\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13078528\"}, \"card5\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"3830072287\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13078528\"}, \"card6\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"3756488421\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13078528\"}, \"card7\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"2273219966\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"13078528\"}}\n",
+          "stderr": "WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status\n\n"
+        },
+        "containers": {
+          "returncode": 0,
+          "stdout": "tremez-grpo Up 2 weeks\nnode-exporter.service Up 7 months\n",
+          "stderr": ""
+        },
+        "image": {
+          "returncode": 1,
+          "stdout": "\n",
+          "stderr": "Error: No such image: sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d\n"
+        },
+        "workspace": true,
+        "storage": {
+          "returncode": 0,
+          "stdout": "Filesystem                                   1B-blocks            Used     Available Use% Mounted on\n/dev/nvme0n1p2                           1888595329024   1723241553920   69353529344  97% /\nstorage-jax.cs-aus.dcgpu:/GroupStorage 164926744166400 154979286384640 9947457781760  94% /mnt/groupstorage\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "node": "c10-33",
+      "host": "shijyang@smci250-ccs-aus-c10-33.cs-aus.dcgpu",
+      "exit_code": 0,
+      "stderr": "",
+      "evidence": {
+        "kernel": "6.8.0-107-generic",
+        "kfd_device": true,
+        "driver": "6.10.5",
+        "gpu_processes": [],
+        "gpu": {
+          "returncode": 0,
+          "stdout": "{\"card0\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"734190812\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"10993664\"}, \"card1\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"730773215\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"10993664\"}, \"card2\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"793322795\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"10993664\"}, \"card3\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"735596672\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"10993664\"}, \"card4\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"731961159\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"10993664\"}, \"card5\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"732371773\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"10993664\"}, \"card6\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"732382624\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"10993664\"}, \"card7\": {\"GPU use (%)\": \"0\", \"GFX Activity\": \"731786601\", \"VRAM Total Memory (B)\": \"68702699520\", \"VRAM Total Used Memory (B)\": \"10993664\"}}\n",
+          "stderr": ""
+        },
+        "containers": {
+          "returncode": 0,
+          "stdout": "node-exporter.service Up 9 days\ntremez-grpo Up 9 days\n",
+          "stderr": ""
+        },
+        "image": {
+          "returncode": 1,
+          "stdout": "\n",
+          "stderr": "Error response from daemon: No such image: sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d\n"
+        },
+        "workspace": true,
+        "storage": {
+          "returncode": 0,
+          "stdout": "Filesystem                                   1B-blocks            Used     Available Use% Mounted on\n/dev/nvme0n1p2                           1888595329024   1835543584768             0 100% /\nstorage-jax.cs-aus.dcgpu:/GroupStorage 164926744166400 154979286384640 9947457781760  94% /mnt/groupstorage\n",
+          "stderr": ""
+        }
+      }
+    }
+  ]
+}
