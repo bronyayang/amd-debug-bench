@@ -1,0 +1,36 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,26 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Global thread index and lane number within the wave (64 threads per wave)
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint32_t low_count = __builtin_amdgcn_mbcnt_lo(static_cast<uint32_t>(votes), 0);
+-    out[tid] = __builtin_amdgcn_mbcnt_hi(static_cast<uint32_t>(votes >> 32), 0);
++    const int lane = threadIdx.x & 63;  // same as %64 for positive indices
++
++    // Avoid out‑of‑bounds if the grid is larger than the data length
++    if (tid >= n) return;
++
++    // Bitmask of lanes with positive input values
++    const uint64_t ballot = __ballot(x[tid] > 0);
++
++    // Count of positive elements preceding this lane (strictly before)
++    uint64_t preceding_mask;
++    if (lane == 0) {
++        preceding_mask = 0ULL;
++    } else {
++        preceding_mask = ballot & ((1ULL << lane) - 1ULL);
++    }
++    const uint32_t count_before = __builtin_popcountll(preceding_mask);
++
++    out[tid] = static_cast<int32_t>(count_before);
+ }

@@ -1,0 +1,24 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,16 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
++    // Global lane/thread indices
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x;
++    // Base address of the current row
++    const int base = blockIdx.x * 128;
++    // Wave index: 0 for lanes 0‑63, 1 for lanes 64‑127
+     const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 128;
+-    const int wave_id = threadIdx.x / 32;
+-    out[tid] = x[base + (wave_id % 2) * 64 + aux[tid]];
++
++    // Gather within the current wave using aux indices [0,63]
++    out[tid] = x[base + wave * 64 + aux[tid]];
+ }

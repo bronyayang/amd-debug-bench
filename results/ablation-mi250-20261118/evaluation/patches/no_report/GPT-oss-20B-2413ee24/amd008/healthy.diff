@@ -1,0 +1,27 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,20 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++
++    // Compute a 64‑bit ballot mask for the wave (lane) of this block.
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __ffsll(static_cast<unsigned long long>(votes)) - 1;
++
++    // Find the first positive lane index, or -1 if none.
++    int first = -1;
++    if (votes != 0) {
++        // __ffsll returns 1‑based index of the least‑significant set bit.
++        first = __ffsll(votes) - 1;
++    }
++
++    out[tid] = first;
+ }

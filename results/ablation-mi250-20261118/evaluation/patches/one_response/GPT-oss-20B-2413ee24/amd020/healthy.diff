@@ -1,0 +1,19 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,13 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    /* Each 64‑thread block corresponds to one row.  A thread accesses the
++     * element of the row indicated by aux[row, lane].  The index into
++     * `x` is therefore base + aux[tid], where base is the start of the row. */
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+     const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_ds_bpermute(aux[tid] << 2, x[tid]);
++    out[tid] = x[base + aux[tid]];
+ }

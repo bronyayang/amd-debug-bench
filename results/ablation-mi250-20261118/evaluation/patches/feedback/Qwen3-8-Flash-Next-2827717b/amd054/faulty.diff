@@ -1,0 +1,126 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,37 +1,102 @@
+ #include <hip/hip_runtime.h>
+ #include <hipcub/hipcub.hpp>
+ #include <stdint.h>
++#include <cstddef>
+ 
+-struct Storage { void* pointer; size_t bytes; };
++namespace {
+ 
+-static Storage scan_storage(void* raw, size_t required) {
+-    return {raw, required};
++constexpr size_t kBlockSize = 256;
++constexpr size_t kWorkspaceAlignment = 256;
++
++hipError_t query_temp_bytes(int count, size_t& bytes) {
++    bytes = 0;
++    if (count <= 0) return hipSuccess;
++
++    const int* d_in = nullptr;
++    int* d_out = nullptr;
++
++    return hipcub::DeviceScan::ExclusiveSum(
++        nullptr, bytes, d_in, d_out, count);
+ }
+ 
+-static size_t scan_bytes(int count) {
+-    size_t bytes = 0;
+-    hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+-                                    static_cast<int*>(nullptr), count);
+-    return bytes;
++void* align_storage(void* raw, size_t alignment) {
++    uintptr_t addr = reinterpret_cast<uintptr_t>(raw);
++    uintptr_t mask = alignment - 1;
++    uintptr_t aligned = (addr + mask) & ~mask;
++    return reinterpret_cast<void*>(aligned);
+ }
+ 
+-__global__ void candidate_kernel(const int* prefix, const int* base, int* output, int count) {
++}  // namespace
++
++__global__ void candidate_kernel(const int* prefix, const int* base,
++                                 int* output, int count) {
+     const int i = blockIdx.x * blockDim.x + threadIdx.x;
+-    if (i < count) output[i] = prefix[i] + base[i];
++    if (i < count) {
++        output[i] = prefix[i] + base[i];
++    }
+ }
+ 
+ extern "C" size_t bench_workspace_bytes(const int64_t* p) {
+-    return scan_storage(nullptr, scan_bytes(int(p[0]))).bytes;
++    if (p == nullptr) return 0;
++
++    const int64_t c = p[0];
++    if (c <= 0 || c > static_cast<int64_t>(INT32_MAX)) return 0;
++
++    size_t bytes = 0;
++    if (query_temp_bytes(static_cast<int>(c), bytes) != hipSuccess) {
++        return 0;
++    }
++
++    // The caller may pass a workspace at an arbitrary byte address.
++    // Reserve enough extra space to align the internal CUB temporary.
++    return bytes > 0 ? bytes + (kWorkspaceAlignment - 1) : 0;
+ }
+ 
+-extern "C" int bench_launch(const void* x, const void* y, const void*, void* output,
+-                             void* workspace, const int64_t* p, hipStream_t stream) {
+-    const int count = p[0];
+-    const auto storage = scan_storage(workspace, scan_bytes(count));
+-    size_t bytes = scan_bytes(count);
+-    auto out = static_cast<int*>(output);
+-    if (auto e = hipcub::DeviceScan::ExclusiveSum(storage.pointer, bytes,
+-            static_cast<const int*>(x), out, count, stream)) return int(e);
+-    candidate_kernel<<<(count + 255) / 256, 256, 0, stream>>>(out, static_cast<const int*>(y), out, count);
+-    return int(hipGetLastError());
++extern "C" int bench_launch(const void* x, const void* y, const void*,
++                            void* output, void* workspace,
++                            const int64_t* p, hipStream_t stream) {
++    if (p == nullptr) return static_cast<int>(hipErrorInvalidValue);
++
++    const int64_t c = p[0];
++    if (c <= 0) return 0;
++
++    if (c > static_cast<int64_t>(INT32_MAX)) {
++        return static_cast<int>(hipErrorInvalidValue);
++    }
++
++    if (x == nullptr || y == nullptr || output == nullptr) {
++        return static_cast<int>(hipErrorInvalidValue);
++    }
++
++    const int count = static_cast<int>(c);
++
++    size_t bytes = 0;
++    hipError_t e = query_temp_bytes(count, bytes);
++    if (e != hipSuccess) return static_cast<int>(e);
++
++    void* temp = nullptr;
++    if (bytes > 0) {
++        if (workspace == nullptr) return static_cast<int>(hipErrorInvalidValue);
++        temp = align_storage(workspace, kWorkspaceAlignment);
++    }
++
++    size_t temp_bytes = bytes;
++    e = hipcub::DeviceScan::ExclusiveSum(
++        temp, temp_bytes,
++        static_cast<const int*>(x),
++        static_cast<int*>(output),
++        count, stream);
++
++    if (e != hipSuccess) return static_cast<int>(e);
++
++    const unsigned int grid =
++        static_cast<unsigned int>((static_cast<size_t>(count) + kBlockSize - 1) / kBlockSize);
++
++    candidate_kernel<<<grid, static_cast<unsigned int>(kBlockSize), 0, stream>>>(
++        static_cast<const int*>(output),
++        static_cast<const int*>(y),
++        static_cast<int*>(output),
++        count);
++
++    return static_cast<int>(hipGetLastError());
+ }

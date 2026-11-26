@@ -1,0 +1,30 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,20 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int distance = aux[base];
+-    const int previous = __shfl_up(x[tid], distance, 32);
+-    out[tid] = lane >= distance ? x[tid] - previous : 0;
++    // Global thread id: element index in the flattened 2‑D array
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;
++    const int lane  = threadIdx.x;                // 0 .. 63 (wave size)
++    const int base  = blockIdx.x * 64;            // row start index
++
++    // Distance is allowed to be per‑lane; read the lane‑specific value
++    const int distance = aux[base + lane];
++
++    // Retrieve the value from 'distance' lanes behind within the same wave
++    const int previous = __shfl_up(x[tid], distance, 64);
++
++    // Output 0 for lanes that do not have a preceding element
++    out[tid] = (lane >= distance) ? x[tid] - previous : 0;
+ }

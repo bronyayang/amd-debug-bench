@@ -1,53 +1,53 @@
 {
-  "utc": "2026-11-24T00:22:18.766674+00:00",
+  "utc": "2026-11-26T22:14:13.959904+00:00",
   "source_commit": "d92dd034434409033c1914cf8c96e05f1ec6ba9d",
   "manifest_sha256": "e778230d846fa7427a3e8268a95ab5ad3922b97223b1e36e7790846e03805538",
   "scheduled": 972,
   "sealed": false,
   "overall": {
-    "completed": 516,
-    "passed": 420,
-    "first_passed": 400,
-    "recovered": 20,
+    "completed": 735,
+    "passed": 593,
+    "first_passed": 560,
+    "recovered": 33,
     "regressed": 0,
-    "proposals": 823,
+    "proposals": 1178,
     "visible_pass_hidden_fail": 0,
     "failures": {
       "execution": 2,
-      "numerical": 28,
-      "interface": 55,
-      "compilation": 10,
+      "numerical": 37,
+      "interface": 87,
+      "compilation": 15,
       "integrity": 1
     },
-    "empty_output_limit_proposals": 96,
+    "empty_output_limit_proposals": 156,
     "final_submission_issues": {
-      "empty_at_output_limit": 51,
-      "invalid_submission": 4
+      "empty_at_output_limit": 80,
+      "invalid_submission": 7
     },
     "recoveries_by_initial_failure": {
-      "invalid_submission": 5,
-      "compilation": 4,
-      "numerical": 8,
-      "execution": 1,
-      "empty_at_output_limit": 2
+      "invalid_submission": 8,
+      "compilation": 8,
+      "numerical": 12,
+      "empty_at_output_limit": 4,
+      "execution": 1
     }
   },
   "usage": {
-    "api_calls": 895,
-    "completed_calls": 831,
+    "api_calls": 1247,
+    "completed_calls": 1180,
     "call_statuses": {
-      "completed": 831,
-      "api_error": 54,
-      "interrupted_unknown": 6,
-      "inflight": 4
+      "completed": 1180,
+      "api_error": 59,
+      "inflight": 2,
+      "interrupted_unknown": 6
     },
-    "observed_input_tokens": 8824623,
-    "observed_output_tokens": 3222592,
-    "unknown_usage_calls": 64,
+    "observed_input_tokens": 11776092,
+    "observed_output_tokens": 4559514,
+    "unknown_usage_calls": 67,
     "returned_model_ids": {
       "claude-sonnet-5-5": 488,
-      "qwen3-8-flash-next": 112,
-      "openai/gpt-oss-20b": 231
+      "qwen3-8-flash-next": 171,
+      "openai/gpt-oss-20b": 521
     }
   },
   "fully_paired_task_ids": [
@@ -55,6 +55,14 @@
     "amd050",
     "amd051",
     "amd052",
+    "amd053",
+    "amd054",
+    "amd055",
+    "amd056",
+    "amd057",
+    "amd058",
+    "amd059",
+    "amd060",
     "ch001",
     "ch002",
     "ch003",
@@ -105,15 +113,22 @@
       "model": "GPT-oss-20B",
       "a": "no_report",
       "b": "one_response",
-      "paired_tasks": 34,
-      "both_pass": 14,
+      "paired_tasks": 81,
+      "both_pass": 52,
       "a_only_pass": [
+        "amd021",
+        "amd033",
+        "amd035",
         "amd057",
         "amd065",
         "amd072",
         "ch007"
       ],
       "b_only_pass": [
+        "amd005",
+        "amd009",
+        "amd015",
+        "amd034",
         "amd049",
         "amd051",
         "amd055",
@@ -124,20 +139,25 @@
         "ch006",
         "ch008"
       ],
-      "both_fail": 7
+      "both_fail": 9
     },
     {
       "model": "GPT-oss-20B",
       "a": "one_response",
       "b": "feedback",
-      "paired_tasks": 34,
-      "both_pass": 20,
+      "paired_tasks": 81,
+      "both_pass": 62,
       "a_only_pass": [
         "amd059",
         "amd061",
         "ch006"
       ],
       "b_only_pass": [
+        "amd008",
+        "amd021",
+        "amd033",
+        "amd035",
+        "amd037",
         "amd057",
         "amd065",
         "amd070",
@@ -152,13 +172,18 @@
       "model": "GPT-oss-20B",
       "a": "self_review",
       "b": "feedback",
-      "paired_tasks": 34,
-      "both_pass": 22,
+      "paired_tasks": 81,
+      "both_pass": 64,
       "a_only_pass": [
         "ch004",
         "ch009"
       ],
       "b_only_pass": [
+        "amd004",
+        "amd012",
+        "amd015",
+        "amd033",
+        "amd043",
         "amd055",
         "amd063",
         "amd070",
@@ -171,38 +196,41 @@
       "model": "Qwen3.8-Flash-Next",
       "a": "no_report",
       "b": "one_response",
-      "paired_tasks": 14,
+      "paired_tasks": 22,
       "both_pass": 0,
       "a_only_pass": [],
       "b_only_pass": [],
-      "both_fail": 14
+      "both_fail": 22
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "a": "one_response",
       "b": "feedback",
-      "paired_tasks": 13,
+      "paired_tasks": 22,
       "both_pass": 0,
       "a_only_pass": [],
       "b_only_pass": [
+        "amd054",
+        "amd055",
         "ch004"
       ],
-      "both_fail": 12
+      "both_fail": 19
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "a": "self_review",
       "b": "feedback",
-      "paired_tasks": 13,
-      "both_pass": 0,
+      "paired_tasks": 21,
+      "both_pass": 1,
       "a_only_pass": [
         "ch007",
         "ch008"
       ],
       "b_only_pass": [
+        "amd054",
         "ch004"
       ],
-      "both_fail": 10
+      "both_fail": 16
     }
   ],
   "by_model_condition": [
@@ -273,17 +301,40 @@
     {
       "model": "GPT-oss-20B",
       "condition": "no_report",
-      "completed": 35,
-      "passed": 19,
-      "first_passed": 19,
+      "completed": 81,
+      "passed": 59,
+      "first_passed": 59,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 35,
+      "proposals": 81,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "numerical": 12,
+        "numerical": 15,
+        "compilation": 3,
+        "interface": 4
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 4
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "completed": 81,
+      "passed": 65,
+      "first_passed": 65,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 81,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 7,
         "interface": 3,
-        "compilation": 1
+        "integrity": 1,
+        "compilation": 4,
+        "execution": 1
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {
@@ -293,45 +344,22 @@
     },
     {
       "model": "GPT-oss-20B",
-      "condition": "one_response",
-      "completed": 34,
-      "passed": 23,
-      "first_passed": 23,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 34,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "integrity": 1,
-        "interface": 1,
-        "compilation": 4,
-        "execution": 1,
-        "numerical": 4
-      },
-      "empty_output_limit_proposals": 0,
-      "final_submission_issues": {
-        "invalid_submission": 1
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "GPT-oss-20B",
       "condition": "self_review",
-      "completed": 35,
-      "passed": 25,
-      "first_passed": 16,
-      "recovered": 9,
+      "completed": 81,
+      "passed": 66,
+      "first_passed": 56,
+      "recovered": 10,
       "regressed": 0,
-      "proposals": 105,
+      "proposals": 243,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "compilation": 5,
-        "numerical": 5
+        "numerical": 8,
+        "compilation": 7
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "invalid_submission": 3,
+        "invalid_submission": 4,
         "compilation": 2,
         "numerical": 3,
         "execution": 1
@@ -340,12 +368,12 @@
     {
       "model": "GPT-oss-20B",
       "condition": "feedback",
-      "completed": 34,
-      "passed": 27,
-      "first_passed": 20,
-      "recovered": 7,
+      "completed": 81,
+      "passed": 74,
+      "first_passed": 57,
+      "recovered": 17,
       "regressed": 0,
-      "proposals": 57,
+      "proposals": 116,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "execution": 1,
@@ -354,87 +382,91 @@
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "compilation": 2,
-        "numerical": 5
+        "compilation": 6,
+        "numerical": 9,
+        "invalid_submission": 2
       }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "no_report",
-      "completed": 14,
+      "completed": 22,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 14,
+      "proposals": 22,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 14
+        "interface": 22
       },
-      "empty_output_limit_proposals": 14,
+      "empty_output_limit_proposals": 22,
       "final_submission_issues": {
-        "empty_at_output_limit": 14
+        "empty_at_output_limit": 22
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "one_response",
-      "completed": 14,
+      "completed": 22,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 14,
+      "proposals": 22,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 14
+        "interface": 22
       },
-      "empty_output_limit_proposals": 14,
+      "empty_output_limit_proposals": 22,
       "final_submission_issues": {
-        "empty_at_output_limit": 14
+        "empty_at_output_limit": 22
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
-      "completed": 13,
-      "passed": 2,
+      "completed": 21,
+      "passed": 3,
       "first_passed": 0,
-      "recovered": 2,
+      "recovered": 3,
       "regressed": 0,
-      "proposals": 39,
+      "proposals": 63,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 11
+        "interface": 17,
+        "compilation": 1
       },
-      "empty_output_limit_proposals": 32,
+      "empty_output_limit_proposals": 53,
       "final_submission_issues": {
-        "empty_at_output_limit": 11
+        "empty_at_output_limit": 17
       },
       "recoveries_by_initial_failure": {
-        "empty_at_output_limit": 2
+        "empty_at_output_limit": 3
       }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
-      "completed": 13,
-      "passed": 1,
-      "first_passed": 1,
-      "recovered": 0,
+      "completed": 22,
+      "passed": 3,
+      "first_passed": 2,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 37,
+      "proposals": 62,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 12
+        "interface": 19
       },
-      "empty_output_limit_proposals": 36,
+      "empty_output_limit_proposals": 59,
       "final_submission_issues": {
-        "empty_at_output_limit": 12
+        "empty_at_output_limit": 19
       },
-      "recoveries_by_initial_failure": {}
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
     }
   ],
   "by_model_condition_level": [
@@ -638,16 +670,22 @@
       "model": "GPT-oss-20B",
       "condition": "no_report",
       "level": "L1",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 48,
+      "passed": 42,
+      "first_passed": 42,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 48,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "compilation": 2,
+        "interface": 1
+      },
       "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
       "recoveries_by_initial_failure": {}
     },
     {
@@ -697,16 +735,21 @@
       "model": "GPT-oss-20B",
       "condition": "one_response",
       "level": "L1",
-      "completed": 1,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 48,
+      "passed": 43,
+      "first_passed": 43,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 48,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "interface": 2
+      },
       "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
+      "final_submission_issues": {
+        "invalid_submission": 2
+      },
       "recoveries_by_initial_failure": {}
     },
     {
@@ -755,17 +798,22 @@
       "model": "GPT-oss-20B",
       "condition": "self_review",
       "level": "L1",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
+      "completed": 48,
+      "passed": 43,
+      "first_passed": 42,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 6,
+      "proposals": 144,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
-      "recoveries_by_initial_failure": {}
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
+      }
     },
     {
       "model": "GPT-oss-20B",
@@ -817,18 +865,20 @@
       "model": "GPT-oss-20B",
       "condition": "feedback",
       "level": "L1",
-      "completed": 1,
-      "passed": 1,
-      "first_passed": 0,
-      "recovered": 1,
+      "completed": 48,
+      "passed": 48,
+      "first_passed": 37,
+      "recovered": 11,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 61,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "compilation": 1
+        "compilation": 5,
+        "numerical": 4,
+        "invalid_submission": 2
       }
     },
     {
@@ -893,119 +943,7 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "no_report",
       "level": "L2",
-      "completed": 5,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 5,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 5
-      },
-      "empty_output_limit_proposals": 5,
-      "final_submission_issues": {
-        "empty_at_output_limit": 5
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "level": "L3",
-      "completed": 9,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 9,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 9
-      },
-      "empty_output_limit_proposals": 9,
-      "final_submission_issues": {
-        "empty_at_output_limit": 9
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "level": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {},
-      "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "level": "L2",
-      "completed": 5,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 5,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 5
-      },
-      "empty_output_limit_proposals": 5,
-      "final_submission_issues": {
-        "empty_at_output_limit": 5
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "level": "L3",
-      "completed": 9,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 9,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 9
-      },
-      "empty_output_limit_proposals": 9,
-      "final_submission_issues": {
-        "empty_at_output_limit": 9
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "self_review",
-      "level": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {},
-      "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "self_review",
-      "level": "L2",
-      "completed": 4,
+      "completed": 12,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
@@ -1013,29 +951,144 @@
       "proposals": 12,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 4
+        "interface": 12
       },
-      "empty_output_limit_proposals": 11,
+      "empty_output_limit_proposals": 12,
       "final_submission_issues": {
-        "empty_at_output_limit": 4
+        "empty_at_output_limit": 12
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "level": "L3",
+      "completed": 10,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10
+      },
+      "empty_output_limit_proposals": 10,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "level": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "level": "L2",
+      "completed": 12,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 12,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 12
+      },
+      "empty_output_limit_proposals": 12,
+      "final_submission_issues": {
+        "empty_at_output_limit": 12
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "level": "L3",
+      "completed": 10,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10
+      },
+      "empty_output_limit_proposals": 10,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
+      "level": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "level": "L2",
+      "completed": 11,
+      "passed": 1,
+      "first_passed": 0,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 33,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10
+      },
+      "empty_output_limit_proposals": 30,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
       "level": "L3",
-      "completed": 9,
+      "completed": 10,
       "passed": 2,
       "first_passed": 0,
       "recovered": 2,
       "regressed": 0,
-      "proposals": 27,
+      "proposals": 30,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 7
+        "interface": 7,
+        "compilation": 1
       },
-      "empty_output_limit_proposals": 21,
+      "empty_output_limit_proposals": 23,
       "final_submission_issues": {
         "empty_at_output_limit": 7
       },
@@ -1063,19 +1116,19 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
       "level": "L2",
-      "completed": 4,
-      "passed": 0,
-      "first_passed": 0,
+      "completed": 12,
+      "passed": 1,
+      "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 12,
+      "proposals": 34,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 4
+        "interface": 11
       },
-      "empty_output_limit_proposals": 12,
+      "empty_output_limit_proposals": 33,
       "final_submission_issues": {
-        "empty_at_output_limit": 4
+        "empty_at_output_limit": 11
       },
       "recoveries_by_initial_failure": {}
     },
@@ -1083,21 +1136,23 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
       "level": "L3",
-      "completed": 9,
-      "passed": 1,
+      "completed": 10,
+      "passed": 2,
       "first_passed": 1,
-      "recovered": 0,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 25,
+      "proposals": 28,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 8
       },
-      "empty_output_limit_proposals": 24,
+      "empty_output_limit_proposals": 26,
       "final_submission_issues": {
         "empty_at_output_limit": 8
       },
-      "recoveries_by_initial_failure": {}
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
     }
   ],
   "breakdown": [
@@ -3504,12 +3559,12 @@
       "condition": "feedback",
       "dimension": "all",
       "value": "all",
-      "completed": 34,
-      "passed": 27,
-      "first_passed": 20,
-      "recovered": 7,
+      "completed": 81,
+      "passed": 74,
+      "first_passed": 57,
+      "recovered": 17,
       "regressed": 0,
-      "proposals": 57,
+      "proposals": 116,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "execution": 1,
@@ -3518,8 +3573,9 @@
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "compilation": 2,
-        "numerical": 5
+        "compilation": 6,
+        "numerical": 9,
+        "invalid_submission": 2
       }
     },
     {
@@ -3562,6 +3618,78 @@
       "model": "GPT-oss-20B",
       "condition": "feedback",
       "dimension": "family",
+      "value": "buffer_addressing",
+      "completed": 5,
+      "passed": 5,
+      "first_passed": 4,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "buffer_descriptors",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 1,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "buffer_payloads",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "dpp_lane_operations",
+      "completed": 5,
+      "passed": 5,
+      "first_passed": 5,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 5,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
       "value": "gemm",
       "completed": 3,
       "passed": 0,
@@ -3573,6 +3701,61 @@
       "failures": {
         "numerical": 3
       },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "lane_indexing",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 0,
+      "recovered": 2,
+      "regressed": 0,
+      "proposals": 4,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "numerical": 2
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "lane_permutation",
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 6,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 8,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "numerical": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "lane_uniformity",
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 4,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {}
@@ -3723,6 +3906,42 @@
       "model": "GPT-oss-20B",
       "condition": "feedback",
       "dimension": "family",
+      "value": "packed_arithmetic",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "packed_layout",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 2,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 4,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
       "value": "route_metadata",
       "completed": 2,
       "passed": 2,
@@ -3804,6 +4023,42 @@
       "condition": "feedback",
       "dimension": "family",
       "value": "wave_collectives",
+      "completed": 12,
+      "passed": 12,
+      "first_passed": 8,
+      "recovered": 4,
+      "regressed": 0,
+      "proposals": 18,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "compilation": 4
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "wave_partitioning",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "wave_scans",
       "completed": 2,
       "passed": 2,
       "first_passed": 1,
@@ -3840,18 +4095,20 @@
       "condition": "feedback",
       "dimension": "group",
       "value": "compact",
-      "completed": 1,
-      "passed": 1,
-      "first_passed": 0,
-      "recovered": 1,
+      "completed": 48,
+      "passed": 48,
+      "first_passed": 37,
+      "recovered": 11,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 61,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "compilation": 1
+        "compilation": 5,
+        "numerical": 4,
+        "invalid_submission": 2
       }
     },
     {
@@ -3903,18 +4160,20 @@
       "condition": "feedback",
       "dimension": "level",
       "value": "L1",
-      "completed": 1,
-      "passed": 1,
-      "first_passed": 0,
-      "recovered": 1,
+      "completed": 48,
+      "passed": 48,
+      "first_passed": 37,
+      "recovered": 11,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 61,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "compilation": 1
+        "compilation": 5,
+        "numerical": 4,
+        "invalid_submission": 2
       }
     },
     {
@@ -3966,21 +4225,21 @@
       "condition": "no_report",
       "dimension": "all",
       "value": "all",
-      "completed": 35,
-      "passed": 19,
-      "first_passed": 19,
+      "completed": 81,
+      "passed": 59,
+      "first_passed": 59,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 35,
+      "proposals": 81,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "numerical": 12,
-        "interface": 3,
-        "compilation": 1
+        "numerical": 15,
+        "compilation": 3,
+        "interface": 4
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {
-        "invalid_submission": 3
+        "invalid_submission": 4
       },
       "recoveries_by_initial_failure": {}
     },
@@ -4024,6 +4283,74 @@
       "model": "GPT-oss-20B",
       "condition": "no_report",
       "dimension": "family",
+      "value": "buffer_addressing",
+      "completed": 5,
+      "passed": 5,
+      "first_passed": 5,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 5,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "buffer_descriptors",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "buffer_payloads",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "dpp_lane_operations",
+      "completed": 5,
+      "passed": 5,
+      "first_passed": 5,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 5,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
       "value": "gemm",
       "completed": 3,
       "passed": 0,
@@ -4046,13 +4373,49 @@
       "model": "GPT-oss-20B",
       "condition": "no_report",
       "dimension": "family",
-      "value": "lane_permutation",
-      "completed": 1,
-      "passed": 1,
-      "first_passed": 1,
+      "value": "lane_indexing",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "lane_permutation",
+      "completed": 7,
+      "passed": 6,
+      "first_passed": 6,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 7,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "lane_uniformity",
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 4,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
@@ -4210,6 +4573,44 @@
       "model": "GPT-oss-20B",
       "condition": "no_report",
       "dimension": "family",
+      "value": "packed_arithmetic",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "packed_layout",
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
       "value": "route_metadata",
       "completed": 2,
       "passed": 1,
@@ -4290,6 +4691,43 @@
       "condition": "no_report",
       "dimension": "family",
       "value": "wave_collectives",
+      "completed": 12,
+      "passed": 8,
+      "first_passed": 8,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 12,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 2,
+        "compilation": 2
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "wave_partitioning",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "wave_scans",
       "completed": 2,
       "passed": 1,
       "first_passed": 1,
@@ -4298,7 +4736,7 @@
       "proposals": 2,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "compilation": 1
+        "numerical": 1
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
@@ -4326,16 +4764,22 @@
       "condition": "no_report",
       "dimension": "group",
       "value": "compact",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 48,
+      "passed": 42,
+      "first_passed": 42,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 48,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "compilation": 2,
+        "interface": 1
+      },
       "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
       "recoveries_by_initial_failure": {}
     },
     {
@@ -4388,16 +4832,22 @@
       "condition": "no_report",
       "dimension": "level",
       "value": "L1",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
+      "completed": 48,
+      "passed": 42,
+      "first_passed": 42,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 2,
+      "proposals": 48,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "compilation": 2,
+        "interface": 1
+      },
       "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
       "recoveries_by_initial_failure": {}
     },
     {
@@ -4450,23 +4900,23 @@
       "condition": "one_response",
       "dimension": "all",
       "value": "all",
-      "completed": 34,
-      "passed": 23,
-      "first_passed": 23,
+      "completed": 81,
+      "passed": 65,
+      "first_passed": 65,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 34,
+      "proposals": 81,
       "visible_pass_hidden_fail": 0,
       "failures": {
+        "numerical": 7,
+        "interface": 3,
         "integrity": 1,
-        "interface": 1,
         "compilation": 4,
-        "execution": 1,
-        "numerical": 4
+        "execution": 1
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {
-        "invalid_submission": 1
+        "invalid_submission": 3
       },
       "recoveries_by_initial_failure": {}
     },
@@ -4512,6 +4962,76 @@
       "model": "GPT-oss-20B",
       "condition": "one_response",
       "dimension": "family",
+      "value": "buffer_addressing",
+      "completed": 5,
+      "passed": 4,
+      "first_passed": 4,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 5,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "buffer_descriptors",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "buffer_payloads",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "dpp_lane_operations",
+      "completed": 5,
+      "passed": 5,
+      "first_passed": 5,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 5,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
       "value": "gemm",
       "completed": 3,
       "passed": 1,
@@ -4523,6 +5043,57 @@
       "failures": {
         "numerical": 2
       },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "lane_indexing",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "lane_permutation",
+      "completed": 7,
+      "passed": 7,
+      "first_passed": 7,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 7,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "lane_uniformity",
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 4,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {}
@@ -4671,6 +5242,46 @@
       "model": "GPT-oss-20B",
       "condition": "one_response",
       "dimension": "family",
+      "value": "packed_arithmetic",
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "packed_layout",
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
       "value": "route_metadata",
       "completed": 2,
       "passed": 1,
@@ -4750,6 +5361,25 @@
       "condition": "one_response",
       "dimension": "family",
       "value": "wave_collectives",
+      "completed": 12,
+      "passed": 11,
+      "first_passed": 11,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 12,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "wave_partitioning",
       "completed": 2,
       "passed": 2,
       "first_passed": 2,
@@ -4760,6 +5390,27 @@
       "failures": {},
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "wave_scans",
+      "completed": 2,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
       "recoveries_by_initial_failure": {}
     },
     {
@@ -4784,16 +5435,21 @@
       "condition": "one_response",
       "dimension": "group",
       "value": "compact",
-      "completed": 1,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 48,
+      "passed": 43,
+      "first_passed": 43,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 48,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "interface": 2
+      },
       "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
+      "final_submission_issues": {
+        "invalid_submission": 2
+      },
       "recoveries_by_initial_failure": {}
     },
     {
@@ -4846,16 +5502,21 @@
       "condition": "one_response",
       "dimension": "level",
       "value": "L1",
-      "completed": 1,
-      "passed": 1,
-      "first_passed": 1,
+      "completed": 48,
+      "passed": 43,
+      "first_passed": 43,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 48,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "interface": 2
+      },
       "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
+      "final_submission_issues": {
+        "invalid_submission": 2
+      },
       "recoveries_by_initial_failure": {}
     },
     {
@@ -4907,21 +5568,21 @@
       "condition": "self_review",
       "dimension": "all",
       "value": "all",
-      "completed": 35,
-      "passed": 25,
-      "first_passed": 16,
-      "recovered": 9,
+      "completed": 81,
+      "passed": 66,
+      "first_passed": 56,
+      "recovered": 10,
       "regressed": 0,
-      "proposals": 105,
+      "proposals": 243,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "compilation": 5,
-        "numerical": 5
+        "numerical": 8,
+        "compilation": 7
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "invalid_submission": 3,
+        "invalid_submission": 4,
         "compilation": 2,
         "numerical": 3,
         "execution": 1
@@ -4968,6 +5629,76 @@
       "model": "GPT-oss-20B",
       "condition": "self_review",
       "dimension": "family",
+      "value": "buffer_addressing",
+      "completed": 5,
+      "passed": 5,
+      "first_passed": 5,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 15,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "buffer_descriptors",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "buffer_payloads",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "dpp_lane_operations",
+      "completed": 5,
+      "passed": 4,
+      "first_passed": 4,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 15,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
       "value": "gemm",
       "completed": 3,
       "passed": 1,
@@ -4989,13 +5720,51 @@
       "model": "GPT-oss-20B",
       "condition": "self_review",
       "dimension": "family",
-      "value": "lane_permutation",
-      "completed": 1,
+      "value": "lane_indexing",
+      "completed": 2,
       "passed": 1,
       "first_passed": 1,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 3,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "lane_permutation",
+      "completed": 7,
+      "passed": 6,
+      "first_passed": 6,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 21,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "compilation": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "lane_uniformity",
+      "completed": 4,
+      "passed": 4,
+      "first_passed": 4,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 12,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
@@ -5150,6 +5919,42 @@
       "model": "GPT-oss-20B",
       "condition": "self_review",
       "dimension": "family",
+      "value": "packed_arithmetic",
+      "completed": 3,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "packed_layout",
+      "completed": 3,
+      "passed": 3,
+      "first_passed": 3,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
       "value": "route_metadata",
       "completed": 2,
       "passed": 2,
@@ -5231,16 +6036,53 @@
       "condition": "self_review",
       "dimension": "family",
       "value": "wave_collectives",
+      "completed": 12,
+      "passed": 10,
+      "first_passed": 9,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 36,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "numerical": 1,
+        "compilation": 1
+      },
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "wave_partitioning",
       "completed": 2,
-      "passed": 1,
-      "first_passed": 1,
+      "passed": 2,
+      "first_passed": 2,
       "recovered": 0,
       "regressed": 0,
       "proposals": 6,
       "visible_pass_hidden_fail": 0,
-      "failures": {
-        "compilation": 1
-      },
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "GPT-oss-20B",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "wave_scans",
+      "completed": 2,
+      "passed": 2,
+      "first_passed": 2,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {}
@@ -5269,17 +6111,22 @@
       "condition": "self_review",
       "dimension": "group",
       "value": "compact",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
+      "completed": 48,
+      "passed": 43,
+      "first_passed": 42,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 6,
+      "proposals": 144,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
-      "recoveries_by_initial_failure": {}
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
+      }
     },
     {
       "model": "GPT-oss-20B",
@@ -5333,17 +6180,22 @@
       "condition": "self_review",
       "dimension": "level",
       "value": "L1",
-      "completed": 2,
-      "passed": 2,
-      "first_passed": 2,
-      "recovered": 0,
+      "completed": 48,
+      "passed": 43,
+      "first_passed": 42,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 6,
+      "proposals": 144,
       "visible_pass_hidden_fail": 0,
-      "failures": {},
+      "failures": {
+        "numerical": 3,
+        "compilation": 2
+      },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
-      "recoveries_by_initial_failure": {}
+      "recoveries_by_initial_failure": {
+        "invalid_submission": 1
+      }
     },
     {
       "model": "GPT-oss-20B",
@@ -5398,19 +6250,42 @@
       "condition": "feedback",
       "dimension": "all",
       "value": "all",
-      "completed": 13,
-      "passed": 1,
-      "first_passed": 1,
-      "recovered": 0,
+      "completed": 22,
+      "passed": 3,
+      "first_passed": 2,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 37,
+      "proposals": 62,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 12
+        "interface": 19
       },
-      "empty_output_limit_proposals": 36,
+      "empty_output_limit_proposals": 59,
       "final_submission_issues": {
-        "empty_at_output_limit": 12
+        "empty_at_output_limit": 19
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "amd_buffer_addressing",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
       },
       "recoveries_by_initial_failure": {}
     },
@@ -5481,274 +6356,26 @@
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
       "dimension": "family",
-      "value": "operator_epilogue",
-      "completed": 1,
+      "value": "numerical_contract",
+      "completed": 2,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 3,
+      "proposals": 6,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 1
+        "interface": 2
       },
-      "empty_output_limit_proposals": 3,
+      "empty_output_limit_proposals": 6,
       "final_submission_issues": {
-        "empty_at_output_limit": 1
+        "empty_at_output_limit": 2
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
-      "dimension": "family",
-      "value": "operator_partitioning",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 1
-      },
-      "empty_output_limit_proposals": 3,
-      "final_submission_issues": {
-        "empty_at_output_limit": 1
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "feedback",
-      "dimension": "family",
-      "value": "operator_pipeline",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 1
-      },
-      "empty_output_limit_proposals": 3,
-      "final_submission_issues": {
-        "empty_at_output_limit": 1
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "feedback",
-      "dimension": "family",
-      "value": "operator_scheduling",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 1
-      },
-      "empty_output_limit_proposals": 3,
-      "final_submission_issues": {
-        "empty_at_output_limit": 1
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "feedback",
-      "dimension": "group",
-      "value": "operator",
-      "completed": 4,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 12,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 4
-      },
-      "empty_output_limit_proposals": 12,
-      "final_submission_issues": {
-        "empty_at_output_limit": 4
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "feedback",
-      "dimension": "group",
-      "value": "pipeline",
-      "completed": 9,
-      "passed": 1,
-      "first_passed": 1,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 25,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 8
-      },
-      "empty_output_limit_proposals": 24,
-      "final_submission_issues": {
-        "empty_at_output_limit": 8
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "feedback",
-      "dimension": "level",
-      "value": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {},
-      "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "feedback",
-      "dimension": "level",
-      "value": "L2",
-      "completed": 4,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 12,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 4
-      },
-      "empty_output_limit_proposals": 12,
-      "final_submission_issues": {
-        "empty_at_output_limit": 4
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "feedback",
-      "dimension": "level",
-      "value": "L3",
-      "completed": 9,
-      "passed": 1,
-      "first_passed": 1,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 25,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 8
-      },
-      "empty_output_limit_proposals": 24,
-      "final_submission_issues": {
-        "empty_at_output_limit": 8
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "all",
-      "value": "all",
-      "completed": 14,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 14,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 14
-      },
-      "empty_output_limit_proposals": 14,
-      "final_submission_issues": {
-        "empty_at_output_limit": 14
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "family",
-      "value": "attention",
-      "completed": 3,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 3
-      },
-      "empty_output_limit_proposals": 3,
-      "final_submission_issues": {
-        "empty_at_output_limit": 3
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "family",
-      "value": "gemm",
-      "completed": 3,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 3
-      },
-      "empty_output_limit_proposals": 3,
-      "final_submission_issues": {
-        "empty_at_output_limit": 3
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "family",
-      "value": "norm",
-      "completed": 3,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 3
-      },
-      "empty_output_limit_proposals": 3,
-      "final_submission_issues": {
-        "empty_at_output_limit": 3
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
       "dimension": "family",
       "value": "operator_dispatch",
       "completed": 1,
@@ -5756,12 +6383,12 @@
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
       },
-      "empty_output_limit_proposals": 1,
+      "empty_output_limit_proposals": 3,
       "final_submission_issues": {
         "empty_at_output_limit": 1
       },
@@ -5769,7 +6396,7 @@
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
+      "condition": "feedback",
       "dimension": "family",
       "value": "operator_epilogue",
       "completed": 1,
@@ -5777,12 +6404,12 @@
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
       },
-      "empty_output_limit_proposals": 1,
+      "empty_output_limit_proposals": 3,
       "final_submission_issues": {
         "empty_at_output_limit": 1
       },
@@ -5790,7 +6417,7 @@
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
+      "condition": "feedback",
       "dimension": "family",
       "value": "operator_partitioning",
       "completed": 1,
@@ -5798,12 +6425,12 @@
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
       },
-      "empty_output_limit_proposals": 1,
+      "empty_output_limit_proposals": 3,
       "final_submission_issues": {
         "empty_at_output_limit": 1
       },
@@ -5811,7 +6438,7 @@
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
+      "condition": "feedback",
       "dimension": "family",
       "value": "operator_pipeline",
       "completed": 1,
@@ -5819,12 +6446,12 @@
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
       },
-      "empty_output_limit_proposals": 1,
+      "empty_output_limit_proposals": 3,
       "final_submission_issues": {
         "empty_at_output_limit": 1
       },
@@ -5832,7 +6459,7 @@
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
+      "condition": "feedback",
       "dimension": "family",
       "value": "operator_scheduling",
       "completed": 1,
@@ -5840,12 +6467,12 @@
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 1,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 1
       },
-      "empty_output_limit_proposals": 1,
+      "empty_output_limit_proposals": 3,
       "final_submission_issues": {
         "empty_at_output_limit": 1
       },
@@ -5853,132 +6480,29 @@
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "group",
-      "value": "operator",
-      "completed": 5,
-      "passed": 0,
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "operator_workspace",
+      "completed": 1,
+      "passed": 1,
       "first_passed": 0,
-      "recovered": 0,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 5,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 5
-      },
-      "empty_output_limit_proposals": 5,
-      "final_submission_issues": {
-        "empty_at_output_limit": 5
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "group",
-      "value": "pipeline",
-      "completed": 9,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 9,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 9
-      },
-      "empty_output_limit_proposals": 9,
-      "final_submission_issues": {
-        "empty_at_output_limit": 9
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "level",
-      "value": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {},
-      "empty_output_limit_proposals": 0,
+      "empty_output_limit_proposals": 2,
       "final_submission_issues": {},
-      "recoveries_by_initial_failure": {}
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "level",
-      "value": "L2",
-      "completed": 5,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 5,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 5
-      },
-      "empty_output_limit_proposals": 5,
-      "final_submission_issues": {
-        "empty_at_output_limit": 5
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "no_report",
-      "dimension": "level",
-      "value": "L3",
-      "completed": 9,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 9,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 9
-      },
-      "empty_output_limit_proposals": 9,
-      "final_submission_issues": {
-        "empty_at_output_limit": 9
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "all",
-      "value": "all",
-      "completed": 14,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 14,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 14
-      },
-      "empty_output_limit_proposals": 14,
-      "final_submission_issues": {
-        "empty_at_output_limit": 14
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
+      "condition": "feedback",
       "dimension": "family",
-      "value": "attention",
-      "completed": 3,
+      "value": "split_partitioning",
+      "completed": 1,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
@@ -5986,20 +6510,41 @@
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 3
+        "interface": 1
       },
       "empty_output_limit_proposals": 3,
       "final_submission_issues": {
-        "empty_at_output_limit": 3
+        "empty_at_output_limit": 1
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
+      "condition": "feedback",
       "dimension": "family",
-      "value": "gemm",
-      "completed": 3,
+      "value": "tail_and_shape_masks",
+      "completed": 2,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 4,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "family",
+      "value": "tensor_layout",
+      "completed": 1,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
@@ -6007,263 +6552,995 @@
       "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 3
+        "interface": 1
       },
       "empty_output_limit_proposals": 3,
       "final_submission_issues": {
-        "empty_at_output_limit": 3
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "family",
-      "value": "norm",
-      "completed": 3,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 3,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 3
-      },
-      "empty_output_limit_proposals": 3,
-      "final_submission_issues": {
-        "empty_at_output_limit": 3
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "family",
-      "value": "operator_dispatch",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 1,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 1
-      },
-      "empty_output_limit_proposals": 1,
-      "final_submission_issues": {
         "empty_at_output_limit": 1
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "family",
-      "value": "operator_epilogue",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 1,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 1
-      },
-      "empty_output_limit_proposals": 1,
-      "final_submission_issues": {
-        "empty_at_output_limit": 1
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "family",
-      "value": "operator_partitioning",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 1,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 1
-      },
-      "empty_output_limit_proposals": 1,
-      "final_submission_issues": {
-        "empty_at_output_limit": 1
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "family",
-      "value": "operator_pipeline",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 1,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 1
-      },
-      "empty_output_limit_proposals": 1,
-      "final_submission_issues": {
-        "empty_at_output_limit": 1
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "family",
-      "value": "operator_scheduling",
-      "completed": 1,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 1,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 1
-      },
-      "empty_output_limit_proposals": 1,
-      "final_submission_issues": {
-        "empty_at_output_limit": 1
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
+      "condition": "feedback",
       "dimension": "group",
       "value": "operator",
-      "completed": 5,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 5,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 5
-      },
-      "empty_output_limit_proposals": 5,
-      "final_submission_issues": {
-        "empty_at_output_limit": 5
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "group",
-      "value": "pipeline",
-      "completed": 9,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 9,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 9
-      },
-      "empty_output_limit_proposals": 9,
-      "final_submission_issues": {
-        "empty_at_output_limit": 9
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "level",
-      "value": "L1",
-      "completed": 0,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 0,
-      "visible_pass_hidden_fail": 0,
-      "failures": {},
-      "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "level",
-      "value": "L2",
-      "completed": 5,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 5,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 5
-      },
-      "empty_output_limit_proposals": 5,
-      "final_submission_issues": {
-        "empty_at_output_limit": 5
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "one_response",
-      "dimension": "level",
-      "value": "L3",
-      "completed": 9,
-      "passed": 0,
-      "first_passed": 0,
-      "recovered": 0,
-      "regressed": 0,
-      "proposals": 9,
-      "visible_pass_hidden_fail": 0,
-      "failures": {
-        "interface": 9
-      },
-      "empty_output_limit_proposals": 9,
-      "final_submission_issues": {
-        "empty_at_output_limit": 9
-      },
-      "recoveries_by_initial_failure": {}
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "condition": "self_review",
-      "dimension": "all",
-      "value": "all",
       "completed": 13,
       "passed": 2,
-      "first_passed": 0,
-      "recovered": 2,
+      "first_passed": 1,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 39,
+      "proposals": 37,
       "visible_pass_hidden_fail": 0,
       "failures": {
         "interface": 11
       },
-      "empty_output_limit_proposals": 32,
+      "empty_output_limit_proposals": 35,
       "final_submission_issues": {
         "empty_at_output_limit": 11
       },
       "recoveries_by_initial_failure": {
-        "empty_at_output_limit": 2
+        "empty_at_output_limit": 1
       }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 25,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 8
+      },
+      "empty_output_limit_proposals": 24,
+      "final_submission_issues": {
+        "empty_at_output_limit": 8
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "level",
+      "value": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "level",
+      "value": "L2",
+      "completed": 12,
+      "passed": 1,
+      "first_passed": 1,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 34,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 11
+      },
+      "empty_output_limit_proposals": 33,
+      "final_submission_issues": {
+        "empty_at_output_limit": 11
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "feedback",
+      "dimension": "level",
+      "value": "L3",
+      "completed": 10,
+      "passed": 2,
+      "first_passed": 1,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 28,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 8
+      },
+      "empty_output_limit_proposals": 26,
+      "final_submission_issues": {
+        "empty_at_output_limit": 8
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "all",
+      "value": "all",
+      "completed": 22,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 22,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 22
+      },
+      "empty_output_limit_proposals": 22,
+      "final_submission_issues": {
+        "empty_at_output_limit": 22
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "amd_buffer_addressing",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "numerical_contract",
+      "completed": 2,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 2
+      },
+      "empty_output_limit_proposals": 2,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_dispatch",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_pipeline",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_scheduling",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "operator_workspace",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "split_partitioning",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "tail_and_shape_masks",
+      "completed": 2,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 2
+      },
+      "empty_output_limit_proposals": 2,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "family",
+      "value": "tensor_layout",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 13,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 13
+      },
+      "empty_output_limit_proposals": 13,
+      "final_submission_issues": {
+        "empty_at_output_limit": 13
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 9
+      },
+      "empty_output_limit_proposals": 9,
+      "final_submission_issues": {
+        "empty_at_output_limit": 9
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "level",
+      "value": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "level",
+      "value": "L2",
+      "completed": 12,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 12,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 12
+      },
+      "empty_output_limit_proposals": 12,
+      "final_submission_issues": {
+        "empty_at_output_limit": 12
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "no_report",
+      "dimension": "level",
+      "value": "L3",
+      "completed": 10,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10
+      },
+      "empty_output_limit_proposals": 10,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "all",
+      "value": "all",
+      "completed": 22,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 22,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 22
+      },
+      "empty_output_limit_proposals": 22,
+      "final_submission_issues": {
+        "empty_at_output_limit": 22
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "amd_buffer_addressing",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "attention",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "gemm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "norm",
+      "completed": 3,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 3
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 3
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "numerical_contract",
+      "completed": 2,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 2
+      },
+      "empty_output_limit_proposals": 2,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_dispatch",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_epilogue",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_partitioning",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_pipeline",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_scheduling",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "operator_workspace",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "split_partitioning",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "tail_and_shape_masks",
+      "completed": 2,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 2,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 2
+      },
+      "empty_output_limit_proposals": 2,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "family",
+      "value": "tensor_layout",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 1,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 1,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 13,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 13,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 13
+      },
+      "empty_output_limit_proposals": 13,
+      "final_submission_issues": {
+        "empty_at_output_limit": 13
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "group",
+      "value": "pipeline",
+      "completed": 9,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 9,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 9
+      },
+      "empty_output_limit_proposals": 9,
+      "final_submission_issues": {
+        "empty_at_output_limit": 9
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "level",
+      "value": "L1",
+      "completed": 0,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 0,
+      "visible_pass_hidden_fail": 0,
+      "failures": {},
+      "empty_output_limit_proposals": 0,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "level",
+      "value": "L2",
+      "completed": 12,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 12,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 12
+      },
+      "empty_output_limit_proposals": 12,
+      "final_submission_issues": {
+        "empty_at_output_limit": 12
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "one_response",
+      "dimension": "level",
+      "value": "L3",
+      "completed": 10,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 10,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10
+      },
+      "empty_output_limit_proposals": 10,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "all",
+      "value": "all",
+      "completed": 21,
+      "passed": 3,
+      "first_passed": 0,
+      "recovered": 3,
+      "regressed": 0,
+      "proposals": 63,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 17,
+        "compilation": 1
+      },
+      "empty_output_limit_proposals": 53,
+      "final_submission_issues": {
+        "empty_at_output_limit": 17
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 3
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "amd_buffer_addressing",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -6329,6 +7606,48 @@
       "recoveries_by_initial_failure": {
         "empty_at_output_limit": 2
       }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "numerical_contract",
+      "completed": 2,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 2
+      },
+      "empty_output_limit_proposals": 6,
+      "final_submission_issues": {
+        "empty_at_output_limit": 2
+      },
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "operator_dispatch",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 3,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -6417,23 +7736,89 @@
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
-      "dimension": "group",
-      "value": "operator",
-      "completed": 4,
+      "dimension": "family",
+      "value": "operator_workspace",
+      "completed": 1,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 12,
+      "proposals": 3,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 4
+        "compilation": 1
       },
-      "empty_output_limit_proposals": 11,
+      "empty_output_limit_proposals": 2,
+      "final_submission_issues": {},
+      "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "split_partitioning",
+      "completed": 1,
+      "passed": 0,
+      "first_passed": 0,
+      "recovered": 0,
+      "regressed": 0,
+      "proposals": 3,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 3,
       "final_submission_issues": {
-        "empty_at_output_limit": 4
+        "empty_at_output_limit": 1
       },
       "recoveries_by_initial_failure": {}
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "family",
+      "value": "tail_and_shape_masks",
+      "completed": 2,
+      "passed": 1,
+      "first_passed": 0,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 6,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 1
+      },
+      "empty_output_limit_proposals": 4,
+      "final_submission_issues": {
+        "empty_at_output_limit": 1
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "condition": "self_review",
+      "dimension": "group",
+      "value": "operator",
+      "completed": 12,
+      "passed": 1,
+      "first_passed": 0,
+      "recovered": 1,
+      "regressed": 0,
+      "proposals": 36,
+      "visible_pass_hidden_fail": 0,
+      "failures": {
+        "interface": 10,
+        "compilation": 1
+      },
+      "empty_output_limit_proposals": 32,
+      "final_submission_issues": {
+        "empty_at_output_limit": 10
+      },
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
@@ -6480,38 +7865,41 @@
       "condition": "self_review",
       "dimension": "level",
       "value": "L2",
-      "completed": 4,
-      "passed": 0,
+      "completed": 11,
+      "passed": 1,
       "first_passed": 0,
-      "recovered": 0,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 12,
+      "proposals": 33,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 4
+        "interface": 10
       },
-      "empty_output_limit_proposals": 11,
+      "empty_output_limit_proposals": 30,
       "final_submission_issues": {
-        "empty_at_output_limit": 4
+        "empty_at_output_limit": 10
       },
-      "recoveries_by_initial_failure": {}
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
       "dimension": "level",
       "value": "L3",
-      "completed": 9,
+      "completed": 10,
       "passed": 2,
       "first_passed": 0,
       "recovered": 2,
       "regressed": 0,
-      "proposals": 27,
+      "proposals": 30,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 7
+        "interface": 7,
+        "compilation": 1
       },
-      "empty_output_limit_proposals": 21,
+      "empty_output_limit_proposals": 23,
       "final_submission_issues": {
         "empty_at_output_limit": 7
       },
@@ -6524,12 +7912,12 @@
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "no_report",
-      "completed": 13,
-      "passed": 13,
-      "first_passed": 13,
+      "completed": 21,
+      "passed": 21,
+      "first_passed": 21,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 13,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
@@ -6539,12 +7927,12 @@
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "one_response",
-      "completed": 13,
-      "passed": 13,
-      "first_passed": 13,
+      "completed": 21,
+      "passed": 21,
+      "first_passed": 21,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 13,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
@@ -6554,12 +7942,12 @@
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "self_review",
-      "completed": 13,
-      "passed": 13,
-      "first_passed": 13,
+      "completed": 21,
+      "passed": 21,
+      "first_passed": 21,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 39,
+      "proposals": 63,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
@@ -6569,12 +7957,12 @@
     {
       "model": "Claude-Sonnet-5-5",
       "condition": "feedback",
-      "completed": 13,
-      "passed": 13,
-      "first_passed": 13,
+      "completed": 21,
+      "passed": 21,
+      "first_passed": 21,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 13,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {},
       "empty_output_limit_proposals": 0,
@@ -6584,166 +7972,175 @@
     {
       "model": "GPT-oss-20B",
       "condition": "no_report",
-      "completed": 13,
-      "passed": 4,
-      "first_passed": 4,
+      "completed": 21,
+      "passed": 10,
+      "first_passed": 10,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 13,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "numerical": 7,
-        "interface": 2
+        "numerical": 8,
+        "interface": 3
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {
-        "invalid_submission": 2
+        "invalid_submission": 3
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
       "condition": "one_response",
-      "completed": 13,
-      "passed": 8,
-      "first_passed": 8,
+      "completed": 21,
+      "passed": 14,
+      "first_passed": 14,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 13,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {
+        "integrity": 1,
+        "interface": 1,
         "numerical": 3,
         "compilation": 2
       },
       "empty_output_limit_proposals": 0,
-      "final_submission_issues": {},
+      "final_submission_issues": {
+        "invalid_submission": 1
+      },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "GPT-oss-20B",
       "condition": "self_review",
-      "completed": 13,
-      "passed": 9,
-      "first_passed": 7,
-      "recovered": 2,
+      "completed": 21,
+      "passed": 14,
+      "first_passed": 10,
+      "recovered": 4,
       "regressed": 0,
-      "proposals": 39,
+      "proposals": 63,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "compilation": 1,
+        "compilation": 4,
         "numerical": 3
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "invalid_submission": 2
+        "invalid_submission": 3,
+        "compilation": 1
       }
     },
     {
       "model": "GPT-oss-20B",
       "condition": "feedback",
-      "completed": 13,
-      "passed": 9,
-      "first_passed": 7,
-      "recovered": 2,
+      "completed": 21,
+      "passed": 15,
+      "first_passed": 12,
+      "recovered": 3,
       "regressed": 0,
-      "proposals": 23,
+      "proposals": 37,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "numerical": 4
+        "execution": 1,
+        "numerical": 5
       },
       "empty_output_limit_proposals": 0,
       "final_submission_issues": {},
       "recoveries_by_initial_failure": {
-        "compilation": 1,
-        "numerical": 1
+        "numerical": 2,
+        "compilation": 1
       }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "no_report",
-      "completed": 13,
+      "completed": 21,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 13,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 13
+        "interface": 21
       },
-      "empty_output_limit_proposals": 13,
+      "empty_output_limit_proposals": 21,
       "final_submission_issues": {
-        "empty_at_output_limit": 13
+        "empty_at_output_limit": 21
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "one_response",
-      "completed": 13,
+      "completed": 21,
       "passed": 0,
       "first_passed": 0,
       "recovered": 0,
       "regressed": 0,
-      "proposals": 13,
+      "proposals": 21,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 13
+        "interface": 21
       },
-      "empty_output_limit_proposals": 13,
+      "empty_output_limit_proposals": 21,
       "final_submission_issues": {
-        "empty_at_output_limit": 13
+        "empty_at_output_limit": 21
       },
       "recoveries_by_initial_failure": {}
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "self_review",
-      "completed": 13,
-      "passed": 2,
+      "completed": 21,
+      "passed": 3,
       "first_passed": 0,
-      "recovered": 2,
+      "recovered": 3,
       "regressed": 0,
-      "proposals": 39,
+      "proposals": 63,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 11
+        "interface": 17,
+        "compilation": 1
       },
-      "empty_output_limit_proposals": 32,
+      "empty_output_limit_proposals": 53,
       "final_submission_issues": {
-        "empty_at_output_limit": 11
+        "empty_at_output_limit": 17
       },
       "recoveries_by_initial_failure": {
-        "empty_at_output_limit": 2
+        "empty_at_output_limit": 3
       }
     },
     {
       "model": "Qwen3.8-Flash-Next",
       "condition": "feedback",
-      "completed": 13,
-      "passed": 1,
-      "first_passed": 1,
-      "recovered": 0,
+      "completed": 21,
+      "passed": 3,
+      "first_passed": 2,
+      "recovered": 1,
       "regressed": 0,
-      "proposals": 37,
+      "proposals": 59,
       "visible_pass_hidden_fail": 0,
       "failures": {
-        "interface": 12
+        "interface": 18
       },
-      "empty_output_limit_proposals": 36,
+      "empty_output_limit_proposals": 56,
       "final_submission_issues": {
-        "empty_at_output_limit": 12
+        "empty_at_output_limit": 18
       },
-      "recoveries_by_initial_failure": {}
+      "recoveries_by_initial_failure": {
+        "empty_at_output_limit": 1
+      }
     }
   ],
   "passing_patch_features": {
-    "readfirstlane": 15,
-    "buffer_load": 32,
-    "dpp": 15,
-    "ds_bpermute": 12,
-    "ballot": 4,
+    "readfirstlane": 30,
+    "buffer_load": 50,
+    "dpp": 34,
+    "ds_bpermute": 17,
+    "ballot": 6,
     "mfma": 2
   }
 }

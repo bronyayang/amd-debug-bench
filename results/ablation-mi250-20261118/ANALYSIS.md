@@ -1,13 +1,14 @@
 # What the experiment measures
 
-**November 23 continuation:** the sweep resumed on validated c11-23 at
-16:20 PST from the audited 511/972 checkpoint. See [launch-r3.json](launch-r3.json)
-and the live `evaluation/README.md` for subsequent outcomes. At that checkpoint,
-Sonnet was complete at 323/324 passes; GPT had all 33 operator/pipeline tasks
-matched across conditions; Qwen's results were dominated by empty length-limited
-submissions. Those fixed checkpoint comparisons are in
-[STATUS-20261120.md](STATUS-20261120.md). The earlier observations below and
-[November 19 checkpoint](STATUS-20261119.md) are retained as history.
+**November 26 checkpoint:** 735/972 episodes are complete and audited. Both
+Sonnet and GPT now have all 81 tasks completed under every condition. GPT's
+no-report/report/self-review/feedback scores are **59/65/66/74 out of 81**;
+Sonnet's are **81/80/81/81**. Qwen is still partial, with 80/87 completed
+episodes ending without code at the output limit. The live queue remains
+active despite API transport errors. See [STATUS-20261126.md](STATUS-20261126.md)
+for matched outcomes, repair-scope results, recovery types, and the correction
+to misleading calendar-age estimates of request duration. Earlier checkpoint
+comparisons and the observations below are retained as history.
 
 The new comparison keeps WaveFix at 81 tasks and varies the model and available
 debugging information. `no_report` versus `one_response` measures the effect of

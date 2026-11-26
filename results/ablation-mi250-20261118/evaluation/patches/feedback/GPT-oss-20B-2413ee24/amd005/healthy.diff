@@ -1,0 +1,31 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,13 +3,19 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[0];
+-    const int group_base = (lane / width) * width;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint64_t mask = width == 64 ? ~0ull : ((1ull << width) - 1);
+-    const uint64_t selected = (votes >> group_base) & mask;
+-    out[tid] = __popcll(selected);
++    const int lane   = threadIdx.x;          // lane index [0,63]
++    const int width  = aux[0];              // subgroup width
++    const int group_base = (lane / width) * width;   // start lane of the subgroup
++
++    // Ballot for all lanes: bit j is set if lane j has x[tid] > 0
++    const uint64_t votes = __ballot(x[blockIdx.x * 64 + lane] > 0);
++
++    // Mask to count only the lanes that belong to the same subgroup.
++    // For width==64 the mask is simply all ones.
++    const uint64_t mask = (width == 64)
++        ? ~0ull
++        : (((1ull << width) - 1ull) << group_base);
++
++    const uint64_t selected = votes & mask;
++    out[blockIdx.x * 64 + lane] = static_cast<int32_t>(__popcll(selected));
+ }

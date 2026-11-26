@@ -1,0 +1,29 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,20 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 128;
+-    const int wave_id = threadIdx.x / 64;
+-    out[tid] = x[base + (wave_id % 2) * 64 + aux[tid]];
++    // Ensure we do not access rows beyond the requested number
++    if (blockIdx.x >= n) return;
++
++    // Global output index for this thread
++    const int outIdx = blockIdx.x * 128 + threadIdx.x;
++
++    // Determine which 64‑lane wave this thread belongs to (0 or 1)
++    const int wave = threadIdx.x >> 6;  // divide by 64
++
++    // Index into x for the gather operation
++    const int gatherIdx = blockIdx.x * 128 + wave * 64 + aux[outIdx];
++
++    out[outIdx] = x[gatherIdx];
+ }

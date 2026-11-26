@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-26T22:13:16.874185+00:00",
+  "archive": "results/ablation-mi250-20261118/gpu-evidence-20261126.tar.gz",
+  "bytes": 7284155,
+  "sha256": "9cb446f112b9b9b8a03998a6bf54a24e99106867e46c48a37726447b7b7124a5",
+  "note": "Evidence collected while the supervisor remains active; this is a snapshot, not a sealed full-run archive."
+}

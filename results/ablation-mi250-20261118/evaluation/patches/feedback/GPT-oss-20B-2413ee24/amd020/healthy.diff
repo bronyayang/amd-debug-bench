@@ -1,0 +1,28 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
++/*
++ * For each 64‑lane block (one row), the kernel outputs
++ * out[row, lane] = x[row, aux[row,lane]].
++ * Since each aux row is a permutation of 0..63, this is simply an
++ * indexed read from x using the permutation stored in aux.
++ */
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
++    // Each block handles one row of 64 elements.
+     const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_ds_bpermute(aux[tid] << 2, x[tid]);
++    const int lane = threadIdx.x;          // threadIdx.x == lane (0..63)
++    const int tid  = base + lane;          // global index within the row
++
++    // Perform the permutation: read from x at the index specified by aux.
++    int permuted_index = aux[tid];               // 0..63 from the permutation
++    out[tid] = x[base + permuted_index];
+ }

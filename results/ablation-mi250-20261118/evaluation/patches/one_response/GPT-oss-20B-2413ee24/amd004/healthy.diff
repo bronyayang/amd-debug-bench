@@ -1,0 +1,31 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,11 +3,23 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
++    // Only the first 64 lanes of each block compute a row.
+     const int lane = threadIdx.x;
++    if (lane >= 64) return;
++
++    // Compute the linear index for this lane's element in the row.
+     const int base = blockIdx.x * 64;
+-    int value = x[tid];
+-    for (int offset = 32; offset > 0; offset /= 2)
+-        value += __shfl_down(value, offset, 64);
+-    out[tid] = __shfl(value, 0, 64);
++    const int idx = base + lane;
++
++    // Load the element and perform a full warp reduction.
++    int sum = x[idx];
++    // Perform a full 64‑lane reduction – start with 32.
++    for (int offset = 32; offset > 0; offset /= 2) {
++        sum += __shfl_down(sum, offset, 64);
++    }
++    // Broadcast the sum from lane 0 to all lanes.
++    sum = __shfl(sum, 0, 64);
++
++    // Write the resulting sum to the corresponding output element.
++    out[idx] = sum;
+ }

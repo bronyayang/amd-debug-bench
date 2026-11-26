@@ -1,0 +1,31 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
++
++__global__ void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = votes == 0xffffffffull;
++
++    // Guard against reading or writing outside the logical tensors
++    bool in_bounds = (tid < n);
++
++    // Determine if this lane's input is positive
++    bool lane_pos = in_bounds && (x[tid] > 0);
++
++    // Check whether *all* lanes in the wave have a positive value
++    bool wave_all_pos = __all(lane_pos);
++
++    // Write the result only for valid indices
++    if (in_bounds) {
++        out[tid] = wave_all_pos ? 1 : 0;
++    }
+ }

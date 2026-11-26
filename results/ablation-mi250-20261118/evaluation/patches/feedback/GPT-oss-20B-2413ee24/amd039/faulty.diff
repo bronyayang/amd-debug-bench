@@ -1,0 +1,28 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,20 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
++    // Global index of the thread (output element index)
++    const int idx = blockIdx.x * blockDim.x + threadIdx.x;
++
++    // Determine which 64‑element wave this thread is in: 0 or 1
+     const int wave = threadIdx.x / 64;
++
++    // Base address of the current 128‑element row in x
+     const int base = blockIdx.x * 128;
+-    const int wave_id = threadIdx.x / 32;
+-    out[tid] = x[base + (wave_id % 2) * 64 + aux[tid]];
++
++    // Auxiliary index for this thread (must be in [0, 63])
++    const int aux_idx = aux[idx];
++
++    // Gather from the correct 64‑element wave and store the result
++    out[idx] = x[base + wave * 64 + aux_idx];
+ }

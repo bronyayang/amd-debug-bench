@@ -1,0 +1,22 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,9 +3,14 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int src = aux[tid];
+-    out[tid] = __builtin_amdgcn_ds_bpermute(src << 2, x[tid]);
++    // Each block processes one row; each thread processes one lane.
++    const int row   = blockIdx.x;
++    const int lane  = threadIdx.x;
++
++    // Guard against out-of-bounds when the grid size may not match 'n'.
++    if (row >= n) return;
++
++    const int base   = row * 64;                 // start of current row
++    const int src    = aux[base + lane];         // lane index to read from
++    out[base + lane] = x[base + src];           // write the selected element
+ }

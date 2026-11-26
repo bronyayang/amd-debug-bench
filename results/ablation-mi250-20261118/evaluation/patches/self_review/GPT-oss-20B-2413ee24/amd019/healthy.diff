@@ -1,0 +1,27 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,18 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
++// Output x[row, aux[row,lane]] for every lane; aux entries are in [0,63].
++// A 64‑thread block processes one row; each thread handles one lane.
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
++                                 int32_t* out, int n)
++{
++    // Global thread ID – one per row‑lane element.
++    const int tid = blockIdx.x * blockDim.x + threadIdx.x;   // tid ∈ [0, n*64)
++    // Start index of this row within the flat x array.
+     const int base = blockIdx.x * 64;
+-    const int src = aux[tid];
+-    out[tid] = __builtin_amdgcn_ds_bpermute(src << 2, x[tid]);
++    // Per‑lane parameter.
++    const int src  = aux[tid];
++    // Write the selected element of the current row to the output.
++    out[tid] = x[base + src];
+ }

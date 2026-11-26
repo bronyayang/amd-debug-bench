@@ -1,5 +1,11 @@
 # Running and inspecting the unified WaveFix experiment
 
+**November 26 check:** 735/972 completed and audited. Sonnet and GPT are both
+complete; only Qwen remains. Direct inspection confirms the R3 processes and
+c11-23 evaluator are alive. Qwen encounters API timeouts/incomplete streams;
+the queue advances under its existing retry policy. See
+[the dated checkpoint](../results/ablation-mi250-20261118/STATUS-20261126.md).
+
 **Current launch, November 23 at 16:20 PST:** resumed on **c11-23 devices 0–3**
 from the audited **511/972** checkpoint, using `replacement-evaluator-r3`.
 The new isolated container is `wavefix-ablation-20261123-r3`. See

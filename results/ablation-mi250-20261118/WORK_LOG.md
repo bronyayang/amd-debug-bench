@@ -276,3 +276,31 @@ R3's archived transport errors. The three completed folders are preserved in
 `recovery-r3-first-results.tar.gz`; hashes and audit coverage are in the
 matching JSON. Later progress remains live and is not part of that fixed
 snapshot. No errors or model pauses were recorded at this checkpoint.
+
+## November 26: both Sonnet and GPT complete; Qwen continues
+
+- Checkpoint reaches **735/972 episodes, 593 passes**. All 324 Sonnet episodes
+  and 324 GPT episodes are complete. Qwen has 87 completed episodes and all
+  237 remaining cells. Full matched GPT counts are 59/81 without a report,
+  65/81 with the report, 66/81 with self-review, and 74/81 with feedback.
+- Artifact audit passes for all 735 episodes, 1,178 proposals, 1,238 associated
+  API records, and 25,212 GPU invocations, including all recovery-preservation
+  checks. Archived the completed folders and verified all 735 result bytes.
+  The dated checkpoint preserves hashes and complete-model comparisons.
+- Direct process inspection confirms supervisor 37045 and driver 37062 alive.
+  The c11-23 evaluator is running and healthy, with only its idle sleep process
+  at inspection. Qwen API requests are the current bottleneck. One feedback
+  episode on amd062 exhausts transport retries and remains unscored; the queue
+  continues. No model pause or GPU transport error appears at the checkpoint.
+- Corrected an initial calendar-age interpretation of a 66-hour request wait.
+  The two requests finish as API errors after 420.348 and 364.712 monotonic
+  seconds; process elapsed time is about 3.4 hours. Calendar timestamps and
+  measured elapsed time disagree. `request-timing-check-20261126.json` retains
+  the evidence; no restart or interrupted-call reclassification was performed.
+- Qwen has 156/169 empty length-limited completed proposals; 80/87 completed
+  episodes lack a final code submission. Six pass and one fails compilation.
+  This distinction remains separate from the unfinished transport-failed cells.
+- `STATUS-20261126.md` records the full comparison, scope breakdown, and
+  interpretation. The status check leaves the experiment running with its
+  existing prompts, budgets, and retry allowances, and launches no new scored
+  calls independently of the already active driver.

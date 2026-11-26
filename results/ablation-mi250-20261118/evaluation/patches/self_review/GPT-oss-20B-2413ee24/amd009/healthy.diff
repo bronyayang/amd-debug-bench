@@ -1,0 +1,32 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,23 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = votes ? 63 - __clzll(votes) : -1;
++    // Each block handles one row of 64 elements.
++    const int lane = threadIdx.x;          // lane index 0..63
++    const int base = blockIdx.x * 64;      // starting index of the row
++
++    const int idx = base + lane;           // global index in the input/output
++
++    // Build a 64‑bit ballot mask for positive values in this row
++    const uint64_t votes = __ballot(x[idx] > 0);
++
++    if (votes) {
++        // Most significant bit of the mask gives the last positive lane.
++        const int last_pos = 63 - __builtin_clzll(votes);
++        out[idx] = last_pos;
++    } else {
++        out[idx] = -1;  // no positive values in the row
++    }
+ }

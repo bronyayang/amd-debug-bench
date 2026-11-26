@@ -1,0 +1,45 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,16 +1,33 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
++
++/*  The operation: for each 64‑element row of the input tensor `x`, compute
++    the maximum value and write that maximum into every element of the
++    corresponding row in `out`.  The auxiliary pointer `aux` is present
++    only to match the required signature and is not used.  A 64‑thread
++    block is launched for each row; the block width (blockDim.x) is
++    therefore 64. */
++
++__global__ void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
+                                  int32_t* out, int n) {
++    // Global thread index
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    int value = x[tid];
+-    for (int offset = 16; offset; offset /= 2) {
+-        const int other = __shfl_down(value, offset, 64);
+-        value = value > other ? value : other;
++
++    // Load the value for this lane; use INT_MIN for any out‑of‑bounds
++    int value = (tid < n) ? x[tid] : INT_MIN;
++
++    // Reduction within the 64‑thread wave to obtain the row maximum
++    for (int offset = 32; offset > 0; offset >>= 1) {
++        int other = __shfl_down(value, offset, 64);
++        value = (value > other) ? value : other;
+     }
+-    out[tid] = __shfl(value, 0, 64);
++
++    /* Broadcast the computed maximum to all lanes */
++    int row_max = __shfl(value, 0, 64);
++
++    // Store the result if the global index is valid
++    if (tid < n) {
++        out[tid] = row_max;
++    }
+ }

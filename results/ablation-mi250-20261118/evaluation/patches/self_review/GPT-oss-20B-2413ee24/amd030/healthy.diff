@@ -1,0 +1,27 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,19 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
++/*  Repeat the element x[row][aux[row][0]] to all 64 columns of that row.
++    aux is row‑uniform in [0,63].  Each row is processed by a 64‑lane block. */
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_readlane(x[tid], aux[base]);
++    int row = blockIdx.x;
++    if (row >= n) return;                // guard against launch over‑size
++
++    int base = row * 64;                  // starting index of this row
++
++    int idx = aux[base];                  // aux[row][0] (row‑uniform)
++    int val = x[base + idx];              // fetch the required element
++
++    int lane = threadIdx.x;               // lane 0..63
++    out[base + lane] = val;               // write the same value to every column
+ }

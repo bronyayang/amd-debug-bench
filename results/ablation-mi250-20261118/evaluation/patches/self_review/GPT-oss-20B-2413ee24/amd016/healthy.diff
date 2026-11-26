@@ -1,0 +1,35 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,16 +1,24 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
++/* inclusive prefix sum for each 64‑element row, using a 64‑lane wave */
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++                                 int32_t* out, int n)
++{
++    // Each block processes one row; blockDim.x == 64
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x; // global index
++    const int lane = threadIdx.x % 64;                       // lane in the wave
++
++    // Load the element for this lane
+     int value = x[tid];
+-    for (int offset = 1; offset < 64; offset *= 2) {
+-        const int previous = __shfl_up(value, offset, 64);
+-        if (lane >= offset) value += previous;
++
++    /* inclusive scan: add contributions from earlier lanes */
++    for (int offset = 1; offset <= 32; offset <<= 1) {
++        const int prev = __shfl_up(value, offset, 64);
++        if (lane >= offset) value += prev;
+     }
++
++    // write the prefix sum
+     out[tid] = value;
+ }

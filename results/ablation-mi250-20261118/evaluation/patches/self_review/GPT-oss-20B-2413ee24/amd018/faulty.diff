@@ -1,0 +1,31 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++    /* Compute global thread index and lane index within the 64‑lane wave. */
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;
++    const int lane  = threadIdx.x % 64;
++
++    /* Base offset for the current row. */
++    const int base   = blockIdx.x * 64;
++
++    /* The uniform distance for this row (aux[row,0]). */
+     const int distance = aux[base];
+-    const int next = __shfl_down(x[tid], distance, 32);
+-    out[tid] = lane + distance < 64 ? next - x[tid] : 0;
++
++    /* Fetch the value from `distance` lanes ahead using a full‑wave shuffle. */
++    const int next = __shfl_down(x[tid], distance, 64);
++
++    /* Output the difference if the target lane is in bounds, else zero. */
++    out[tid] = (lane + distance < 64) ? next - x[tid] : 0;
+ }

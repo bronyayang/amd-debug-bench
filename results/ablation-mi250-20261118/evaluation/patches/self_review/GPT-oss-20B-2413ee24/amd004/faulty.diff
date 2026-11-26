@@ -1,0 +1,31 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,22 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ 
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
++__global__ void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
+                                  int32_t* out, int n) {
++    // Each block handles a single 64‑element row.
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
++
++    // Guard against out‑of‑range threads.
++    if (tid >= n) return;
++
++    // Load the element for this lane.
+     int value = x[tid];
+-    for (int offset = 16; offset > 0; offset /= 2)
+-        value += __shfl_down(value, offset, 64);
+-    out[tid] = __shfl(value, 0, 64);
++
++    // Reduce the 64 elements of the row across the wave.
++    for (int offset = 16; offset > 0; offset /= 2) {
++        value += __shfl_down(value, offset);  // default mask: all lanes
++    }
++
++    // Broadcast the per‑row sum to every lane.
++    out[tid] = __shfl(value, 0);              // default mask: all lanes
+ }

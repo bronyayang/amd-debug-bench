@@ -1,0 +1,43 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,18 +1,33 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Compute thread identifiers
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[base];
+-    const int local_lane = lane % width;
++    const int base = blockIdx.x * 64;               // start index of this row in x/out/aux
++    const int width = aux[base];                    // subgroup width for this row
++
++    // Convert the power-of-two width to its log2 value (0‑based)
++    int llog = 0;
++    int tmp = width;
++    while ((tmp >>= 1) != 0) {
++        ++llog;
++    }
++
+     int value = x[tid];
+-    for (int offset = 1; offset < width; offset *= 2) {
+-        const int previous = __shfl_up(value, offset, 64);
+-        if (lane >= offset) value += previous;
++    // Inclusive scan inside each subgroup of size `width`
++    for (int offset = 1; offset < width; offset <<= 1) {
++        const int prev_lane = lane - offset;
++        // Only use the value from the same subgroup
++        if (lane >= offset &&
++            ((lane >> llog) == (prev_lane >> llog))) {
++            const int prev = __shfl_up(value, offset, 64);
++            value += prev;
++        }
+     }
++
+     out[tid] = value;
+ }

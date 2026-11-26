@@ -1,0 +1,29 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,19 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int previous = __builtin_amdgcn_mov_dpp(x[tid], 0x101, 0xf, 0xf, false);
+-    const int local = lane % 16;
+-    out[tid] = local > 0 && local < 15 ? x[tid] - previous : 0;
++    if (tid >= n) return;               // safeguard for incomplete blocks
++
++    // For a 64‑thread block, lane == threadIdx.x
++    const int local = tid % 16;          // lane within the 16‑lane row
++    const bool pred = (local > 0 && local < 15);
++
++    int prev = 0;
++    if (pred) {
++        prev = x[tid - 1];               // safe to read: tid-1 not used when local==0
++    }
++
++    out[tid] = pred ? x[tid] - prev : 0;
+ }

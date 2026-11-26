@@ -1,0 +1,18 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,9 +3,10 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int src = aux[tid];
+-    out[tid] = __builtin_amdgcn_ds_bpermute(src, x[tid]);
++    // Each block processes one row of 64 lanes.
++    const int base = blockIdx.x * 64;    // starting index of the row
++    const int lane = threadIdx.x;        // lane index [0,63]
++
++    // Gather the element from x indicated by aux for this lane.
++    out[base + lane] = x[base + aux[base + lane]];
+ }

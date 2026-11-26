@@ -1,0 +1,36 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -3,12 +3,27 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
++    // Each block handles one row; 64 threads per row (one per lane).
++    const int lane = threadIdx.x;                 // 0 … 63
++    const int base = blockIdx.x * 64;             // start of the current row
++
++    // The buffer resource must encompass the entire 64‑element row (64 * 4 bytes).
+     const uint32_t range_bytes = 64 * sizeof(int32_t);
++
++    // Create a raw buffer resource for the row.
+     auto resource = __builtin_amdgcn_make_buffer_rsrc(
+-        const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid] * 4, 0, 0);
+-    out[tid] = __builtin_bit_cast(int32_t, value);
++        const_cast<int32_t*>(x + base),   // pointer to row start
++        0,                                // offset: we use byte offset in load below
++        range_bytes,                      // full row size in bytes
++        0x00020000);
++
++    // Load the element specified by aux[tid] as a byte offset.
++    auto value = __builtin_amdgcn_raw_buffer_load_b32(
++        resource,
++        aux[blockIdx.x * blockDim.x + lane] * 4,  // byte offset of the target element
++        0,
++        0);
++
++    // Store the result to global memory.
++    out[blockIdx.x * blockDim.x + lane] = __builtin_bit_cast(int32_t, value);
+ }

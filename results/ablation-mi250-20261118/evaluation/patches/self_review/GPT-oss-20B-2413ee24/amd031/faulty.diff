@@ -1,0 +1,40 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,33 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
++__device__ inline int32_t unpack_and_dot4(const int32_t* x, const int32_t* aux, int idx)
++{
++    int32_t xv = x[idx];
++    int32_t av = aux[idx];
++
++    // Unpack four signed 8‑bit values from each 32‑bit integer
++    int8_t x0 = static_cast<int8_t>((xv >> 0)  & 0xFF);
++    int8_t x1 = static_cast<int8_t>((xv >> 8)  & 0xFF);
++    int8_t x2 = static_cast<int8_t>((xv >> 16) & 0xFF);
++    int8_t x3 = static_cast<int8_t>((xv >> 24) & 0xFF);
++
++    int8_t a0 = static_cast<int8_t>((av >> 0)  & 0xFF);
++    int8_t a1 = static_cast<int8_t>((av >> 8)  & 0xFF);
++    int8_t a2 = static_cast<int8_t>((av >> 16) & 0xFF);
++    int8_t a3 = static_cast<int8_t>((av >> 24) & 0xFF);
++
++    // Compute the sum of the four pairwise products
++    return static_cast<int32_t>(x0) * a0
++         + static_cast<int32_t>(x1) * a1
++         + static_cast<int32_t>(x2) * a2
++         + static_cast<int32_t>(x3) * a3;
++}
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_udot4(x[tid], aux[tid], 0, false);
++    if (tid >= n) return;               // guard against out-of-bounds
++    out[tid] = unpack_and_dot4(x, aux, tid);
+ }

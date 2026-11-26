@@ -1,0 +1,23 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,12 +3,12 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64;
+-    auto resource = __builtin_amdgcn_make_buffer_rsrc(
+-        const_cast<int32_t*>(x + base), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid] * 4, 0, 0);
+-    out[tid] = __builtin_bit_cast(int32_t, value);
++    // Each block processes one row; blockDim.x = 64
++    const int row = blockIdx.x;            // row index
++    const int lane = threadIdx.x;          // lane (column) index 0..63
++    const int base = row * 64;             // start index of the row in linear layout
++
++    // Load the lane index from aux and use it to index into x
++    const int col_index = aux[base + lane];
++    out[base + lane] = x[base + col_index];
+ }

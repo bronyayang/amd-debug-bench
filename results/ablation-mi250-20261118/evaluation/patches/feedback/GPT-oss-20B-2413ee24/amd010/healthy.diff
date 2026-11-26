@@ -1,0 +1,32 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
++
++__global__ void candidate_kernel(const int32_t* __restrict x,
++                                 const int32_t* __restrict aux,
++                                 int32_t* __restrict out,
++                                 int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = (votes >> lane) & 1ull;
++    if (tid >= n) return;                     // safety guard for variable-size inputs
++
++    // lane index within the 64‑thread wave
++    const int lane = threadIdx.x & 63;         // same as %64
++
++    // ballot across the wave: bit i set if lane i's predicate is true
++    // use a 64‑bit mask (required by __ballot_sync)
++    const unsigned long long votes =
++        __ballot_sync(0xFFFFFFFFFFFFFFFFull, x[tid] > 0);
++
++    // write the appropriate bit (0 or 1) to the output
++    out[tid] = static_cast<int32_t>((votes >> lane) & 1ull);
+ }

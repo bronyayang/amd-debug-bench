@@ -1,0 +1,25 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,13 +3,18 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[0];
+-    const int group_base = (lane / width) * width;
++    // Each row has 64 elements, so the width for this row is stored
++    // in the first element of its aux row.
++    const int width = aux[blockIdx.x * 64];
++    // Ensure width is valid (it should be one of {4,8,16,32,64})
++    // Compute a ballot of positive values for the entire 64‑lane wave
+     const uint64_t votes = __ballot(x[tid] > 0);
++    // Build a mask that keeps only the lanes belonging to the current subgroup
+     const uint64_t mask = width == 64 ? ~0ull : ((1ull << width) - 1);
+     const uint64_t selected = votes & mask;
++    // Count the number of positive values in the subgroup and write it
++    // to all lanes of that subgroup.
+     out[tid] = __popcll(selected);
+ }

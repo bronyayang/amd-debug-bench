@@ -1,0 +1,61 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,50 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
++// Kernel: For each lane output the number of positive inputs
++// strictly preceding that lane in its row.
++//
++// Each block processes one row of 64 elements – the wave
++// size is exactly 64 so the full wave can be inspected.
++//
++// The algorithm:
++// 1. Generate a 64‑bit ballot mask where the i‑th bit is set if
++//    the i‑th element in the row is > 0.
++// 2. For the current lane, count the number of set bits that are
++//    positioned *strictly before* it.  For lanes 0‑31 this is a
++//    popcount of the lower 32 bits masked with an appropriate
++//    32‑bit mask.  For lanes 32‑63 the count is the full popcount
++//    of the low 32 bits plus the popcount of the high 32 bits
++//    masked by a 32‑bit mask.  This gives the required
++//    “number of positive inputs strictly before the current
++//    element”.
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint32_t low_count = __builtin_amdgcn_mbcnt_lo(static_cast<uint32_t>(votes), 0);
+-    out[tid] = __builtin_amdgcn_mbcnt_hi(static_cast<uint32_t>(votes >> 32), low_count);
++    // Thread index within the block – one lane per thread.
++    const int lane = threadIdx.x;            // [0,63]
++    const int tid  = blockIdx.x * 64 + lane;
++
++    // 64‑bit ballot of > 0 across the entire wave.
++    const uint64_t ballot = __ballot_sync(0xFFFFFFFFFFFFFFFFULL, x[tid] > 0);
++
++    // Split into 32‑bit halves for easier popcount handling.
++    const uint32_t low  = static_cast<uint32_t>(ballot);
++    const uint32_t high = static_cast<uint32_t>(ballot >> 32);
++
++    int count = 0;
++
++    if (lane < 32) {
++        // Mask of bits strictly before `lane`.
++        uint32_t mask = (lane == 0) ? 0U : ((1U << lane) - 1U);
++        count = __popc(low & mask);
++    } else {
++        // All bits in the low half are before `lane`.
++        count = __popc(low);
++
++        // Mask for bits strictly before (lane-32) in the high half.
++        uint32_t mask = (lane == 32) ? 0U : ((1U << (lane - 32)) - 1U);
++        count += __popc(high & mask);
++    }
++
++    out[tid] = count;
+ }

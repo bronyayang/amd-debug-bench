@@ -1,0 +1,29 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,20 @@
++// kernel.hip
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
++// Launch configuration: one 64‑thread block per row.
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __shfl(x[tid], aux[tid], 64);
++    const int row = blockIdx.x;       // each block processes one row
++    if (row >= n) return;             // guard against extra blocks
++
++    const int lane = threadIdx.x;     // lane index 0..63
++    const int base = row * 64;
++    const int idx  = base + lane;     // global linear index for this lane
++
++    // aux entry is the per‑lane offset into x for this row.
++    const int tgt = aux[idx];
++
++    // copy the required element of x into the output.
++    out[idx] = x[base + tgt];
+ }

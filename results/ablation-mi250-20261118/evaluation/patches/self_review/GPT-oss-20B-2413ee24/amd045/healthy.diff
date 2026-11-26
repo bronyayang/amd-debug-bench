@@ -1,0 +1,32 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,22 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
++
++// Reverse the sixteen values in every contiguous sixteen‑lane group.
++// Input tensor: [rows, 64] contiguous layout.
++// One 64‑thread block (one 64‑lane wave) per row.
++__global__ void candidate_kernel(const int32_t* x, const int32_t* /*aux*/,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_mov_dpp(x[tid], 0x140, 0xf, 0xf, false);
++  int row = blockIdx.x;                // one block per row
++  if (row >= n) return;                // guard against excess blocks
++
++  int lane = threadIdx.x;              // lane index 0‑63
++  int group = lane / 16;               // 0‑3: which 16‑lane group
++  int offset = lane % 16;              // position within the group
++  int rev_offset = 15 - offset;        // reverse within the group
++
++  // Source index: same row, but reversed lane within its group
++  int src_idx = row * 64 + group * 16 + rev_offset;
++
++  // Write the reversed value into the output tensor
++  out[row * 64 + lane] = x[src_idx];
+ }

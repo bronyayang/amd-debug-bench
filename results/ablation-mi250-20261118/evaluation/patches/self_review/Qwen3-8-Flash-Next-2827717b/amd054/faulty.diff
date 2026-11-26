@@ -1,0 +1,103 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,37 +1,83 @@
+ #include <hip/hip_runtime.h>
+ #include <hipcub/hipcub.hpp>
+ #include <stdint.h>
++#include <cstddef>
+ 
+-struct Storage { void* pointer; size_t bytes; };
++// HipCUB temporary storage must be well aligned; internal buffers use vector loads.
++// The contract guarantees the caller's scratch can start at an arbitrary byte address,
++// so we align the scratch pointer forward within the allocation and reserve the extra
++// padding bytes in the workspace-size query.
++static const size_t kStorageAlign = 256;
+ 
+-static Storage scan_storage(void* raw, size_t required) {
+-    return {raw, required};
++static void* align_up(void* p, size_t a) {
++    uintptr_t v = reinterpret_cast<uintptr_t>(p);
++    uintptr_t r = (v + (a - 1)) & ~(static_cast<uintptr_t>(a) - 1);
++    return reinterpret_cast<void*>(r);
+ }
+ 
++// Query the raw hipCUB temp-storage requirement for the given count.
+ static size_t scan_bytes(int count) {
+     size_t bytes = 0;
+-    hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+-                                    static_cast<int*>(nullptr), count);
++    hipcub::DeviceScan::ExclusiveSum(
++        nullptr, bytes,
++        static_cast<const int*>(nullptr),
++        static_cast<int*>(nullptr),
++        count);
+     return bytes;
+ }
+ 
+-__global__ void candidate_kernel(const int* prefix, const int* base, int* output, int count) {
++// Total bytes the caller must provide: aligned scratch plus the worst-case alignment pad.
++static size_t total_storage_bytes(int count) {
++    return scan_bytes(count) + (kStorageAlign - 1);
++}
++
++__global__ void candidate_kernel(const int* __restrict__ prefix,
++                                 const int* __restrict__ base,
++                                 int* __restrict__ output,
++                                 int count) {
+     const int i = blockIdx.x * blockDim.x + threadIdx.x;
+-    if (i < count) output[i] = prefix[i] + base[i];
++    if (i < count) {
++        output[i] = prefix[i] + base[i];
++    }
+ }
+ 
+ extern "C" size_t bench_workspace_bytes(const int64_t* p) {
+-    return scan_storage(nullptr, scan_bytes(int(p[0]))).bytes;
++    if (!p) return 0;
++    const int count = static_cast<int>(p[0]);
++    if (count <= 0) return kStorageAlign - 1;
++    return total_storage_bytes(count);
+ }
+ 
+-extern "C" int bench_launch(const void* x, const void* y, const void*, void* output,
+-                             void* workspace, const int64_t* p, hipStream_t stream) {
+-    const int count = p[0];
+-    const auto storage = scan_storage(workspace, scan_bytes(count));
+-    size_t bytes = scan_bytes(count);
+-    auto out = static_cast<int*>(output);
+-    if (auto e = hipcub::DeviceScan::ExclusiveSum(storage.pointer, bytes,
+-            static_cast<const int*>(x), out, count, stream)) return int(e);
+-    candidate_kernel<<<(count + 255) / 256, 256, 0, stream>>>(out, static_cast<const int*>(y), out, count);
++extern "C" int bench_launch(const void* x, const void* y, const void* /*z*/,
++                            void* output, void* workspace, const int64_t* p,
++                            hipStream_t stream) {
++    if (!p) return int(hipErrorInvalidValue);
++    const int count = static_cast<int>(p[0]);
++
++    auto* out = static_cast<int*>(output);
++
++    if (count <= 0) {
++        return int(hipGetLastError());
++    }
++
++    // Align the scratch within the caller-provided workspace and use the aligned
++    // pointer as hipCUB's temporary storage.
++    const size_t req = scan_bytes(count);
++    void* temp = align_up(workspace, kStorageAlign);
++
++    hipError_t e = hipcub::DeviceScan::ExclusiveSum(
++        temp, req,
++        static_cast<const int*>(x),
++        out,
++        count,
++        stream);
++    if (e != hipSuccess) return int(e);
++
++    const int block = 256;
++    const int grid = (count + block - 1) / block;
++    if (grid > 0) {
++        candidate_kernel<<<grid, block, 0, stream>>>(out, static_cast<const int*>(y), out, count);
++    }
++
+     return int(hipGetLastError());
+ }

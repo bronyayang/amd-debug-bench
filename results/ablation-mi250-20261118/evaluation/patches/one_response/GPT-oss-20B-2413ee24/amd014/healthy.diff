@@ -1,0 +1,27 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,17 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __shfl(x[tid], aux[tid], 64);
++                                 int32_t* out, int n)
++{
++    // Each block processes one row; each thread handles one lane (column).
++    const int row   = blockIdx.x;          // row index
++    const int lane  = threadIdx.x;         // column index within the row
++    const int base  = row * 64;            // base offset for this row
++
++    // Fetch the auxiliary index for this lane (must be in [0,63]).
++    const int col_idx = aux[base + lane];
++
++    // Output the element from x[row, aux[row,lane]].
++    out[base + lane] = x[base + col_idx];
+ }

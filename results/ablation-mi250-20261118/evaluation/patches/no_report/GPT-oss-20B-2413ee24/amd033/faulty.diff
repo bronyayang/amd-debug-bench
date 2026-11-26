@@ -1,0 +1,31 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,23 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_sdot4(x[tid], aux[tid], INT_MAX - 512, false);
++    int tid = blockIdx.x * blockDim.x + threadIdx.x;
++    if (tid >= n) return;                     // guard against out‑of‑bounds
++
++    // Compute signed‑int8 dot of the 4 lanes in the 32‑bit word.
++    int32_t dot = __builtin_amdgcn_sdot4(x[tid], aux[tid], 0, false);
++
++    // Perform the addition in 64‑bit to avoid overflow.
++    const int64_t offset = (int64_t)INT_MAX - 512;
++    int64_t sum = (int64_t)dot + offset;
++
++    // Clamp to int32 range.
++    if (sum > INT_MAX) {
++        out[tid] = INT_MAX;
++    } else {
++        out[tid] = static_cast<int32_t>(sum);
++    }
+ }

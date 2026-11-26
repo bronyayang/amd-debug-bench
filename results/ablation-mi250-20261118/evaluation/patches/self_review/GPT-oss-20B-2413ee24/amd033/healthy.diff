@@ -1,0 +1,43 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,34 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
++
++__global__ void candidate_kernel(const int32_t* x,
++                                 const int32_t* aux,
++                                 int32_t* out,
++                                 int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_sdot4(x[tid], aux[tid], INT_MAX - 512, true);
++    if (tid >= n) return;
++
++    // Extract each signed 8‑bit component from the 32‑bit words.
++    int32_t x0 = (int8_t)((x[tid] >> 0)  & 0xFF);
++    int32_t x1 = (int8_t)((x[tid] >> 8)  & 0xFF);
++    int32_t x2 = (int8_t)((x[tid] >> 16) & 0xFF);
++    int32_t x3 = (int8_t)((x[tid] >> 24) & 0xFF);
++
++    int32_t a0 = (int8_t)((aux[tid] >> 0)  & 0xFF);
++    int32_t a1 = (int8_t)((aux[tid] >> 8)  & 0xFF);
++    int32_t a2 = (int8_t)((aux[tid] >> 16) & 0xFF);
++    int32_t a3 = (int8_t)((aux[tid] >> 24) & 0xFF);
++
++    // Compute the signed‑int8 dot product.
++    int32_t dot = x0 * a0 + x1 * a1 + x2 * a2 + x3 * a3;
++
++    // Base value: INT_MAX - 512.
++    int32_t result = (INT_MAX - 512) + dot;
++
++    // Clamp to the int32 range.
++    if (result > INT_MAX) result = INT_MAX;
++    if (result < INT_MIN) result = INT_MIN;
++
++    out[tid] = result;
+ }

@@ -1,0 +1,26 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,11 +3,19 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+     const int lane = threadIdx.x;
+     const int base = blockIdx.x * 64;
+-    int value = x[tid];
+-    for (int offset = 16; offset > 0; offset /= 2)
++
++    /* Load each lane's element of the row */
++    int value = x[base + lane];
++
++    /* Warp‑sized reduction: include the missing 32‑lane stride */
++    for (int offset = 32; offset > 0; offset >>= 1)
+         value += __shfl_down(value, offset, 64);
+-    out[tid] = __shfl(value, 0, 64);
++
++    /* Broadcast the total sum to all lanes in the wave */
++    int sum = __shfl(value, 0, 64);
++
++    /* Store the repeated sum back to the output */
++    out[base + lane] = sum;
+ }

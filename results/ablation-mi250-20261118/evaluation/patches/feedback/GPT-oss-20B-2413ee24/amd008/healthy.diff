@@ -1,0 +1,46 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,38 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
++/*
++ * Return the index of the first positive element in each 64‑element row.
++ * All lanes of a row write the same value (the index of the first positive
++ * element, or -1 if none) to the output buffer.
++ */
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Linear index of the current element
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
++    // Lane index within a 64‑lane wave
+     const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = __ffsll(static_cast<unsigned long long>(votes)) - 1;
++
++    // If this element is positive, its own lane index is a candidate;
++    // otherwise use a sentinel value that is larger than any valid index.
++    int cand = (x[tid] > 0) ? lane : 64;
++
++    // 64‑lane warp mask: all 64 bits set
++    const unsigned long long mask = 0xffffffffffffffffULL;
++
++    // Warp‑wide reduction to find the minimum candidate value.
++    // After the loop, lane 0 contains the minimum across all lanes.
++    for (int offset = 32; offset > 0; offset >>= 1) {
++        int other = __shfl_down_sync(mask, cand, offset);
++        if (other < cand) cand = other;
++    }
++
++    // Broadcast the lane‑0 value to all lanes in the warp.
++    cand = __shfl_sync(mask, cand, 0);
++
++    // If the sentinel remained, no positive element was found.
++    int out_val = (cand == 64) ? -1 : cand;
++
++    // Each lane writes the same result to its output element.
++    out[tid] = out_val;
+ }

@@ -1,0 +1,22 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,15 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
++    // Global thread index
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++    // Each block handles one 64‑element row
++    // Ballot of predicate across the 64‑lane wave
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = votes == ~0ull;
++    // All 64 bits set when every input in the row is positive
++    const uint64_t all_mask = 0xFFFFFFFFFFFFFFFFULL;
++    out[tid] = (votes == all_mask) ? 1 : 0;
+ }

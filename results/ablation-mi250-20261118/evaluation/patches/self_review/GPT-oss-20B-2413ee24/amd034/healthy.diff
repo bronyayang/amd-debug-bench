@@ -1,0 +1,32 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,23 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_perm(aux[tid], x[tid], 0x05040100);
++    int tid = blockIdx.x * blockDim.x + threadIdx.x;
++    if (tid >= n) return;          // guard against out‑of‑bounds
++
++    // Interpret the inputs as unsigned so that sign bits are not propagating
++    uint32_t ux = static_cast<uint32_t>(x[tid]);
++    uint32_t au = static_cast<uint32_t>(aux[tid]);
++
++    // Extract the required two least‑significant bytes from each word
++    uint32_t x_b0 = ux & 0xFFu;          // least‑significant byte of x
++    uint32_t x_b1 = (ux >> 8) & 0xFFu;   // second byte of x
++    uint32_t a_b0 = au & 0xFFu;          // least‑significant byte of aux
++    uint32_t a_b1 = (au >> 8) & 0xFFu;   // second byte of aux
++
++    // Pack the bytes into the output word: [x_b0,x_b1,a_b0,a_b1] (LSB to MSB)
++    uint32_t out_val = (a_b1 << 24) | (a_b0 << 16) | (x_b1 << 8) | x_b0;
++
++    out[tid] = static_cast<int32_t>(out_val);
+ }

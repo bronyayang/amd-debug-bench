@@ -1,0 +1,36 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,27 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
++/*  Operation:
++ *  For each row, every lane i writes
++ *      out[row][i] = x[row][ aux[row][i] ]
++ *  where aux[row][i] ∈ [0,63] and x has shape [rows,64] (contiguous).
++ */
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int src = aux[tid];
+-    out[tid] = __builtin_amdgcn_ds_bpermute(src << 2, x[tid]);
++    /* Each block processes one row: 64 lanes per wave. */
++    const int lane   = threadIdx.x;          // lane [0,63]
++    const int row    = blockIdx.x;           // row index
++    const int base   = row * 64;             // starting index for this row
++    const int srcIdx = aux[base + lane];     // index into x for this lane
++
++    /* Guard against any out‑of‑range auxiliary values – the contract
++     * guarantees 0≤srcIdx<64, but a guard is inexpensive and protects
++     * against accidental misuse. */
++    int val = 0;
++    if (srcIdx >= 0 && srcIdx < 64) {
++        val = x[base + srcIdx];
++    }
++
++    out[base + lane] = val;
+ }

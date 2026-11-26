@@ -1,0 +1,24 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,15 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++    // Each block processes one row of 64 elements
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x;
++    const int lane = threadIdx.x % 64;          // lane index within the wave
++
++    // Vote whether the input element is positive
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = (votes >> (lane & 31)) & 1ull;
++
++    // Output 1 if this lane saw a positive value, else 0
++    out[tid] = (votes >> lane) & 1ull;
+ }

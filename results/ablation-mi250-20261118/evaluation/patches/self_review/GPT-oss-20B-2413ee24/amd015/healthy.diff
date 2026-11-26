@@ -1,0 +1,30 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
++// Computes out[row,lane] = x[row,lane] + x[row,lane XOR aux[row,0]]
++// where each row has a uniform XOR mask in [0,63].
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = x[tid] + __shfl_xor(x[tid], aux[base], 64);
++                                 int32_t* out, int n)
++{
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x; // global thread index
++    const int base = blockIdx.x * 64;                       // start index of this row
++
++    // Per‑row XOR mask (the same for all 64 lanes in the block)
++    const unsigned mask = static_cast<unsigned>(aux[base]);
++
++    // Shuffle the lane value with the mask
++    const int32_t shuffled = __shfl_xor_sync(0xffffffff, x[tid], mask);
++
++    // Store the result
++    out[tid] = x[tid] + shuffled;
+ }

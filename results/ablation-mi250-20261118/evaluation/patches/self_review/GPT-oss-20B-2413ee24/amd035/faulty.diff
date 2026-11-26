@@ -1,0 +1,31 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,20 @@
+ #include <hip/hip_runtime.h>
+-#include <stdint.h>
+-#include <limits.h>
++#include <cstdint>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_perm(aux[tid], x[tid], 0x07060302);
++                                 int32_t* out, int n)
++{
++    const int idx = blockIdx.x * blockDim.x + threadIdx.x;
++    if (idx >= n * 64) return;                 // guard against out‑of‑bounds
++
++    const uint32_t ux = static_cast<uint32_t>(x[idx]);
++    const uint32_t ua = static_cast<uint32_t>(aux[idx]);
++
++    const uint32_t result =
++        ((ua >> 8) & 0xFFu) << 24 |          // aux.byte1
++        (ua & 0xFFu) << 16 |                 // aux.byte0
++        ((ux >> 8) & 0xFFu) << 8 |           // x.byte1
++        (ux & 0xFFu);                        // x.byte0
++
++    out[idx] = static_cast<int32_t>(result);
+ }

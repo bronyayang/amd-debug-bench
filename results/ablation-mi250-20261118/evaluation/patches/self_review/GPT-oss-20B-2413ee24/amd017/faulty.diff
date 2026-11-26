@@ -1,0 +1,28 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,18 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const int distance = aux[base];
+-    const int previous = __shfl_up(x[tid], distance, 32);
+-    out[tid] = lane >= distance ? x[tid] - previous : 0;
++    // Each block processes one row of 64 elements.
++    const int tid   = blockIdx.x * blockDim.x + threadIdx.x;
++    const int lane  = threadIdx.x;                 // lane within the warp
++    const int base  = blockIdx.x * 64;             // start index of this row
++    const int distance = aux[base];                // row‑uniform distance
++
++    // Shift x by 'distance' lanes within the full warp (mask = 64).
++    const int previous = __shfl_up(x[tid], distance, 64);
++
++    // Guard lanes that are < distance, where __shfl_up would be undefined.
++    out[tid] = (lane >= distance) ? (x[tid] - previous) : 0;
+ }

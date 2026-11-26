@@ -1,0 +1,30 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,11 +1,21 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    out[tid] = __builtin_amdgcn_mov_dpp(x[tid], 0x141, 0xf, 0xf, false);
++  (void)aux;  // aux is unused for this operation
++
++  const int tid = blockIdx.x * blockDim.x + threadIdx.x; // Global thread id
++  if (tid >= n) return;                                 // Bounds check
++
++  // 64‑lane wave: compute reverse within each 16‑lane group
++  const int lane      = threadIdx.x;          // 0 ... 63
++  const int lane_in_grp = lane & 15;          // offset inside group (0‑15)
++  const int grp_idx    = lane >> 4;           // group id (0‑3)
++  const int rev_lane   = (grp_idx << 4) + (15 - lane_in_grp); // reversed lane
++
++  const int base = blockIdx.x * 64;           // start of the current row
++  const int idx  = base + rev_lane;           // source index in x
++
++  out[tid] = x[idx];
+ }

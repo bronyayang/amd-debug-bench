@@ -1,0 +1,40 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,29 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint32_t low_count = __builtin_amdgcn_mbcnt_lo(static_cast<uint32_t>(votes), 0);
+-    out[tid] = __builtin_amdgcn_mbcnt_hi(static_cast<uint32_t>(votes >> 32), 0);
++    int tid = blockIdx.x * 64 + threadIdx.x;
++    if (tid >= n) return;                     // guard against out‑of‑bounds
++
++    /* 64‑bit ballot of positive values in this row */
++    uint64_t votes = __ballot((x[tid] > 0));
++
++    const uint32_t low  = static_cast<uint32_t>(votes & 0xFFFFFFFFu);
++    const uint32_t high = static_cast<uint32_t>(votes >> 32);
++    int count;
++
++    int lane = threadIdx.x;
++    if (lane < 32) {
++        /* count set bits in positions < lane within the low word */
++        count = __builtin_amdgcn_mbcnt_lo(low, lane);
++    } else {
++        /* all 32 bits of the low word are before this lane, plus
++           set bits in the high word before (lane‑32) */
++        int before_low = __builtin_amdgcn_mbcnt_lo(low, 32);   // counts bits 0–31
++        int before_high = __builtin_amdgcn_mbcnt_hi(high, lane - 32);
++        count = before_low + before_high;
++    }
++
++    out[tid] = count;
+ }

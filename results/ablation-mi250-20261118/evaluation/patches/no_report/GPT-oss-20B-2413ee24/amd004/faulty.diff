@@ -1,0 +1,39 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -3,11 +3,30 @@
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
++    // Each block processes one row; blockDim.x is assumed to be 64
++    const int row_idx = blockIdx.x;
++    if (row_idx >= n) return;       // guard against extra blocks
++
+     const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    int value = x[tid];
+-    for (int offset = 16; offset > 0; offset /= 2)
+-        value += __shfl_down(value, offset, 64);
+-    out[tid] = __shfl(value, 0, 64);
++    const int base = row_idx * 64;   // starting index of the current row
++
++    // Load the element for this lane
++    int value = x[base + lane];
++
++    // Allocate shared memory for the reduction
++    __shared__ int32_t sdata[64];
++    sdata[lane] = value;
++    __syncthreads();
++
++    // Standard tree reduction within the block (64 threads)
++    for (int stride = 32; stride > 0; stride >>= 1) {
++        if (lane < stride) {
++            sdata[lane] += sdata[lane + stride];
++        }
++        __syncthreads();
++    }
++
++    // Broadcast the sum to all lanes
++    int row_sum = sdata[0];
++    out[base + lane] = row_sum;
+ }

@@ -1,0 +1,32 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,23 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++    /* global thread id and lane within the 64‑lane block */
++    const int tid  = blockIdx.x * blockDim.x + threadIdx.x;
++    const int lane = threadIdx.x;
++    const int base = blockIdx.x * 64;         // start of this row
++
++    /* distance is uniform across the row */
+     const int distance = aux[base];
+-    const int previous = __shfl_up(x[tid], distance, 64);
+-    out[tid] = lane >= distance ? x[tid] - previous : 0;
++
++    /* compute output */
++    if (lane < distance) {
++        out[tid] = 0;                       // before the first non‑zero element
++    } else {
++        const int curr = x[tid];            // current element
++        const int prev = x[tid - distance]; // element `distance` positions back
++        out[tid] = curr - prev;
++    }
+ }

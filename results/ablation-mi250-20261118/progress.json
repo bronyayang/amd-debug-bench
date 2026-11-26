@@ -1,29 +1,29 @@
 {
-  "utc": "2026-11-24T00:21:56.161519+00:00",
+  "utc": "2026-11-26T22:14:10.144802+00:00",
   "recovery": "replacement-evaluator-r3",
-  "completed": 516,
+  "completed": 735,
   "scheduled": 972,
-  "errors": [],
+  "errors": [
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd062",
+      "condition": "feedback",
+      "type": "ModelError",
+      "error": "Model stream ended before a completed response.",
+      "transport": true,
+      "utc": "2026-11-26T22:10:40.103993+00:00"
+    }
+  ],
   "paused_models": [],
   "active": [
     {
       "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd053",
-      "condition": "feedback"
-    },
-    {
-      "model": "Qwen3.8-Flash-Next",
-      "case_id": "amd053",
+      "case_id": "amd061",
       "condition": "self_review"
     },
     {
-      "model": "GPT-oss-20B",
-      "case_id": "amd002",
-      "condition": "feedback"
-    },
-    {
-      "model": "GPT-oss-20B",
-      "case_id": "amd002",
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd062",
       "condition": "one_response"
     }
   ],
@@ -4155,6 +4155,1758 @@
       "status": "completed",
       "success": true,
       "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd002",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd002",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd003",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd003",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd003",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd003",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd004",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd004",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd004",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd004",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd005",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd005",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd005",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd005",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd006",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd006",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd006",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd006",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd007",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd007",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd007",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd007",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd008",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd008",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd008",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd009",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd008",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd009",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd009",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd053",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd054",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd054",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd009",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd053",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd010",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd010",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd010",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd010",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd011",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd011",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd011",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd011",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd012",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd012",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd012",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd013",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd013",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd012",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd013",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd014",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd013",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd054",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd014",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd014",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd014",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd054",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd015",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd015",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd015",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd016",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd015",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd016",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd016",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd016",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd017",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd017",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd017",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd017",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd018",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd018",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd018",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd018",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd019",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd019",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd019",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd019",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd055",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd020",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd020",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd020",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd020",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd021",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd021",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd021",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd022",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd021",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd022",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd022",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd055",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd023",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd022",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd023",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd023",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd023",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd024",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd024",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd024",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd024",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd025",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd025",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd025",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd025",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd026",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd026",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd026",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd026",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd027",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd027",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd027",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd028",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd027",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd028",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd028",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd029",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd029",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd028",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd029",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd030",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd029",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd055",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd030",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd030",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd030",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd031",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd031",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd031",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd031",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd032",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd032",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd032",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd032",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd033",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd033",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd033",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd033",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd034",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd034",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd034",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd034",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd035",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd035",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd035",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd035",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd036",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd036",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd036",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd036",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd055",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd037",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd037",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd037",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd038",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd037",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 2
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd038",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd038",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd038",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd039",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd039",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd039",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd040",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd039",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd040",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd040",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd041",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd041",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd041",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd041",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd040",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd042",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd042",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd042",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd043",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd042",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd043",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd043",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd044",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd043",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd044",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd044",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd044",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd045",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd045",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd045",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd045",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd046",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd046",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd046",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd046",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd047",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd056",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd047",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd047",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd047",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd048",
+      "condition": "no_report",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd048",
+      "condition": "one_response",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd048",
+      "condition": "feedback",
+      "status": "completed",
+      "success": true,
+      "attempts": 1
+    },
+    {
+      "model": "GPT-oss-20B",
+      "case_id": "amd048",
+      "condition": "self_review",
+      "status": "completed",
+      "success": true,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd056",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd056",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd056",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd057",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd057",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd057",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd058",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd057",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd058",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd058",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd059",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd058",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd059",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd059",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd059",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd060",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd060",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd060",
+      "condition": "self_review",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd060",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd061",
+      "condition": "no_report",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd061",
+      "condition": "one_response",
+      "status": "completed",
+      "success": false,
+      "attempts": 1
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "case_id": "amd061",
+      "condition": "feedback",
+      "status": "completed",
+      "success": false,
+      "attempts": 3
     }
   ]
 }

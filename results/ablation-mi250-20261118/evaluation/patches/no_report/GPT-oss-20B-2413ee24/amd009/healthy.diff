@@ -1,0 +1,31 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,12 +1,21 @@
++// kernel.hip
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
+-__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
++
++__global__ void candidate_kernel(const int32_t* x, const int32_t*, int32_t* out, int n) {
+     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    out[tid] = votes ? 63 - __clzll(votes) : -1;
++
++    // Guard against out‑of‑bounds accesses for the last partial block.
++    if (tid >= n) return;
++
++    // Compute the ballot mask for the predicate x[tid] > 0.
++    uint32_t ballot = __ballot(x[tid] > 0);
++
++    int32_t last_pos = -1;
++    if (ballot) {
++        // Highest set bit in the ballot gives the last lane with a positive value.
++        last_pos = 31 - __clz(ballot);
++    }
++    out[tid] = last_pos;
+ }

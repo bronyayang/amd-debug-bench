@@ -1,0 +1,62 @@
+{
+  "checked_utc": "2026-11-26T22:12:46.909959+00:00",
+  "finding": "UTC timestamp age disagrees with recorded monotonic request durations and process elapsed time. The apparent 66-hour request age is not supported. Prior inflight requests completed as API errors after 420.348 and 364.712 seconds; retries advanced.",
+  "journals": [
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd061/api-calls/59c4690fdf371e780f1a4b3298fd150db7a2e8082e309dc16c0ecb53b27529e4/call-01.json",
+      "status": "completed",
+      "utc": "2026-11-24T03:16:09.108777+00:00",
+      "seconds": 973.3642786599958,
+      "error": null
+    },
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd061/api-calls/a8823e4acba9ae90d5378427a538be5efb970806ba387f8218c2653aa6d2fe8c/call-01.json",
+      "status": "completed",
+      "utc": "2026-11-24T03:05:08.675565+00:00",
+      "seconds": 660.430855310995,
+      "error": null
+    },
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd061/api-calls/be3427bb686040cf2919947b5eec6712bc800da6f1373b99b7b6da54fe3ceaec/call-01.json",
+      "status": "api_error",
+      "utc": "2026-11-24T03:32:22.475651+00:00",
+      "seconds": 420.3480738090002,
+      "error": "Model request failed (TimeoutError)."
+    },
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd061/api-calls/be3427bb686040cf2919947b5eec6712bc800da6f1373b99b7b6da54fe3ceaec/call-02.json",
+      "status": "api_error",
+      "utc": "2026-11-26T22:08:26.606688+00:00",
+      "seconds": 133.49305282700516,
+      "error": "Model stream ended before a completed response."
+    },
+    {
+      "path": "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd061/api-calls/be3427bb686040cf2919947b5eec6712bc800da6f1373b99b7b6da54fe3ceaec/call-03.json",
+      "status": "inflight",
+      "utc": "2026-11-26T22:10:45.102006+00:00",
+      "seconds": null,
+      "error": null
+    },
+    {
+      "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd062/api-calls/63e72712185e6b3c126d2a74dd774c0c0814beb3cd359eb744d9538fe20b3fcb/call-01.json",
+      "status": "api_error",
+      "utc": "2026-11-24T03:21:23.390547+00:00",
+      "seconds": 709.7876052270003,
+      "error": "Model stream ended before a completed response."
+    },
+    {
+      "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd062/api-calls/63e72712185e6b3c126d2a74dd774c0c0814beb3cd359eb744d9538fe20b3fcb/call-02.json",
+      "status": "api_error",
+      "utc": "2026-11-24T03:33:18.179075+00:00",
+      "seconds": 364.7121048899935,
+      "error": "Model request failed (TimeoutError)."
+    },
+    {
+      "path": "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd062/api-calls/63e72712185e6b3c126d2a74dd774c0c0814beb3cd359eb744d9538fe20b3fcb/call-03.json",
+      "status": "api_error",
+      "utc": "2026-11-26T22:08:26.687189+00:00",
+      "seconds": 133.41260436599987,
+      "error": "Model stream ended before a completed response."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -1,13 +1,19 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+-#include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
++    // Each block processes one row of 64 elements
++    const int tid   = blockIdx.x * 64 + threadIdx.x;
++    const int lane  = threadIdx.x;          // 0 … 63
++
++    // Boolean flag whether this lane's value is positive
+     const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint32_t low_count = __builtin_amdgcn_mbcnt_lo(static_cast<uint32_t>(votes), 0);
+-    out[tid] = __builtin_amdgcn_mbcnt_hi(static_cast<uint32_t>(votes >> 32), low_count);
++
++    // Build a mask of lanes that are strictly before this one
++    // (bit i is set iff lane i < lane and x[tid-i] > 0)
++    const uint64_t mask = votes & ((1ULL << lane) - 1ULL);
++
++    // Count the number of positive elements preceding this lane
++    out[tid] = __builtin_popcountll(mask);
+ }

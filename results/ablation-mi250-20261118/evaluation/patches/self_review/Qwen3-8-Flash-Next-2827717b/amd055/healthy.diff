@@ -1,0 +1,27 @@
+--- healthy/kernel.hip
++++ model/kernel.hip
+@@ -26,7 +26,7 @@
+           values{int(p[1]),int(p[3]),int(p[3])},
+           scores{int(p[0]),int(p[1]),int(p[1])},
+           output{int(p[0]),int(p[3]),int(p[3])},
+-          mask{keys.rows} {}
++          mask{int(p[1])} {}
+ };
+ 
+ struct Workspace {
+@@ -72,9 +72,13 @@
+     }
+     for(int j=0;j<4;++j) {
+         int row=row0+(lane/16)*4+j, col=col0+lane%16;
++        // FIX: scores has N columns.  The previous code consulted plan.mask,
++        // which was sized from V, and wrote -INFINITY for every key column
++        // >= V, corrupting the softmax.  Only the tile-bound guard is needed;
++        // out-of-range columns are never stored anyway.
+         if(row<plan.scores.rows && col<plan.scores.cols)
+-            scores[plan.scores.address(row,col)]=plan.mask.accepts(col)
+-                ? accumulator[j]/sqrtf(float(plan.queries.cols)) : -INFINITY;
++            scores[plan.scores.address(row,col)]=
++                accumulator[j]/sqrtf(float(plan.queries.cols));
+     }
+ }
+ 

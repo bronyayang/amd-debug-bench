@@ -1,0 +1,39 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -2,14 +2,26 @@
+ #include <stdint.h>
+ 
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+-                                 int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x;
+-    const int base = blockIdx.x * 64;
+-    const int width = aux[0];
+-    const int group_base = (lane / width) * width;
+-    const uint64_t votes = __ballot(x[tid] > 0);
+-    const uint64_t mask = width == 64 ? ~0ull : ((1ull << width) - 1);
+-    const uint64_t selected = votes & mask;
+-    out[tid] = __popcll(selected);
++                                 int32_t* out, int n)
++{
++    // Each block processes one row of 64 elements
++    const int lane = threadIdx.x;                // lane index 0..63
++    const int base = blockIdx.x * 64;            // start of the row
++    const int idx  = base + lane;                // global index for x and out
++
++    // width is the same for every element in the row
++    const int width = aux[base];                 // auxiliary width
++
++    // vote of positive elements in the entire wave
++    const uint64_t votes = __ballot((uint32_t)(x[idx] > 0));
++
++    // Build a mask that covers only the lanes of this thread's subgroup
++    const uint64_t subgroup_mask =
++        (width == 64) ?
++            ~0ull :
++            ((1ull << width) - 1ull) << ((lane / width) * width);
++
++    // Count positives only within the subgroup
++    const uint64_t selected = votes & subgroup_mask;
++    out[idx] = __popcll(selected);
+ }

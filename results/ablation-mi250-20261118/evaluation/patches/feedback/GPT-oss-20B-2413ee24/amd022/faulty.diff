@@ -1,0 +1,35 @@
+--- faulty/kernel.hip
++++ model/kernel.hip
+@@ -1,15 +1,25 @@
+ #include <hip/hip_runtime.h>
+ #include <stdint.h>
+ #include <limits.h>
++
+ __global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                  int32_t* out, int n) {
+-    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+-    const int lane = threadIdx.x % 64;
+-    const int wave = threadIdx.x / 64;
+-    const int base = blockIdx.x * 64;
+-    const uint32_t range_bytes = 64 * sizeof(int32_t);
++    // Global thread id for the full 2D array [rows, 64]
++    const int tid = blockIdx.x * blockDim.x + threadIdx.x;   // row*64 + lane
++    const int lane = threadIdx.x;                            // 0..63
++    const int row  = blockIdx.x;                            // current row
++
++    // Total number of elements in x (rows * 64)
++    const size_t range_bytes = static_cast<size_t>(n) * 64 * sizeof(int32_t);
++
++    // Create a buffer resource for the entire x array
+     auto resource = __builtin_amdgcn_make_buffer_rsrc(
+         const_cast<int32_t*>(x), 0, range_bytes, 0x00020000);
+-    auto value = __builtin_amdgcn_raw_buffer_load_b32(resource, aux[tid] * 4, 0, 0);
+-    out[tid] = __builtin_bit_cast(int32_t, value);
++
++    // Compute the absolute index: row*64 + aux[row,lane]
++    const int32_t index = row * 64 + aux[tid];
++    const int32_t value = __builtin_amdgcn_raw_buffer_load_b32(
++        resource, index * 4, 0, 0);
++
++    out[tid] = value;
+ }
