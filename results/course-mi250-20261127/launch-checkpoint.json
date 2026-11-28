@@ -1,0 +1,111 @@
+{
+  "status": {
+    "updated_utc": {
+      "baseline": "2026-11-28T07:36:19.536243+00:00",
+      "additions": "2026-11-28T07:36:21.712706+00:00"
+    },
+    "completed": 859,
+    "scheduled": 2592,
+    "unscored": 0,
+    "remaining_unresolved": 1733,
+    "active": 12,
+    "paused_models": [],
+    "error_counts": {
+      "baseline": 0,
+      "additions": 0
+    },
+    "by_model": [
+      {
+        "model": "Claude-Sonnet-5-5",
+        "completed": 324,
+        "scheduled": 324,
+        "active": 0
+      },
+      {
+        "model": "GPT-oss-20B",
+        "completed": 324,
+        "scheduled": 324,
+        "active": 0
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "completed": 110,
+        "scheduled": 324,
+        "active": 2
+      },
+      {
+        "model": "gpt-5.5",
+        "completed": 21,
+        "scheduled": 324,
+        "active": 2
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "completed": 18,
+        "scheduled": 324,
+        "active": 2
+      },
+      {
+        "model": "DeepSeek-V4-Pro",
+        "completed": 19,
+        "scheduled": 324,
+        "active": 2
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "completed": 21,
+        "scheduled": 324,
+        "active": 2
+      },
+      {
+        "model": "Claude-Haiku-4-5",
+        "completed": 22,
+        "scheduled": 324,
+        "active": 2
+      }
+    ],
+    "note": "Saved progress does not establish process liveness. Partial results are not a model ranking."
+  },
+  "audit": {
+    "utc": "2026-11-28T07:36:22.310030+00:00",
+    "manifest_sha256": "43d90fca65fad3f6d9ece4b69b45915923fb27e57c1cd079bb44654e6cedb826",
+    "episodes_audited": 100,
+    "scheduled": 1620,
+    "unscored_request_rejections": 0,
+    "partially_written_files_skipped": [],
+    "proposals_audited": 164,
+    "api_records_audited": 164,
+    "gpu_invocations": 4614,
+    "passed": 70,
+    "by_model": {
+      "Claude-Haiku-4-5": 21,
+      "DeepSeek-V4-Pro": 19,
+      "Kimi-K3.1-Pro": 21,
+      "gemini-3.8-flash": 18,
+      "gpt-5.5": 21
+    },
+    "by_output_budget": {
+      "16384": 100
+    },
+    "final_statuses": {
+      "executed": 82,
+      "process_failed": 1,
+      "no_valid_patch": 17
+    },
+    "final_reports_by_evaluator_slot": {
+      "7": 12,
+      "4": 16,
+      "2": 11,
+      "0": 7,
+      "6": 8,
+      "5": 8,
+      "3": 9,
+      "1": 12
+    },
+    "frozen_inputs": "passed",
+    "saved_requests": "passed",
+    "score_recomputation": "passed",
+    "feedback_boundary": "passed",
+    "transport_budget": "passed"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-28T07:35:35.557758+00:00",
+  "supervisor_pid": 78914,
+  "status": "launched",
+  "source_commit": "7686659618a94ee0c91b8fc63dc03a38403a2352",
+  "manifest_sha256": "43d90fca65fad3f6d9ece4b69b45915923fb27e57c1cd079bb44654e6cedb826",
+  "models": [
+    "Claude-Sonnet-5-5",
+    "GPT-oss-20B",
+    "Qwen3.8-Flash-Next",
+    "gpt-5.5",
+    "gemini-3.8-flash",
+    "DeepSeek-V4-Pro",
+    "Kimi-K3.1-Pro",
+    "Claude-Haiku-4-5"
+  ],
+  "panel_episodes": 2592,
+  "addition_episodes": 1620,
+  "reused_addition_episodes": 97,
+  "concurrent_addition_episodes": 10,
+  "gpu_test_slots": 8,
+  "hosts": [
+    "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+    "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu"
+  ],
+  "original_qwen_supervisor": 65969,
+  "note": "Broad sweep remains stopped. Only selected histories continue; completed outcomes are preserved."
+}

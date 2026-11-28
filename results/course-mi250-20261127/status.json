@@ -1,0 +1,67 @@
+{
+  "updated_utc": {
+    "baseline": "2026-11-28T07:36:19.536243+00:00",
+    "additions": "2026-11-28T07:36:21.712706+00:00"
+  },
+  "completed": 859,
+  "scheduled": 2592,
+  "unscored": 0,
+  "remaining_unresolved": 1733,
+  "active": 12,
+  "paused_models": [],
+  "error_counts": {
+    "baseline": 0,
+    "additions": 0
+  },
+  "by_model": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "completed": 324,
+      "scheduled": 324,
+      "active": 0
+    },
+    {
+      "model": "GPT-oss-20B",
+      "completed": 324,
+      "scheduled": 324,
+      "active": 0
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "completed": 110,
+      "scheduled": 324,
+      "active": 2
+    },
+    {
+      "model": "gpt-5.5",
+      "completed": 21,
+      "scheduled": 324,
+      "active": 2
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 2
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 2
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "completed": 21,
+      "scheduled": 324,
+      "active": 2
+    },
+    {
+      "model": "Claude-Haiku-4-5",
+      "completed": 22,
+      "scheduled": 324,
+      "active": 2
+    }
+  ],
+  "note": "Saved progress does not establish process liveness. Partial results are not a model ranking."
+}

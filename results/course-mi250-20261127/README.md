@@ -5,6 +5,14 @@ conditions = 2,592 episodes** on MI250. It reuses the original three-model run a
 continues five selected models from the stopped catalog sweep. No new tasks,
 information conditions, hardware architectures, or repair budgets are introduced.
 
+Launched November 28, 2026 at **07:35 UTC** (November 27, 23:35 PST), supervisor
+78914 and driver 78933. Initial process checks confirmed all five addition queues
+active, ten episodes in flight, and the original Qwen controller still running.
+The adoption audit passed for all 97 reused episodes and 4,476 GPU invocations;
+15 targeted tests passed for preservation, transport budgets, and scheduling.
+Source commit: `7686659`. See [the latest saved checkpoint](status.json); verify
+live processes before treating any saved status as current.
+
 | Gateway deployment | Source | Scheduled episodes |
 |---|---|---:|
 | `Claude-Sonnet-5-5` | Original experiment | 324 |
