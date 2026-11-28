@@ -1,5 +1,16 @@
 # Overnight course-run monitoring
 
+**Output-quality finding, November 28, 07:57 UTC:** the infrastructure health
+checks do not establish that a model is producing usable code. Qwen's latest
+12 completed episodes contained 26 completed API responses; all 26 returned
+empty final content after the Gateway reported all 16,384 completion tokens as
+reasoning, with `finish_reason=length`. Median API latency was about five
+minutes. The [recorded diagnosis](../qwen-budget-diagnosis.json) distinguishes
+this budget-exhaustion behavior from a GPU or controller outage. Across the
+114 completed Qwen episodes then inspected, 211 of 224 saved proposals were
+empty. Frozen results and settings remain intact; testing different reasoning
+settings would be a separate diagnostic/condition.
+
 The user requested health monitoring of the **12 concurrent episodes across
 eight models**, including the remaining Qwen queue. The observer checks both
 controllers, every active episode, and the three existing evaluator containers
