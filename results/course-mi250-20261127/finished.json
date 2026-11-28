@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-28T11:02:35.518728+00:00",
+  "completed": 1620,
+  "unscored": 0,
+  "scheduled": 1620,
+  "errors": [],
+  "paused_models": [],
+  "manifest_sha256": "43d90fca65fad3f6d9ece4b69b45915923fb27e57c1cd079bb44654e6cedb826",
+  "all_cells_resolved": true,
+  "all_cells_scored": true
+}

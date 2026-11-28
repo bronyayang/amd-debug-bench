@@ -1,13 +1,13 @@
 {
   "updated_utc": {
     "baseline": "2026-11-28T08:37:16.307386+00:00",
-    "additions": "2026-11-28T08:41:49.755317+00:00"
+    "additions": "2026-11-28T11:02:34.031672+00:00"
   },
-  "completed": 1831,
+  "completed": 2268,
   "scheduled": 2268,
   "unscored": 0,
-  "remaining_unresolved": 437,
-  "active": 6,
+  "remaining_unresolved": 0,
+  "active": 0,
   "paused_models": [],
   "error_counts": {
     "baseline": 0,
@@ -28,15 +28,15 @@
     },
     {
       "model": "gpt-5.5",
-      "completed": 176,
+      "completed": 324,
       "scheduled": 324,
-      "active": 2
+      "active": 0
     },
     {
       "model": "gemini-3.8-flash",
-      "completed": 83,
+      "completed": 324,
       "scheduled": 324,
-      "active": 2
+      "active": 0
     },
     {
       "model": "DeepSeek-V4-Pro",
@@ -46,9 +46,9 @@
     },
     {
       "model": "Kimi-K3.1-Pro",
-      "completed": 276,
+      "completed": 324,
       "scheduled": 324,
-      "active": 2
+      "active": 0
     },
     {
       "model": "Claude-Haiku-4-5",

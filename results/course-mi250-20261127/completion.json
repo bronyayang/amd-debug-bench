@@ -1,0 +1,261 @@
+{
+  "checked_utc": "2026-11-28T22:39:46.673628+00:00",
+  "status": "completed",
+  "completed": 2268,
+  "scheduled": 2268,
+  "unscored": 0,
+  "models": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "completed": 324,
+      "successful_repairs": 323,
+      "by_condition": [
+        {
+          "condition": "no_report",
+          "completed": 81,
+          "successful_repairs": 81
+        },
+        {
+          "condition": "one_response",
+          "completed": 81,
+          "successful_repairs": 80
+        },
+        {
+          "condition": "self_review",
+          "completed": 81,
+          "successful_repairs": 81
+        },
+        {
+          "condition": "feedback",
+          "completed": 81,
+          "successful_repairs": 81
+        }
+      ],
+      "final_statuses": {
+        "executed": 324
+      }
+    },
+    {
+      "model": "GPT-oss-20B",
+      "completed": 324,
+      "successful_repairs": 264,
+      "by_condition": [
+        {
+          "condition": "no_report",
+          "completed": 81,
+          "successful_repairs": 59
+        },
+        {
+          "condition": "one_response",
+          "completed": 81,
+          "successful_repairs": 65
+        },
+        {
+          "condition": "self_review",
+          "completed": 81,
+          "successful_repairs": 66
+        },
+        {
+          "condition": "feedback",
+          "completed": 81,
+          "successful_repairs": 74
+        }
+      ],
+      "final_statuses": {
+        "executed": 301,
+        "process_failed": 16,
+        "no_valid_patch": 7
+      }
+    },
+    {
+      "model": "gpt-5.5",
+      "completed": 324,
+      "successful_repairs": 322,
+      "by_condition": [
+        {
+          "condition": "no_report",
+          "completed": 81,
+          "successful_repairs": 80
+        },
+        {
+          "condition": "one_response",
+          "completed": 81,
+          "successful_repairs": 81
+        },
+        {
+          "condition": "self_review",
+          "completed": 81,
+          "successful_repairs": 80
+        },
+        {
+          "condition": "feedback",
+          "completed": 81,
+          "successful_repairs": 81
+        }
+      ],
+      "final_statuses": {
+        "executed": 324
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "completed": 324,
+      "successful_repairs": 236,
+      "by_condition": [
+        {
+          "condition": "no_report",
+          "completed": 81,
+          "successful_repairs": 36
+        },
+        {
+          "condition": "one_response",
+          "completed": 81,
+          "successful_repairs": 58
+        },
+        {
+          "condition": "self_review",
+          "completed": 81,
+          "successful_repairs": 67
+        },
+        {
+          "condition": "feedback",
+          "completed": 81,
+          "successful_repairs": 75
+        }
+      ],
+      "final_statuses": {
+        "executed": 236,
+        "no_valid_patch": 86,
+        "process_failed": 2
+      }
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "completed": 324,
+      "successful_repairs": 233,
+      "by_condition": [
+        {
+          "condition": "no_report",
+          "completed": 81,
+          "successful_repairs": 47
+        },
+        {
+          "condition": "one_response",
+          "completed": 81,
+          "successful_repairs": 47
+        },
+        {
+          "condition": "self_review",
+          "completed": 81,
+          "successful_repairs": 61
+        },
+        {
+          "condition": "feedback",
+          "completed": 81,
+          "successful_repairs": 78
+        }
+      ],
+      "final_statuses": {
+        "executed": 270,
+        "no_valid_patch": 47,
+        "process_failed": 7
+      }
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "completed": 324,
+      "successful_repairs": 323,
+      "by_condition": [
+        {
+          "condition": "no_report",
+          "completed": 81,
+          "successful_repairs": 80
+        },
+        {
+          "condition": "one_response",
+          "completed": 81,
+          "successful_repairs": 81
+        },
+        {
+          "condition": "self_review",
+          "completed": 81,
+          "successful_repairs": 81
+        },
+        {
+          "condition": "feedback",
+          "completed": 81,
+          "successful_repairs": 81
+        }
+      ],
+      "final_statuses": {
+        "executed": 323,
+        "no_valid_patch": 1
+      }
+    },
+    {
+      "model": "Claude-Haiku-4-5",
+      "completed": 324,
+      "successful_repairs": 190,
+      "by_condition": [
+        {
+          "condition": "no_report",
+          "completed": 81,
+          "successful_repairs": 44
+        },
+        {
+          "condition": "one_response",
+          "completed": 81,
+          "successful_repairs": 30
+        },
+        {
+          "condition": "self_review",
+          "completed": 81,
+          "successful_repairs": 50
+        },
+        {
+          "condition": "feedback",
+          "completed": 81,
+          "successful_repairs": 66
+        }
+      ],
+      "final_statuses": {
+        "executed": 245,
+        "no_valid_patch": 73,
+        "process_failed": 6
+      }
+    }
+  ],
+  "finished_utc": "2026-11-28T11:02:35.518728+00:00",
+  "finished_pacific": "2026-11-28T03:02:35.518728-08:00",
+  "panel_sha256": "42ef6b9a3bc5bc31eca93762a7cf64285f26ae25421272620d231de764fda635",
+  "final_additions_audit": {
+    "path": "monitoring/final-course-audit.json",
+    "sha256": "d6dd67a5bd7786f7b576056bd9022f53668f0097f501fa6ac92188ccc827083a",
+    "episodes": 1620,
+    "gpu_invocations": 55983,
+    "status": "passed"
+  },
+  "baseline_note": "648 selected Sonnet/GPT-oss episodes reused; each has exactly 81 records per condition. Historical baseline audit is retained in ../ablation-mi250-20261118/audit.json.",
+  "cleanup": {
+    "utc": "2026-11-28T11:02:48.788461+00:00",
+    "containers": [
+      {
+        "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+        "container_id": "d527edaa9a62b3c407a65071b06e2d70109bf2aa65a18749e2f87496021dbb68",
+        "status": "removed"
+      },
+      {
+        "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+        "container_id": "293e995c1791b6b18be9ccb852ac5ee50d642956ffc662d0c0c811b53f636d6a",
+        "status": "removed"
+      }
+    ]
+  },
+  "monitoring": {
+    "utc": "2026-11-28T11:07:37.255480+00:00",
+    "status": "completed",
+    "completed": 2268,
+    "unscored": 0
+  },
+  "interpretation": "Completed episodes include unsuccessful repairs and empty responses. Aggregate success counts mix four information conditions; compare models within each condition during analysis. Qwen is withdrawn and excluded, with all 122 completed historical outcomes retained."
+}

@@ -1,5 +1,11 @@
 # Seven-model course evaluation
 
+**Finished:** all 2,268 selected episodes completed at 11:02 UTC on November 28.
+The added-model final audit passed, the GPU containers were released, and the
+overnight observer exited normally. See the
+[completion record](../results/course-mi250-20261127/completion.json).
+The following operating notes describe the completed run; do not relaunch it.
+
 The active scope is **seven models on MI250 only**. On November 28 the user
 removed `Qwen3.8-Flash-Next` after observing its unclear deployment identity and
 slow, predominantly empty responses. Its controller is stopped and its 122

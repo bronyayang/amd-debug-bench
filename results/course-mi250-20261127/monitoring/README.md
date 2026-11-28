@@ -1,5 +1,11 @@
 # Overnight course-run monitoring
 
+**Completed normally at 11:07 UTC on November 28.** The observer saw all
+2,268 selected episodes finish, audited the 1,620 added-model episodes, and
+exited with status zero. No incident log was produced. An inactive service is
+expected after this successful completion; do not restart it. See
+[finished.json](finished.json) and [the final audit](final-course-audit.json).
+
 **Current scope, November 28, 08:37 UTC:** the user withdrew Qwen. Monitoring now
 covers the **seven-model, 2,268-episode panel** in [panel.json](../panel.json).
 The two selected original models are complete, so their stopped historical

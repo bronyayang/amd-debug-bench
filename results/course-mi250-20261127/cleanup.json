@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-28T11:02:48.788461+00:00",
+  "containers": [
+    {
+      "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+      "container_id": "d527edaa9a62b3c407a65071b06e2d70109bf2aa65a18749e2f87496021dbb68",
+      "status": "removed"
+    },
+    {
+      "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+      "container_id": "293e995c1791b6b18be9ccb852ac5ee50d642956ffc662d0c0c811b53f636d6a",
+      "status": "removed"
+    }
+  ]
+}

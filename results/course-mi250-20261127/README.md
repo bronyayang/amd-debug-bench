@@ -1,8 +1,21 @@
 # WaveFix seven-model course evaluation
 
+**Completed November 28, 2026 at 03:02 Pacific (11:02 UTC): 2,268/2,268 episodes,
+324 for each of seven models, with 81 per information condition.** There are no
+unscored cells or terminal controller errors. The final audit passed for all
+1,620 added-model episodes and 55,983 GPU test invocations; the 648 selected
+original-model episodes are reused. Both remaining evaluator containers were
+released at 11:02 UTC, and the observer completed its final audit and exited
+normally at 11:07 UTC. No evaluation controller is still running.
+
+See [the completion record](completion.json), [final audit](monitoring/final-course-audit.json),
+and [cleanup receipt](cleanup.json). Completion includes unsuccessful repairs;
+success counts must be analyzed separately for the four information conditions.
+Do not restart the finished run, withdrawn Qwen queue, or old full-catalog sweep.
+
 The current comparison contains **seven models × 81 tasks × four information
 conditions = 2,268 episodes** on MI250. It reuses the completed Sonnet/GPT-oss
-results and continues five selected models from the stopped catalog sweep.
+results and includes five selected models from the stopped catalog sweep.
 On November 28, the user withdrew `Qwen3.8-Flash-Next` after observing its slow,
 mostly empty responses and unclear deployment identity. Its 122 completed
 episodes and two interrupted requests remain historical evidence; they are
@@ -53,7 +66,7 @@ KFD users: c06-33, c20-08, and c05-43. c20-08 is already assigned to separate MP
 work, leaving **two additional apparently unassigned candidates**. These checks
 are observations, not reservations or full HIP-capacity validation.
 
-The course run reuses the two existing, validated evaluator containers:
+The course run used the two existing, validated evaluator containers, now released:
 
 | Node | GPU slots | Work |
 |---|---|---|
