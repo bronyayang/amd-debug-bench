@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T06:06:46.848861+00:00",
+  "model": "Qwen3.8-Flash-Next",
+  "status": "completed",
+  "elapsed_seconds": 1.2291281639991212,
+  "response": {
+    "content": "\n\nOK",
+    "usage": {
+      "prompt_tokens": 57,
+      "completion_tokens": 27
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 57,
+      "total_tokens": 84,
+      "completion_tokens": 27,
+      "completion_tokens_details": {
+        "reasoning_tokens": 23
+      }
+    },
+    "model": "qwen3-8-flash-next",
+    "id": "chatcmpl-90291871df2dfacd",
+    "system_fingerprint": null
+  },
+  "purpose": "Connectivity only; not a scored benchmark request."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "utc": "2026-11-28T06:08:47.176203+00:00",
+  "evidence_sha256": {
+    "results/ablation-mi250-20261118/recovery-r4-checks/api-preflight/1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351/call-01.json": "c42a0ced8f1aff46305bf0101e50c4df088ba3f18e7b55309784348aa5ab3d8f",
+    "results/ablation-mi250-20261118/recovery-r4-checks/api-preflight/result.json": "c9dc50d9fac867d4444d3cd5d0e9573f8a2d84588f5d7444ed39017b3fc9b203",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd001/faulty/kernel.hip": "e22e6e007483242a63e146092c67dfc4d58917f6c97418a3fcaca96b2a8e30ab",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd001/faulty/report.json": "794f6507b5ce80f1c2f550409b71d37637bcc52ad27ff82e5941821dbc9b326a",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd001/faulty/report.transport-1.json": "794f6507b5ce80f1c2f550409b71d37637bcc52ad27ff82e5941821dbc9b326a",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd001/healthy/kernel.hip": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd001/healthy/report.json": "7edbc3cd67a71540b1e85c4dfa11904dc8963f0dc77e295369b0dc7079fb0458",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd001/healthy/report.transport-1.json": "7edbc3cd67a71540b1e85c4dfa11904dc8963f0dc77e295369b0dc7079fb0458",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd065/faulty/kernel.hip": "860ad9deeb6456c073a1614d841f62de7b020fe2075b06c548a1a23411421986",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd065/faulty/report.json": "dd6c1c8d8c5f0a62e2e7675b2af373b0537244152736b5ff520fcc3860fbd252",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd065/faulty/report.transport-1.json": "dd6c1c8d8c5f0a62e2e7675b2af373b0537244152736b5ff520fcc3860fbd252",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd065/healthy/kernel.hip": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd065/healthy/report.json": "ff18f935affa200c14db4826f98fb56e64ab243ec630efaa511b0dacf93b921b",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/amd065/healthy/report.transport-1.json": "ff18f935affa200c14db4826f98fb56e64ab243ec630efaa511b0dacf93b921b",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/ch007/faulty/kernel.hip": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/ch007/faulty/report.json": "bec5e702dbad1de321c523092de593186cbbf5eadcfeba548dbbdead3da66281",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/ch007/faulty/report.transport-1.json": "bec5e702dbad1de321c523092de593186cbbf5eadcfeba548dbbdead3da66281",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/ch007/healthy/kernel.hip": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/ch007/healthy/report.json": "c6e2b237e909ecd9760b3966cd88c530043d1c0615dee2b48e649d56433d9853",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/ch007/healthy/report.transport-1.json": "c6e2b237e909ecd9760b3966cd88c530043d1c0615dee2b48e649d56433d9853",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/environment.json": "1715e7c64069470ac871cf73a1130e8ea755d30ff37591071452bd50e742a57b",
+    "results/ablation-mi250-20261118/recovery-r4-checks/gpu/summary.json": "0a11e7cba36a2803239a764bd4cea6fdbb002740a7adcb8b461eedd976e721e4",
+    "results/ablation-mi250-20261118/recovery-r4-checks/host.json": "feda9f6accbe03fd5e3fbc1e138f0a005a37e9dc54ea799b3502b216bdbba173"
+  },
+  "unit_tests_passed": 28,
+  "gpu_invocations": 198,
+  "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957"
+}

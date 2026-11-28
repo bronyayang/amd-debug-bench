@@ -1,0 +1,18 @@
+{
+  "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957",
+  "container_status": "running",
+  "started_at": "2026-11-24T00:17:22.051212265Z",
+  "command": [
+    "sleep",
+    "604800"
+  ],
+  "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+  "source_hashes_verified": 468,
+  "layers_verified": 73,
+  "gpu_processes": [],
+  "top": "PID                 COMMAND\n2601535             sleep\n",
+  "containers": "77e5df0fbc2d wavefix-ablation-20261123-r3\n3996663c0569 node-exporter.service\nda26e17ef06a tremez-grpo\n",
+  "kernel": "5.15.0-70-generic",
+  "driver": "6.16.6",
+  "utc": "2026-11-28T06:06:35.365710+00:00"
+}

@@ -1,7 +1,7 @@
 # WaveFix information-ablation results
 
-Completed **735/972 episodes**; 593 numerical passes. Updated 2026-11-26T22:14:13.959904+00:00.
-Fully matched tasks across all 12 settings: 21/81. Interim results.
+Completed **744/972 episodes**; 593 numerical passes. Updated 2026-11-28T06:10:15.182329+00:00.
+Fully matched tasks across all 12 settings: 23/81. Interim results.
 
 | Model | Condition | Passed/completed | Recoveries | Regressions | Proposals |
 |---|---|---:|---:|---:|---:|
@@ -13,10 +13,10 @@ Fully matched tasks across all 12 settings: 21/81. Interim results.
 | GPT-oss-20B | one_response | 65/81 | 0 | 0 | 81 |
 | GPT-oss-20B | self_review | 66/81 | 10 | 0 | 243 |
 | GPT-oss-20B | feedback | 74/81 | 17 | 0 | 116 |
-| Qwen3.8-Flash-Next | no_report | 0/22 | 0 | 0 | 22 |
-| Qwen3.8-Flash-Next | one_response | 0/22 | 0 | 0 | 22 |
-| Qwen3.8-Flash-Next | self_review | 3/21 | 3 | 0 | 63 |
-| Qwen3.8-Flash-Next | feedback | 3/22 | 1 | 0 | 62 |
+| Qwen3.8-Flash-Next | no_report | 0/24 | 0 | 0 | 24 |
+| Qwen3.8-Flash-Next | one_response | 0/24 | 0 | 0 | 24 |
+| Qwen3.8-Flash-Next | self_review | 3/24 | 3 | 0 | 72 |
+| Qwen3.8-Flash-Next | feedback | 3/24 | 1 | 0 | 68 |
 
 Submission failures and the starting failure of successful recoveries are recorded separately in `metrics.json`.
 An empty length-limited response is a missing submission under the output budget, not an executed numerical failure.
@@ -26,7 +26,7 @@ Recovery from an invalid first submission does not establish correction of an ex
 |---|---:|---:|---:|
 | Claude-Sonnet-5-5 | 488 | 0 | 0 |
 | GPT-oss-20B | 521 | 0 | 7 |
-| Qwen3.8-Flash-Next | 169 | 156 | 80 |
+| Qwen3.8-Flash-Next | 188 | 175 | 89 |
 
 Partial cells can cover different tasks; compare matched task IDs in `metrics.json` before drawing conclusions.
 The full experiment uses the same 81 tasks and three repeats per input on MI250. Levels describe repair scope.
@@ -34,4 +34,4 @@ One independent episode per cell; aggregate differences do not establish stable 
 The self-review control has the same maximum proposal budget as feedback. Feedback also uses visible-pass early stopping.
 Patch-removal and changed-line flags are lexical review aids. Passing finite tests does not prove race freedom, root-cause understanding, or speed. No performance threshold is imposed.
 
-Observed tokens including unfinished episodes: 11,776,092 input, 4,559,514 output. Unknown-usage calls: 67. Dollar cost not inferred.
+Observed tokens including unfinished episodes: 11,927,083 input, 4,838,042 output. Unknown-usage calls: 86. Dollar cost not inferred.

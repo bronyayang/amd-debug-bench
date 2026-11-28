@@ -151,3 +151,22 @@ allows 60 seconds for the node's authorization handshake. The container has a
 bounded seven-day idle lifetime and is released after the driver finishes or
 stops and its processes have drained. This is operational recovery, not a new
 model condition or another sample of any completed repair.
+
+## Recorded operational amendment: Qwen continuation, November 27
+
+`qwen-transport-r4` resumes the 228 unfinished Qwen cells after auditing
+744 completed episodes. It retains the same revalidated c11-23 evaluator,
+all 10,398 existing episode artifacts, and all earlier recovery ledgers.
+At most three new transport attempts are allowed per pending Qwen request;
+restarting does not reset the allowance. The existing two-worker queue and
+three-consecutive-failure pause remain in force. Completed responses and
+outcomes, including failures and empty submissions, are reused. All scored
+inputs, model settings, proposal limits, and selection rules remain frozen.
+
+This recovery follows an explicit user request after R3 paused on connection
+errors. Six healthy/faulty checks (198 GPU invocations), environment/hash
+checks, a separate unscored Qwen connectivity request, and 28 targeted unit
+tests passed before continuation. Network calls and the detached supervisor
+run outside the restricted sandbox. The original container lifetime and
+verified-idle cleanup behavior are unchanged. See recovery-r4.json and its
+validation evidence for the bounded allowance and preservation hashes.

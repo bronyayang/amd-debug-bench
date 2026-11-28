@@ -1,0 +1,127 @@
+{
+  "checked_utc": "2026-11-28T06:11:09.722241+00:00",
+  "progress": {
+    "utc": "2026-11-28T06:10:53.216162+00:00",
+    "recovery": "qwen-transport-r4",
+    "completed": 744,
+    "scheduled": 972,
+    "errors": [],
+    "paused_models": [],
+    "active": [
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "case_id": "amd062",
+        "condition": "feedback"
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "case_id": "amd062",
+        "condition": "one_response"
+      }
+    ]
+  },
+  "supervisor": {
+    "status": "running",
+    "recovery": "qwen-transport-r4",
+    "pid": 65970,
+    "started_utc": "2026-11-28T06:09:11.062280+00:00",
+    "hardware": {
+      "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+      "container": "wavefix-ablation-20261123-r3",
+      "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957",
+      "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-ablation-20261118",
+      "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+      "gpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "commands": [
+        [
+          "ssh",
+          "-o",
+          "ControlMaster=auto",
+          "-o",
+          "ControlPersist=600",
+          "-o",
+          "ControlPath=/home/shijyang/.ssh/wavefix-r3-%C",
+          "-o",
+          "ServerAliveInterval=30",
+          "-o",
+          "ServerAliveCountMax=3",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=60",
+          "-q",
+          "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+          "docker exec -i -e ROCR_VISIBLE_DEVICES=0 wavefix-ablation-20261123-r3 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+        ],
+        [
+          "ssh",
+          "-o",
+          "ControlMaster=auto",
+          "-o",
+          "ControlPersist=600",
+          "-o",
+          "ControlPath=/home/shijyang/.ssh/wavefix-r3-%C",
+          "-o",
+          "ServerAliveInterval=30",
+          "-o",
+          "ServerAliveCountMax=3",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=60",
+          "-q",
+          "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+          "docker exec -i -e ROCR_VISIBLE_DEVICES=1 wavefix-ablation-20261123-r3 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+        ],
+        [
+          "ssh",
+          "-o",
+          "ControlMaster=auto",
+          "-o",
+          "ControlPersist=600",
+          "-o",
+          "ControlPath=/home/shijyang/.ssh/wavefix-r3-%C",
+          "-o",
+          "ServerAliveInterval=30",
+          "-o",
+          "ServerAliveCountMax=3",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=60",
+          "-q",
+          "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+          "docker exec -i -e ROCR_VISIBLE_DEVICES=2 wavefix-ablation-20261123-r3 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+        ],
+        [
+          "ssh",
+          "-o",
+          "ControlMaster=auto",
+          "-o",
+          "ControlPersist=600",
+          "-o",
+          "ControlPath=/home/shijyang/.ssh/wavefix-r3-%C",
+          "-o",
+          "ServerAliveInterval=30",
+          "-o",
+          "ServerAliveCountMax=3",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=60",
+          "-q",
+          "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+          "docker exec -i -e ROCR_VISIBLE_DEVICES=3 wavefix-ablation-20261123-r3 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+        ]
+      ],
+      "utc": "2026-11-24T00:17:52.872736+00:00",
+      "evidence": "results/ablation-mi250-20261118/evaluator-r3"
+    }
+  },
+  "meaning": "Launch checkpoint with active request journals, not a completed repair or a future liveness guarantee."
+}

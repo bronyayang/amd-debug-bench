@@ -304,3 +304,26 @@ snapshot. No errors or model pauses were recorded at this checkpoint.
   interpretation. The status check leaves the experiment running with its
   existing prompts, budgets, and retry allowances, and launches no new scored
   calls independently of the already active driver.
+
+## November 27: Qwen-only continuation after connection recovery
+
+R3 stopped at 744/972 episodes on November 26 at 23:02 UTC. The existing
+c11-23 container remained running after collection/cleanup SSH failures.
+A new 744-episode audit passed, and renewed validation matched all image,
+staged-source, header, runtime, and device identities. Six healthy/faulty
+submissions passed their expected outcomes across 198 GPU invocations.
+A separate Qwen connectivity call returned OK in 1.23 seconds.
+
+The user requested continuation. R4 preserves all 10,398 episode artifacts
+and prior ledgers, grants at most three new transport attempts per pending
+Qwen request, and retains two workers and the existing pause rule. Completed
+failures and empty responses are preserved. The prompts, token limits,
+proposal policies, numerical tests, and scoring remain fixed. All 28 targeted
+recovery/client tests passed. Prior supervisor status is separately archived.
+
+At 22:09 PST, supervisor 65969 and driver 65970 resumed on the same container;
+two Qwen requests became active with no new errors. Operational processes
+must be inspected outside the restricted sandbox, whose process namespace
+cannot see them. See STATUS-20261127.md and launch-r4.json. A live gateway
+refresh found 75 text-generation models; extension candidates are documented
+separately, and no new model was added to the frozen experiment.

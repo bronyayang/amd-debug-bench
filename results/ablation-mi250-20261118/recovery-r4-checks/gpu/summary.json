@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "utc": "2026-11-28T06:08:24.147548+00:00",
+  "devices": [
+    {
+      "arch": "gfx90a",
+      "gpu": "AMD Instinct MI250X/MI250"
+    },
+    {
+      "arch": "gfx90a",
+      "gpu": "AMD Instinct MI250X/MI250"
+    },
+    {
+      "arch": "gfx90a",
+      "gpu": "AMD Instinct MI250X/MI250"
+    },
+    {
+      "arch": "gfx90a",
+      "gpu": "AMD Instinct MI250X/MI250"
+    }
+  ],
+  "checks": [
+    {
+      "case_id": "amd001",
+      "variant": "healthy",
+      "passed": true,
+      "invocations": 27
+    },
+    {
+      "case_id": "amd001",
+      "variant": "faulty",
+      "passed": false,
+      "invocations": 27
+    },
+    {
+      "case_id": "amd065",
+      "variant": "healthy",
+      "passed": true,
+      "invocations": 30
+    },
+    {
+      "case_id": "amd065",
+      "variant": "faulty",
+      "passed": false,
+      "invocations": 30
+    },
+    {
+      "case_id": "ch007",
+      "variant": "healthy",
+      "passed": true,
+      "invocations": 42
+    },
+    {
+      "case_id": "ch007",
+      "variant": "faulty",
+      "passed": false,
+      "invocations": 42
+    }
+  ],
+  "gpu_invocations": 198
+}

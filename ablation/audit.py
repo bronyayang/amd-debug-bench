@@ -36,6 +36,10 @@ def audit(run,require_complete=False):
     if replacement.exists():
         from ablation.resume_r3 import verify
         verify(run)
+    continuation=run/'recoveries/qwen-transport-r4/ledger.json'
+    if continuation.exists():
+        from ablation.resume_r4 import verify
+        verify(run)
     if require_complete:
         assert actual==expected
         sealed=json.loads((run/'sealed.json').read_text())
@@ -118,7 +122,8 @@ def audit(run,require_complete=False):
         frozen_inputs='passed',score_recomputation='passed',feedback_boundary='passed',
         transport_amendment_preservation='passed' if amendment.exists() else 'not applicable',
         independent_queue_recovery_preservation='passed' if independent_queues.exists() else 'not applicable',
-        replacement_evaluator_preservation='passed' if replacement.exists() else 'not applicable')
+        replacement_evaluator_preservation='passed' if replacement.exists() else 'not applicable',
+        qwen_continuation_preservation='passed' if continuation.exists() else 'not applicable')
 
 
 if __name__=='__main__':

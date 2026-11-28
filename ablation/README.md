@@ -1,5 +1,14 @@
 # Running and inspecting the unified WaveFix experiment
 
+**November 27 continuation:** Qwen resumed at 22:09 PST from **744/972**
+completed episodes with two workers, using the recorded `qwen-transport-r4`
+allowance. The existing c11-23 container passed renewed environment checks
+and 198 GPU invocations. Sonnet and GPT remain complete. See
+[the restart record](../results/ablation-mi250-20261118/STATUS-20261127.md).
+Inspect live progress and processes before assuming the run is still active.
+Processes launched outside the restricted sandbox must be inspected in that
+same execution context; sandbox process visibility is not a liveness check.
+
 **November 26 check:** 735/972 completed and audited. Sonnet and GPT are both
 complete; only Qwen remains. Direct inspection confirms the R3 processes and
 c11-23 evaluator are alive. Qwen encounters API timeouts/incomplete streams;
@@ -54,8 +63,9 @@ actual saved final reports. Reports distinguish scheduled, completed, and
 fully matched task subsets. Never count unattempted cells as failed repairs.
 
 To resume after resolving an infrastructure problem, first verify that no old
-supervisor, model call, or GPU request is still active. After the November 23
-recovery is prepared, run `python3 -m ablation.resume_r3 supervise`. The file lock
+supervisor, model call, or GPU request is still active. After the November 27
+recovery is prepared, run `python3 -m ablation.resume_r4 supervise` from a
+network-enabled execution context. The file lock
 prevents concurrent supervisors; the frozen manifest rejects changed inputs.
 Saved responses and completed outcomes are reused, including failed repairs.
 An `inflight` API journal deliberately blocks replay if the original request's

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-28T06:09:10.055405+00:00",
+  "supervisor_pid": 65969,
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "ablation.resume_r4",
+    "supervise"
+  ],
+  "started_from_completed": 744,
+  "remaining_at_launch": 228,
+  "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+  "container": "wavefix-ablation-20261123-r3",
+  "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957",
+  "recovery": "qwen-transport-r4",
+  "network_context": "Started outside network-restricted sandbox; credentials inherited locally only."
+}

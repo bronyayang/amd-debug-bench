@@ -1,8 +1,8 @@
 {
   "status": "running",
-  "recovery": "replacement-evaluator-r3",
-  "pid": 37062,
-  "started_utc": "2026-11-24T00:20:15.841544+00:00",
+  "recovery": "qwen-transport-r4",
+  "pid": 65970,
+  "started_utc": "2026-11-28T06:09:11.062280+00:00",
   "hardware": {
     "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
     "container": "wavefix-ablation-20261123-r3",
