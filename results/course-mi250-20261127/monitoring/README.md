@@ -1,5 +1,14 @@
 # Overnight course-run monitoring
 
+**Current scope, November 28, 08:37 UTC:** the user withdrew Qwen. Monitoring now
+covers the **seven-model, 2,268-episode panel** in [panel.json](../panel.json).
+The two selected original models are complete, so their stopped historical
+controller and the released Qwen container are not required for current health.
+The other five model queues and their two evaluator containers are unchanged.
+Original eight-model history below is preserved; new snapshots carry the current
+panel hash and explicitly list the withdrawn model. The original 36-hour
+monitoring deadline is retained.
+
 **Output-quality finding, November 28, 07:57 UTC:** the infrastructure health
 checks do not establish that a model is producing usable code. Qwen's latest
 12 completed episodes contained 26 completed API responses; all 26 returned
@@ -11,10 +20,10 @@ this budget-exhaustion behavior from a GPU or controller outage. Across the
 empty. Frozen results and settings remain intact; testing different reasoning
 settings would be a separate diagnostic/condition.
 
-The user requested health monitoring of the **12 concurrent episodes across
-eight models**, including the remaining Qwen queue. The observer checks both
-controllers, every active episode, and the three existing evaluator containers
-on two MI250 nodes. It does not expand the model panel or use other hardware.
+Initially the user requested health monitoring of the **12 concurrent episodes across
+eight models**, including Qwen. The observer now checks each unfinished selected
+queue and the two retained evaluator containers on two MI250 nodes. It does not
+expand the model panel or use other hardware.
 
 The `wavefix-course-monitor-20261127.service` user service checks every **five
 minutes**, for up to **36 hours** from its recorded launch, and exits earlier

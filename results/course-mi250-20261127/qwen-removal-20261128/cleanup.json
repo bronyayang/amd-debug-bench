@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-28T08:38:42.500225+00:00",
+  "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+  "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957",
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "status": "removed_after_draining",
+  "workspace_preserved": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-ablation-20261118",
+  "processes_before": [
+    "PID                 COMMAND",
+    "2601535             sleep"
+  ]
+}

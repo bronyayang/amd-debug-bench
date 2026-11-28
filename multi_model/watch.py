@@ -1,4 +1,4 @@
-"""Read-only overnight health checks for the eight-model MI250 course panel.
+"""Read-only overnight health checks for the currently selected MI250 course panel.
 
 This observer never sends model requests, restarts evaluation controllers, changes
 retry budgets, or alters GPU containers. The existing runners own recovery.
@@ -16,6 +16,7 @@ import time
 import bench
 from gateway_sweep import model_slug
 from multi_model import course
+from multi_model import panel
 from multi_model.prepare_fleet import ssh
 from multi_model.run import atomic
 
@@ -82,15 +83,19 @@ def group_snapshot(name, run, output, module, models, hardware, now):
                 arrivals[path.parent.parent.name].append(path.stat().st_mtime)
         except json.JSONDecodeError:
             continue
-    active = Counter(item['model'] for item in progress['active'])
+    selected = set(models)
+    schedule = read(run/'schedule.json')
+    scheduled = Counter(item['model'] for item in schedule if item['model'] in selected)
+    active_items = [item for item in progress['active'] if item['model'] in selected]
+    active = Counter(item['model'] for item in active_items)
     rows = []
     for model in models:
         times = arrivals[model_slug(model)]
-        rows.append(dict(model=model, group=name, completed=len(times), scheduled=324,
+        rows.append(dict(model=model, group=name, completed=len(times), scheduled=scheduled[model],
             active=active[model], last_completion_age_seconds=round(now-max(times)) if times else None,
-            **projection(times, now, started, len(times))))
+            **projection(times, now, started, len(times), scheduled[model])))
     episodes = []
-    for item in progress['active']:
+    for item in active_items:
         folder = run/'episodes'/item['condition']/model_slug(item['model'])/item['case_id']
         files = [p for p in folder.rglob('*') if p.is_file()]
         calls = []
@@ -105,12 +110,15 @@ def group_snapshot(name, run, output, module, models, hardware, now):
         episodes.append(dict(item, inflight=calls,
             artifact_age_seconds=round(now-max(p.stat().st_mtime for p in files)) if files else None))
     completed = sum(row['completed'] for row in rows)
-    resolved = completed + progress.get('unscored', 0) >= progress['scheduled']
-    return dict(name=name, completed=completed, scheduled=progress['scheduled'],
-        unscored=progress.get('unscored', 0), resolved=resolved,
+    unscored = sum(len(list((run/'episodes').glob('*/'+model_slug(m)+'/*/unscored.json')))
+                   for m in selected)
+    resolved = completed + unscored >= sum(scheduled.values())
+    return dict(name=name, completed=completed, scheduled=sum(scheduled.values()),
+        unscored=unscored, resolved=resolved,
         heartbeat_age_seconds=round(now-timestamp(progress['utc'])),
         supervisor_state=supervisor['status'], driver=driver, supervisor=parent,
-        paused_models=progress['paused_models'], errors=len(progress['errors']),
+        paused_models=[m for m in progress['paused_models'] if m in selected],
+        errors=sum(e.get('model') in selected or not e.get('model') for e in progress['errors']),
         models=rows, episodes=episodes, hardware=hardware)
 
 
@@ -186,11 +194,13 @@ def problems(groups, workers, local_free):
 def snapshot():
     now = time.time()
     config = read(course.RUN/'manifest.json')['configuration']
+    selection = panel.load()
+    selected = set(selection['models'])
     baseline_hw = read(BASELINE/'recoveries/qwen-transport-r4/ledger.json')['hardware']
     groups = [group_snapshot('baseline', BASELINE, BASE_OUTPUT, 'ablation.resume_r4',
-                  config['reused_models']['models'], [baseline_hw], now),
+                  [m for m in config['reused_models']['models'] if m in selected], [baseline_hw], now),
               group_snapshot('additions', course.RUN, course.OUTPUT, 'multi_model.course',
-                  [m['id'] for m in config['models']], config['hardware'], now)]
+                  [m['id'] for m in config['models'] if m['id'] in selected], config['hardware'], now)]
     needed = [h for group in groups if not group['resolved'] for h in group['hardware']]
     with ThreadPoolExecutor(max_workers=3) as pool:
         workers = list(pool.map(remote_check, needed))
@@ -203,7 +213,8 @@ def snapshot():
     free = shutil.disk_usage(bench.HERE).free
     issues = problems(groups, workers, free)
     return dict(utc=utc(now), health='attention_needed' if issues else 'healthy',
-        completed=sum(g['completed'] for g in groups), scheduled=2592,
+        completed=sum(g['completed'] for g in groups), scheduled=sum(g['scheduled'] for g in groups),
+        panel_sha256=bench.digest(panel.SELECTION), excluded_models=selection['excluded_models'],
         unscored=sum(g['unscored'] for g in groups), active=sum(len(g['episodes']) for g in groups),
         all_resolved=all(g['resolved'] for g in groups),
         projected_remaining_hours=eta, projected_finish_utc=utc(now+eta*3600) if eta is not None else None,
@@ -220,20 +231,20 @@ def publish(value):
         with (OUTPUT/'alerts.jsonl').open('a') as stream:
             stream.write(json.dumps(dict(utc=value['utc'], issues=value['issues']))+'\n')
     lines = ['# WaveFix live health', '', f"Checked: {value['utc']}", '',
-        f"Health: **{value['health']}**; {value['completed']}/2,592 completed; {value['active']} active.", '',
+        f"Health: **{value['health']}**; {value['completed']}/{value['scheduled']:,} completed; {value['active']} active.", '',
         '| Model | Completed | Active | Recent episodes/hour | Estimated hours remaining |',
         '|---|---:|---:|---:|---:|']
     for row in value['models']:
         rate = row['episodes_per_hour'] if row['episodes_per_hour'] is not None else '—'
         hours = row['remaining_hours'] if row['remaining_hours'] is not None else 'unknown'
-        lines.append(f"| {row['model']} | {row['completed']}/324 | {row['active']} | "
+        lines.append(f"| {row['model']} | {row['completed']}/{row['scheduled']} | {row['active']} | "
                      f"{rate} | {hours} |")
     lines += ['', value['projection_note'], '',
         'The monitor records incidents locally. Existing runners handle bounded API/GPU retries. '
         'It does not change requests, scores, retry budgets, or containers.', '']
     lines.extend('- ' + json.dumps(issue) for issue in value['issues'])
     temporary = OUTPUT/'health.tmp.md'
-    temporary.write_text('\n'.join(lines)+'\n')
+    temporary.write_text('\n'.join(lines).rstrip()+'\n')
     temporary.replace(OUTPUT/'health.md')
     print(json.dumps({k:value[k] for k in ['utc', 'health', 'completed', 'active', 'projected_remaining_hours']}), flush=True)
 

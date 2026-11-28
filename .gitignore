@@ -17,6 +17,7 @@ results/gateway-pilot-*/
 .env
 *.local.json
 run-records/
+results/course-mi250-20261127/monitoring/watch.lock
 results/native-mi250-20261112/collected/
 corpus-challenge/cache/
 corpus-challenge/validation/

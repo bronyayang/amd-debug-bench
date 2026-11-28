@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-28T07:50:42.719166+00:00",
+  "deadline_utc": "2026-11-29T19:50:42.719166+00:00",
+  "interval_seconds": 300,
+  "unit": "wavefix-course-monitor-20261127.service",
+  "status": "started",
+  "source_sha256": "7ca34729b8fb923befe48fcf69355a40fac4261e49057ec3f28674418c67ae81",
+  "source_commit": "ecb731aac6eb14c9c230ada90ea2a60ce416f3f7",
+  "policy": "Read-only checks; existing runners own bounded retries. No extra API calls, controller restarts, or GPU changes.",
+  "returncode": 0
+}

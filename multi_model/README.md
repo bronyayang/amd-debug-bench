@@ -1,19 +1,24 @@
-# Eight-model course evaluation
+# Seven-model course evaluation
 
-The active scope is **eight models on MI250 only**. The user reduced the full
-Gateway sweep to a course-sized comparison, then clarified that three models
-would be too few. Continue the original Sonnet/GPT-oss/Qwen experiment and five
-selected additions: GPT-5.5, Gemini 3.8 Flash, DeepSeek V4 Pro, Kimi K3.1 Pro,
-and Claude Haiku 4.5. The exact Gateway IDs and operational records are in the
+The active scope is **seven models on MI250 only**. On November 28 the user
+removed `Qwen3.8-Flash-Next` after observing its unclear deployment identity and
+slow, predominantly empty responses. Its controller is stopped and its 122
+completed episodes remain archived. The fresh account catalog has no ordinary
+Qwen chat/coding checkpoint to substitute. Do not resume the withdrawn model.
+Reuse the completed Sonnet/GPT-oss results and continue the selected additions:
+GPT-5.5, Gemini 3.8 Flash, DeepSeek V4 Pro, Kimi K3.1 Pro, and Claude Haiku 4.5.
+The exact Gateway IDs and operational records are in the
 [course run](../results/course-mi250-20261127/README.md).
 
-The panel covers **81 tasks × four conditions × eight models = 2,592 episodes**.
+The panel covers **81 tasks × four conditions × seven models = 2,268 episodes**.
 The five additions use ten concurrent episodes and the eight GPU evaluator slots
-already prepared on c11-08 and c11-23. Original Qwen continues separately on
-c11-23 GPUs 0–3. Preserve all completed outcomes, including unsuccessful repairs.
+already prepared on c11-08 and c11-23. Qwen's exact container on c11-23 GPUs 0–3
+was released after its work drained. Preserve all completed outcomes, including
+unsuccessful repairs. `panel.json` records the post-observation withdrawal;
+the original frozen eight-model manifests remain unchanged.
 
 ```bash
-python3 -m multi_model.course status
+python3 -m multi_model.panel
 python3 -m multi_model.course audit
 ```
 

@@ -1,5 +1,5 @@
 {
-  "status": "running",
+  "status": "cancelled_by_user_model_removal",
   "recovery": "qwen-transport-r4",
   "pid": 65970,
   "started_utc": "2026-11-28T06:09:11.062280+00:00",
@@ -99,5 +99,7 @@
     ],
     "utc": "2026-11-24T00:17:52.872736+00:00",
     "evidence": "results/ablation-mi250-20261118/evaluator-r3"
-  }
+  },
+  "stopped_utc": "2026-11-28T08:37:34.583739+00:00",
+  "stop_record": "results/course-mi250-20261127/qwen-removal-20261128/stop.json"
 }

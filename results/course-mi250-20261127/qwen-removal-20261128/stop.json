@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-28T08:37:34.583739+00:00",
+  "status": "cancelled_by_user_model_removal",
+  "model": "Qwen3.8-Flash-Next",
+  "reason": "User requested removing this unusually named, slow Qwen deployment or replacing it with a normal Qwen model.",
+  "supervisor": {
+    "pid": 65969,
+    "parent": 5520,
+    "state": "S (sleeping)",
+    "matches": true
+  },
+  "driver": {
+    "pid": 65970,
+    "parent": 65969,
+    "state": "S (sleeping)",
+    "matches": true
+  },
+  "completed_episodes_preserved": 122,
+  "interrupted_calls": [
+    "episodes/feedback/Qwen3-8-Flash-Next-2827717b/amd070/api-calls/f6c192cae6074f5c11f4d9814f52fe7b6844257725d27013d3a885c2d3d80901/call-01.json",
+    "episodes/self_review/Qwen3-8-Flash-Next-2827717b/amd070/api-calls/dbe7337066a3b4ede53201efe659914f118f6797027bde5845816ae933b0b1bd/call-01.json"
+  ],
+  "partially_written_json": [],
+  "preserved_artifacts": 1539,
+  "ledger_sha256": "62b7301c7977ab1150e8846b1d2bd1f269d31561ede3dbe8862c9061313615c5",
+  "manifest_sha256": "e778230d846fa7427a3e8268a95ab5ad3922b97223b1e36e7790846e03805538",
+  "policy": "All outcomes retained as historical/withdrawn-model data. Original journals remain unchanged; interrupted responses and billing are unknown. No resampling or retry reset. Other model queues are untouched."
+}

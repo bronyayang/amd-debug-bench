@@ -1,0 +1,62 @@
+{
+  "utc": "2026-11-28T08:38:09.807988+00:00",
+  "source": "https://llm-api.amd.com/api/v1/models",
+  "catalog_count": 93,
+  "qwen_matches": [
+    {
+      "id": "Qwen3.8-Flash-Next",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": true,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 262144,
+      "max_output_tokens": 128000
+    },
+    {
+      "id": "Qwen3-Embedding-4B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": false,
+        "completion": false,
+        "embedding": true,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 0,
+      "max_output_tokens": 0
+    },
+    {
+      "id": "DeepSeek-R1-Distill-Qwen-14B",
+      "owned_by": "OnPremLLM",
+      "capabilities": {
+        "chat": true,
+        "completion": true,
+        "embedding": false,
+        "vision": false,
+        "audio": false,
+        "image_generation": false,
+        "responses": false,
+        "rerank": false,
+        "decision": false,
+        "realtime": false
+      },
+      "context_length": 131072,
+      "max_output_tokens": 32768
+    }
+  ],
+  "note": "Catalog metadata only; no model generation requests. A DeepSeek distillation is not treated as an ordinary Qwen checkpoint."
+}

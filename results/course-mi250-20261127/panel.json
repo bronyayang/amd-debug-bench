@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-28T08:39:39.606255+00:00",
+  "version": "course-panel-without-qwen-v1",
+  "models": [
+    "Claude-Sonnet-5-5",
+    "GPT-oss-20B",
+    "gpt-5.5",
+    "gemini-3.8-flash",
+    "DeepSeek-V4-Pro",
+    "Kimi-K3.1-Pro",
+    "Claude-Haiku-4-5"
+  ],
+  "scheduled": 2268,
+  "frozen_manifest_sha256": "43d90fca65fad3f6d9ece4b69b45915923fb27e57c1cd079bb44654e6cedb826",
+  "excluded_models": [
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "status": "withdrawn_by_user",
+      "completed_episodes_preserved": 122,
+      "stop_record": "results/course-mi250-20261127/qwen-removal-20261128/stop.json",
+      "stop_sha256": "db11cb2314f7c3174190a9b7c3ddc45f81127779dfc171c6be82573be3bb803b",
+      "reason": "User requested removal after observing long reasoning-only responses and an unclear deployment identity."
+    }
+  ],
+  "selection_note": "Post-observation model withdrawal. All outcomes and original eight-model manifests are retained; seven-model reporting excludes the withdrawn deployment without resampling any remaining model.",
+  "replacement_note": "Fresh account catalog lists no standard Qwen chat/coding checkpoint. The embedding model and DeepSeek distillation are not used as substitutes."
+}

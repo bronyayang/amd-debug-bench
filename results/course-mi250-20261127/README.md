@@ -1,11 +1,19 @@
-# WaveFix eight-model course evaluation
+# WaveFix seven-model course evaluation
 
-The course comparison contains **eight models × 81 tasks × four information
-conditions = 2,592 episodes** on MI250. It reuses the original three-model run and
-continues five selected models from the stopped catalog sweep. No new tasks,
+The current comparison contains **seven models × 81 tasks × four information
+conditions = 2,268 episodes** on MI250. It reuses the completed Sonnet/GPT-oss
+results and continues five selected models from the stopped catalog sweep.
+On November 28, the user withdrew `Qwen3.8-Flash-Next` after observing its slow,
+mostly empty responses and unclear deployment identity. Its 122 completed
+episodes and two interrupted requests remain historical evidence; they are
+excluded from the current comparison. A fresh Gateway catalog check found no
+standard Qwen chat/coding checkpoint to substitute. See the
+[withdrawal records](qwen-removal-20261128/README.md) and [current panel](panel.json).
+The model selection changed after observing results; original frozen manifests
+remain intact. No new tasks,
 information conditions, hardware architectures, or repair budgets are introduced.
 
-Launched November 28, 2026 at **07:35 UTC** (November 27, 23:35 PST), supervisor
+The original eight-model panel launched November 28, 2026 at **07:35 UTC** (November 27, 23:35 PST), supervisor
 78914 and driver 78933. Initial process checks confirmed all five addition queues
 active, ten episodes in flight, and the original Qwen controller still running.
 The adoption audit passed for all 97 reused episodes and 4,476 GPU invocations;
@@ -17,13 +25,12 @@ live processes before treating any saved status as current.
 |---|---|---:|
 | `Claude-Sonnet-5-5` | Original experiment | 324 |
 | `GPT-oss-20B` | Original experiment | 324 |
-| `Qwen3.8-Flash-Next` | Original experiment; remaining queue continues | 324 |
 | `gpt-5.5` | Course continuation | 324 |
 | `gemini-3.8-flash` | Course continuation | 324 |
 | `DeepSeek-V4-Pro` | Course continuation | 324 |
 | `Kimi-K3.1-Pro` | Course continuation | 324 |
 | `Claude-Haiku-4-5` | Course continuation | 324 |
-| **Total** | | **2,592** |
+| **Total** | | **2,268** |
 
 These deployments were selected after the pilot for a manageable course scope,
 coverage across model families, compatibility with the standard token budget,
@@ -31,7 +38,7 @@ and usable endpoints. This is not a blind sample of models. Gateway IDs are
 deployment labels and do not independently establish underlying model weights.
 
 The conditions remain `no_report`, `one_response`, `self_review`, and `feedback`.
-All eight retain a 16,384-output-token limit, provider defaults, identical task
+All seven retain a 16,384-output-token limit, provider defaults, identical task
 packages and prompts, and three GPU executions per test. Models receive no web
 search tools or held-out-test feedback. Scoring and request journaling are
 unchanged. Interrupted calls consume the original transport allowance; unknown
@@ -52,7 +59,6 @@ The course run reuses the two existing, validated evaluator containers:
 |---|---|---|
 | c11-08 | 0–3 | Five added models |
 | c11-23 | 4–7 | Five added models |
-| c11-23 | 0–3 | Original Qwen queue |
 
 The additions allow **ten concurrent episodes, at most two per model**, sharing
 eight GPU test slots. The two retained containers were checked against their
@@ -72,9 +78,10 @@ original records remain in the parent and adoption archive. Hashes preserve
 every original selected artifact and copied immutable record.
 
 The original run stays in `runs/ablation-mi250-20261118/`. Its two completed model
-grids are reused and Qwen continues independently. Completed failures and empty
-responses are retained. The old sweep remains stopped; do not resume its other
-model queues.
+grids are reused. Qwen was stopped at 08:37 UTC, and its exact idle container was
+removed at 08:38 UTC while preserving the mounted workspace. Completed failures
+and empty responses are retained. The old sweep and withdrawn Qwen queue remain
+stopped; do not resume either.
 
 - [Capacity observations](capacity.json) and [workload inspection](idle-workloads.json)
 - [Retained-worker identity check](retained-workers.json)
@@ -84,11 +91,13 @@ model queues.
 - [Overnight monitoring and ETA](monitoring/README.md) and [live health](monitoring/health.md)
 
 ```bash
-python3 -m multi_model.course status
+python3 -m multi_model.panel
 python3 -m multi_model.course audit
 ```
 
-Status combines the eight selected models, without resampling either run. Saved
+Status combines the seven selected models, without resampling either run. The
+old `multi_model.course status` command describes the historical eight-model
+definition; use `multi_model.panel` for the current scope. Saved
 progress does not establish process liveness. Verify the supervisor/driver before
 restarting. The supervisor releases only its exact two evaluator containers once
 all issued work drains. API credentials remain solely in the local controller
