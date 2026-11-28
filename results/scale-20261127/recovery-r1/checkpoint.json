@@ -1,0 +1,92 @@
+{
+  "utc": "2026-11-28T06:56:35.287941+00:00",
+  "processes": [
+    "  65969    5520 Ss         47:13 /usr/bin/python3 -m ablation.resume_r4 supervise",
+    "  65970   65969 Sl         47:12 /usr/bin/python3 -m ablation.resume_r4 run --run /home/shijyang/amd-kernel-debug-bench/runs/ablation-mi250-20261118",
+    "  74435    5520 Ss         01:20 /usr/bin/python3 -m multi_model.resume_r1 supervise",
+    "  74436   74435 Sl         01:20 /usr/bin/python3 -m multi_model.resume_r1 run --run /home/shijyang/amd-kernel-debug-bench/runs/scale-20261127"
+  ],
+  "completed": 165,
+  "scheduled": 22032,
+  "unscored": 3,
+  "active": 48,
+  "paused_models": [],
+  "errors": [
+    {
+      "model": "Grok-4.7",
+      "case_id": "ch001",
+      "condition": "self_review",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933658+00:00"
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Qwen-14B",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933871+00:00"
+    },
+    {
+      "model": "Phi-4-reasoning",
+      "case_id": "ch001",
+      "condition": "one_response",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933890+00:00"
+    },
+    {
+      "model": "Llama-4-Maverick-17B",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933904+00:00"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933917+00:00"
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Qwen-14B",
+      "case_id": "ch001",
+      "condition": "no_report",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:56:03.888301+00:00"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "case_id": "ch001",
+      "condition": "no_report",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:56:07.453133+00:00"
+    },
+    {
+      "model": "Llama-4-Maverick-17B",
+      "case_id": "ch001",
+      "condition": "self_review",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:56:07.453938+00:00"
+    }
+  ],
+  "recovery_preservation": "passed",
+  "original_qwen_completed": 750,
+  "original_qwen_active": 2,
+  "recovered_episode_complete": false
+}

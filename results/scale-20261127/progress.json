@@ -1,248 +1,322 @@
 {
-  "utc": "2026-11-28T06:40:35.487149+00:00",
-  "completed": 86,
+  "utc": "2026-11-28T06:57:41.266568+00:00",
+  "completed": 194,
   "scheduled": 22032,
-  "unscored": 1,
+  "unscored": 3,
   "active": [
     {
-      "model": "gemini-4-neon",
+      "model": "Claude-Opus-5",
       "case_id": "ch001",
       "condition": "feedback"
     },
     {
-      "model": "Phi-4-reasoning",
-      "case_id": "ch001",
-      "condition": "one_response"
-    },
-    {
-      "model": "gpt-5.2-codex",
+      "model": "Kimi-K2.7-Code",
       "case_id": "ch001",
       "condition": "self_review"
     },
     {
       "model": "Grok-4.6",
       "case_id": "ch001",
-      "condition": "feedback"
+      "condition": "no_report"
     },
     {
-      "model": "gpt-5.1-codex",
-      "case_id": "ch001",
-      "condition": "feedback"
-    },
-    {
-      "model": "Kimi-K2.6",
-      "case_id": "ch001",
-      "condition": "feedback"
-    },
-    {
-      "model": "Gemma-4-31B",
+      "model": "Claude-Fable-5-2",
       "case_id": "ch001",
       "condition": "self_review"
     },
     {
-      "model": "GLM-5.3-Flash",
+      "model": "gpt-5.1-codex",
+      "case_id": "ch001",
+      "condition": "one_response"
+    },
+    {
+      "model": "gemini-3.5-flash",
       "case_id": "ch001",
       "condition": "feedback"
     },
     {
       "model": "gpt-5-codex",
       "case_id": "ch001",
-      "condition": "feedback"
-    },
-    {
-      "model": "Llama-4-Maverick-17B",
-      "case_id": "ch001",
-      "condition": "feedback"
-    },
-    {
-      "model": "Grok-4.7",
-      "case_id": "ch001",
-      "condition": "one_response"
-    },
-    {
-      "model": "Claude-Sonnet-5",
-      "case_id": "ch001",
       "condition": "self_review"
     },
     {
-      "model": "Claude-Fable-5",
+      "model": "Claude-Sonnet-4-5",
       "case_id": "ch001",
       "condition": "self_review"
     },
     {
       "model": "gemini-4-carbon",
       "case_id": "ch001",
-      "condition": "no_report"
-    },
-    {
-      "model": "gemini-4-neon",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "gpt-5.1-codex-max",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "Phi-4-reasoning",
-      "case_id": "ch001",
-      "condition": "no_report"
-    },
-    {
-      "model": "Claude-Opus-5",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "Grok-4.6",
-      "case_id": "ch001",
-      "condition": "one_response"
-    },
-    {
-      "model": "DeepSeek-R1-Distill-Qwen-14B",
-      "case_id": "ch001",
-      "condition": "no_report"
-    },
-    {
-      "model": "gpt-5.1-codex",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "GPT-oss-120B",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "gemini-4-hydrogen",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "Claude-Sonnet-4-6",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "DeepSeek-Coder-6.7B",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "Gemma-4-31B",
-      "case_id": "ch001",
       "condition": "feedback"
     },
     {
-      "model": "GLM-5.3-Flash",
-      "case_id": "ch001",
-      "condition": "no_report"
-    },
-    {
-      "model": "gpt-5-codex",
-      "case_id": "ch001",
-      "condition": "one_response"
-    },
-    {
-      "model": "Llama-4-Maverick-17B",
+      "model": "Kimi-K2.6",
       "case_id": "ch001",
       "condition": "self_review"
-    },
-    {
-      "model": "gpt-5.2",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "Grok-4.7",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "gemini-3.5-flash-lite",
-      "case_id": "ch001",
-      "condition": "feedback"
-    },
-    {
-      "model": "gemini-3.6-flash",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "DeepSeek-V4-Pro",
-      "case_id": "ch001",
-      "condition": "self_review"
-    },
-    {
-      "model": "gemini-3.8-flash",
-      "case_id": "ch001",
-      "condition": "no_report"
     },
     {
       "model": "Claude-Sonnet-5",
       "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "Phi-4-reasoning",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "Claude-Opus-5",
+      "case_id": "ch001",
       "condition": "no_report"
     },
     {
-      "model": "gpt-5.6-luna",
+      "model": "Kimi-K2.7-Code",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "gemini-4-neon",
+      "case_id": "ch001",
+      "condition": "no_report"
+    },
+    {
+      "model": "Grok-4.7",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "Grok-4.6",
       "case_id": "ch001",
       "condition": "self_review"
     },
     {
+      "model": "Claude-Opus-4-8",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "DeepSeek-Coder-6.7B",
+      "case_id": "ch001",
+      "condition": "one_response"
+    },
+    {
       "model": "gemini-4-argon",
+      "case_id": "ch001",
+      "condition": "no_report"
+    },
+    {
+      "model": "Claude-Fable-5-2",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "gpt-5.1-codex",
+      "case_id": "ch001",
+      "condition": "no_report"
+    },
+    {
+      "model": "gpt-5.1",
+      "case_id": "ch001",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "case_id": "ch001",
+      "condition": "self_review"
+    },
+    {
+      "model": "gpt-5-codex",
+      "case_id": "ch001",
+      "condition": "no_report"
+    },
+    {
+      "model": "gpt-5.2-codex",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "Grok-4.3",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "gpt-5.1-codex-max",
+      "case_id": "ch001",
+      "condition": "no_report"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "Claude-Sonnet-4-5",
+      "case_id": "ch001",
+      "condition": "one_response"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "gpt-5",
+      "case_id": "ch001",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
       "case_id": "ch001",
       "condition": "self_review"
     },
     {
       "model": "DeepSeek-R1-Distill-Llama-8B",
       "case_id": "ch001",
-      "condition": "one_response"
+      "condition": "feedback"
     },
     {
-      "model": "gpt-4.1",
+      "model": "GPT-oss-120B",
       "case_id": "ch001",
-      "condition": "feedback"
+      "condition": "one_response"
     },
     {
       "model": "Kimi-K3.1-Pro",
       "case_id": "ch001",
-      "condition": "feedback"
-    },
-    {
-      "model": "gpt-6.1-sol",
-      "case_id": "ch001",
-      "condition": "feedback"
+      "condition": "self_review"
     },
     {
       "model": "Claude-Fable-5",
       "case_id": "ch001",
-      "condition": "feedback"
+      "condition": "one_response"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "case_id": "ch001",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "case_id": "ch001",
+      "condition": "self_review"
+    },
+    {
+      "model": "gpt-5.4-mini",
+      "case_id": "ch001",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "case_id": "ch001",
+      "condition": "self_review"
     },
     {
       "model": "Claude-Haiku-4-5",
       "case_id": "ch001",
+      "condition": "feedback"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "case_id": "ch001",
       "condition": "no_report"
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "case_id": "ch001",
+      "condition": "no_report"
+    },
+    {
+      "model": "Claude-Opus-5-5",
+      "case_id": "ch001",
+      "condition": "one_response"
+    },
+    {
+      "model": "gpt-5.3-chat",
+      "case_id": "ch001",
+      "condition": "feedback"
     }
   ],
   "errors": [
     {
+      "model": "Grok-4.7",
+      "case_id": "ch001",
+      "condition": "self_review",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933658+00:00"
+    },
+    {
       "model": "DeepSeek-R1-Distill-Qwen-14B",
       "case_id": "ch001",
       "condition": "feedback",
-      "error": "Model endpoint returned HTTP 504.",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
       "type": "ModelError",
       "transport": true,
-      "utc": "2026-11-28T06:40:25.802345+00:00"
+      "utc": "2026-11-28T06:55:22.933871+00:00"
     },
     {
-      "model": "Claude-Fable-5-2",
+      "model": "Phi-4-reasoning",
+      "case_id": "ch001",
+      "condition": "one_response",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933890+00:00"
+    },
+    {
+      "model": "Llama-4-Maverick-17B",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933904+00:00"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "case_id": "ch001",
+      "condition": "feedback",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:55:22.933917+00:00"
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Qwen-14B",
+      "case_id": "ch001",
+      "condition": "no_report",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:56:03.888301+00:00"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "case_id": "ch001",
+      "condition": "no_report",
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:56:07.453133+00:00"
+    },
+    {
+      "model": "Llama-4-Maverick-17B",
       "case_id": "ch001",
       "condition": "self_review",
-      "error": "IncompleteRead(6777 bytes read, 5888 more expected)",
-      "type": "IncompleteRead",
-      "transport": false,
-      "utc": "2026-11-28T06:40:30.434429+00:00"
+      "error": "Recorded request transport budget exhausted; restart does not reset it.",
+      "type": "ModelError",
+      "transport": true,
+      "utc": "2026-11-28T06:56:07.453938+00:00"
     }
   ],
   "paused_models": [],
@@ -250,7 +324,13 @@
     {
       "model": "Claude-Sonnet-5",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3832,
+      "output_tokens": 16384,
+      "no_valid_submission": 1
     },
     {
       "model": "Claude-Sonnet-5",
@@ -260,7 +340,13 @@
     {
       "model": "Claude-Sonnet-5",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 52908,
+      "output_tokens": 48617,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Sonnet-5",
@@ -270,7 +356,13 @@
     {
       "model": "Claude-Sonnet-4-6",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3076,
+      "output_tokens": 3218,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Sonnet-4-6",
@@ -286,12 +378,24 @@
     {
       "model": "Claude-Sonnet-4-6",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 53994,
+      "output_tokens": 7030,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Sonnet-4-6",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 15650,
+      "output_tokens": 1608,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Sonnet-4-5",
@@ -344,7 +448,13 @@
     {
       "model": "Claude-Opus-5-5",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 61862,
+      "output_tokens": 11580,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Opus-5-5",
@@ -376,7 +486,13 @@
     {
       "model": "Claude-Opus-5",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 62497,
+      "output_tokens": 24714,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Opus-5",
@@ -397,7 +513,13 @@
     {
       "model": "Claude-Opus-4-8",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 17546,
+      "output_tokens": 2367,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Opus-4-8",
@@ -418,7 +540,13 @@
     {
       "model": "Claude-Opus-4-6",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3076,
+      "output_tokens": 2851,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Opus-4-6",
@@ -450,12 +578,24 @@
     {
       "model": "Claude-Opus-4-5",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 3075,
+      "output_tokens": 2362,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Opus-4-5",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 15627,
+      "output_tokens": 1807,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Opus-4-5",
@@ -504,12 +644,24 @@
     {
       "model": "gpt-5.5",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 45216,
+      "output_tokens": 7369,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.5",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 3580,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.4",
@@ -535,7 +687,13 @@
     {
       "model": "gpt-5.4",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 1519,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.2",
@@ -551,17 +709,35 @@
     {
       "model": "gpt-5.2",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 4200,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.2",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 47213,
+      "output_tokens": 7613,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.2",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 2992,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.1",
@@ -577,7 +753,13 @@
     {
       "model": "gpt-5.1",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 3973,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.1",
@@ -598,7 +780,13 @@
     {
       "model": "gpt-5",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 7244,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5",
@@ -646,17 +834,35 @@
     {
       "model": "gpt-4.1",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 46778,
+      "output_tokens": 5511,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-4.1",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 50143,
+      "output_tokens": 5716,
+      "no_valid_submission": 0
     },
     {
       "model": "GPT-6.2-Astra",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 861,
+      "no_valid_submission": 0
     },
     {
       "model": "GPT-6.2-Astra",
@@ -683,17 +889,35 @@
     {
       "model": "GPT-6.2-Astra",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 812,
+      "no_valid_submission": 0
     },
     {
       "model": "GPT-6.2-Sol",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 926,
+      "no_valid_submission": 0
     },
     {
       "model": "GPT-6.2-Sol",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 1053,
+      "no_valid_submission": 0
     },
     {
       "model": "GPT-6.2-Sol",
@@ -731,7 +955,13 @@
     {
       "model": "GPT-6.1-Terra",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 1030,
+      "no_valid_submission": 0
     },
     {
       "model": "GPT-6.1-Terra",
@@ -747,7 +977,13 @@
     {
       "model": "GPT-6.1-Terra",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 1060,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-6.1-sol",
@@ -763,7 +999,13 @@
     {
       "model": "gpt-6.1-sol",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 1700,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-6.1-sol",
@@ -773,12 +1015,24 @@
     {
       "model": "gpt-6.1-sol",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 1235,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-6-luna",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 4699,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-6-luna",
@@ -805,7 +1059,13 @@
     {
       "model": "gpt-6-luna",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 1710,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-6-sol",
@@ -821,12 +1081,24 @@
     {
       "model": "gpt-6-sol",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 1987,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-6-sol",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 45148,
+      "output_tokens": 5099,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-6-sol",
@@ -864,12 +1136,24 @@
     {
       "model": "gpt-6-astra",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 44720,
+      "output_tokens": 3778,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-6-astra",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 1385,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.6-luna",
@@ -890,17 +1174,35 @@
     {
       "model": "gpt-5.6-luna",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 46316,
+      "output_tokens": 7224,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.6-luna",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 2507,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.6-sol",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 3636,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.6-sol",
@@ -932,7 +1234,13 @@
     {
       "model": "gpt-5.6-terra",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 3225,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.6-terra",
@@ -948,7 +1256,13 @@
     {
       "model": "gpt-5.6-terra",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 44721,
+      "output_tokens": 4349,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.6-terra",
@@ -964,7 +1278,13 @@
     {
       "model": "gpt-5.3-chat",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 1652,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.3-chat",
@@ -1007,7 +1327,13 @@
     {
       "model": "gpt-5.4-mini",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 2162,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.4-mini",
@@ -1028,12 +1354,24 @@
     {
       "model": "gpt-5.4-nano",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 2374,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.4-nano",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 2661,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.4-nano",
@@ -1071,7 +1409,13 @@
     {
       "model": "gpt-5.3-codex",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 1254,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.3-codex",
@@ -1114,12 +1458,24 @@
     {
       "model": "gpt-4o",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 48050,
+      "output_tokens": 6738,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-4o",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 2,
+      "input_tokens": 31005,
+      "output_tokens": 4264,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5-chat",
@@ -1151,7 +1507,13 @@
     {
       "model": "gpt-5-chat",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 1182,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5-codex",
@@ -1161,7 +1523,13 @@
     {
       "model": "gpt-5-codex",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 13723,
+      "output_tokens": 16384,
+      "no_valid_submission": 1
     },
     {
       "model": "gpt-5-codex",
@@ -1171,7 +1539,13 @@
     {
       "model": "gpt-5-codex",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 41367,
+      "output_tokens": 44906,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5-mini",
@@ -1198,17 +1572,35 @@
     {
       "model": "gpt-5-mini",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 46612,
+      "output_tokens": 6751,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5-mini",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 2,
+      "input_tokens": 30356,
+      "output_tokens": 5335,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5-nano",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 2452,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5-nano",
@@ -1224,7 +1616,13 @@
     {
       "model": "gpt-5-nano",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 46761,
+      "output_tokens": 6861,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5-nano",
@@ -1250,12 +1648,24 @@
     {
       "model": "gpt-5.1-codex",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 41373,
+      "output_tokens": 49152,
+      "no_valid_submission": 1
     },
     {
       "model": "gpt-5.1-codex",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 41367,
+      "output_tokens": 49152,
+      "no_valid_submission": 1
     },
     {
       "model": "gpt-5.1-codex-max",
@@ -1276,17 +1686,35 @@
     {
       "model": "gpt-5.1-codex-max",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 43049,
+      "output_tokens": 36594,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.1-codex-max",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13745,
+      "output_tokens": 14734,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.2-codex",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 2462,
+      "output_tokens": 8958,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.2-codex",
@@ -1302,7 +1730,13 @@
     {
       "model": "gpt-5.2-codex",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 46445,
+      "output_tokens": 20263,
+      "no_valid_submission": 0
     },
     {
       "model": "gpt-5.2-codex",
@@ -1312,7 +1746,13 @@
     {
       "model": "GPT-oss-120B",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 2521,
+      "output_tokens": 3836,
+      "no_valid_submission": 0
     },
     {
       "model": "GPT-oss-120B",
@@ -1322,7 +1762,13 @@
     {
       "model": "GPT-oss-120B",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 48484,
+      "output_tokens": 15975,
+      "no_valid_submission": 0
     },
     {
       "model": "GPT-oss-120B",
@@ -1349,12 +1795,24 @@
     {
       "model": "Claude-Haiku-5-5",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 17548,
+      "output_tokens": 6422,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Haiku-5-5",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 61043,
+      "output_tokens": 15910,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Haiku-5-5",
@@ -1396,7 +1854,13 @@
     {
       "model": "Claude-Fable-5-1",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 3834,
+      "output_tokens": 4897,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Fable-5-1",
@@ -1423,12 +1887,24 @@
     {
       "model": "Claude-Fable-5-1",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 17584,
+      "output_tokens": 4929,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Fable-5",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 3832,
+      "output_tokens": 8940,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Fable-5",
@@ -1438,12 +1914,24 @@
     {
       "model": "Claude-Fable-5",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 61315,
+      "output_tokens": 22890,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Fable-5",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 17582,
+      "output_tokens": 7229,
+      "no_valid_submission": 0
     },
     {
       "model": "Grok-4.7",
@@ -1453,7 +1941,13 @@
     {
       "model": "Grok-4.7",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 14518,
+      "output_tokens": 1488,
+      "no_valid_submission": 0
     },
     {
       "model": "Grok-4.7",
@@ -1473,7 +1967,13 @@
     {
       "model": "Grok-4.6",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 14518,
+      "output_tokens": 1140,
+      "no_valid_submission": 0
     },
     {
       "model": "Grok-4.6",
@@ -1483,17 +1983,35 @@
     {
       "model": "Grok-4.6",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 2,
+      "input_tokens": 29220,
+      "output_tokens": 1250,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Haiku-4-5",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3075,
+      "output_tokens": 2965,
+      "no_valid_submission": 1
     },
     {
       "model": "Claude-Haiku-4-5",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 15627,
+      "output_tokens": 2584,
+      "no_valid_submission": 0
     },
     {
       "model": "Claude-Haiku-4-5",
@@ -1536,7 +2054,13 @@
     {
       "model": "Grok-4.3",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 62909,
+      "output_tokens": 3677,
+      "no_valid_submission": 0
     },
     {
       "model": "Grok-4.3",
@@ -1577,22 +2101,46 @@
     {
       "model": "gemini-4-neon",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 19010,
+      "output_tokens": 0,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-4-neon",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 57204,
+      "output_tokens": 0,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-4-neon",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 57204,
+      "output_tokens": 0,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-4-carbon",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3078,
+      "output_tokens": 16384,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-4-carbon",
@@ -1612,7 +2160,13 @@
     {
       "model": "gemini-4-hydrogen",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3078,
+      "output_tokens": 15780,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-4-hydrogen",
@@ -1628,7 +2182,13 @@
     {
       "model": "gemini-4-hydrogen",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 62971,
+      "output_tokens": 41012,
+      "no_valid_submission": 0
     },
     {
       "model": "gemini-4-hydrogen",
@@ -1638,7 +2198,13 @@
     {
       "model": "Kimi-K3.1-Pro",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 2547,
+      "output_tokens": 9025,
+      "no_valid_submission": 0
     },
     {
       "model": "Kimi-K3.1-Pro",
@@ -1659,7 +2225,13 @@
     {
       "model": "Kimi-K3.1-Pro",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13779,
+      "output_tokens": 7029,
+      "no_valid_submission": 0
     },
     {
       "model": "gemini-4-argon",
@@ -1669,12 +2241,24 @@
     {
       "model": "gemini-4-argon",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 19007,
+      "output_tokens": 4311,
+      "no_valid_submission": 0
     },
     {
       "model": "gemini-4-argon",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 63958,
+      "output_tokens": 9305,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-4-argon",
@@ -1690,7 +2274,13 @@
     {
       "model": "DeepSeek-V4.1-Flash",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 2567,
+      "output_tokens": 3177,
+      "no_valid_submission": 1
     },
     {
       "model": "DeepSeek-V4.1-Flash",
@@ -1717,7 +2307,13 @@
     {
       "model": "DeepSeek-V4.1-Flash",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13786,
+      "output_tokens": 1725,
+      "no_valid_submission": 0
     },
     {
       "model": "GLM-5.3-Flash",
@@ -1742,12 +2338,24 @@
     {
       "model": "gemini-3.8-flash",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3058,
+      "output_tokens": 15758,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-3.8-flash",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 18981,
+      "output_tokens": 4107,
+      "no_valid_submission": 0
     },
     {
       "model": "gemini-3.8-flash",
@@ -1773,7 +2381,13 @@
     {
       "model": "gemini-3.7-flash",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 18981,
+      "output_tokens": 16380,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-3.7-flash",
@@ -1810,17 +2424,35 @@
     {
       "model": "DeepSeek-V4-Pro",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 85640,
+      "output_tokens": 34620,
+      "no_valid_submission": 1
     },
     {
       "model": "DeepSeek-V4-Pro",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 13785,
+      "output_tokens": 3618,
+      "no_valid_submission": 0
     },
     {
       "model": "Phi-4-reasoning",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 2964,
+      "output_tokens": 9906,
+      "no_valid_submission": 1
     },
     {
       "model": "Phi-4-reasoning",
@@ -1851,7 +2483,13 @@
     {
       "model": "gemini-3.5-flash-lite",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 18981,
+      "output_tokens": 4153,
+      "no_valid_submission": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
@@ -1861,12 +2499,24 @@
     {
       "model": "gemini-3.5-flash-lite",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 2,
+      "input_tokens": 38694,
+      "output_tokens": 20576,
+      "no_valid_submission": 0
     },
     {
       "model": "gemini-3.6-flash",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3058,
+      "output_tokens": 16380,
+      "no_valid_submission": 1
     },
     {
       "model": "gemini-3.6-flash",
@@ -1882,7 +2532,13 @@
     {
       "model": "gemini-3.6-flash",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 62554,
+      "output_tokens": 31142,
+      "no_valid_submission": 0
     },
     {
       "model": "gemini-3.6-flash",
@@ -1924,22 +2580,46 @@
     {
       "model": "Gemma-4-31B",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 1,
+      "input_tokens": 3076,
+      "output_tokens": 2162,
+      "no_valid_submission": 0
     },
     {
       "model": "Gemma-4-31B",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 18999,
+      "output_tokens": 1814,
+      "no_valid_submission": 0
     },
     {
       "model": "Gemma-4-31B",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 66762,
+      "output_tokens": 7615,
+      "no_valid_submission": 0
     },
     {
       "model": "Gemma-4-31B",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 69979,
+      "output_tokens": 8508,
+      "no_valid_submission": 0
     },
     {
       "model": "DeepSeek-V4-Flash",
@@ -1966,12 +2646,24 @@
     {
       "model": "DeepSeek-V4-Flash",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 3,
+      "input_tokens": 75458,
+      "output_tokens": 18814,
+      "no_valid_submission": 0
     },
     {
       "model": "DeepSeek-V4-Flash",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 1,
+      "proposals": 2,
+      "input_tokens": 43994,
+      "output_tokens": 18234,
+      "no_valid_submission": 0
     },
     {
       "model": "gemini-3.5-flash",
@@ -2029,12 +2721,24 @@
     {
       "model": "Kimi-K2.6",
       "condition": "feedback",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 41217,
+      "output_tokens": 49152,
+      "no_valid_submission": 1
     },
     {
       "model": "DeepSeek-Coder-6.7B",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 3294,
+      "output_tokens": 14,
+      "no_valid_submission": 1
     },
     {
       "model": "DeepSeek-Coder-6.7B",
@@ -2044,7 +2748,13 @@
     {
       "model": "DeepSeek-Coder-6.7B",
       "condition": "self_review",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 3,
+      "input_tokens": 58946,
+      "output_tokens": 37,
+      "no_valid_submission": 1
     },
     {
       "model": "DeepSeek-Coder-6.7B",
@@ -2060,12 +2770,24 @@
     {
       "model": "DeepSeek-R1-Distill-Llama-8B",
       "condition": "no_report",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 2438,
+      "output_tokens": 2184,
+      "no_valid_submission": 0
     },
     {
       "model": "DeepSeek-R1-Distill-Llama-8B",
       "condition": "one_response",
-      "output_budget": 16384
+      "output_budget": 16384,
+      "completed": 1,
+      "passed": 0,
+      "proposals": 1,
+      "input_tokens": 13688,
+      "output_tokens": 2274,
+      "no_valid_submission": 0
     },
     {
       "model": "DeepSeek-R1-Distill-Llama-8B",

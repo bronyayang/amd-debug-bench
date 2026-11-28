@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-28T06:41:43.721892+00:00",
+  "supervisor_stopped": 71762,
+  "driver_allowed_to_drain": 71779,
+  "reason": "Uncaught incomplete HTTP response halted scheduling. Stop only the outer supervisor to preserve evaluator containers while active API/GPU jobs drain. No child request was interrupted."
+}

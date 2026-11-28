@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-28T06:45:23.519351+00:00",
+  "pid": 73772,
+  "old_driver": 71779,
+  "condition": "Wait for the old process to exit and its active list to empty, then prepare and launch exactly once; maximum wait one hour."
+}

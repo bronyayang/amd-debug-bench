@@ -5,6 +5,15 @@ The expansion launched on November 27, 2026 at 22:36 PST (November 28,
 tasks × four information policies = 22,032 episodes**. The original three-model
 experiment is reused; its unfinished Qwen queue continues independently.
 
+**Latest verified checkpoint: 06:56 UTC — 165 completed episodes and 48 active.**
+The controller resumed after a truncated HTTP response exposed a missing
+transport-error handler. The continuation preserves all 123 earlier completed
+episodes and 1,797 artifacts, retains the same eight GPU workers, and adds no
+transport attempts. Three incompatible requests were unscored; eight previously
+exhausted requests remained exhausted. None stopped the other model queues.
+The post-recovery audit verified 155 completed episodes and 6,534 GPU test
+invocations. See the [recovery records](recovery-r1/README.md).
+
 At the **06:39 UTC checkpoint**, all 68 models had received requests, **69
 episodes were completed**, one request was rejected and left unscored, and **48
 episodes were active**. No model was paused and no GPU infrastructure error had
@@ -51,7 +60,9 @@ Records:
 - [Completed episode archive](launch-completed-episodes.tar.gz)
 - [API checks and access summary](access-summary.json)
 
-Full live artifacts are in `runs/scale-20261127/`, including unsuccessful repairs,
+Use `python3 -m multi_model.status` for concise local progress, or add `--models`
+for counts by deployment and token budget. Full live artifacts are in
+`runs/scale-20261127/`, including unsuccessful repairs,
 rejected requests, patches, token usage, and GPU reports. GitHub files are a
 published checkpoint; they update only when another checkpoint is pushed.
 The existing Qwen run was at 748/972 total completed episodes with two active

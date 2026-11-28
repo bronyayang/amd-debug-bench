@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-28T06:57:06.735882+00:00",
+  "archive": "preserved-artifacts.tar.gz",
+  "sha256": "b818bb85fd08757542297d8d9da4ade51da79c6c38b54e09ade38a828f5cecd1",
+  "files": 1806,
+  "completed_preserved": 123,
+  "note": "Verified pre-recovery state, including exhausted requests, original and closed interrupted journal, frozen inputs, and recovery ledger. Uses the stopped original console log; excludes the live continuation log."
+}

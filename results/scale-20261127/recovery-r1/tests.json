@@ -1,0 +1,6 @@
+{
+  "tests_passed": 18,
+  "command": "python3 -m unittest tests.test_multi_model_resume_r1 tests.test_multi_model_audit tests.test_multi_model -v",
+  "new_recovery_tests": 4,
+  "additional_transport_attempts": 0
+}
