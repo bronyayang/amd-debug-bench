@@ -81,6 +81,7 @@ model queues.
 - [Parent stop receipt](../scale-20261127/course-scope-stop/stop.json)
 - [Frozen protocol](manifest.json) and [adoption ledger](adoption.json)
 - [Launch receipt](launch.json), [live addition progress](progress.json), and [audit](audit.json)
+- [Overnight monitoring and ETA](monitoring/README.md) and [live health](monitoring/health.md)
 
 ```bash
 python3 -m multi_model.course status
