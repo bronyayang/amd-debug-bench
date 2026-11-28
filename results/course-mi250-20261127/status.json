@@ -1,12 +1,12 @@
 {
   "updated_utc": {
     "baseline": "2026-11-28T08:37:16.307386+00:00",
-    "additions": "2026-11-28T08:40:46.776230+00:00"
+    "additions": "2026-11-28T08:41:49.755317+00:00"
   },
-  "completed": 1821,
+  "completed": 1831,
   "scheduled": 2268,
   "unscored": 0,
-  "remaining_unresolved": 447,
+  "remaining_unresolved": 437,
   "active": 6,
   "paused_models": [],
   "error_counts": {
@@ -28,13 +28,13 @@
     },
     {
       "model": "gpt-5.5",
-      "completed": 173,
+      "completed": 176,
       "scheduled": 324,
       "active": 2
     },
     {
       "model": "gemini-3.8-flash",
-      "completed": 81,
+      "completed": 83,
       "scheduled": 324,
       "active": 2
     },
@@ -46,7 +46,7 @@
     },
     {
       "model": "Kimi-K3.1-Pro",
-      "completed": 271,
+      "completed": 276,
       "scheduled": 324,
       "active": 2
     },

@@ -1,15 +1,26 @@
 {
-  "utc": "2026-11-28T07:50:43.643840+00:00",
+  "utc": "2026-11-28T08:41:57.204418+00:00",
   "health": "healthy",
-  "completed": 1029,
-  "scheduled": 2592,
+  "completed": 1833,
+  "scheduled": 2268,
+  "panel_sha256": "42ef6b9a3bc5bc31eca93762a7cf64285f26ae25421272620d231de764fda635",
+  "excluded_models": [
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "status": "withdrawn_by_user",
+      "completed_episodes_preserved": 122,
+      "stop_record": "results/course-mi250-20261127/qwen-removal-20261128/stop.json",
+      "stop_sha256": "db11cb2314f7c3174190a9b7c3ddc45f81127779dfc171c6be82573be3bb803b",
+      "reason": "User requested removal after observing long reasoning-only responses and an unclear deployment identity."
+    }
+  ],
   "unscored": 0,
-  "active": 12,
+  "active": 6,
   "all_resolved": false,
-  "projected_remaining_hours": 19.18,
-  "projected_finish_utc": "2026-11-29T03:01:31.643840+00:00",
+  "projected_remaining_hours": 3.95,
+  "projected_finish_utc": "2026-11-28T12:38:57.204418+00:00",
   "projection_note": "Recent observed throughput, not a guarantee; adopted results before launch are excluded.",
-  "local_free_bytes": 971209805824,
+  "local_free_bytes": 970779328512,
   "models": [
     {
       "model": "Claude-Sonnet-5-5",
@@ -17,7 +28,7 @@
       "completed": 324,
       "scheduled": 324,
       "active": 0,
-      "last_completion_age_seconds": 732353,
+      "last_completion_age_seconds": 735426,
       "window_seconds": 3600,
       "window_completions": 0,
       "episodes_per_hour": null,
@@ -29,105 +40,89 @@
       "completed": 324,
       "scheduled": 324,
       "active": 0,
-      "last_completion_age_seconds": 368285,
+      "last_completion_age_seconds": 371358,
       "window_seconds": 3600,
       "window_completions": 0,
       "episodes_per_hour": null,
       "remaining_hours": 0
     },
     {
-      "model": "Qwen3.8-Flash-Next",
-      "group": "baseline",
-      "completed": 113,
-      "scheduled": 324,
-      "active": 2,
-      "last_completion_age_seconds": 71,
-      "window_seconds": 3600,
-      "window_completions": 11,
-      "episodes_per_hour": 11.0,
-      "remaining_hours": 19.18
-    },
-    {
       "model": "gpt-5.5",
       "group": "additions",
-      "completed": 56,
+      "completed": 177,
       "scheduled": 324,
       "active": 2,
-      "last_completion_age_seconds": 1,
-      "window_seconds": 908,
-      "window_completions": 36,
-      "episodes_per_hour": 142.76,
-      "remaining_hours": 1.88
+      "last_completion_age_seconds": 3,
+      "window_seconds": 3600,
+      "window_completions": 143,
+      "episodes_per_hour": 143.0,
+      "remaining_hours": 1.03
     },
     {
       "model": "gemini-3.8-flash",
       "group": "additions",
-      "completed": 30,
+      "completed": 83,
       "scheduled": 324,
       "active": 2,
-      "last_completion_age_seconds": 50,
-      "window_seconds": 908,
-      "window_completions": 12,
-      "episodes_per_hour": 47.59,
-      "remaining_hours": 6.18
+      "last_completion_age_seconds": 28,
+      "window_seconds": 3600,
+      "window_completions": 61,
+      "episodes_per_hour": 61.0,
+      "remaining_hours": 3.95
     },
     {
       "model": "DeepSeek-V4-Pro",
       "group": "additions",
-      "completed": 56,
+      "completed": 324,
       "scheduled": 324,
-      "active": 2,
-      "last_completion_age_seconds": 17,
-      "window_seconds": 908,
-      "window_completions": 37,
-      "episodes_per_hour": 146.72,
-      "remaining_hours": 1.83
+      "active": 0,
+      "last_completion_age_seconds": 80,
+      "window_seconds": 3600,
+      "window_completions": 295,
+      "episodes_per_hour": 295.0,
+      "remaining_hours": 0
     },
     {
       "model": "Kimi-K3.1-Pro",
       "group": "additions",
-      "completed": 54,
+      "completed": 277,
       "scheduled": 324,
       "active": 2,
-      "last_completion_age_seconds": 22,
-      "window_seconds": 908,
-      "window_completions": 34,
-      "episodes_per_hour": 134.83,
-      "remaining_hours": 2.0
+      "last_completion_age_seconds": 4,
+      "window_seconds": 3600,
+      "window_completions": 248,
+      "episodes_per_hour": 248.0,
+      "remaining_hours": 0.19
     },
     {
       "model": "Claude-Haiku-4-5",
       "group": "additions",
-      "completed": 72,
+      "completed": 324,
       "scheduled": 324,
-      "active": 2,
-      "last_completion_age_seconds": 10,
-      "window_seconds": 908,
-      "window_completions": 52,
-      "episodes_per_hour": 206.2,
-      "remaining_hours": 1.22
+      "active": 0,
+      "last_completion_age_seconds": 662,
+      "window_seconds": 3600,
+      "window_completions": 287,
+      "episodes_per_hour": 287.0,
+      "remaining_hours": 0
     }
   ],
   "groups": [
     {
       "name": "baseline",
-      "completed": 761,
-      "scheduled": 972,
+      "completed": 648,
+      "scheduled": 648,
       "unscored": 0,
-      "resolved": false,
-      "heartbeat_age_seconds": 11,
-      "supervisor_state": "running",
+      "resolved": true,
+      "heartbeat_age_seconds": 281,
+      "supervisor_state": "cancelled_by_user_model_removal",
       "driver": {
         "pid": 65970,
-        "parent": 65969,
-        "state": "S (sleeping)",
-        "matches": true
+        "matches": false
       },
       "supervisor": {
-        "pid": 65969,
-        "parent": 5520,
-        "state": "S (sleeping)",
-        "matches": true
+        "pid": null,
+        "matches": false
       },
       "paused_models": [],
       "errors": 0,
@@ -138,7 +133,7 @@
           "completed": 324,
           "scheduled": 324,
           "active": 0,
-          "last_completion_age_seconds": 732353,
+          "last_completion_age_seconds": 735426,
           "window_seconds": 3600,
           "window_completions": 0,
           "episodes_per_hour": null,
@@ -150,51 +145,14 @@
           "completed": 324,
           "scheduled": 324,
           "active": 0,
-          "last_completion_age_seconds": 368285,
+          "last_completion_age_seconds": 371358,
           "window_seconds": 3600,
           "window_completions": 0,
           "episodes_per_hour": null,
           "remaining_hours": 0
-        },
-        {
-          "model": "Qwen3.8-Flash-Next",
-          "group": "baseline",
-          "completed": 113,
-          "scheduled": 324,
-          "active": 2,
-          "last_completion_age_seconds": 71,
-          "window_seconds": 3600,
-          "window_completions": 11,
-          "episodes_per_hour": 11.0,
-          "remaining_hours": 19.18
         }
       ],
-      "episodes": [
-        {
-          "model": "Qwen3.8-Flash-Next",
-          "case_id": "amd068",
-          "condition": "feedback",
-          "inflight": [
-            {
-              "path": "api-calls/7b78b6cea88bcda3b0f1f2f1ddd087e2a4d14bf082217fad8d2c8e3729aebf34/call-01.json",
-              "age_seconds": 47
-            }
-          ],
-          "artifact_age_seconds": 47
-        },
-        {
-          "model": "Qwen3.8-Flash-Next",
-          "case_id": "amd068",
-          "condition": "self_review",
-          "inflight": [
-            {
-              "path": "api-calls/c327247bfb9f383e297043f01391132d2d70cf423a209d53529a4831fd1bc27e/call-01.json",
-              "age_seconds": 71
-            }
-          ],
-          "artifact_age_seconds": 71
-        }
-      ],
+      "episodes": [],
       "hardware": [
         {
           "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
@@ -297,11 +255,11 @@
     },
     {
       "name": "additions",
-      "completed": 268,
+      "completed": 1185,
       "scheduled": 1620,
       "unscored": 0,
       "resolved": false,
-      "heartbeat_age_seconds": 1,
+      "heartbeat_age_seconds": 7,
       "supervisor_state": "running",
       "driver": {
         "pid": 78933,
@@ -321,174 +279,126 @@
         {
           "model": "gpt-5.5",
           "group": "additions",
-          "completed": 56,
+          "completed": 177,
           "scheduled": 324,
           "active": 2,
-          "last_completion_age_seconds": 1,
-          "window_seconds": 908,
-          "window_completions": 36,
-          "episodes_per_hour": 142.76,
-          "remaining_hours": 1.88
+          "last_completion_age_seconds": 3,
+          "window_seconds": 3600,
+          "window_completions": 143,
+          "episodes_per_hour": 143.0,
+          "remaining_hours": 1.03
         },
         {
           "model": "gemini-3.8-flash",
           "group": "additions",
-          "completed": 30,
+          "completed": 83,
           "scheduled": 324,
           "active": 2,
-          "last_completion_age_seconds": 50,
-          "window_seconds": 908,
-          "window_completions": 12,
-          "episodes_per_hour": 47.59,
-          "remaining_hours": 6.18
+          "last_completion_age_seconds": 28,
+          "window_seconds": 3600,
+          "window_completions": 61,
+          "episodes_per_hour": 61.0,
+          "remaining_hours": 3.95
         },
         {
           "model": "DeepSeek-V4-Pro",
           "group": "additions",
-          "completed": 56,
+          "completed": 324,
           "scheduled": 324,
-          "active": 2,
-          "last_completion_age_seconds": 17,
-          "window_seconds": 908,
-          "window_completions": 37,
-          "episodes_per_hour": 146.72,
-          "remaining_hours": 1.83
+          "active": 0,
+          "last_completion_age_seconds": 80,
+          "window_seconds": 3600,
+          "window_completions": 295,
+          "episodes_per_hour": 295.0,
+          "remaining_hours": 0
         },
         {
           "model": "Kimi-K3.1-Pro",
           "group": "additions",
-          "completed": 54,
+          "completed": 277,
           "scheduled": 324,
           "active": 2,
-          "last_completion_age_seconds": 22,
-          "window_seconds": 908,
-          "window_completions": 34,
-          "episodes_per_hour": 134.83,
-          "remaining_hours": 2.0
+          "last_completion_age_seconds": 4,
+          "window_seconds": 3600,
+          "window_completions": 248,
+          "episodes_per_hour": 248.0,
+          "remaining_hours": 0.19
         },
         {
           "model": "Claude-Haiku-4-5",
           "group": "additions",
-          "completed": 72,
+          "completed": 324,
           "scheduled": 324,
-          "active": 2,
-          "last_completion_age_seconds": 10,
-          "window_seconds": 908,
-          "window_completions": 52,
-          "episodes_per_hour": 206.2,
-          "remaining_hours": 1.22
+          "active": 0,
+          "last_completion_age_seconds": 662,
+          "window_seconds": 3600,
+          "window_completions": 287,
+          "episodes_per_hour": 287.0,
+          "remaining_hours": 0
         }
       ],
       "episodes": [
         {
           "model": "gemini-3.8-flash",
-          "case_id": "ch008",
-          "condition": "one_response",
+          "case_id": "amd060",
+          "condition": "self_review",
           "inflight": [
             {
-              "path": "api-calls/cdcc89c0b381b0e0f3707e972c83241dc7cafe27692aed77f50652ce0b0b2976/call-01.json",
-              "age_seconds": 93
+              "path": "api-calls/19cfd3f320e215524e2760a570eee5f0192dd267f1f57b39011995ef18f305e7/call-01.json",
+              "age_seconds": 33
             }
           ],
-          "artifact_age_seconds": 93
+          "artifact_age_seconds": 33
         },
         {
-          "model": "gemini-3.8-flash",
-          "case_id": "ch008",
-          "condition": "feedback",
-          "inflight": [
-            {
-              "path": "api-calls/1cf884192cc7efccdfe94e37aba496f0b2ae1cbe54b33c6047f5bfbfac8cd75d/call-01.json",
-              "age_seconds": 50
-            }
-          ],
-          "artifact_age_seconds": 50
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "case_id": "amd053",
+          "model": "gpt-5.5",
+          "case_id": "amd012",
           "condition": "feedback",
           "inflight": [],
           "artifact_age_seconds": 3
         },
         {
-          "model": "gpt-5.5",
-          "case_id": "amd053",
-          "condition": "self_review",
+          "model": "gemini-3.8-flash",
+          "case_id": "amd061",
+          "condition": "one_response",
           "inflight": [
             {
-              "path": "api-calls/209bcaf311c526abeca61e55688d8a68bbbde7a29d277e0366fa1b9e0c79b202/call-01.json",
-              "age_seconds": 12
+              "path": "api-calls/b226c644ff5a4f6f2da483d86ee87a458d76f8025dfa8c9f34f2a9a1a883809f/call-01.json",
+              "age_seconds": 28
             }
           ],
-          "artifact_age_seconds": 12
+          "artifact_age_seconds": 28
         },
         {
-          "model": "Claude-Haiku-4-5",
-          "case_id": "amd057",
-          "condition": "self_review",
+          "model": "gpt-5.5",
+          "case_id": "amd012",
+          "condition": "no_report",
           "inflight": [
             {
-              "path": "api-calls/01898e3c006fb26c762cc0a5cd5228986c0c7c2d99844d5cb76abc23f8c4895a/call-01.json",
-              "age_seconds": 11
+              "path": "api-calls/feb756a5c4d338f86b1d876ff3e61c88b8c95182e792ab39072c5b2cfc4b3b23/call-01.json",
+              "age_seconds": 21
             }
           ],
-          "artifact_age_seconds": 11
+          "artifact_age_seconds": 21
         },
         {
           "model": "Kimi-K3.1-Pro",
-          "case_id": "amd053",
+          "case_id": "amd037",
           "condition": "no_report",
-          "inflight": [
-            {
-              "path": "api-calls/29e23b3dd86cc2a8089dab488c3ad701416901d08441c509324dcd647a99631a/call-01.json",
-              "age_seconds": 22
-            }
-          ],
-          "artifact_age_seconds": 22
-        },
-        {
-          "model": "DeepSeek-V4-Pro",
-          "case_id": "amd054",
-          "condition": "no_report",
-          "inflight": [
-            {
-              "path": "api-calls/49f155a95f1603e053921a481afa59fef7498ca19a5d67357f189bfedf45fc5a/call-01.json",
-              "age_seconds": 18
-            }
-          ],
-          "artifact_age_seconds": 18
-        },
-        {
-          "model": "DeepSeek-V4-Pro",
-          "case_id": "amd054",
-          "condition": "one_response",
           "inflight": [],
-          "artifact_age_seconds": 12
+          "artifact_age_seconds": 4
         },
         {
-          "model": "Claude-Haiku-4-5",
-          "case_id": "amd058",
+          "model": "Kimi-K3.1-Pro",
+          "case_id": "amd037",
           "condition": "self_review",
           "inflight": [
             {
-              "path": "api-calls/27dc49e35a40699abff317835141d4c443bef3a8fd214688d10b9d0c78d4a804/call-01.json",
-              "age_seconds": 2
+              "path": "api-calls/7e078b41ee0c7a882ec170ca932e572ebbdf6746049ada8c40377fd327d82425/call-01.json",
+              "age_seconds": 7
             }
           ],
-          "artifact_age_seconds": 2
-        },
-        {
-          "model": "gpt-5.5",
-          "case_id": "amd054",
-          "condition": "self_review",
-          "inflight": [
-            {
-              "path": "api-calls/158f209f3417ecf68b5a4819e6b7446f6beefd504a78e83761ddc0bc7eb79dc6/call-01.json",
-              "age_seconds": 1
-            }
-          ],
-          "artifact_age_seconds": 1
+          "artifact_age_seconds": 7
         }
       ],
       "hardware": [
@@ -775,52 +685,6 @@
   ],
   "workers": [
     {
-      "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
-      "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957",
-      "gpus": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "checked": true,
-      "running": true,
-      "oom_killed": false,
-      "image_matches": true,
-      "driver_loaded": true,
-      "gpu": {
-        "0": {
-          "GPU use (%)": "0",
-          "GFX Activity": "1656850023",
-          "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13139968"
-        },
-        "1": {
-          "GPU use (%)": "0",
-          "GFX Activity": "2143522352",
-          "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13139968"
-        },
-        "2": {
-          "GPU use (%)": "0",
-          "GFX Activity": "1684962007",
-          "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13139968"
-        },
-        "3": {
-          "GPU use (%)": "0",
-          "GFX Activity": "1056329508",
-          "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13139968"
-        }
-      },
-      "processes": [
-        "PID                 ELAPSED             COMMAND",
-        "2601535             372802              sleep"
-      ],
-      "free_bytes": 9745943494656
-    },
-    {
       "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
       "container_id": "d527edaa9a62b3c407a65071b06e2d70109bf2aa65a18749e2f87496021dbb68",
       "gpus": [
@@ -837,41 +701,34 @@
       "gpu": {
         "0": {
           "GPU use (%)": "0",
-          "GFX Activity": "529735418",
+          "GFX Activity": "529992104",
           "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13144064"
+          "VRAM Total Used Memory (B)": "13090816"
         },
         "1": {
           "GPU use (%)": "0",
-          "GFX Activity": "422678924",
+          "GFX Activity": "422937615",
           "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13144064"
+          "VRAM Total Used Memory (B)": "13090816"
         },
         "2": {
           "GPU use (%)": "0",
-          "GFX Activity": "559776531",
+          "GFX Activity": "560074591",
           "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13144064"
+          "VRAM Total Used Memory (B)": "13090816"
         },
         "3": {
-          "GPU use (%)": "1",
-          "GFX Activity": "558227451",
+          "GPU use (%)": "0",
+          "GFX Activity": "558562734",
           "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "294821888"
+          "VRAM Total Used Memory (B)": "13090816"
         }
       },
       "processes": [
         "PID                 ELAPSED             COMMAND",
-        "2831219             4786                sleep",
-        "4088498             4                   timeout",
-        "4088534             3                   python3",
-        "4088573             3                   python3",
-        "4088738             2                   hipcc",
-        "4088741             2                   sh",
-        "4088742             2                   clang++",
-        "4088771             1                   clang-22"
+        "2831219             7859                sleep"
       ],
-      "free_bytes": 9745943494656
+      "free_bytes": 9663317803008
     },
     {
       "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
@@ -890,37 +747,34 @@
       "gpu": {
         "4": {
           "GPU use (%)": "0",
-          "GFX Activity": "967928247",
+          "GFX Activity": "968204363",
           "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13139968"
+          "VRAM Total Used Memory (B)": "13090816"
         },
         "5": {
           "GPU use (%)": "0",
-          "GFX Activity": "1850256654",
+          "GFX Activity": "1850542026",
           "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13139968"
+          "VRAM Total Used Memory (B)": "13090816"
         },
         "6": {
           "GPU use (%)": "0",
-          "GFX Activity": "1703380261",
+          "GFX Activity": "1703696597",
           "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "13139968"
+          "VRAM Total Used Memory (B)": "13090816"
         },
         "7": {
           "GPU use (%)": "0",
-          "GFX Activity": "1032748533",
+          "GFX Activity": "1033048333",
           "VRAM Total Memory (B)": "68702699520",
-          "VRAM Total Used Memory (B)": "475402240"
+          "VRAM Total Used Memory (B)": "13090816"
         }
       },
       "processes": [
         "PID                 ELAPSED             COMMAND",
-        "1704150             4788                sleep",
-        "2247559             12                  timeout",
-        "2247566             12                  python3",
-        "2247569             12                  python3"
+        "1704150             7861                sleep"
       ],
-      "free_bytes": 9745943494656
+      "free_bytes": 9663317803008
     }
   ],
   "issues": []

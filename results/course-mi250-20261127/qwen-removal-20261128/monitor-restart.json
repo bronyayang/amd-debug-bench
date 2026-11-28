@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-28T08:41:57.957960+00:00",
+  "status": "resumed_with_seven_model_selection",
+  "service": {
+    "MainPID": "88930",
+    "NRestarts": "0",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "source_commit": "1838989840e875ffd01f44924fef716ad926a771",
+  "source_sha256": {
+    "multi_model/watch.py": "339a9f330ec8b30e4541b62ffc4cdce58d50450f68e11e3eb80b3af0d8abbc63",
+    "multi_model/panel.py": "32e095e7450c6930beba533496d6724201531895f5d4b970aa62a5e6c25a619a"
+  },
+  "panel_sha256": "42ef6b9a3bc5bc31eca93762a7cf64285f26ae25421272620d231de764fda635",
+  "deadline_utc": "2026-11-29T19:50:42.719166+00:00",
+  "checkpoint": {
+    "utc": "2026-11-28T08:41:57.204418+00:00",
+    "health": "healthy",
+    "completed": 1833,
+    "scheduled": 2268,
+    "active": 6,
+    "projected_remaining_hours": 3.95,
+    "issues": []
+  }
+}

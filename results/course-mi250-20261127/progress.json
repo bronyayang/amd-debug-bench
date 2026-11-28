@@ -1,58 +1,38 @@
 {
-  "utc": "2026-11-28T07:36:28.513829+00:00",
-  "completed": 102,
+  "utc": "2026-11-28T08:42:22.243848+00:00",
+  "completed": 1187,
   "scheduled": 1620,
   "unscored": 0,
   "active": [
     {
-      "model": "DeepSeek-V4-Pro",
-      "case_id": "ch005",
+      "model": "gemini-3.8-flash",
+      "case_id": "amd060",
       "condition": "self_review"
     },
     {
       "model": "gemini-3.8-flash",
-      "case_id": "ch005",
-      "condition": "feedback"
-    },
-    {
-      "model": "Kimi-K3.1-Pro",
-      "case_id": "ch006",
-      "condition": "feedback"
-    },
-    {
-      "model": "Claude-Haiku-4-5",
-      "case_id": "ch006",
-      "condition": "feedback"
-    },
-    {
-      "model": "DeepSeek-V4-Pro",
-      "case_id": "ch006",
-      "condition": "feedback"
-    },
-    {
-      "model": "gemini-3.8-flash",
-      "case_id": "ch005",
-      "condition": "no_report"
+      "case_id": "amd061",
+      "condition": "one_response"
     },
     {
       "model": "gpt-5.5",
-      "case_id": "ch006",
+      "case_id": "amd012",
+      "condition": "no_report"
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "case_id": "amd037",
+      "condition": "self_review"
+    },
+    {
+      "model": "gpt-5.5",
+      "case_id": "amd012",
       "condition": "one_response"
     },
     {
       "model": "Kimi-K3.1-Pro",
-      "case_id": "ch006",
-      "condition": "self_review"
-    },
-    {
-      "model": "Claude-Haiku-4-5",
-      "case_id": "ch006",
-      "condition": "self_review"
-    },
-    {
-      "model": "gpt-5.5",
-      "case_id": "ch006",
-      "condition": "self_review"
+      "case_id": "amd038",
+      "condition": "no_report"
     }
   ],
   "errors": [],
@@ -62,221 +42,221 @@
       "model": "gpt-5.5",
       "condition": "no_report",
       "output_budget": 16384,
-      "completed": 6,
-      "passed": 6,
-      "proposals": 6,
-      "input_tokens": 13778,
-      "output_tokens": 24975,
+      "completed": 44,
+      "passed": 44,
+      "proposals": 44,
+      "input_tokens": 60086,
+      "output_tokens": 178434,
       "no_valid_submission": 0
     },
     {
       "model": "gpt-5.5",
       "condition": "one_response",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 5,
-      "proposals": 5,
-      "input_tokens": 64254,
-      "output_tokens": 16293,
+      "completed": 44,
+      "passed": 44,
+      "proposals": 44,
+      "input_tokens": 425655,
+      "output_tokens": 139664,
       "no_valid_submission": 0
     },
     {
       "model": "gpt-5.5",
       "condition": "self_review",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 5,
-      "proposals": 15,
-      "input_tokens": 213859,
-      "output_tokens": 44791,
+      "completed": 44,
+      "passed": 43,
+      "proposals": 132,
+      "input_tokens": 1389760,
+      "output_tokens": 275940,
       "no_valid_submission": 0
     },
     {
       "model": "gpt-5.5",
       "condition": "feedback",
       "output_budget": 16384,
-      "completed": 6,
-      "passed": 6,
-      "proposals": 6,
-      "input_tokens": 77009,
-      "output_tokens": 17754,
+      "completed": 45,
+      "passed": 45,
+      "proposals": 45,
+      "input_tokens": 434745,
+      "output_tokens": 94466,
       "no_valid_submission": 0
     },
     {
       "model": "gemini-3.8-flash",
       "condition": "no_report",
       "output_budget": 16384,
-      "completed": 4,
-      "passed": 0,
-      "proposals": 4,
-      "input_tokens": 11866,
-      "output_tokens": 63587,
-      "no_valid_submission": 4
+      "completed": 21,
+      "passed": 3,
+      "proposals": 21,
+      "input_tokens": 46485,
+      "output_tokens": 325291,
+      "no_valid_submission": 18
     },
     {
       "model": "gemini-3.8-flash",
       "condition": "one_response",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 2,
-      "proposals": 5,
-      "input_tokens": 90557,
-      "output_tokens": 61044,
-      "no_valid_submission": 3
+      "completed": 21,
+      "passed": 6,
+      "proposals": 21,
+      "input_tokens": 320078,
+      "output_tokens": 256634,
+      "no_valid_submission": 15
     },
     {
       "model": "gemini-3.8-flash",
       "condition": "self_review",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 5,
-      "proposals": 15,
-      "input_tokens": 298810,
-      "output_tokens": 139760,
-      "no_valid_submission": 0
+      "completed": 20,
+      "passed": 15,
+      "proposals": 60,
+      "input_tokens": 1006440,
+      "output_tokens": 495071,
+      "no_valid_submission": 5
     },
     {
       "model": "gemini-3.8-flash",
       "condition": "feedback",
       "output_budget": 16384,
-      "completed": 4,
-      "passed": 4,
-      "proposals": 10,
-      "input_tokens": 183585,
-      "output_tokens": 113912,
-      "no_valid_submission": 0
+      "completed": 21,
+      "passed": 18,
+      "proposals": 44,
+      "input_tokens": 676658,
+      "output_tokens": 472320,
+      "no_valid_submission": 3
     },
     {
       "model": "DeepSeek-V4-Pro",
       "condition": "no_report",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 1,
-      "proposals": 5,
-      "input_tokens": 12222,
-      "output_tokens": 40039,
-      "no_valid_submission": 3
+      "completed": 81,
+      "passed": 47,
+      "proposals": 81,
+      "input_tokens": 87306,
+      "output_tokens": 165432,
+      "no_valid_submission": 20
     },
     {
       "model": "DeepSeek-V4-Pro",
       "condition": "one_response",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 1,
-      "proposals": 5,
-      "input_tokens": 64458,
-      "output_tokens": 9858,
-      "no_valid_submission": 1
+      "completed": 81,
+      "passed": 47,
+      "proposals": 81,
+      "input_tokens": 712060,
+      "output_tokens": 107462,
+      "no_valid_submission": 15
     },
     {
       "model": "DeepSeek-V4-Pro",
       "condition": "self_review",
       "output_budget": 16384,
-      "completed": 4,
-      "passed": 2,
-      "proposals": 12,
-      "input_tokens": 251885,
-      "output_tokens": 79346,
+      "completed": 81,
+      "passed": 61,
+      "proposals": 243,
+      "input_tokens": 2748658,
+      "output_tokens": 493160,
+      "no_valid_submission": 10
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "condition": "feedback",
+      "output_budget": 16384,
+      "completed": 81,
+      "passed": 78,
+      "proposals": 127,
+      "input_tokens": 1287604,
+      "output_tokens": 170340,
       "no_valid_submission": 2
     },
     {
-      "model": "DeepSeek-V4-Pro",
-      "condition": "feedback",
-      "output_budget": 16384,
-      "completed": 5,
-      "passed": 4,
-      "proposals": 11,
-      "input_tokens": 178060,
-      "output_tokens": 28888,
-      "no_valid_submission": 0
-    },
-    {
       "model": "Kimi-K3.1-Pro",
       "condition": "no_report",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 5,
-      "proposals": 5,
-      "input_tokens": 12093,
-      "output_tokens": 43928,
-      "no_valid_submission": 0
-    },
-    {
-      "model": "Kimi-K3.1-Pro",
-      "condition": "one_response",
-      "output_budget": 16384,
-      "completed": 6,
-      "passed": 6,
-      "proposals": 6,
-      "input_tokens": 77092,
-      "output_tokens": 38316,
-      "no_valid_submission": 0
-    },
-    {
-      "model": "Kimi-K3.1-Pro",
-      "condition": "self_review",
-      "output_budget": 16384,
-      "completed": 5,
-      "passed": 5,
-      "proposals": 15,
-      "input_tokens": 215485,
-      "output_tokens": 69960,
-      "no_valid_submission": 0
-    },
-    {
-      "model": "Kimi-K3.1-Pro",
-      "condition": "feedback",
-      "output_budget": 16384,
-      "completed": 5,
-      "passed": 5,
-      "proposals": 5,
-      "input_tokens": 64542,
-      "output_tokens": 25881,
-      "no_valid_submission": 0
-    },
-    {
-      "model": "Claude-Haiku-4-5",
-      "condition": "no_report",
-      "output_budget": 16384,
-      "completed": 6,
-      "passed": 1,
-      "proposals": 6,
-      "input_tokens": 17276,
-      "output_tokens": 15158,
-      "no_valid_submission": 3
-    },
-    {
-      "model": "Claude-Haiku-4-5",
-      "condition": "one_response",
-      "output_budget": 16384,
-      "completed": 6,
-      "passed": 1,
-      "proposals": 6,
-      "input_tokens": 87482,
-      "output_tokens": 14444,
+      "completed": 70,
+      "passed": 69,
+      "proposals": 70,
+      "input_tokens": 82371,
+      "output_tokens": 315882,
       "no_valid_submission": 1
     },
     {
+      "model": "Kimi-K3.1-Pro",
+      "condition": "one_response",
+      "output_budget": 16384,
+      "completed": 70,
+      "passed": 70,
+      "proposals": 70,
+      "input_tokens": 656303,
+      "output_tokens": 242579,
+      "no_valid_submission": 0
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "condition": "self_review",
+      "output_budget": 16384,
+      "completed": 69,
+      "passed": 69,
+      "proposals": 207,
+      "input_tokens": 2072144,
+      "output_tokens": 506107,
+      "no_valid_submission": 0
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "condition": "feedback",
+      "output_budget": 16384,
+      "completed": 70,
+      "passed": 70,
+      "proposals": 70,
+      "input_tokens": 657843,
+      "output_tokens": 201207,
+      "no_valid_submission": 0
+    },
+    {
+      "model": "Claude-Haiku-4-5",
+      "condition": "no_report",
+      "output_budget": 16384,
+      "completed": 81,
+      "passed": 44,
+      "proposals": 81,
+      "input_tokens": 102073,
+      "output_tokens": 96365,
+      "no_valid_submission": 22
+    },
+    {
+      "model": "Claude-Haiku-4-5",
+      "condition": "one_response",
+      "output_budget": 16384,
+      "completed": 81,
+      "passed": 30,
+      "proposals": 81,
+      "input_tokens": 835053,
+      "output_tokens": 96813,
+      "no_valid_submission": 31
+    },
+    {
       "model": "Claude-Haiku-4-5",
       "condition": "self_review",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 4,
-      "proposals": 15,
-      "input_tokens": 256512,
-      "output_tokens": 37229,
-      "no_valid_submission": 0
+      "completed": 81,
+      "passed": 50,
+      "proposals": 243,
+      "input_tokens": 2807247,
+      "output_tokens": 278863,
+      "no_valid_submission": 14
     },
     {
       "model": "Claude-Haiku-4-5",
       "condition": "feedback",
       "output_budget": 16384,
-      "completed": 5,
-      "passed": 3,
-      "proposals": 9,
-      "input_tokens": 150659,
-      "output_tokens": 21134,
-      "no_valid_submission": 0
+      "completed": 81,
+      "passed": 66,
+      "proposals": 152,
+      "input_tokens": 1759711,
+      "output_tokens": 178322,
+      "no_valid_submission": 6
     }
   ]
 }
