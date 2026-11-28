@@ -1,4 +1,27 @@
-# Parallel Gateway model expansion
+# Eight-model course evaluation
+
+The active scope is **eight models on MI250 only**. The user reduced the full
+Gateway sweep to a course-sized comparison, then clarified that three models
+would be too few. Continue the original Sonnet/GPT-oss/Qwen experiment and five
+selected additions: GPT-5.5, Gemini 3.8 Flash, DeepSeek V4 Pro, Kimi K3.1 Pro,
+and Claude Haiku 4.5. The exact Gateway IDs and operational records are in the
+[course run](../results/course-mi250-20261127/README.md).
+
+The panel covers **81 tasks × four conditions × eight models = 2,592 episodes**.
+The five additions use ten concurrent episodes and the eight GPU evaluator slots
+already prepared on c11-08 and c11-23. Original Qwen continues separately on
+c11-23 GPUs 0–3. Preserve all completed outcomes, including unsuccessful repairs.
+
+```bash
+python3 -m multi_model.course status
+python3 -m multi_model.course audit
+```
+
+The course controller uses `python3 -m multi_model.course supervise` after its
+one-time freeze. Check live processes before any restart. **Do not restart the
+68-model sweep** or use its old commands below; those describe archived work.
+
+## Historical broad sweep (stopped)
 
 This extension runs the unchanged 81 WaveFix tasks and four information policies
 on additional Gateway deployments. The user requested as many models as possible

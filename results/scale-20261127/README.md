@@ -1,4 +1,13 @@
-# WaveFix catalog expansion — running
+# WaveFix catalog expansion — stopped
+
+**Stopped at the user's scope correction on November 28, 07:26 UTC.** The stop
+preserved 1,173 completed episodes and 41 interrupted API journals. The initial
+stop receipt refers to retaining only the original three models; the user's
+subsequent clarification selected a middle ground. The active
+[eight-model course run](../course-mi250-20261127/README.md) continues five chosen
+additions in a separate run, reusing 97 completed episodes and keeping all parent
+artifacts unchanged. The other model queues remain stopped. The records below
+describe historical checkpoints, not current running processes.
 
 The expansion launched on November 27, 2026 at 22:36 PST (November 28,
 06:36 UTC). It schedules **68 additional Gateway deployment IDs × 81 unchanged

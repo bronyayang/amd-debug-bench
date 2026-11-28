@@ -1,0 +1,3878 @@
+{
+  "checked_utc": "2026-11-28T07:28:18.594163+00:00",
+  "source": "Cached MI250 inventory; direct SSH occupancy only, no Conductor query",
+  "nodes": [
+    {
+      "id": "00aceebd-7203-4803-ba27-2009e8a94931",
+      "inventory_name": "smci250-ccs-aus-c10-03",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c10-03.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c10-03",
+      "checked_utc": "2026-11-28T07:28:11.474563+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 60.33720016479492,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 50.95647430419922,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 51.85649108886719,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 50.45500183105469,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 50.89116287231445,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 45.18042755126953,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 45.270294189453125,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 44.3192253112793,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 44.40883255004883,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "02f5d46e-f190-42b1-8268-50ae8980063e",
+      "inventory_name": "smci250-ccs-aus-c11-18",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c11-18.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c11-18",
+      "checked_utc": "2026-11-28T07:28:11.557446+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 363.80825424194336,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.015720367431640625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 45.055267333984375,
+          "use_percent": 8,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 7.9535675048828125,
+          "use_percent": 77,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.015720367431640625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01570892333984375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01570892333984375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01570892333984375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01570892333984375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "04f4c840-e0ec-47a0-82ec-89712307ddf4",
+      "inventory_name": "smci250-ccs-aus-c02-18",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c02-18.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c02-18.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "09c4e34c-fb3e-431f-b902-6e7bfd0b7bc1",
+      "inventory_name": "smci250-ccs-aus-c19-48",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c19-48.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c19-48",
+      "checked_utc": "2026-11-28T07:28:10.265723+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 715.9622192382812,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "0f464542-892f-4f87-823d-14a28d32055f",
+      "inventory_name": "smci250-ccs-aus-c09-38",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c09-38.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c09-38.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "15a99ff2-ed49-4b16-91d0-481e88471371",
+      "inventory_name": "smci250-ccs-aus-c24-13",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c24-13.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c24-13",
+      "checked_utc": "2026-11-28T07:28:11.599066+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 91.23698425292969,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0161895751953125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0161895751953125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0161895751953125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0161895751953125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 37.05183029174805,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 37.05193328857422,
+          "use_percent": 99,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.016178131103515625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.016178131103515625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "215d7717-a645-4bea-8420-e9fe2fe47e15",
+      "inventory_name": "smci250-ccs-aus-c10-33",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c10-33.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c10-33",
+      "checked_utc": "2026-11-28T07:28:11.817225+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 204.162109375,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "247c9119-ae32-4282-8f93-eccb42ecc489",
+      "inventory_name": "smci250-ccs-aus-c01-18",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c01-18.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c01-18",
+      "checked_utc": "2026-11-28T07:28:11.967545+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 27.47595977783203,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 44.376434326171875,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 45.17584228515625,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 45.24234390258789,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 44.3511962890625,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 62.460166931152344,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 62.46012878417969,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 62.396358489990234,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 62.396183013916016,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "2d444671-8906-4dcb-b037-f2279044952e",
+      "inventory_name": "smci250-ccs-aus-c10-08",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c10-08.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c10-08",
+      "checked_utc": "2026-11-28T07:28:11.145836+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 69.75397491455078,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 50.86506271362305,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 50.865272521972656,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 50.86659622192383,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 50.86495590209961,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 50.76844024658203,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 50.76899719238281,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 50.84116744995117,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 50.76860046386719,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "2f0449ca-a010-4fd1-93a1-a0b8b65a2b52",
+      "inventory_name": "smci250-ccs-aus-c21-03",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c21-03.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c21-03",
+      "checked_utc": "2026-11-28T07:28:10.956090+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 365.0202751159668,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 7.701526641845703,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012599945068359375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012599945068359375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012599945068359375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012599945068359375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012599945068359375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012599945068359375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012599945068359375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "3198b069-4eb4-4a9a-927b-a6d81dd6cfc6",
+      "inventory_name": "smci250-ccs-aus-c04-18",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c04-18.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c04-18.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "31c7d969-1ae3-4f89-b841-b4b6d4cb2fba",
+      "inventory_name": "smci250-ccs-aus-c14-03",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c14-03.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c14-03",
+      "checked_utc": "2026-11-28T07:28:11.861940+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 349.017032623291,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01331329345703125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01331329345703125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01331329345703125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01331329345703125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 57.38344955444336,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 57.22611999511719,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 52.45936584472656,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.013301849365234375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "31d5b423-49b3-48ee-ac3e-c2a23e648f60",
+      "inventory_name": "smci250-ccs-aus-c05-28",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c05-28.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c05-28",
+      "checked_utc": "2026-11-28T07:28:11.810305+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 70.1238899230957,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "31f0d51e-60c7-4a6a-ac32-e18243470d15",
+      "inventory_name": "smci250-ccs-aus-c20-48",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c20-48.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c20-48",
+      "checked_utc": "2026-11-28T07:28:11.791125+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 980.2539672851562,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 58.68079376220703,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 58.680633544921875,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 58.68112564086914,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 58.68083572387695,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 58.68106460571289,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 58.68106460571289,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 58.681087493896484,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 58.68086624145508,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "326201b6-362c-48d4-9a38-a4a6080e29e8",
+      "inventory_name": "smci250-ccs-aus-c15-38",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c15-38.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c15-38",
+      "checked_utc": "2026-11-28T07:28:12.165347+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 945.4808387756348,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012241363525390625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "3b2b80e9-4417-43e5-a6a9-cbaec8ef2807",
+      "inventory_name": "smci250-ccs-aus-c08-43",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c08-43.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c08-43.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "3bc02d95-560f-454b-8418-b5247162cc0f",
+      "inventory_name": "bp250-odcdh4-wbd1-a",
+      "pool": "MI250-Shared-BardPeak",
+      "ssh_host": "10.145.128.25",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": "| |   | |   |  |   |   | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@10.145.128.25: Permission denied (publickey).\n"
+    },
+    {
+      "id": "3e474b21-e09c-4a48-b3f4-fff3b1ad76b4",
+      "inventory_name": "smci250-ccs-aus-c11-48",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c11-48.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c11-48",
+      "checked_utc": "2026-11-28T07:28:12.536099+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 613.3431739807129,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "42ec821f-c260-4706-9276-414a2da927f5",
+      "inventory_name": "smci250-ccs-aus-c14-08",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c14-08.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c14-08",
+      "checked_utc": "2026-11-28T07:28:12.367122+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 0.0,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01221466064453125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "4662f684-865f-425e-b179-55fc3c4b68e0",
+      "inventory_name": "smci250-ccs-aus-c04-28",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c04-28.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c04-28.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "48ab81a6-a610-475f-88eb-5d9f5b27f4fe",
+      "inventory_name": "smci250-ccs-aus-c09-23",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c09-23.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c09-23.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "49b2a9ce-22b9-4ada-b6cb-b76d159a0328",
+      "inventory_name": "smci250-ccs-aus-c11-13",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c11-13.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c11-13.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "5262fb96-b955-413d-8fdb-f86a4cac33a4",
+      "inventory_name": "smci250-ccs-aus-c03-43",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c03-43.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c03-43",
+      "checked_utc": "2026-11-28T07:28:13.620361+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 765.4451217651367,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 57.1964225769043,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 57.20259475708008,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 57.198326110839844,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 57.26142883300781,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 57.50151824951172,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 57.53115463256836,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 57.4423713684082,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 57.501686096191406,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "53845bf4-11c1-4c10-82e5-1884ddca983f",
+      "inventory_name": "smci250-ccs-aus-c04-23",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c04-23.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c04-23.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "5843c70d-9378-4c6d-859b-5ec69507d726",
+      "inventory_name": "smci250-ccs-aus-c16-33",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c16-33.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c16-33",
+      "checked_utc": "2026-11-28T07:28:13.692769+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": false,
+        "writable": false,
+        "marker_exists": false
+      },
+      "home_free_gib": 241.0460433959961,
+      "gpus": {},
+      "gpu_error": "JSONDecodeError",
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "58b7481c-8694-4edc-ade9-417414cd9631",
+      "inventory_name": "smci250-ccs-aus-c17-03",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c17-03.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c17-03.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "58c426e1-48c2-4e54-8fc6-708206c7a42a",
+      "inventory_name": "smci250-ccs-aus-c02-28",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c02-28.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c02-28",
+      "checked_utc": "2026-11-28T07:28:13.840818+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 717.3309593200684,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 52.727394104003906,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 52.727474212646484,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 52.7270622253418,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 52.72755432128906,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 51.54668426513672,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 51.54680633544922,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 51.5473747253418,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 51.546897888183594,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "65413007-0e24-4fde-9fe2-21256c6ed17e",
+      "inventory_name": "smci250-ccs-aus-c08-38",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c08-38.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c08-38.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "67b8a90b-0294-402a-bee3-67ecca6e9900",
+      "inventory_name": "smci250-ccs-aus-c09-43",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c09-43.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c09-43.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "6cb60d27-af71-4680-b7e7-7676f0ccb057",
+      "inventory_name": "smci250-ccs-aus-c06-33",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c06-33.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c06-33.cs-aus.dcgpu",
+      "checked_utc": "2026-11-28T07:28:14.023912+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.3037109375
+      },
+      "home_free_gib": 96.41796875,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010467529296875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010467529296875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010467529296875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010467529296875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010467529296875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010467529296875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010467529296875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010467529296875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "72762d3a-b722-401b-887a-80bd271fa450",
+      "inventory_name": "smci250-ccs-aus-c24-48",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c24-48.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c24-48.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "79d63c31-2fc0-4623-a0a9-1c260516d5c1",
+      "inventory_name": "smci250-ccs-aus-c03-23",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c03-23.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c03-23.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "7c2321c7-b057-4ecd-a6c5-2fe2944f6bd7",
+      "inventory_name": "smci250-ccs-aus-c17-33",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c17-33.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c17-33.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "810c6ed8-a473-4473-b956-64bd1f1631d5",
+      "inventory_name": "smci250-ccs-aus-c09-13",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c09-13.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c09-13",
+      "checked_utc": "2026-11-28T07:28:14.719462+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 1035.8906364440918,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 57.126304626464844,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 57.12749481201172,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 57.075706481933594,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 57.126583099365234,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 57.98038864135742,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 57.94441223144531,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 57.92136764526367,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 57.943145751953125,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "84c21625-ad8d-4aa5-879a-62c40583fef1",
+      "inventory_name": "smci250-ccs-aus-c08-23",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c08-23.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c08-23",
+      "checked_utc": "2026-11-28T07:28:14.705516+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 267.25891494750977,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 53.639381408691406,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 53.639617919921875,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 53.51625442504883,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 53.63911437988281,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 51.57059097290039,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 51.5709342956543,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 51.636837005615234,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 51.57063674926758,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "8eaec099-741b-4895-ab07-7b6445edd232",
+      "inventory_name": "smci250-ccs-aus-c09-18",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c09-18.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c09-18",
+      "checked_utc": "2026-11-28T07:28:14.795883+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": false,
+        "writable": false,
+        "marker_exists": false
+      },
+      "home_free_gib": 28.581268310546875,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 51.3431282043457,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 51.28365707397461,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 51.3430290222168,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 51.3430061340332,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "90390b3f-77d9-4230-80f7-be06f6b535c0",
+      "inventory_name": "smci250-ccs-aus-c11-33",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c11-33.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c11-33.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "9138332f-0bc5-4588-ab82-1b7d45e442eb",
+      "inventory_name": "smci250-ccs-aus-c08-08",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c08-08.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c08-08.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "97a96c40-e7a6-45bb-864a-0e52f56f3848",
+      "inventory_name": "smci250-ccs-aus-c08-18",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c08-18.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c08-18",
+      "checked_utc": "2026-11-28T07:28:14.966488+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": false,
+        "writable": false,
+        "marker_exists": false
+      },
+      "home_free_gib": 649.2945289611816,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "9cc72126-2689-4f6e-956e-41ad2a5dd87a",
+      "inventory_name": "smci250-ccs-aus-c20-08",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c20-08.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c20-08",
+      "checked_utc": "2026-11-28T07:28:14.740488+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 850.3596992492676,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01218414306640625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01218414306640625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "9ff5c0f7-31be-4768-89b7-7ce3ee85dbf7",
+      "inventory_name": "smci250-ccs-aus-c15-23",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c15-23.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c15-23",
+      "checked_utc": "2026-11-28T07:28:15.171017+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 918.6522102355957,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "a0cce6ae-e2dc-4847-be0f-8cfcfb96f51d",
+      "inventory_name": "smci250-ccs-aus-c23-08",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c23-08.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": "nt by the remote host is\nSHA256:KvAU/uSoSvN/2Jm09wcTbU7uStnuEvyMUdY6MuPOdhE.\nPlease contact your system administrator.\nAdd correct host key in /home/shijyang/.ssh/known_hosts to get rid of this message.\nOffending ED25519 key in /home/shijyang/.ssh/known_hosts:25\n  remove with:\n  ssh-keygen -f '/home/shijyang/.ssh/known_hosts' -R 'smci250-ccs-aus-c23-08.cs-aus.dcgpu'\nHost key for smci250-ccs-aus-c23-08.cs-aus.dcgpu has changed and you have requested strict checking.\nHost key verification failed.\n"
+    },
+    {
+      "id": "a6462b49-83a3-4125-80ba-8503586e1f0e",
+      "inventory_name": "smci250-ccs-aus-c04-33",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c04-33.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c04-33.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "a9d3f066-9570-40ac-8151-469522e44ccb",
+      "inventory_name": "smci250-ccs-aus-c10-18",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c10-18.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c10-18",
+      "checked_utc": "2026-11-28T07:28:15.490282+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 459.1739730834961,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 34.023380279541016,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012866973876953125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 34.02337646484375,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 34.02334976196289,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 51.784523010253906,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 51.78614807128906,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 51.78655242919922,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 51.78520965576172,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card1"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "a9d65467-28b7-4722-b994-81a45021555d",
+      "inventory_name": "smci250-ccs-aus-c08-13",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c08-13.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c08-13.cs-aus.dcgpu",
+      "checked_utc": "2026-11-28T07:28:15.776051+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 96.41796875,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 37.16115188598633,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 37.16001510620117,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 37.097503662109375,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 37.159976959228516,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 37.09749984741211,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 37.160011291503906,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 37.16046905517578,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 37.15999984741211,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "afd5947f-074a-4a67-9722-54df1d01b3ee",
+      "inventory_name": "smci250-ccs-aus-c03-48",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c03-48.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c03-48",
+      "checked_utc": "2026-11-28T07:28:15.473858+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 93.56410217285156,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012607574462890625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012607574462890625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012607574462890625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 7.456050872802734,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01259613037109375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01259613037109375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01259613037109375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01259613037109375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "b641be7a-b563-4567-b917-a54638ad106d",
+      "inventory_name": "smci250-ccs-aus-c10-23",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c10-23.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c10-23.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "b8bf33eb-7485-413d-a808-cfeb4db4751d",
+      "inventory_name": "smci250-ccs-aus-c20-23",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c20-23.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c20-23",
+      "checked_utc": "2026-11-28T07:28:15.770757+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 457.6052436828613,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 59.25844192504883,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 59.258087158203125,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 59.070716857910156,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 59.25846862792969,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 59.07067108154297,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 59.25814437866211,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 59.25838851928711,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 59.258304595947266,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "bc6f8451-f0f7-4c48-97e1-1f1f67c7635b",
+      "inventory_name": "smci250-ccs-aus-c08-28",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c08-28.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c08-28.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "bd62bb18-2f17-46a1-bd48-16cb2acf9091",
+      "inventory_name": "smci250-ccs-aus-c09-48",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c09-48.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c09-48.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "bf57e0f8-27e3-4bf7-a830-c9c519a9e978",
+      "inventory_name": "smci250-ccs-aus-c19-28",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c19-28.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c19-28",
+      "checked_utc": "2026-11-28T07:28:15.822634+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 328.4765625,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 59.550071716308594,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 59.69840621948242,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 59.35690689086914,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 59.39445877075195,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 37.78361892700195,
+          "use_percent": 99,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.016155242919921875,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 59.44633865356445,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 59.1070671081543,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card5"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "bf7c3a64-bad8-4631-9d46-9e8c0f466a2e",
+      "inventory_name": "smci250-ccs-aus-c14-28",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c14-28.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c14-28",
+      "checked_utc": "2026-11-28T07:28:16.258966+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 474.39219665527344,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "c0554efd-e667-4f5e-a89f-e4f72c6641cc",
+      "inventory_name": "smci250-ccs-aus-c05-38",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c05-38.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c05-38.cs-aus.dcgpu",
+      "checked_utc": "2026-11-28T07:28:17.224745+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 613.9990348815918,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 51.679893493652344,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 51.69160461425781,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 51.6585807800293,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 51.66615295410156,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 51.57744216918945,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 51.680904388427734,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 51.583309173583984,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 51.58906555175781,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "c12a8ce7-164c-482b-a3ff-6ccb651295f9",
+      "inventory_name": "smci250-ccs-aus-c01-48",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c01-48.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c01-48.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "c1eb489b-a345-4d48-b782-877eb83962e2",
+      "inventory_name": "smci250-ccs-aus-c09-03",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c09-03.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c09-03.cs-aus.dcgpu",
+      "checked_utc": "2026-11-28T07:28:17.372828+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 96.41796875,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01218414306640625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012180328369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "c3b8ad8c-f83c-4890-aa8d-91cd890bedbf",
+      "inventory_name": "smci250-ccs-aus-c11-03",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c11-03.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c11-03.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "c9a36131-53eb-405f-b6de-7351d5aa937c",
+      "inventory_name": "smci250-ccs-aus-c09-08",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c09-08.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c09-08",
+      "checked_utc": "2026-11-28T07:28:17.382857+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 104.35966491699219,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 57.44509506225586,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 57.552860260009766,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 57.45294189453125,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 57.57595443725586,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 57.65962600708008,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 57.636688232421875,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 57.65178680419922,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 57.681461334228516,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "d3462673-c571-4648-ae08-ee19b22f9305",
+      "inventory_name": "smci250-ccs-aus-c14-38",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c14-38.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c14-38",
+      "checked_utc": "2026-11-28T07:28:16.896295+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 160.6152229309082,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 58.97693634033203,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 58.773780822753906,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 24.413684844970703,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 36.847312927246094,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 7.883445739746094,
+          "use_percent": 78,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0181884765625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 57.91001510620117,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 58.26500701904297,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card5"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "d65b03f1-78b2-4706-9ddd-606c89ec2658",
+      "inventory_name": "smci250-ccs-aus-c11-08",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c11-08",
+      "checked_utc": "2026-11-28T07:28:16.968959+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 11.353099822998047,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012195587158203125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012195587158203125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012195587158203125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012195587158203125,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "d6c91851-b234-49ef-a6b5-e46328b5bcc3",
+      "inventory_name": "smci250-ccs-aus-c02-48",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c02-48.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c02-48.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "dbb322fe-fe6f-4100-b2fd-4d3b07856ce1",
+      "inventory_name": "smci250-ccs-aus-c10-13",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c10-13.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c10-13",
+      "checked_utc": "2026-11-28T07:28:17.353064+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 269.2970848083496,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0102386474609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010227203369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010227203369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010227203369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.010227203369140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx9010",
+          "type": "AMD INSTINCT MI250 (MCM) OAM AC MBA"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "e1c7722d-1d24-4b8d-beb5-05daef7f2988",
+      "inventory_name": "smci250-ccs-aus-c05-43",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c05-43.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c05-43.cs-aus.dcgpu",
+      "checked_utc": "2026-11-28T07:28:17.592555+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 243.05409240722656,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "e463d073-93cc-4c1b-ab35-8f6535ba1f12",
+      "inventory_name": "smci250-ccs-aus-c02-38",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c02-38.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c02-38",
+      "checked_utc": "2026-11-28T07:28:17.599266+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 47.382415771484375,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 37.44346237182617,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 37.42585754394531,
+          "use_percent": 85,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.018894195556640625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.018894195556640625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 44.92771911621094,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01888275146484375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01888275146484375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01888275146484375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card2",
+        "card3",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "eba85b4f-bbef-44c9-a5b5-99b5224abb8f",
+      "inventory_name": "smci250-ccs-aus-c06-38",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c06-38.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": "t by the remote host is\nSHA256:eEQVnXi6qhHkk8TysXr7N9V1Iig6wFVajMmw5Fu50LA.\nPlease contact your system administrator.\nAdd correct host key in /home/shijyang/.ssh/known_hosts to get rid of this message.\nOffending ED25519 key in /home/shijyang/.ssh/known_hosts:116\n  remove with:\n  ssh-keygen -f '/home/shijyang/.ssh/known_hosts' -R 'smci250-ccs-aus-c06-38.cs-aus.dcgpu'\nHost key for smci250-ccs-aus-c06-38.cs-aus.dcgpu has changed and you have requested strict checking.\nHost key verification failed.\n"
+    },
+    {
+      "id": "ee8873d2-55e8-45e4-a2d5-889734422584",
+      "inventory_name": "smci250-ccs-aus-c19-38",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c19-38.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c19-38",
+      "checked_utc": "2026-11-28T07:28:17.777195+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 95.48467636108398,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 45.222267150878906,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 7.40765380859375,
+          "use_percent": 66,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 44.23468780517578,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.012668609619140625,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01265716552734375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.01265716552734375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 44.18516159057617,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 44.183921813964844,
+          "use_percent": 100,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card3",
+        "card4",
+        "card5"
+      ],
+      "ssh_status": "success"
+    },
+    {
+      "id": "f0b0cbaf-7256-43e5-b12c-f04df1f55a73",
+      "inventory_name": "smci250-ccs-aus-c03-28",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c03-28.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c03-28.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "f326b695-4406-4b37-94ca-2d4e08d78e78",
+      "inventory_name": "smci250-ccs-aus-c08-33",
+      "pool": "MI250-AusCS-Shared",
+      "ssh_host": "smci250-ccs-aus-c08-33.cs-aus.dcgpu",
+      "ssh_status": "failed",
+      "exit_code": 255,
+      "error": " | |  |  | |_____\\\n|___| |___|||| |___| |___| |___|  | O | O | |  |  |        \\\n           |||                    |___|___| |  |__|         )\n___________|||______________________________|______________/\n           |||                                        /--------\n-----------'''---------------------------------------'\n\nFor other help resources please visit https://conductor.amd.com/docs\n\nChecking authorization now...\nshijyang@smci250-ccs-aus-c08-33.cs-aus.dcgpu: Permission denied (publickey).\n"
+    },
+    {
+      "id": "f411181e-a704-41c8-860d-6240225bb100",
+      "inventory_name": "smci250-ccs-aus-c02-33",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c02-33.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c02-33",
+      "checked_utc": "2026-11-28T07:28:18.331837+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 214.47206497192383,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 51.42978286743164,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 51.43027114868164,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 51.476593017578125,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 51.38499069213867,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 51.807525634765625,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 51.8074836730957,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 51.86777877807617,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 51.86592102050781,
+          "use_percent": 0,
+          "idle": false,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [],
+      "ssh_status": "success"
+    },
+    {
+      "id": "fd626242-4fcc-4558-baa2-3cfef479e8a5",
+      "inventory_name": "smci250-ccs-aus-c11-23",
+      "pool": "MI250X-AIG-SW-Models",
+      "ssh_host": "smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+      "hostname": "smci250-ccs-aus-c11-23",
+      "checked_utc": "2026-11-28T07:28:18.302144+00:00",
+      "uid": 14104,
+      "shared_storage": {
+        "path": "/mnt/groupstorage/primus-safe-k8s/shijyang/mpo-mi250",
+        "exists": true,
+        "writable": true,
+        "marker_exists": true,
+        "free_gib": 9077.4609375
+      },
+      "home_free_gib": 654.5980567932129,
+      "gpus": {
+        "card0": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card1": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card2": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card3": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card4": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card5": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card6": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        },
+        "card7": {
+          "total_gib": 63.984375,
+          "used_gib": 0.0121917724609375,
+          "use_percent": 0,
+          "idle": true,
+          "arch": "gfx90a",
+          "type": "AMD Instinct MI250X/MI250"
+        }
+      },
+      "observed_idle_devices": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "card7"
+      ],
+      "ssh_status": "success"
+    }
+  ],
+  "note": "Idle means <256 MiB VRAM and zero instantaneous utilization; this does not establish an allocation. Selected workers receive a separate container/workload check."
+}

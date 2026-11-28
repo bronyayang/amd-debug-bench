@@ -1,0 +1,296 @@
+{
+  "utc": "2026-11-28T07:26:25.986809+00:00",
+  "status": "cancelled_by_user_scope",
+  "reason": "User requested limiting work to the course project. Stop the 68-model expansion; retain the original three-model, 81-task, four-condition MI250 experiment.",
+  "stopped_supervisor": 74435,
+  "stopped_driver": 74436,
+  "completed_episodes_preserved": 1173,
+  "last_progress_completed": 1168,
+  "last_progress_active": [
+    {
+      "model": "Phi-4-reasoning",
+      "case_id": "ch002",
+      "condition": "one_response"
+    },
+    {
+      "model": "Llama-4-Maverick-17B",
+      "case_id": "ch002",
+      "condition": "feedback"
+    },
+    {
+      "model": "Llama-4-Maverick-17B",
+      "case_id": "ch002",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-4-neon",
+      "case_id": "ch004",
+      "condition": "self_review"
+    },
+    {
+      "model": "Kimi-K2.7-Code",
+      "case_id": "ch005",
+      "condition": "feedback"
+    },
+    {
+      "model": "Grok-4.6",
+      "case_id": "ch002",
+      "condition": "feedback"
+    },
+    {
+      "model": "gpt-5.2-codex",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "Claude-Fable-5",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "case_id": "ch003",
+      "condition": "no_report"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "case_id": "ch005",
+      "condition": "feedback"
+    },
+    {
+      "model": "Kimi-K2.6",
+      "case_id": "ch005",
+      "condition": "feedback"
+    },
+    {
+      "model": "Kimi-K2.7-Code",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "Grok-4.7",
+      "case_id": "ch002",
+      "condition": "one_response"
+    },
+    {
+      "model": "Grok-4.6",
+      "case_id": "ch003",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-4-argon",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "gpt-5.1-codex",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "gpt-5.2",
+      "case_id": "ch005",
+      "condition": "feedback"
+    },
+    {
+      "model": "gpt-5-codex",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "gpt-5.2-codex",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "gpt-5.1-codex-max",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "gpt-5",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Llama-8B",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "GPT-oss-120B",
+      "case_id": "ch005",
+      "condition": "one_response"
+    },
+    {
+      "model": "Claude-Fable-5",
+      "case_id": "ch005",
+      "condition": "one_response"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "case_id": "ch003",
+      "condition": "self_review"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "Claude-Opus-5-5",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "gpt-5.3-chat",
+      "case_id": "ch005",
+      "condition": "feedback"
+    },
+    {
+      "model": "gpt-5.4",
+      "case_id": "ch005",
+      "condition": "one_response"
+    },
+    {
+      "model": "gpt-5-chat",
+      "case_id": "ch005",
+      "condition": "feedback"
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "case_id": "ch005",
+      "condition": "one_response"
+    },
+    {
+      "model": "gpt-4.1",
+      "case_id": "ch005",
+      "condition": "feedback"
+    },
+    {
+      "model": "Claude-Opus-4-6",
+      "case_id": "ch005",
+      "condition": "self_review"
+    },
+    {
+      "model": "Claude-Sonnet-5",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "Claude-Opus-5",
+      "case_id": "ch005",
+      "condition": "no_report"
+    },
+    {
+      "model": "gpt-5-mini",
+      "case_id": "ch006",
+      "condition": "one_response"
+    },
+    {
+      "model": "gpt-6-astra",
+      "case_id": "ch006",
+      "condition": "no_report"
+    },
+    {
+      "model": "Claude-Fable-5-1",
+      "case_id": "ch006",
+      "condition": "self_review"
+    },
+    {
+      "model": "gpt-5-nano",
+      "case_id": "ch006",
+      "condition": "no_report"
+    },
+    {
+      "model": "gemini-4-neon",
+      "case_id": "ch004",
+      "condition": "no_report"
+    }
+  ],
+  "uncertain_interrupted_call_records": [
+    "episodes/self_review/gemini-4-argon-fedcf067/ch005/api-calls/c3ca80c372ce862f9327b24279ca857a8d94125a7c84a156cc7ae60db4103ba7/call-01.json",
+    "episodes/self_review/gemini-4-carbon-06dfe89e/ch003/api-calls/e95793b85fca4ccbf9bf2878f38d3b263020d337606d7ab76cc8faed715b08b4/call-01.json",
+    "episodes/self_review/gemini-3-5-flash-lite-37a58c16/ch005/api-calls/c8113d510d5cee5b56bc998275bdbca40c3dd78a602e94ae8313cb319590c60a/call-01.json",
+    "episodes/self_review/gpt-5-2-codex-8ebfb0eb/ch005/api-calls/31aaed7f18798ab19683d6230b034307a532f3db055a7d4fe45bb9e4d486f4a5/call-01.json",
+    "episodes/self_review/DeepSeek-R1-Distill-Llama-8B-22fc6030/ch005/api-calls/84852b202a29ce0c1e37be1175ed55c120ce24e0866e649c27c471df6dcbfa33/call-01.json",
+    "episodes/self_review/Kimi-K2-7-Code-0880ca0f/ch005/api-calls/b6a8a055a3f111b3524d03a5c686ef45c0fff568593ff89e0ae5679b5f1433a9/call-01.json",
+    "episodes/self_review/Llama-4-Maverick-17B-20cb45b4/ch002/api-calls/b403e7853953ea454d1a498ae3083ffc3947cb10b1aed9bb03151062d0383e30/call-02.json",
+    "episodes/self_review/DeepSeek-V4-Pro-9db5201c/ch005/api-calls/31aaed7f18798ab19683d6230b034307a532f3db055a7d4fe45bb9e4d486f4a5/call-01.json",
+    "episodes/self_review/gemini-3-7-flash-4aa2768e/ch005/api-calls/31aaed7f18798ab19683d6230b034307a532f3db055a7d4fe45bb9e4d486f4a5/call-01.json",
+    "episodes/self_review/DeepSeek-V4-Flash-25ff2f3e/ch006/api-calls/16b354e863aa210af75267c56a6c8af669152f99f21604fa689d0dcf44615fe4/call-01.json",
+    "episodes/self_review/Grok-4-6-2283360d/ch003/api-calls/e95793b85fca4ccbf9bf2878f38d3b263020d337606d7ab76cc8faed715b08b4/call-01.json",
+    "episodes/self_review/gpt-5-b0a9d642/ch005/api-calls/f833ede73f66d365d3af755a7a5cf4c70bc307144bdb68a33edacccd0bff1785/call-01.json",
+    "episodes/self_review/gpt-5-1-codex-max-d8eef280/ch005/api-calls/31aaed7f18798ab19683d6230b034307a532f3db055a7d4fe45bb9e4d486f4a5/call-01.json",
+    "episodes/self_review/Claude-Fable-5-1-5c28a29a/ch006/api-calls/16b354e863aa210af75267c56a6c8af669152f99f21604fa689d0dcf44615fe4/call-01.json",
+    "episodes/self_review/gemini-3-6-flash-cf27b68e/ch005/api-calls/7464d7f504791e56d74899a9796ee69ba7168c725c2194a302ef2b0645b23063/call-01.json",
+    "episodes/self_review/gemini-4-hydrogen-b5f21e2a/ch005/api-calls/0fcd8398a27aebb30411b5fe03b2145ea281947dafcbd56e793343015cbccd5d/call-01.json",
+    "episodes/self_review/gemini-4-neon-4e194029/ch004/api-calls/edc7004dece5ca79fa16781aee3904d46fa3af345b25c027090237ad7b6add96/call-01.json",
+    "episodes/self_review/Claude-Opus-4-6-6b4b2d23/ch005/api-calls/31aaed7f18798ab19683d6230b034307a532f3db055a7d4fe45bb9e4d486f4a5/call-01.json",
+    "episodes/one_response/Phi-4-reasoning-277e0202/ch002/api-calls/f1cf9c3ab624acfd2867abde5d0898dc9c003949de0cdbd46df4f216f67cc828/call-03.json",
+    "episodes/one_response/Grok-4-7-b15e44a2/ch002/api-calls/f1cf9c3ab624acfd2867abde5d0898dc9c003949de0cdbd46df4f216f67cc828/call-01.json",
+    "episodes/one_response/gpt-5-mini-f6a6fd96/ch006/api-calls/041a4c2a3f5fce148f0761c7aa51bf5531a92eb12af8f482c810b6c80f7a3f4b/call-01.json",
+    "episodes/one_response/GPT-6-2-Sol-ce9bab61/ch006/api-calls/041a4c2a3f5fce148f0761c7aa51bf5531a92eb12af8f482c810b6c80f7a3f4b/call-01.json",
+    "episodes/one_response/gpt-6-luna-9a7e60cd/ch006/api-calls/041a4c2a3f5fce148f0761c7aa51bf5531a92eb12af8f482c810b6c80f7a3f4b/call-01.json",
+    "episodes/one_response/Claude-Opus-4-5-7d487a07/ch006/api-calls/041a4c2a3f5fce148f0761c7aa51bf5531a92eb12af8f482c810b6c80f7a3f4b/call-01.json",
+    "episodes/feedback/Kimi-K2-7-Code-0880ca0f/ch005/api-calls/317b7d46f6b620588ec7755aab975c6323af229869e7f92585d999c2294ca575/call-01.json",
+    "episodes/feedback/Llama-4-Maverick-17B-20cb45b4/ch002/api-calls/1c94490f2a7fe4ea89a21a7b31c87e8df2f5e78a7be513f614198aa1fc8883ae/call-02.json",
+    "episodes/feedback/gemini-3-8-flash-319034f3/ch005/api-calls/c08cb403103b9a7641a3f0320f53106fcdcc4057ffb2fc5caa030989674cac0d/call-01.json",
+    "episodes/feedback/Grok-4-6-2283360d/ch002/api-calls/619dc5e649c37370ac1ee816991fe4e90e59f97800178346881f4b4ab0a6b86f/call-01.json",
+    "episodes/feedback/Kimi-K2-6-e6f6c7f1/ch005/api-calls/fc807c80090b58732acd2c80d200bed78379c65476933df3e43f62dc58d7786e/call-01.json",
+    "episodes/no_report/gemini-4-carbon-06dfe89e/ch003/api-calls/9165f64dde03d25fcf73e5595bced4b5ce119cc8ab6b5532e669f8b5a18f93f5/call-01.json",
+    "episodes/no_report/gpt-5-codex-87061d35/ch005/api-calls/9c54eda149f1c726a292665bea4c3d49cb1d654a82e46e7541093a63b4057a02/call-01.json",
+    "episodes/no_report/GPT-6-2-Astra-062f78e9/ch006/api-calls/ad14a108f8130bc962c1ec449af065d2b6c02bbbb58db4384c1a251df2473f3e/call-01.json",
+    "episodes/no_report/gemini-3-5-flash-855faba1/ch005/api-calls/9c54eda149f1c726a292665bea4c3d49cb1d654a82e46e7541093a63b4057a02/call-01.json",
+    "episodes/no_report/gemini-3-8-flash-319034f3/ch005/api-calls/9c54eda149f1c726a292665bea4c3d49cb1d654a82e46e7541093a63b4057a02/call-01.json",
+    "episodes/no_report/gpt-5-1-codex-c5f9e7e9/ch005/api-calls/9c54eda149f1c726a292665bea4c3d49cb1d654a82e46e7541093a63b4057a02/call-01.json",
+    "episodes/no_report/gpt-6-astra-576a599a/ch006/api-calls/ad14a108f8130bc962c1ec449af065d2b6c02bbbb58db4384c1a251df2473f3e/call-01.json",
+    "episodes/no_report/Claude-Opus-5-ba1ba4c0/ch005/api-calls/9c54eda149f1c726a292665bea4c3d49cb1d654a82e46e7541093a63b4057a02/call-01.json",
+    "episodes/no_report/gemini-4-hydrogen-b5f21e2a/ch005/api-calls/9c54eda149f1c726a292665bea4c3d49cb1d654a82e46e7541093a63b4057a02/call-01.json",
+    "episodes/no_report/gemini-4-neon-4e194029/ch004/api-calls/b4b1975ad1a699e0677e25c73e0f580d5f68ecaac6b441e22eca8c5304b093fe/call-01.json",
+    "episodes/no_report/Claude-Sonnet-5-741c68ef/ch005/api-calls/9c54eda149f1c726a292665bea4c3d49cb1d654a82e46e7541093a63b4057a02/call-01.json",
+    "episodes/no_report/gpt-5-nano-6c132517/ch006/api-calls/ad14a108f8130bc962c1ec449af065d2b6c02bbbb58db4384c1a251df2473f3e/call-01.json"
+  ],
+  "partially_written_records": [],
+  "policy": "Keep all artifacts. Interrupted calls may have been billed and remain unscored; do not automatically retry or resume this expansion. Original Qwen controller untouched."
+}

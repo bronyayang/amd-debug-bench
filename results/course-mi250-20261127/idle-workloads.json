@@ -1,0 +1,288 @@
+{
+  "utc": "2026-11-28T07:30:16.897693+00:00",
+  "nodes": [
+    {
+      "node": "smci250-ccs-aus-c19-48",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "394d664c7880d9c34b3955e5ed14e5aaffbd361e60c3f931ea31a7c7ded025de",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        },
+        {
+          "id": "8194e4d921d9d70fa65cf093e9954be4a04e9831c6c3bc5ae1e5bb7af85b32f1",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c10-33",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "726a4710c4a7d9738665a2a17b9f6e176833f5cda0ceb44013e85fb0165b5c18",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        },
+        {
+          "id": "598913bd7edb6a043c8895b8eeb6c35e9ac7fae235393addb899aef8c2de18b1",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c05-28",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "46db6671c7398687fabae41c9d6924548a549aa64f1f0ee5ab1a0473a21f397a",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        },
+        {
+          "id": "b6893e506a765ff5e0ef0a2322c9591147cbc1b5c43f857e8772d67decb20823",
+          "name": "/shisaxen-qwenve",
+          "gpu_capable": true
+        },
+        {
+          "id": "b40c042adf0d810b15ffb818bb961ff9787d2c39a4b5238166687faab3cff9da",
+          "name": "/shisaxen-flux2",
+          "gpu_capable": true
+        },
+        {
+          "id": "d43d765e1b0bf53793a448554a06ca212d12e0e193e20776b60516bfe611abad",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c15-38",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "1128b4e297471cec3428252976920bab17814b1949e2aa720413e903abeb0b2e",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        },
+        {
+          "id": "0c9b6ac6374344016eaa7d9179e95e70e2b53d14efa7c3ae3a7294cb8c792b90",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c11-48",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "0ba7e4775e5abc94783d3c303ad24e128c3c3cb9b5eac50d2f5fc2655280d7b6",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        },
+        {
+          "id": "08c0b7466ce61b4acb21cccea9160ed6f2ee19461fbccc855e6f6d0fcbbd9104",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c14-08",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "ce644599894ca471b5183f6a36d1ebb3de80993e13d9a918540a1f168c932034",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        },
+        {
+          "id": "6066b259e7bdab95a1d566ab22caa599b9e889003379c5f94ccd80b93e1a9d26",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c06-33",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "7704b89b0bf784e6edb6afae8dfce04a3ce294ab0c99b35e9ac372e4ab16113a",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c08-18",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "f2ca0ea626b0562e2ecc23f7f63938caed7d1abea71cd8d54f338dd9a537e211",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        },
+        {
+          "id": "cc78f8e93b91ade9e56637eb2120fec506530256344e3cde6c429e0bf447560b",
+          "name": "/beszel-agent",
+          "gpu_capable": true
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c20-08",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "ff1c8c557c2262aae7d62f6bb0ea0e00302ff0c94afe4b3b5b90747d49ef7647",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c15-23",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "aedd144df55635462f038c1a3bb1e98276cb9ab69d56c75aea967dbfe5f6f9a3",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        },
+        {
+          "id": "7ef1e69dda7ddc7625658a95d058716ee04b475384a9658dcda2b0d0050187ce",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c14-28",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "bfaac7d413fe90f6f4ed653d560ad13ee01b02efeee8ed662010b8d6cf2d7116",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        },
+        {
+          "id": "781deb94bc99673cee08438d9716513fe6db9f8f25b32a4d84e6f4fe35dca6b5",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c09-03",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "694d14eba9c509bdb677a5281403d00a5f7c568e0efc85831b8d6f1760801906",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        },
+        {
+          "id": "862a2bac855317129877d28b222149599770a60133a623c7b0b706f868898a1d",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c11-08",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "d527edaa9a62b3c407a65071b06e2d70109bf2aa65a18749e2f87496021dbb68",
+          "name": "/wavefix-scale-20261127-c11-08-g0",
+          "gpu_capable": true
+        },
+        {
+          "id": "0610a37558f7ad0843f3847dc8feaabae537446f5a5fab2e67b29e567f935889",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c10-13",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "ae8b8cfb19dea15b070afd05ac1431ad2aeaea03437694548a903a94ab27c0ed",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        },
+        {
+          "id": "485eb155ed1a7ded76c2752e26cc55788ce2daeef14aee5d5227ad9b8f7c785e",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c05-43",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "c909144da8040a6b88f7df2c1fb23f01726774223dc7cd77929d648f2f23ac4c",
+          "name": "/s1c-dense-queue-snapshot-groupstorage-c05-43-v2",
+          "gpu_capable": false
+        },
+        {
+          "id": "68b734468571afed528abea506aca930103e3aa0faac8ebabed7459f181fa287",
+          "name": "/s1c-general-qwen-oci-backup-groupstorage-c05-43-20261105-bbr-v1",
+          "gpu_capable": false
+        }
+      ],
+      "kfd_processes": []
+    },
+    {
+      "node": "smci250-ccs-aus-c11-23",
+      "status": "checked",
+      "containers": [
+        {
+          "id": "293e995c1791b6b18be9ccb852ac5ee50d642956ffc662d0c0c811b53f636d6a",
+          "name": "/wavefix-scale-20261127-c11-23-g4",
+          "gpu_capable": true
+        },
+        {
+          "id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957",
+          "name": "/wavefix-ablation-20261123-r3",
+          "gpu_capable": true
+        },
+        {
+          "id": "3996663c056925b608b562d560b5b3a57b2521634a560809e792f1f54ed32457",
+          "name": "/node-exporter.service",
+          "gpu_capable": false
+        },
+        {
+          "id": "da26e17ef06ae4e7c903b52a10c5e4ed44cb5df6efece8636b0e7521aa9532b1",
+          "name": "/tremez-grpo",
+          "gpu_capable": true
+        }
+      ],
+      "kfd_processes": []
+    }
+  ],
+  "note": "Observed workload state only. GPU-idle nodes with GPU-capable containers or visible KFD processes are not counted as empty."
+}
