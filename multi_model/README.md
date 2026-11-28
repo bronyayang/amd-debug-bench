@@ -23,9 +23,10 @@ kernel repairs, and they do not prevent smaller compatible tasks from being trie
 All 38 enabled, cached-by-this-discovery MI350-family SSH checks failed; one
 diagnostic explicitly confirmed rejection of the saved public key. Conductor
 eligibility does not establish live SSH access. SPUR's existing Burst queue is
-constrained, and no prior job was stopped or repurposed. An asynchronous question
-asks for the working MI350 SSH configuration. The launched fallback uses the
-existing MI250 environment, with numerical results kept on that architecture:
+constrained, and no prior job was stopped or repurposed. The user subsequently
+instructed **not to use MI350 for this project**. That resolves the earlier SSH
+question; do not pursue MI350 access or migration for WaveFix. Evaluation uses
+the existing MI250 environment:
 
 - c11-08 GPUs 0–3: `wavefix-scale-20261127-c11-08-g0`
 - c11-23 GPUs 4–7: `wavefix-scale-20261127-c11-23-g4`

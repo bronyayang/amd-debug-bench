@@ -5,7 +5,12 @@ The expansion launched on November 27, 2026 at 22:36 PST (November 28,
 tasks × four information policies = 22,032 episodes**. The original three-model
 experiment is reused; its unfinished Qwen queue continues independently.
 
-**Latest verified checkpoint: 06:56 UTC — 165 completed episodes and 48 active.**
+The [full model roster and progress snapshot](model-status-20261127.md) records
+**1,091/22,032 new episodes completed and 48 active at 07:23 UTC**, alongside
+755/972 completed in the original panel. Three endpoints are paused after
+repeated API failures; other queues continue. Hardware is MI250 only.
+
+**Audited recovery checkpoint: 06:56 UTC — 165 completed episodes and 48 active.**
 The controller resumed after a truncated HTTP response exposed a missing
 transport-error handler. The continuation preserves all 123 earlier completed
 episodes and 1,797 artifacts, retains the same eight GPU workers, and adds no
@@ -29,9 +34,9 @@ retries retain their history. These are progress counts, not a model ranking.
 The new controller allows 48 concurrent episodes, at most two per model, with
 eight GPU evaluators. Both new evaluators passed 396 combined validation
 invocations using the original image, source and header hashes, and MI250 device
-identity. MI350 access remains unresolved: all 38 enabled eligible-node SSH
-checks failed, and an explicit diagnostic confirmed rejection of the saved
-public key on one node. The running expansion therefore uses MI250.
+identity. Initial MI350 access checks failed. The user subsequently instructed
+**not to use MI350 for this project**, so the evaluation stays on MI250 and the
+earlier MI350 credential question is closed.
 
 The first audit covers **57 completed episodes**, **85 proposals**, and **2,592
 GPU test invocations**, including final reports from all eight evaluator slots.

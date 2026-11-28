@@ -1,0 +1,606 @@
+{
+  "updated_utc": "2026-11-28T07:23:51.485722+00:00",
+  "new_completed": 1091,
+  "new_scheduled": 22032,
+  "active_new": 48,
+  "unscored_rejections": 13,
+  "transport_failed_episodes": 21,
+  "paused_models": [
+    "DeepSeek-R1-Distill-Qwen-14B",
+    "GLM-5.3-Flash",
+    "Phi-4-reasoning"
+  ],
+  "new_models": [
+    {
+      "model": "Claude-Sonnet-5",
+      "completed": 15,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Sonnet-4-6",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Sonnet-4-5",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Opus-5-5",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "Claude-Opus-5",
+      "completed": 15,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "Claude-Opus-4-8",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Opus-4-6",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "Claude-Opus-4-5",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5.5",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5.4",
+      "completed": 17,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5.2",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-5.1",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-5",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-4.1",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "GPT-6.2-Astra",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "GPT-6.2-Sol",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "GPT-6.1-Terra",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-6-luna",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-6-sol",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-6-astra",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5.3-chat",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5.4-mini",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-5.4-nano",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-5.3-codex",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-4o",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5-chat",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5-codex",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-5-mini",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5-nano",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gpt-5.1-codex",
+      "completed": 17,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-5.1-codex-max",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gpt-5.2-codex",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "GPT-oss-120B",
+      "completed": 17,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Haiku-5-5",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Fable-5-2",
+      "completed": 15,
+      "scheduled": 324,
+      "active": 2,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Fable-5-1",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Fable-5",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Grok-4.7",
+      "completed": 2,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Grok-4.6",
+      "completed": 6,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Claude-Haiku-4-5",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Grok-4.3",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Phi-4",
+      "completed": 5,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 4096,
+      "state": "running"
+    },
+    {
+      "model": "gemini-4-neon",
+      "completed": 12,
+      "scheduled": 324,
+      "active": 2,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "completed": 9,
+      "scheduled": 324,
+      "active": 2,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gemini-4-argon",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "completed": 0,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "paused"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "completed": 17,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "Phi-4-reasoning",
+      "completed": 1,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "paused"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "completed": 18,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Kimi-K2.7-Code",
+      "completed": 17,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Gemma-4-31B",
+      "completed": 17,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "completed": 19,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "queued"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "completed": 17,
+      "scheduled": 324,
+      "active": 2,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "Kimi-K2.6",
+      "completed": 16,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "DeepSeek-Coder-6.7B",
+      "completed": 16,
+      "scheduled": 324,
+      "active": 2,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Llama-8B",
+      "completed": 17,
+      "scheduled": 324,
+      "active": 1,
+      "output_budget": 16384,
+      "state": "running"
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Qwen-14B",
+      "completed": 0,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "paused"
+    },
+    {
+      "model": "Llama-4-Maverick-17B",
+      "completed": 1,
+      "scheduled": 324,
+      "active": 2,
+      "output_budget": 16384,
+      "state": "running"
+    }
+  ],
+  "original_updated_utc": "2026-11-28T07:22:59.326496+00:00",
+  "original_completed": 755,
+  "original_scheduled": 972,
+  "original_models": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "completed": 324,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "complete"
+    },
+    {
+      "model": "GPT-oss-20B",
+      "completed": 324,
+      "scheduled": 324,
+      "active": 0,
+      "output_budget": 16384,
+      "state": "complete"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "completed": 107,
+      "scheduled": 324,
+      "active": 2,
+      "output_budget": 16384,
+      "state": "running"
+    }
+  ],
+  "total_completed": 1846,
+  "total_scheduled": 23004,
+  "new_model_families": {
+    "Claude": 13,
+    "GPT": 29,
+    "Grok": 3,
+    "Phi": 2,
+    "Gemini": 9,
+    "Kimi": 3,
+    "DeepSeek": 6,
+    "GLM": 1,
+    "Gemma": 1,
+    "Llama": 1
+  },
+  "hardware": "MI250 only by user instruction",
+  "progress_sha256": "6399bdfc8cb7781c4b54f872cd56c5f9601c2c73c09a326ca2996cae793f931e",
+  "original_progress_sha256": "3e281d3db0cad0e5de0ce9d5a4c8de14f79188a8cc997be6e189adeae3fc711f",
+  "note": "Counts are episodes, not distinct tasks. Each model has 81 tasks x four policies. Gateway IDs are deployment labels. API errors are not scored kernel-repair failures."
+}
