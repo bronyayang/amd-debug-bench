@@ -98,6 +98,9 @@ def audit_episode(path, tasks, max_tokens, transport_attempts=3, gpu_slots=8):
 
 def audit(run):
     config, tasks = verify(run)
+    if (run / 'recoveries/http-response-r1/ledger.json').exists():
+        from multi_model.resume_r1 import verify as verify_recovery
+        verify_recovery(run)
     jobs = json.loads((run / 'schedule.json').read_text())
     expected = {(j['condition'], model_slug(j['model']), j['case_id']): j for j in jobs}
     assert len(expected) == len(jobs)

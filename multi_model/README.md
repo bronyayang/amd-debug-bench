@@ -81,3 +81,24 @@ response histories, feedback boundaries, candidate hashes, scored test sets,
 three GPU repeats, evaluator slots, and request-attempt limits. Its artifact
 hashes cover completed episodes only; partial results and API rejections remain
 separate. The live counts are a progress report, not a model ranking.
+
+The first controller exposed an uncaught `http.client.IncompleteRead` from a
+truncated API response. Its outer supervisor was stopped while the driver was
+allowed to finish all already-dispatched requests, retaining the same GPU
+containers. The recorded `http-response-r1` continuation uses
+`multi_model.resume_r1` to classify HTTP response exceptions as transport
+failures. It does not change the frozen runtime files, prompts, tests, proposal
+limits, or model settings. It preserves all completed artifacts and grants no
+additional transport attempts. Proven ended requests have their original
+pre-send records archived before their journals are closed as API errors;
+unknown inflight requests still block recovery.
+
+After a prepared R1 continuation, use its supervisor for subsequent launches:
+
+```bash
+python3 -m multi_model.resume_r1 supervise
+```
+
+Never launch this concurrently with another controller. The recovery ledger
+and source hashes are checked before and after execution, and the read-only
+audit also verifies preservation of every artifact recorded by that ledger.
