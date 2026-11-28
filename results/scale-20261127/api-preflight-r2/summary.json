@@ -1,0 +1,154 @@
+{
+  "catalog_sha256": "bf487b30c5a8c072e268c103db9c065f64c2fad2ed6906fe7d64a00d88dd1620",
+  "purpose": "Connectivity only, no benchmark tasks or repair scoring.",
+  "scheduled": 7,
+  "checked": 7,
+  "usable": 2,
+  "results": [
+    {
+      "model": "gpt-5",
+      "protocol": "chat",
+      "utc": "2026-11-28T06:25:46.153303+00:00",
+      "max_output_tokens": 16384,
+      "status": "api_error",
+      "usable": false,
+      "error": "Model endpoint returned HTTP 426.",
+      "type": "ModelError",
+      "elapsed_seconds": 5.910288715997012
+    },
+    {
+      "model": "gpt-5-mini",
+      "protocol": "chat",
+      "utc": "2026-11-28T06:25:46.152764+00:00",
+      "max_output_tokens": 16384,
+      "status": "completed",
+      "response": {
+        "content": "OK",
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 10
+        },
+        "finish_reason": "stop",
+        "provider_usage": {
+          "completion_tokens": 10,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 6,
+            "engine_ttft_ms": 29,
+            "engine_ttlt_ms": 304,
+            "pre_inference_ms": 79,
+            "service_tbt_ms": 6,
+            "service_ttft_ms": 242,
+            "service_ttlt_ms": 511,
+            "user_visible_ttft_ms": 162
+          },
+          "prompt_tokens": 11,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 21
+        },
+        "model": "gpt-5-mini-2025-08-07",
+        "id": "chatcmpl-Ep6AUC23AoNrtOBN5KutZmm3CTog6",
+        "system_fingerprint": null
+      },
+      "usable": true,
+      "elapsed_seconds": 1.2308777200014447
+    },
+    {
+      "model": "gpt-5-nano",
+      "protocol": "chat",
+      "utc": "2026-11-28T06:25:46.154593+00:00",
+      "max_output_tokens": 16384,
+      "status": "completed",
+      "response": {
+        "content": "OK",
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 10
+        },
+        "finish_reason": "stop",
+        "provider_usage": {
+          "completion_tokens": 10,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 4,
+            "engine_ttft_ms": 20,
+            "engine_ttlt_ms": 174,
+            "pre_inference_ms": 73,
+            "service_tbt_ms": 4,
+            "service_ttft_ms": 131,
+            "service_ttlt_ms": 279,
+            "user_visible_ttft_ms": 58
+          },
+          "prompt_tokens": 11,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 21
+        },
+        "model": "gpt-5-nano-2025-08-07",
+        "id": "chatcmpl-Ep6AUxlEsseQ3ne5PFK4nLqs1d2XO",
+        "system_fingerprint": null
+      },
+      "usable": true,
+      "elapsed_seconds": 1.04013001700514
+    },
+    {
+      "model": "o1-mini",
+      "protocol": "chat",
+      "utc": "2026-11-28T06:25:46.154195+00:00",
+      "max_output_tokens": 16384,
+      "status": "api_error",
+      "usable": false,
+      "error": "Model endpoint returned HTTP 410.",
+      "type": "ModelError",
+      "elapsed_seconds": 6.436223319004057
+    },
+    {
+      "model": "o3",
+      "protocol": "chat",
+      "utc": "2026-11-28T06:25:46.155968+00:00",
+      "max_output_tokens": 16384,
+      "status": "api_error",
+      "usable": false,
+      "error": "Model endpoint returned HTTP 410.",
+      "type": "ModelError",
+      "elapsed_seconds": 6.490350813997793
+    },
+    {
+      "model": "o3-pro",
+      "protocol": "responses",
+      "utc": "2026-11-28T06:25:46.156271+00:00",
+      "max_output_tokens": 16384,
+      "status": "api_error",
+      "usable": false,
+      "error": "Model endpoint returned HTTP 410.",
+      "type": "ModelError",
+      "elapsed_seconds": 6.159494988998631
+    },
+    {
+      "model": "o4-mini",
+      "protocol": "chat",
+      "utc": "2026-11-28T06:25:46.157742+00:00",
+      "max_output_tokens": 16384,
+      "status": "api_error",
+      "usable": false,
+      "error": "Model endpoint returned HTTP 410.",
+      "type": "ModelError",
+      "elapsed_seconds": 6.287650088001101
+    }
+  ]
+}

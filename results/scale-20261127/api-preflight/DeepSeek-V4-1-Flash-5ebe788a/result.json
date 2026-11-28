@@ -1,0 +1,32 @@
+{
+  "model": "DeepSeek-V4.1-Flash",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:26.404562+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 9,
+      "completion_tokens": 2
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 9,
+      "completion_tokens": 2,
+      "total_tokens": 11,
+      "reasoning_tokens": 0,
+      "audio_prompt_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "model": "default",
+    "id": "0929a91517f74361aaa5a1dfbf0a59e8",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 0.9696790180023527
+}

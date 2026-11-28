@@ -1,0 +1,11 @@
+{
+  "model": "o3",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:25:46.155968+00:00",
+  "max_output_tokens": 16384,
+  "status": "api_error",
+  "usable": false,
+  "error": "Model endpoint returned HTTP 410.",
+  "type": "ModelError",
+  "elapsed_seconds": 6.490350813997793
+}

@@ -1,0 +1,44 @@
+{
+  "model": "gpt-5.3-chat",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:19.491962+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 10
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "completion_tokens": 10,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+        "engine_tbt_ms": 16,
+        "engine_ttft_ms": 75,
+        "engine_ttlt_ms": 324,
+        "pre_inference_ms": 72,
+        "service_tbt_ms": 16,
+        "service_ttft_ms": 347,
+        "service_ttlt_ms": 591,
+        "user_visible_ttft_ms": 275
+      },
+      "prompt_tokens": 11,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      },
+      "total_tokens": 21
+    },
+    "model": "gpt-chat-latest",
+    "id": "chatcmpl-Ep66CvtJBOBMawcGaygGnzlVrNdTS",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 1.724419817001035
+}

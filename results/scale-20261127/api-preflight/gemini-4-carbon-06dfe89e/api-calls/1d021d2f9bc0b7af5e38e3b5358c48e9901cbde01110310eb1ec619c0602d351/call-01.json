@@ -1,0 +1,41 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:25.212277+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 36,
+      "completion_tokens": 53
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 36,
+      "completion_tokens": 5,
+      "total_tokens": 41,
+      "promptTokenCount": 36,
+      "candidatesTokenCount": 5,
+      "totalTokenCount": 89,
+      "trafficType": "ON_DEMAND",
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 36
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5
+        }
+      ],
+      "thoughtsTokenCount": 48
+    },
+    "model": "gemini-4-carbon",
+    "id": "chatcmpl-cada24c85ef84fa581c2879931031af6",
+    "system_fingerprint": null
+  },
+  "seconds": 20.084955193000496
+}

@@ -1,0 +1,28 @@
+{
+  "model": "GLM-5.3-Flash",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:26.667950+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 17,
+      "completion_tokens": 25
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 17,
+      "total_tokens": 42,
+      "completion_tokens": 25,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "model": "glm-5.3-flash",
+    "id": "chatcmpl-8f56cf05e6f108ee",
+    "system_fingerprint": "vllm-0.29.1rc1.dev187+gaf1c01499-tp2-e9ca6928"
+  },
+  "usable": true,
+  "elapsed_seconds": 1.2497253420006018
+}

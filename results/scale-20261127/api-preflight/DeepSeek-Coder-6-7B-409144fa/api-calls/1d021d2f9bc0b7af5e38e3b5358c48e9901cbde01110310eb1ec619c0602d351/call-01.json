@@ -1,0 +1,25 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:29.019463+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK\n",
+    "usage": {
+      "prompt_tokens": 74,
+      "completion_tokens": 3
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 74,
+      "total_tokens": 77,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null
+    },
+    "model": "griffin-deepseek-coder-6.7b-instruct-amd-preview-9600",
+    "id": "chatcmpl-25500c10ade449995a462a3d03a6f552",
+    "system_fingerprint": null
+  },
+  "seconds": 2.4224815769994166
+}

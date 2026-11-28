@@ -1,0 +1,29 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:27.122542+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 9,
+      "completion_tokens": 2
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 9,
+      "completion_tokens": 2,
+      "total_tokens": 11,
+      "reasoning_tokens": 0,
+      "audio_prompt_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "model": "default",
+    "id": "47edd19371b141328b20cbc2d1154517",
+    "system_fingerprint": null
+  },
+  "seconds": 0.9483004089997848
+}

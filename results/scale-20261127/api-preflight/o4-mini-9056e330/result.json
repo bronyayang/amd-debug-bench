@@ -1,0 +1,10 @@
+{
+  "model": "o4-mini",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:30.581396+00:00",
+  "status": "api_error",
+  "usable": false,
+  "error": "Model endpoint returned HTTP 410.",
+  "type": "ModelError",
+  "elapsed_seconds": 5.950006142003986
+}

@@ -1,0 +1,32 @@
+{
+  "model": "Kimi-K3.1-Pro",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:25.620010+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 40
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 40,
+      "total_tokens": 130,
+      "reasoning_tokens": 29,
+      "audio_prompt_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 29
+      }
+    },
+    "model": "Kimi-K3.1",
+    "id": "chatcmpl-6b0a72e71b03f25856bf82c8",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 2.5003417959960643
+}

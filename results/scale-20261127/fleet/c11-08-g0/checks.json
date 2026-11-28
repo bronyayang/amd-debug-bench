@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "amd001",
+    "variant": "healthy",
+    "expected_behavior": true,
+    "invocations": 27
+  },
+  {
+    "case_id": "amd001",
+    "variant": "faulty",
+    "expected_behavior": true,
+    "invocations": 27
+  },
+  {
+    "case_id": "amd065",
+    "variant": "healthy",
+    "expected_behavior": true,
+    "invocations": 30
+  },
+  {
+    "case_id": "amd065",
+    "variant": "faulty",
+    "expected_behavior": true,
+    "invocations": 30
+  },
+  {
+    "case_id": "ch007",
+    "variant": "healthy",
+    "expected_behavior": true,
+    "invocations": 42
+  },
+  {
+    "case_id": "ch007",
+    "variant": "faulty",
+    "expected_behavior": true,
+    "invocations": 42
+  }
+]

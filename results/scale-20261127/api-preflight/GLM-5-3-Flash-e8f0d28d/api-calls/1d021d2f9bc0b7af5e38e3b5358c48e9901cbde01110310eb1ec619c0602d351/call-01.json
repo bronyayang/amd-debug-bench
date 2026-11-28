@@ -1,0 +1,28 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:26.670322+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 17,
+      "completion_tokens": 25
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 17,
+      "total_tokens": 42,
+      "completion_tokens": 25,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "model": "glm-5.3-flash",
+    "id": "chatcmpl-8f56cf05e6f108ee",
+    "system_fingerprint": "vllm-0.29.1rc1.dev187+gaf1c01499-tp2-e9ca6928"
+  },
+  "seconds": 1.2466581230037264
+}

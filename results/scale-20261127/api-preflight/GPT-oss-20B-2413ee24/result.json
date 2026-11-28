@@ -1,0 +1,25 @@
+{
+  "model": "GPT-oss-20B",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:22.815893+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 70,
+      "completion_tokens": 56
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 70,
+      "total_tokens": 126,
+      "completion_tokens": 56,
+      "prompt_tokens_details": null
+    },
+    "model": "openai/gpt-oss-20b",
+    "id": "chatcmpl-499c913cf57df6b1db948ae3058a9c86",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 2.334085813999991
+}

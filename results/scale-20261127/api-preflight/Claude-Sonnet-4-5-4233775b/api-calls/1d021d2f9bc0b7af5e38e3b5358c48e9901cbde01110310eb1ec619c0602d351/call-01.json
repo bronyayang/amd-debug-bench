@@ -1,0 +1,32 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:17.066977+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 4
+    },
+    "finish_reason": "end_turn",
+    "provider_usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "model": "claude-sonnet-4-5-20250929",
+    "id": "msg_011ChUqsfFHXLJ4EyDWnyK6T",
+    "system_fingerprint": null
+  },
+  "seconds": 1.2805846170012956
+}

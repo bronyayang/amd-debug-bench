@@ -1,0 +1,33 @@
+{
+  "model": "Claude-Fable-5-2",
+  "protocol": "anthropic",
+  "utc": "2026-11-28T06:21:23.351855+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 18,
+      "completion_tokens": 64
+    },
+    "finish_reason": "end_turn",
+    "provider_usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 64,
+      "output_tokens_details": {
+        "thinking_tokens": 60
+      },
+      "speed": "standard"
+    },
+    "model": "claude-fable-5-2",
+    "id": "msg_vrtx_011ChUqtB8PDAGhgtC1VVNgq",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 3.315700632003427
+}

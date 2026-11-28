@@ -1,0 +1,26 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:28.826231+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 13,
+      "completion_tokens": 65
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 13,
+      "completion_tokens": 65,
+      "total_tokens": 78,
+      "reasoning_tokens": 63,
+      "audio_prompt_tokens": 0
+    },
+    "model": "Kimi-K2.6",
+    "id": "eac3045e08dd4a9986bab22882d350e5",
+    "system_fingerprint": null
+  },
+  "seconds": 1.7539224110005307
+}

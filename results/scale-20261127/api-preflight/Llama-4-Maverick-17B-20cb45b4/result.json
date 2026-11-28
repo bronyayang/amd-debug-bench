@@ -1,0 +1,25 @@
+{
+  "model": "Llama-4-Maverick-17B",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:29.517250+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK.",
+    "usage": {
+      "prompt_tokens": 15,
+      "completion_tokens": 3
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 15,
+      "total_tokens": 18,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null
+    },
+    "model": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+    "id": "chatcmpl-b4b3cf30bdaeb77878a107b1418ff2d1",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 0.7334188949971576
+}

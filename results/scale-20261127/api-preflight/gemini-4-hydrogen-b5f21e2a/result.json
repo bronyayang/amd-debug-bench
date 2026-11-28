@@ -1,0 +1,41 @@
+{
+  "model": "gemini-4-hydrogen",
+  "protocol": "chat_stream",
+  "utc": "2026-11-28T06:21:25.367436+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 36,
+      "completion_tokens": 65
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 36,
+      "completion_tokens": 5,
+      "total_tokens": 41,
+      "promptTokenCount": 36,
+      "candidatesTokenCount": 5,
+      "totalTokenCount": 101,
+      "trafficType": "ON_DEMAND",
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 36
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5
+        }
+      ],
+      "thoughtsTokenCount": 60
+    },
+    "model": "gemini-4-hydrogen",
+    "id": "chatcmpl-b2953bdf2daf4929991c7b353586cb1a",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 1.3146086480046506
+}

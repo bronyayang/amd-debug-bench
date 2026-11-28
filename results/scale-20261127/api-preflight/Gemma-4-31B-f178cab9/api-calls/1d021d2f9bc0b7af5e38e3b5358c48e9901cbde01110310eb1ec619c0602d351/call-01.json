@@ -1,0 +1,25 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:28.124804+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 18,
+      "completion_tokens": 2
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 18,
+      "total_tokens": 20,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null
+    },
+    "model": "google/gemma-4-31b-it",
+    "id": "chatcmpl-29da4008b747c7713f35ac3456d9eacd",
+    "system_fingerprint": "vllm-0.21.1rc1.dev157+gbde560ed6-tp2-5f535cdd"
+  },
+  "seconds": 0.6537966160030919
+}

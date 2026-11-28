@@ -1,0 +1,24 @@
+{
+  "request_sha256": "5f441f33624df091a7c19b3658a822e07706a73b4c1fb88f79e0b6cb80155ae9",
+  "status": "completed",
+  "utc": "2026-11-28T06:25:53.419018+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK.",
+    "usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 3
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 3,
+      "total_tokens": 15
+    },
+    "model": "phi4",
+    "id": "chatcmpl-c68f8133-d9ce-407b-891b-c19cc6fbf0fb",
+    "system_fingerprint": null
+  },
+  "seconds": 0.9043397929999628
+}

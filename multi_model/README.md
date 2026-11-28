@@ -1,0 +1,71 @@
+# Parallel Gateway model expansion
+
+This extension runs the unchanged 81 WaveFix tasks and four information policies
+on additional Gateway deployments. The user requested as many models as possible
+and parallel GPU execution. The original Sonnet/GPT/Qwen run remains untouched;
+its saved outcomes and still-running Qwen queue are referenced, not resampled.
+
+The November 27 catalog advertises 75 text-generation entries. Four endpoints
+(`o1-mini`, `o3`, `o3-pro`, `o4-mini`) returned HTTP 410 in both connectivity
+passes. They remain listed as unavailable, without repair scores. GPT-5 responds
+intermittently and is included under the bounded retry policy. The expansion
+therefore schedules **68 additional models × 81 tasks × four conditions = 22,032
+episodes**, alongside the three existing models. Gateway IDs are deployment
+labels and do not prove distinct underlying weights.
+
+The primary condition retains the 16,384-output-token limit and provider defaults.
+Phi-4 rejects that limit because its entire context is only 16,384 tokens. Its
+separate 4,096-output-token condition is explicitly labeled; do not pool it into
+claims about models under the primary budget. Requests that exceed an endpoint's
+context or are otherwise rejected remain unscored. They do not count as failed
+kernel repairs, and they do not prevent smaller compatible tasks from being tried.
+
+All 38 enabled, cached-by-this-discovery MI350-family SSH checks failed; one
+diagnostic explicitly confirmed rejection of the saved public key. Conductor
+eligibility does not establish live SSH access. SPUR's existing Burst queue is
+constrained, and no prior job was stopped or repurposed. An asynchronous question
+asks for the working MI350 SSH configuration. The launched fallback uses the
+existing MI250 environment, with numerical results kept on that architecture:
+
+- c11-08 GPUs 0–3: `wavefix-scale-20261127-c11-08-g0`
+- c11-23 GPUs 4–7: `wavefix-scale-20261127-c11-23-g4`
+
+The original Qwen evaluator continues on c11-23 GPUs 0–3. Each new container has
+48 GiB RAM, 16 CPUs, no network, and a seven-day maximum lifetime. Both match
+the original 73 image layers, 468 source hashes, 384 backend headers, Torch/HIP
+versions and public GPU identity. Each passed six healthy/faulty checks spanning
+compact/operator/pipeline tasks, for **396 validation invocations** in total.
+This validates numerical evaluation; timings across concurrent nodes are not
+presented as model or kernel performance comparisons.
+
+The local controller allows **48 active episodes globally and two per model**,
+with fair rotation across model queues. Eight GPU slots are leased one request
+at a time. API credentials remain in the controller's environment. Models receive
+the same public task files and policy prompts, without browsing, private sources,
+or hidden-test feedback. Completed responses, including empty outputs, and
+unsuccessful repairs are replayed on restart.
+
+Every API call is journaled before sending. Each pending request has at most
+three transport attempts, without resetting on restart. Uncertain inflight calls
+block replay. Three consecutive transport-failed episodes pause that model;
+other models continue. A GPU/integrity failure stops new global scheduling and
+retains responses. Cleanup touches only the exact recorded containers after
+their processes have drained.
+
+Run artifacts are in `runs/scale-20261127/`; published launch, hardware, protocol,
+catalog and live summary files are in `results/scale-20261127/`. Preparation and
+launch are explicit, separately recorded operations:
+
+```bash
+python3 -m multi_model.run freeze
+python3 -m multi_model.run supervise
+```
+
+Do not rerun `freeze`, change frozen sources, remove API journals, or restart
+while a supervisor is active. Use the network-enabled context for API/SSH and
+process checks; the restricted sandbox cannot see detached outside processes.
+
+Inspect `supervisor.json` and `progress.json`, then verify live processes. The
+summary reports scored completions, unscored rejections, model pauses, active
+requests, and counts by model/policy/budget. All generated patches and request,
+response, GPU and token records remain in the run directory for later analysis.

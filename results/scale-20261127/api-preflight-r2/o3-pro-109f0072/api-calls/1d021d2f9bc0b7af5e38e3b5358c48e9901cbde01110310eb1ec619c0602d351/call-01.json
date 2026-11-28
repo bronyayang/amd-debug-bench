@@ -1,0 +1,9 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "api_error",
+  "utc": "2026-11-28T06:25:46.163289+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "error": "Model endpoint returned HTTP 410.",
+  "seconds": 0.5836708179995185
+}

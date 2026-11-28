@@ -1,0 +1,38 @@
+{
+  "model": "Grok-4.3",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:24.910051+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 9,
+      "completion_tokens": 1
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 9,
+      "completion_tokens": 1,
+      "total_tokens": 243,
+      "audio_prompt_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 4,
+        "audio_tokens": 0,
+        "text_tokens": 9,
+        "image_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 233,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "num_sources_used": 0
+    },
+    "model": "grok-4.3",
+    "id": "2cf375f7-573e-4700-8601-69cea435c213",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 2.209512672998244
+}

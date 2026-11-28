@@ -1,0 +1,20 @@
+[
+  {
+    "model": "gpt-5",
+    "status": "completed"
+  },
+  {
+    "model": "gpt-5-mini",
+    "status": "completed"
+  },
+  {
+    "model": "gpt-5-nano",
+    "status": "completed"
+  },
+  {
+    "model": "Phi-4",
+    "status": 400,
+    "error_code": "400",
+    "message": "Generate one or more predicted (chat) completions by AzureOpenAI returned BadRequest. Reason: {\"object\":\"error\",\"message\":\"This model's maximum context length is 16384 tokens. However, you requested 16396 tokens (12 in the messages, 16384 in the completion). Please reduce the length of the messages or completion.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400} | Details: {\"error\":{\"code\":\"Bad Request\",\"message\":\"{\\u0022object\\u0022:\\u0022error\\u0022,\\u0022message\\u0022:\\u0022This model\\u0027s maximum context length is 16384 tokens. However, you requested 16396 tokens (12 in the messages, 16384 in the completion). Please reduce the length of the messages or completion.\\u0022,\\u0022type\\u0022:\\u0022BadRequestError\\u0022,\\u0022param\\u0022:null,\\u0022code\\u0022:400}\",\"status\":400}}"
+  }
+]

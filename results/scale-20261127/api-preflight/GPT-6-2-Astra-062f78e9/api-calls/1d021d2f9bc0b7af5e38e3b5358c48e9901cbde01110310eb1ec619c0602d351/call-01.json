@@ -1,0 +1,45 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:18.325375+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 4
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "completion_tokens": 4,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+        "engine_tbt_ms": 17,
+        "engine_ttft_ms": 643,
+        "engine_ttlt_ms": 727,
+        "pre_inference_ms": 63,
+        "service_tbt_ms": 20,
+        "service_ttft_ms": 1125,
+        "service_ttlt_ms": 1204,
+        "user_visible_ttft_ms": 1062
+      },
+      "prompt_tokens": 11,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "total_tokens": 15
+    },
+    "model": "gpt-6.2-astra-2026-11-17",
+    "id": "chatcmpl-Ep66B7BlOn1S5zHYlzEcV61HA31nt",
+    "system_fingerprint": null
+  },
+  "seconds": 2.0060394089960027
+}

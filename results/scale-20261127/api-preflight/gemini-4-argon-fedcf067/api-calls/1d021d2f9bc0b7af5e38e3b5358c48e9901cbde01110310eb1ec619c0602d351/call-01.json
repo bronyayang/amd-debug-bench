@@ -1,0 +1,40 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:25.629482+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 36,
+      "completion_tokens": 5
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 36,
+      "completion_tokens": 5,
+      "total_tokens": 41,
+      "promptTokenCount": 36,
+      "candidatesTokenCount": 5,
+      "totalTokenCount": 41,
+      "trafficType": "ON_DEMAND",
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 36
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5
+        }
+      ]
+    },
+    "model": "gemini-4-argon",
+    "id": "chatcmpl-103989a9ff3c4f978f2224cb1bfaf9da",
+    "system_fingerprint": null
+  },
+  "seconds": 3.8868416889963555
+}

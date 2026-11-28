@@ -1,0 +1,38 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:24.302121+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 9,
+      "completion_tokens": 1
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 9,
+      "completion_tokens": 1,
+      "total_tokens": 32,
+      "audio_prompt_tokens": 0,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0,
+        "text_tokens": 9,
+        "image_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 22,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "num_sources_used": 0
+    },
+    "model": "grok-4.7",
+    "id": "cc2c375c-47a3-48a4-8031-e62eedae6800",
+    "system_fingerprint": null
+  },
+  "seconds": 1.3195663759979652
+}

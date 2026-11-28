@@ -1,0 +1,10 @@
+{
+  "model": "gpt-5-mini",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:20.666609+00:00",
+  "status": "api_error",
+  "usable": false,
+  "error": "Model endpoint returned HTTP 426.",
+  "type": "ModelError",
+  "elapsed_seconds": 6.011147509001603
+}

@@ -1,0 +1,6 @@
+{
+  "unit_tests_passed": 36,
+  "command": "python3 -m unittest tests.test_multi_model tests.test_ablation_resume_r4 tests.test_ablation_resume_r3 tests.test_ablation_resume tests.test_ablation_recovery tests.test_model_client",
+  "gpu_validation_invocations": 396,
+  "source_compilation": "passed"
+}

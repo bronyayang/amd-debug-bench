@@ -1,0 +1,44 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:18.156763+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 16
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "completion_tokens": 16,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 6,
+        "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+        "engine_tbt_ms": 5,
+        "engine_ttft_ms": 36,
+        "engine_ttlt_ms": 124,
+        "pre_inference_ms": 98,
+        "service_tbt_ms": 5,
+        "service_ttft_ms": 408,
+        "service_ttlt_ms": 488,
+        "user_visible_ttft_ms": 310
+      },
+      "prompt_tokens": 11,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0
+      },
+      "total_tokens": 27
+    },
+    "model": "gpt-5.1-2025-11-13",
+    "id": "chatcmpl-Ep66AHHuiMfqEFwlqzclZuBKfLIJo",
+    "system_fingerprint": null
+  },
+  "seconds": 1.2564878440025495
+}

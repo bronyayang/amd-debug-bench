@@ -1,0 +1,10 @@
+{
+  "model": "Phi-4",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:25.150271+00:00",
+  "status": "api_error",
+  "usable": false,
+  "error": "Model endpoint returned HTTP 400.",
+  "type": "ModelError",
+  "elapsed_seconds": 6.359254723996855
+}

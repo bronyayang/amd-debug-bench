@@ -1,0 +1,25 @@
+{
+  "model": "DeepSeek-Coder-6.7B",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:29.015503+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK\n",
+    "usage": {
+      "prompt_tokens": 74,
+      "completion_tokens": 3
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 74,
+      "total_tokens": 77,
+      "completion_tokens": 3,
+      "prompt_tokens_details": null
+    },
+    "model": "griffin-deepseek-coder-6.7b-instruct-amd-preview-9600",
+    "id": "chatcmpl-25500c10ade449995a462a3d03a6f552",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 2.4271204940014286
+}

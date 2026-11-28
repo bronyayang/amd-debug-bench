@@ -1,0 +1,34 @@
+{
+  "catalog_sha256": "bf487b30c5a8c072e268c103db9c065f64c2fad2ed6906fe7d64a00d88dd1620",
+  "purpose": "Connectivity only, no benchmark tasks or repair scoring.",
+  "scheduled": 1,
+  "checked": 1,
+  "usable": 1,
+  "results": [
+    {
+      "model": "Phi-4",
+      "protocol": "chat",
+      "utc": "2026-11-28T06:25:53.415077+00:00",
+      "max_output_tokens": 4096,
+      "status": "completed",
+      "response": {
+        "content": "OK.",
+        "usage": {
+          "prompt_tokens": 12,
+          "completion_tokens": 3
+        },
+        "finish_reason": "stop",
+        "provider_usage": {
+          "prompt_tokens": 12,
+          "completion_tokens": 3,
+          "total_tokens": 15
+        },
+        "model": "phi4",
+        "id": "chatcmpl-c68f8133-d9ce-407b-891b-c19cc6fbf0fb",
+        "system_fingerprint": null
+      },
+      "usable": true,
+      "elapsed_seconds": 0.9094088599958923
+    }
+  ]
+}

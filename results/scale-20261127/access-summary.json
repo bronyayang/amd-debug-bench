@@ -1,0 +1,8 @@
+{
+  "mi350_nodes_checked": 38,
+  "successful_ssh": 0,
+  "diagnostic": "Explicit non-quiet SSH check confirmed Permission denied (publickey) for smci355-ccs-aus-m11-25 using saved shijyang key.",
+  "inventory_scope": "New MI350-family discovery; cached MI250 access reused without rediscovery.",
+  "fallback": "Validated c11-08 GPUs 0\u20133 and c11-23 GPUs 4\u20137.",
+  "full_local_records": "/home/shijyang/wavefix-mi350-20261127"
+}

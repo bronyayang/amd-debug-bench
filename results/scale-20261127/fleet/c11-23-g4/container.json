@@ -1,0 +1,14 @@
+{
+  "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+  "container": "wavefix-scale-20261127-c11-23-g4",
+  "container_id": "293e995c1791b6b18be9ccb852ac5ee50d642956ffc662d0c0c811b53f636d6a",
+  "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-scale-20261127/c11-23-g4",
+  "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+  "gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "utc": "2026-11-28T06:30:56.891032+00:00"
+}

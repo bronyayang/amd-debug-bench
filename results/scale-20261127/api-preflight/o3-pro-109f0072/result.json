@@ -1,0 +1,10 @@
+{
+  "model": "o3-pro",
+  "protocol": "responses",
+  "utc": "2026-11-28T06:21:30.262055+00:00",
+  "status": "api_error",
+  "usable": false,
+  "error": "Model endpoint returned HTTP 410.",
+  "type": "ModelError",
+  "elapsed_seconds": 6.025325349000923
+}

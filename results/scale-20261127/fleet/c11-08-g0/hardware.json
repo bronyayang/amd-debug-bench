@@ -1,0 +1,139 @@
+{
+  "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+  "container": "wavefix-scale-20261127-c11-08-g0",
+  "container_id": "d527edaa9a62b3c407a65071b06e2d70109bf2aa65a18749e2f87496021dbb68",
+  "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-scale-20261127/c11-08-g0",
+  "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "utc": "2026-11-28T06:30:58.369818+00:00",
+  "commands": [
+    [
+      "ssh",
+      "-q",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=30",
+      "-o",
+      "ControlMaster=auto",
+      "-o",
+      "ControlPersist=600",
+      "-o",
+      "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+      "-o",
+      "ServerAliveInterval=30",
+      "-o",
+      "ServerAliveCountMax=3",
+      "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+      "docker exec -i -e ROCR_VISIBLE_DEVICES=0 wavefix-scale-20261127-c11-08-g0 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+    ],
+    [
+      "ssh",
+      "-q",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=30",
+      "-o",
+      "ControlMaster=auto",
+      "-o",
+      "ControlPersist=600",
+      "-o",
+      "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+      "-o",
+      "ServerAliveInterval=30",
+      "-o",
+      "ServerAliveCountMax=3",
+      "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+      "docker exec -i -e ROCR_VISIBLE_DEVICES=1 wavefix-scale-20261127-c11-08-g0 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+    ],
+    [
+      "ssh",
+      "-q",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=30",
+      "-o",
+      "ControlMaster=auto",
+      "-o",
+      "ControlPersist=600",
+      "-o",
+      "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+      "-o",
+      "ServerAliveInterval=30",
+      "-o",
+      "ServerAliveCountMax=3",
+      "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+      "docker exec -i -e ROCR_VISIBLE_DEVICES=2 wavefix-scale-20261127-c11-08-g0 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+    ],
+    [
+      "ssh",
+      "-q",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=30",
+      "-o",
+      "ControlMaster=auto",
+      "-o",
+      "ControlPersist=600",
+      "-o",
+      "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+      "-o",
+      "ServerAliveInterval=30",
+      "-o",
+      "ServerAliveCountMax=3",
+      "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+      "docker exec -i -e ROCR_VISIBLE_DEVICES=3 wavefix-scale-20261127-c11-08-g0 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+    ]
+  ],
+  "devices": [
+    {
+      "arch": "gfx90a",
+      "gpu": "AMD Instinct MI250X/MI250"
+    },
+    {
+      "arch": "gfx90a",
+      "gpu": "AMD Instinct MI250X/MI250"
+    },
+    {
+      "arch": "gfx90a",
+      "gpu": "AMD Instinct MI250X/MI250"
+    },
+    {
+      "arch": "gfx90a",
+      "gpu": "AMD Instinct MI250X/MI250"
+    }
+  ],
+  "validation": "passed",
+  "evidence_sha256": {
+    "results/scale-20261127/fleet/c11-08-g0/checks.json": "aaa8755852398fdd64ca75d849f21ede07498dfe7ee9d9dd1a5e7dc3d534f28a",
+    "results/scale-20261127/fleet/c11-08-g0/environment.json": "2d3eb0048187348f399eab721e4433dbfed4e5a54ad4b72c34384905799c4010",
+    "results/scale-20261127/fleet/c11-08-g0/container.json": "5d1d78de5f91ef466295baa5c52a034d78d1ae19240ca28652dac1f6632676ef",
+    "results/scale-20261127/fleet/c11-08-g0/host.json": "e832ec5d1f17757d6e7f330cc064352d0320525242a77efe27ce7851eaef2498",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/healthy/kernel.hip": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/healthy/report.json": "955e8f024a871e546b0ea843bc5ab35556b112db3a8f3df1ccf0d8459ab70f49",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/healthy/report.transport-1.json": "955e8f024a871e546b0ea843bc5ab35556b112db3a8f3df1ccf0d8459ab70f49",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/faulty/kernel.hip": "860ad9deeb6456c073a1614d841f62de7b020fe2075b06c548a1a23411421986",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/faulty/report.json": "daf5cd55dd27cd962d2e7c79afd26d09a33fa33095160b6a956773df3fc3774a",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/faulty/report.transport-1.json": "daf5cd55dd27cd962d2e7c79afd26d09a33fa33095160b6a956773df3fc3774a",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/healthy/kernel.hip": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/healthy/report.json": "020da504f4376fac22b5ac404e45d6076d722edb1c6c1fa8cba56195fe02ae21",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/healthy/report.transport-1.json": "020da504f4376fac22b5ac404e45d6076d722edb1c6c1fa8cba56195fe02ae21",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/faulty/kernel.hip": "e22e6e007483242a63e146092c67dfc4d58917f6c97418a3fcaca96b2a8e30ab",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/faulty/report.json": "3f36f8be147f5033daa8effb91173ad2fad57303467ae203608f9b573da667c2",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/faulty/report.transport-1.json": "3f36f8be147f5033daa8effb91173ad2fad57303467ae203608f9b573da667c2",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/healthy/kernel.hip": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/healthy/report.json": "fd2c42657bb0e9da5d556135db02d526997cfe181b8bb8b0b38170ea777b4657",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/healthy/report.transport-1.json": "fd2c42657bb0e9da5d556135db02d526997cfe181b8bb8b0b38170ea777b4657",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/faulty/kernel.hip": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/faulty/report.json": "84de268d8e154dbba65f757bcd2af805e51bfc60972bce0e7935ad00be5d6e68",
+    "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/faulty/report.transport-1.json": "84de268d8e154dbba65f757bcd2af805e51bfc60972bce0e7935ad00be5d6e68"
+  }
+}

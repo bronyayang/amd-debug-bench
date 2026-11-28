@@ -1,0 +1,41 @@
+{
+  "model": "gemini-3.7-flash",
+  "protocol": "chat_stream",
+  "utc": "2026-11-28T06:21:26.687810+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 62
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 1,
+      "total_tokens": 6,
+      "promptTokenCount": 5,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 67,
+      "trafficType": "ON_DEMAND",
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1
+        }
+      ],
+      "thoughtsTokenCount": 61
+    },
+    "model": "gemini-3.8-flash",
+    "id": "chatcmpl-ea6fe777fb0949cf8b0795e22d34c8ab",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 2.1335960479991627
+}

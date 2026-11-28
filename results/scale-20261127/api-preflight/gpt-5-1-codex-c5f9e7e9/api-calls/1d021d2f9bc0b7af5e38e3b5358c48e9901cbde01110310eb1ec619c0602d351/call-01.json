@@ -1,0 +1,31 @@
+{
+  "request_sha256": "1d021d2f9bc0b7af5e38e3b5358c48e9901cbde01110310eb1ec619c0602d351",
+  "status": "completed",
+  "utc": "2026-11-28T06:21:21.219596+00:00",
+  "usage": null,
+  "possibly_billed": true,
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 15
+    },
+    "finish_reason": "completed",
+    "provider_usage": {
+      "input_tokens": 11,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 15,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 26
+    },
+    "model": "dvue-aoai-001-gpt-5.1-codex",
+    "id": "resp_0a290ea55da4e9bc016b0a72e306d0819691560ff3cc546853",
+    "system_fingerprint": null
+  },
+  "seconds": 3.077901844000735
+}

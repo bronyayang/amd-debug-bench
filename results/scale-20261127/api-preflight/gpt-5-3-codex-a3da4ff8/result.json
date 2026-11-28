@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.3-codex",
+  "protocol": "responses",
+  "utc": "2026-11-28T06:21:19.991301+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 5
+    },
+    "finish_reason": "completed",
+    "provider_usage": {
+      "input_tokens": 11,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 16
+    },
+    "model": "pdue-aoai-007-gpt-5.3-codex",
+    "id": "resp_0d082080157abd23016b0a72e15878819680a59f4417d05345",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 3.5054859130032128
+}

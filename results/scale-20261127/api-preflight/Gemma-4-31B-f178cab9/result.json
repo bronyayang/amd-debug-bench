@@ -1,0 +1,25 @@
+{
+  "model": "Gemma-4-31B",
+  "protocol": "chat",
+  "utc": "2026-11-28T06:21:28.120956+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK",
+    "usage": {
+      "prompt_tokens": 18,
+      "completion_tokens": 2
+    },
+    "finish_reason": "stop",
+    "provider_usage": {
+      "prompt_tokens": 18,
+      "total_tokens": 20,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null
+    },
+    "model": "google/gemma-4-31b-it",
+    "id": "chatcmpl-29da4008b747c7713f35ac3456d9eacd",
+    "system_fingerprint": "vllm-0.21.1rc1.dev157+gbde560ed6-tp2-5f535cdd"
+  },
+  "usable": true,
+  "elapsed_seconds": 0.6582415869997931
+}

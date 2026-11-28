@@ -1,0 +1,30 @@
+{
+  "model": "Claude-Haiku-4-5",
+  "protocol": "anthropic",
+  "utc": "2026-11-28T06:21:24.565358+00:00",
+  "status": "completed",
+  "response": {
+    "content": "OK.",
+    "usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 5
+    },
+    "finish_reason": "end_turn",
+    "provider_usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 5,
+      "speed": "standard"
+    },
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_vrtx_011ChUqtDS3X1aVAhzGpdLAq",
+    "system_fingerprint": null
+  },
+  "usable": true,
+  "elapsed_seconds": 0.8015179610010819
+}
