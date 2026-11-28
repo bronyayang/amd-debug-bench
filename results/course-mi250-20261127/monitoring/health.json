@@ -1,0 +1,927 @@
+{
+  "utc": "2026-11-28T07:50:43.643840+00:00",
+  "health": "healthy",
+  "completed": 1029,
+  "scheduled": 2592,
+  "unscored": 0,
+  "active": 12,
+  "all_resolved": false,
+  "projected_remaining_hours": 19.18,
+  "projected_finish_utc": "2026-11-29T03:01:31.643840+00:00",
+  "projection_note": "Recent observed throughput, not a guarantee; adopted results before launch are excluded.",
+  "local_free_bytes": 971209805824,
+  "models": [
+    {
+      "model": "Claude-Sonnet-5-5",
+      "group": "baseline",
+      "completed": 324,
+      "scheduled": 324,
+      "active": 0,
+      "last_completion_age_seconds": 732353,
+      "window_seconds": 3600,
+      "window_completions": 0,
+      "episodes_per_hour": null,
+      "remaining_hours": 0
+    },
+    {
+      "model": "GPT-oss-20B",
+      "group": "baseline",
+      "completed": 324,
+      "scheduled": 324,
+      "active": 0,
+      "last_completion_age_seconds": 368285,
+      "window_seconds": 3600,
+      "window_completions": 0,
+      "episodes_per_hour": null,
+      "remaining_hours": 0
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "group": "baseline",
+      "completed": 113,
+      "scheduled": 324,
+      "active": 2,
+      "last_completion_age_seconds": 71,
+      "window_seconds": 3600,
+      "window_completions": 11,
+      "episodes_per_hour": 11.0,
+      "remaining_hours": 19.18
+    },
+    {
+      "model": "gpt-5.5",
+      "group": "additions",
+      "completed": 56,
+      "scheduled": 324,
+      "active": 2,
+      "last_completion_age_seconds": 1,
+      "window_seconds": 908,
+      "window_completions": 36,
+      "episodes_per_hour": 142.76,
+      "remaining_hours": 1.88
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "group": "additions",
+      "completed": 30,
+      "scheduled": 324,
+      "active": 2,
+      "last_completion_age_seconds": 50,
+      "window_seconds": 908,
+      "window_completions": 12,
+      "episodes_per_hour": 47.59,
+      "remaining_hours": 6.18
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "group": "additions",
+      "completed": 56,
+      "scheduled": 324,
+      "active": 2,
+      "last_completion_age_seconds": 17,
+      "window_seconds": 908,
+      "window_completions": 37,
+      "episodes_per_hour": 146.72,
+      "remaining_hours": 1.83
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "group": "additions",
+      "completed": 54,
+      "scheduled": 324,
+      "active": 2,
+      "last_completion_age_seconds": 22,
+      "window_seconds": 908,
+      "window_completions": 34,
+      "episodes_per_hour": 134.83,
+      "remaining_hours": 2.0
+    },
+    {
+      "model": "Claude-Haiku-4-5",
+      "group": "additions",
+      "completed": 72,
+      "scheduled": 324,
+      "active": 2,
+      "last_completion_age_seconds": 10,
+      "window_seconds": 908,
+      "window_completions": 52,
+      "episodes_per_hour": 206.2,
+      "remaining_hours": 1.22
+    }
+  ],
+  "groups": [
+    {
+      "name": "baseline",
+      "completed": 761,
+      "scheduled": 972,
+      "unscored": 0,
+      "resolved": false,
+      "heartbeat_age_seconds": 11,
+      "supervisor_state": "running",
+      "driver": {
+        "pid": 65970,
+        "parent": 65969,
+        "state": "S (sleeping)",
+        "matches": true
+      },
+      "supervisor": {
+        "pid": 65969,
+        "parent": 5520,
+        "state": "S (sleeping)",
+        "matches": true
+      },
+      "paused_models": [],
+      "errors": 0,
+      "models": [
+        {
+          "model": "Claude-Sonnet-5-5",
+          "group": "baseline",
+          "completed": 324,
+          "scheduled": 324,
+          "active": 0,
+          "last_completion_age_seconds": 732353,
+          "window_seconds": 3600,
+          "window_completions": 0,
+          "episodes_per_hour": null,
+          "remaining_hours": 0
+        },
+        {
+          "model": "GPT-oss-20B",
+          "group": "baseline",
+          "completed": 324,
+          "scheduled": 324,
+          "active": 0,
+          "last_completion_age_seconds": 368285,
+          "window_seconds": 3600,
+          "window_completions": 0,
+          "episodes_per_hour": null,
+          "remaining_hours": 0
+        },
+        {
+          "model": "Qwen3.8-Flash-Next",
+          "group": "baseline",
+          "completed": 113,
+          "scheduled": 324,
+          "active": 2,
+          "last_completion_age_seconds": 71,
+          "window_seconds": 3600,
+          "window_completions": 11,
+          "episodes_per_hour": 11.0,
+          "remaining_hours": 19.18
+        }
+      ],
+      "episodes": [
+        {
+          "model": "Qwen3.8-Flash-Next",
+          "case_id": "amd068",
+          "condition": "feedback",
+          "inflight": [
+            {
+              "path": "api-calls/7b78b6cea88bcda3b0f1f2f1ddd087e2a4d14bf082217fad8d2c8e3729aebf34/call-01.json",
+              "age_seconds": 47
+            }
+          ],
+          "artifact_age_seconds": 47
+        },
+        {
+          "model": "Qwen3.8-Flash-Next",
+          "case_id": "amd068",
+          "condition": "self_review",
+          "inflight": [
+            {
+              "path": "api-calls/c327247bfb9f383e297043f01391132d2d70cf423a209d53529a4831fd1bc27e/call-01.json",
+              "age_seconds": 71
+            }
+          ],
+          "artifact_age_seconds": 71
+        }
+      ],
+      "hardware": [
+        {
+          "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+          "container": "wavefix-ablation-20261123-r3",
+          "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957",
+          "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-ablation-20261118",
+          "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+          "gpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "commands": [
+            [
+              "ssh",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-r3-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=60",
+              "-q",
+              "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=0 wavefix-ablation-20261123-r3 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-r3-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=60",
+              "-q",
+              "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=1 wavefix-ablation-20261123-r3 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-r3-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=60",
+              "-q",
+              "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=2 wavefix-ablation-20261123-r3 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-r3-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=60",
+              "-q",
+              "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=3 wavefix-ablation-20261123-r3 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ]
+          ],
+          "utc": "2026-11-24T00:17:52.872736+00:00",
+          "evidence": "results/ablation-mi250-20261118/evaluator-r3"
+        }
+      ]
+    },
+    {
+      "name": "additions",
+      "completed": 268,
+      "scheduled": 1620,
+      "unscored": 0,
+      "resolved": false,
+      "heartbeat_age_seconds": 1,
+      "supervisor_state": "running",
+      "driver": {
+        "pid": 78933,
+        "parent": 78914,
+        "state": "S (sleeping)",
+        "matches": true
+      },
+      "supervisor": {
+        "pid": 78914,
+        "parent": 5520,
+        "state": "S (sleeping)",
+        "matches": true
+      },
+      "paused_models": [],
+      "errors": 0,
+      "models": [
+        {
+          "model": "gpt-5.5",
+          "group": "additions",
+          "completed": 56,
+          "scheduled": 324,
+          "active": 2,
+          "last_completion_age_seconds": 1,
+          "window_seconds": 908,
+          "window_completions": 36,
+          "episodes_per_hour": 142.76,
+          "remaining_hours": 1.88
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "group": "additions",
+          "completed": 30,
+          "scheduled": 324,
+          "active": 2,
+          "last_completion_age_seconds": 50,
+          "window_seconds": 908,
+          "window_completions": 12,
+          "episodes_per_hour": 47.59,
+          "remaining_hours": 6.18
+        },
+        {
+          "model": "DeepSeek-V4-Pro",
+          "group": "additions",
+          "completed": 56,
+          "scheduled": 324,
+          "active": 2,
+          "last_completion_age_seconds": 17,
+          "window_seconds": 908,
+          "window_completions": 37,
+          "episodes_per_hour": 146.72,
+          "remaining_hours": 1.83
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "group": "additions",
+          "completed": 54,
+          "scheduled": 324,
+          "active": 2,
+          "last_completion_age_seconds": 22,
+          "window_seconds": 908,
+          "window_completions": 34,
+          "episodes_per_hour": 134.83,
+          "remaining_hours": 2.0
+        },
+        {
+          "model": "Claude-Haiku-4-5",
+          "group": "additions",
+          "completed": 72,
+          "scheduled": 324,
+          "active": 2,
+          "last_completion_age_seconds": 10,
+          "window_seconds": 908,
+          "window_completions": 52,
+          "episodes_per_hour": 206.2,
+          "remaining_hours": 1.22
+        }
+      ],
+      "episodes": [
+        {
+          "model": "gemini-3.8-flash",
+          "case_id": "ch008",
+          "condition": "one_response",
+          "inflight": [
+            {
+              "path": "api-calls/cdcc89c0b381b0e0f3707e972c83241dc7cafe27692aed77f50652ce0b0b2976/call-01.json",
+              "age_seconds": 93
+            }
+          ],
+          "artifact_age_seconds": 93
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "case_id": "ch008",
+          "condition": "feedback",
+          "inflight": [
+            {
+              "path": "api-calls/1cf884192cc7efccdfe94e37aba496f0b2ae1cbe54b33c6047f5bfbfac8cd75d/call-01.json",
+              "age_seconds": 50
+            }
+          ],
+          "artifact_age_seconds": 50
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "case_id": "amd053",
+          "condition": "feedback",
+          "inflight": [],
+          "artifact_age_seconds": 3
+        },
+        {
+          "model": "gpt-5.5",
+          "case_id": "amd053",
+          "condition": "self_review",
+          "inflight": [
+            {
+              "path": "api-calls/209bcaf311c526abeca61e55688d8a68bbbde7a29d277e0366fa1b9e0c79b202/call-01.json",
+              "age_seconds": 12
+            }
+          ],
+          "artifact_age_seconds": 12
+        },
+        {
+          "model": "Claude-Haiku-4-5",
+          "case_id": "amd057",
+          "condition": "self_review",
+          "inflight": [
+            {
+              "path": "api-calls/01898e3c006fb26c762cc0a5cd5228986c0c7c2d99844d5cb76abc23f8c4895a/call-01.json",
+              "age_seconds": 11
+            }
+          ],
+          "artifact_age_seconds": 11
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "case_id": "amd053",
+          "condition": "no_report",
+          "inflight": [
+            {
+              "path": "api-calls/29e23b3dd86cc2a8089dab488c3ad701416901d08441c509324dcd647a99631a/call-01.json",
+              "age_seconds": 22
+            }
+          ],
+          "artifact_age_seconds": 22
+        },
+        {
+          "model": "DeepSeek-V4-Pro",
+          "case_id": "amd054",
+          "condition": "no_report",
+          "inflight": [
+            {
+              "path": "api-calls/49f155a95f1603e053921a481afa59fef7498ca19a5d67357f189bfedf45fc5a/call-01.json",
+              "age_seconds": 18
+            }
+          ],
+          "artifact_age_seconds": 18
+        },
+        {
+          "model": "DeepSeek-V4-Pro",
+          "case_id": "amd054",
+          "condition": "one_response",
+          "inflight": [],
+          "artifact_age_seconds": 12
+        },
+        {
+          "model": "Claude-Haiku-4-5",
+          "case_id": "amd058",
+          "condition": "self_review",
+          "inflight": [
+            {
+              "path": "api-calls/27dc49e35a40699abff317835141d4c443bef3a8fd214688d10b9d0c78d4a804/call-01.json",
+              "age_seconds": 2
+            }
+          ],
+          "artifact_age_seconds": 2
+        },
+        {
+          "model": "gpt-5.5",
+          "case_id": "amd054",
+          "condition": "self_review",
+          "inflight": [
+            {
+              "path": "api-calls/158f209f3417ecf68b5a4819e6b7446f6beefd504a78e83761ddc0bc7eb79dc6/call-01.json",
+              "age_seconds": 1
+            }
+          ],
+          "artifact_age_seconds": 1
+        }
+      ],
+      "hardware": [
+        {
+          "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+          "container": "wavefix-scale-20261127-c11-08-g0",
+          "container_id": "d527edaa9a62b3c407a65071b06e2d70109bf2aa65a18749e2f87496021dbb68",
+          "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-scale-20261127/c11-08-g0",
+          "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+          "gpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "utc": "2026-11-28T06:30:58.369818+00:00",
+          "commands": [
+            [
+              "ssh",
+              "-q",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=30",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=0 wavefix-scale-20261127-c11-08-g0 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-q",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=30",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=1 wavefix-scale-20261127-c11-08-g0 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-q",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=30",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=2 wavefix-scale-20261127-c11-08-g0 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-q",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=30",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=3 wavefix-scale-20261127-c11-08-g0 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ]
+          ],
+          "devices": [
+            {
+              "arch": "gfx90a",
+              "gpu": "AMD Instinct MI250X/MI250"
+            },
+            {
+              "arch": "gfx90a",
+              "gpu": "AMD Instinct MI250X/MI250"
+            },
+            {
+              "arch": "gfx90a",
+              "gpu": "AMD Instinct MI250X/MI250"
+            },
+            {
+              "arch": "gfx90a",
+              "gpu": "AMD Instinct MI250X/MI250"
+            }
+          ],
+          "validation": "passed",
+          "evidence_sha256": {
+            "results/scale-20261127/fleet/c11-08-g0/checks.json": "aaa8755852398fdd64ca75d849f21ede07498dfe7ee9d9dd1a5e7dc3d534f28a",
+            "results/scale-20261127/fleet/c11-08-g0/environment.json": "2d3eb0048187348f399eab721e4433dbfed4e5a54ad4b72c34384905799c4010",
+            "results/scale-20261127/fleet/c11-08-g0/container.json": "5d1d78de5f91ef466295baa5c52a034d78d1ae19240ca28652dac1f6632676ef",
+            "results/scale-20261127/fleet/c11-08-g0/host.json": "e832ec5d1f17757d6e7f330cc064352d0320525242a77efe27ce7851eaef2498",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/healthy/kernel.hip": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/healthy/report.json": "955e8f024a871e546b0ea843bc5ab35556b112db3a8f3df1ccf0d8459ab70f49",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/healthy/report.transport-1.json": "955e8f024a871e546b0ea843bc5ab35556b112db3a8f3df1ccf0d8459ab70f49",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/faulty/kernel.hip": "860ad9deeb6456c073a1614d841f62de7b020fe2075b06c548a1a23411421986",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/faulty/report.json": "daf5cd55dd27cd962d2e7c79afd26d09a33fa33095160b6a956773df3fc3774a",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd065/faulty/report.transport-1.json": "daf5cd55dd27cd962d2e7c79afd26d09a33fa33095160b6a956773df3fc3774a",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/healthy/kernel.hip": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/healthy/report.json": "020da504f4376fac22b5ac404e45d6076d722edb1c6c1fa8cba56195fe02ae21",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/healthy/report.transport-1.json": "020da504f4376fac22b5ac404e45d6076d722edb1c6c1fa8cba56195fe02ae21",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/faulty/kernel.hip": "e22e6e007483242a63e146092c67dfc4d58917f6c97418a3fcaca96b2a8e30ab",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/faulty/report.json": "3f36f8be147f5033daa8effb91173ad2fad57303467ae203608f9b573da667c2",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/amd001/faulty/report.transport-1.json": "3f36f8be147f5033daa8effb91173ad2fad57303467ae203608f9b573da667c2",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/healthy/kernel.hip": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/healthy/report.json": "fd2c42657bb0e9da5d556135db02d526997cfe181b8bb8b0b38170ea777b4657",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/healthy/report.transport-1.json": "fd2c42657bb0e9da5d556135db02d526997cfe181b8bb8b0b38170ea777b4657",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/faulty/kernel.hip": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/faulty/report.json": "84de268d8e154dbba65f757bcd2af805e51bfc60972bce0e7935ad00be5d6e68",
+            "results/scale-20261127/fleet/c11-08-g0/preflight/ch007/faulty/report.transport-1.json": "84de268d8e154dbba65f757bcd2af805e51bfc60972bce0e7935ad00be5d6e68"
+          }
+        },
+        {
+          "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+          "container": "wavefix-scale-20261127-c11-23-g4",
+          "container_id": "293e995c1791b6b18be9ccb852ac5ee50d642956ffc662d0c0c811b53f636d6a",
+          "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-scale-20261127/c11-23-g4",
+          "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "utc": "2026-11-28T06:30:56.891032+00:00",
+          "commands": [
+            [
+              "ssh",
+              "-q",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=30",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=4 wavefix-scale-20261127-c11-23-g4 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-q",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=30",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=5 wavefix-scale-20261127-c11-23-g4 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-q",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=30",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=6 wavefix-scale-20261127-c11-23-g4 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ],
+            [
+              "ssh",
+              "-q",
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "ConnectTimeout=30",
+              "-o",
+              "ControlMaster=auto",
+              "-o",
+              "ControlPersist=600",
+              "-o",
+              "ControlPath=/home/shijyang/.ssh/wavefix-scale-%C",
+              "-o",
+              "ServerAliveInterval=30",
+              "-o",
+              "ServerAliveCountMax=3",
+              "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+              "docker exec -i -e ROCR_VISIBLE_DEVICES=7 wavefix-scale-20261127-c11-23-g4 timeout --kill-after=5s 180s python3 -m ablation.runner remote"
+            ]
+          ],
+          "devices": [
+            {
+              "arch": "gfx90a",
+              "gpu": "AMD Instinct MI250X/MI250"
+            },
+            {
+              "arch": "gfx90a",
+              "gpu": "AMD Instinct MI250X/MI250"
+            },
+            {
+              "arch": "gfx90a",
+              "gpu": "AMD Instinct MI250X/MI250"
+            },
+            {
+              "arch": "gfx90a",
+              "gpu": "AMD Instinct MI250X/MI250"
+            }
+          ],
+          "validation": "passed",
+          "evidence_sha256": {
+            "results/scale-20261127/fleet/c11-23-g4/checks.json": "aaa8755852398fdd64ca75d849f21ede07498dfe7ee9d9dd1a5e7dc3d534f28a",
+            "results/scale-20261127/fleet/c11-23-g4/environment.json": "1715e7c64069470ac871cf73a1130e8ea755d30ff37591071452bd50e742a57b",
+            "results/scale-20261127/fleet/c11-23-g4/container.json": "325703687e9072607f208a11d1f95baf42ccd8d82d253e356addfe8fb9b7a868",
+            "results/scale-20261127/fleet/c11-23-g4/host.json": "3779cc4b11517c52c0173bc84bca2e35759ee46b63c2b386ac6269c601e2fdb9",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd065/healthy/kernel.hip": "e0bcf80844772665ee5e99a8f657343adea1c39021dddb32b81b9a740b834026",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd065/healthy/report.json": "c1ce28d91417dbd8396054d8ca8d30b301c8479af72b58aac7a532f3d498f79b",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd065/healthy/report.transport-1.json": "c1ce28d91417dbd8396054d8ca8d30b301c8479af72b58aac7a532f3d498f79b",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd065/faulty/kernel.hip": "860ad9deeb6456c073a1614d841f62de7b020fe2075b06c548a1a23411421986",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd065/faulty/report.json": "721ac64d0f78a3948cc0af1998f82f340334466db39cb991feae638eca02ed6c",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd065/faulty/report.transport-1.json": "721ac64d0f78a3948cc0af1998f82f340334466db39cb991feae638eca02ed6c",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd001/healthy/kernel.hip": "a96cba56143f8e821e67d9397eead9c8511ad0dee59da7a6b242e16e9e968830",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd001/healthy/report.json": "85e0f7bf1b7b563aea39eedd5332986ac43d07493e529c4af9b33114e5cdcd4a",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd001/healthy/report.transport-1.json": "85e0f7bf1b7b563aea39eedd5332986ac43d07493e529c4af9b33114e5cdcd4a",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd001/faulty/kernel.hip": "e22e6e007483242a63e146092c67dfc4d58917f6c97418a3fcaca96b2a8e30ab",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd001/faulty/report.json": "aac5fe043dfc860a2a5924720f431891300bfcaef485d422dbe35ae48aec1f7b",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/amd001/faulty/report.transport-1.json": "aac5fe043dfc860a2a5924720f431891300bfcaef485d422dbe35ae48aec1f7b",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/ch007/healthy/kernel.hip": "afffd4076a7c9fc3a14dc8bbd838f87cc8e829f7a00e25ae11040be7d245dd93",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/ch007/healthy/report.json": "6c050b661de8bb45b74052c3356c25a728cf238d20691e1d13aa4678d5bbe5d2",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/ch007/healthy/report.transport-1.json": "6c050b661de8bb45b74052c3356c25a728cf238d20691e1d13aa4678d5bbe5d2",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/ch007/faulty/kernel.hip": "abe2dae0ec6cefdf715a12cf200180d6c7fe00dc58cf873656f9a16af496032b",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/ch007/faulty/report.json": "66dcfa90f1cacd7a23535e243170ab5bdaff0d4e03a699a8abf6c7dbce89a38b",
+            "results/scale-20261127/fleet/c11-23-g4/preflight/ch007/faulty/report.transport-1.json": "66dcfa90f1cacd7a23535e243170ab5bdaff0d4e03a699a8abf6c7dbce89a38b"
+          }
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+      "container_id": "77e5df0fbc2df91a68ace13c20fb009ae0419ac272df1b0af7bd04a36c076957",
+      "gpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked": true,
+      "running": true,
+      "oom_killed": false,
+      "image_matches": true,
+      "driver_loaded": true,
+      "gpu": {
+        "0": {
+          "GPU use (%)": "0",
+          "GFX Activity": "1656850023",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13139968"
+        },
+        "1": {
+          "GPU use (%)": "0",
+          "GFX Activity": "2143522352",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13139968"
+        },
+        "2": {
+          "GPU use (%)": "0",
+          "GFX Activity": "1684962007",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13139968"
+        },
+        "3": {
+          "GPU use (%)": "0",
+          "GFX Activity": "1056329508",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13139968"
+        }
+      },
+      "processes": [
+        "PID                 ELAPSED             COMMAND",
+        "2601535             372802              sleep"
+      ],
+      "free_bytes": 9745943494656
+    },
+    {
+      "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+      "container_id": "d527edaa9a62b3c407a65071b06e2d70109bf2aa65a18749e2f87496021dbb68",
+      "gpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked": true,
+      "running": true,
+      "oom_killed": false,
+      "image_matches": true,
+      "driver_loaded": true,
+      "gpu": {
+        "0": {
+          "GPU use (%)": "0",
+          "GFX Activity": "529735418",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13144064"
+        },
+        "1": {
+          "GPU use (%)": "0",
+          "GFX Activity": "422678924",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13144064"
+        },
+        "2": {
+          "GPU use (%)": "0",
+          "GFX Activity": "559776531",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13144064"
+        },
+        "3": {
+          "GPU use (%)": "1",
+          "GFX Activity": "558227451",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "294821888"
+        }
+      },
+      "processes": [
+        "PID                 ELAPSED             COMMAND",
+        "2831219             4786                sleep",
+        "4088498             4                   timeout",
+        "4088534             3                   python3",
+        "4088573             3                   python3",
+        "4088738             2                   hipcc",
+        "4088741             2                   sh",
+        "4088742             2                   clang++",
+        "4088771             1                   clang-22"
+      ],
+      "free_bytes": 9745943494656
+    },
+    {
+      "host": "shijyang@smci250-ccs-aus-c11-23.cs-aus.dcgpu",
+      "container_id": "293e995c1791b6b18be9ccb852ac5ee50d642956ffc662d0c0c811b53f636d6a",
+      "gpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "checked": true,
+      "running": true,
+      "oom_killed": false,
+      "image_matches": true,
+      "driver_loaded": true,
+      "gpu": {
+        "4": {
+          "GPU use (%)": "0",
+          "GFX Activity": "967928247",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13139968"
+        },
+        "5": {
+          "GPU use (%)": "0",
+          "GFX Activity": "1850256654",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13139968"
+        },
+        "6": {
+          "GPU use (%)": "0",
+          "GFX Activity": "1703380261",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "13139968"
+        },
+        "7": {
+          "GPU use (%)": "0",
+          "GFX Activity": "1032748533",
+          "VRAM Total Memory (B)": "68702699520",
+          "VRAM Total Used Memory (B)": "475402240"
+        }
+      },
+      "processes": [
+        "PID                 ELAPSED             COMMAND",
+        "1704150             4788                sleep",
+        "2247559             12                  timeout",
+        "2247566             12                  python3",
+        "2247569             12                  python3"
+      ],
+      "free_bytes": 9745943494656
+    }
+  ],
+  "issues": []
+}
