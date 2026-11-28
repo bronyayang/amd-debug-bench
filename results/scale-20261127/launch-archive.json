@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-28T06:39:22.766249+00:00",
+  "archive": "launch-completed-episodes.tar.gz",
+  "sha256": "817bdab42ca677827a3c3cfdbe3d52fd86c4be3ba450c6411db71ab73fabe8fe",
+  "files": 756,
+  "episodes": 57,
+  "audit_sha256": "4c7e8e17e2e4e66241b6d02e49c7cb2cab0f65a672bea0ae005468633f743fdd",
+  "note": "Completed episodes from launch audit only; later episodes remain in runs/scale-20261127. Includes frozen manifest, tasks and schedule.",
+  "audit": "launch-audit.json"
+}

@@ -1,0 +1,6 @@
+{
+  "tests_passed": 6,
+  "command": "python3 -m unittest tests.test_multi_model_audit -v",
+  "launch_audit": "launch-audit.json",
+  "frozen_runtime_modified": false
+}

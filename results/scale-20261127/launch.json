@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-28T06:36:49.927615+00:00",
+  "supervisor_pid": 71762,
+  "manifest_sha256": "d9dcd3559ca38e1526988a30e2eccc569bd027ce0cb79e30dbfa2a84a77546a6",
+  "new_models": 68,
+  "tasks": 81,
+  "conditions": [
+    "no_report",
+    "one_response",
+    "self_review",
+    "feedback"
+  ],
+  "scheduled_episodes": 22032,
+  "global_workers": 48,
+  "workers_per_model": 2,
+  "gpu_slots": 8,
+  "hardware_family": "MI250",
+  "note": "MI350 SSH access unresolved; validated MI250 fallback. Existing Qwen run unchanged."
+}

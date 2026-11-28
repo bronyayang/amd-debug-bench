@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-28T06:39:47.156372+00:00",
+  "processes": [
+    "  65969    5520 Ss         30:25 /usr/bin/python3 -m ablation.resume_r4 supervise",
+    "  65970   65969 Sl         30:24 /usr/bin/python3 -m ablation.resume_r4 run --run /home/shijyang/amd-kernel-debug-bench/runs/ablation-mi250-20261118",
+    "  71762    5520 Ss         02:57 /usr/bin/python3 -m multi_model.run supervise",
+    "  71779   71762 Sl         02:57 /usr/bin/python3 -m multi_model.run run --run /home/shijyang/amd-kernel-debug-bench/runs/scale-20261127"
+  ],
+  "models_contacted": 68,
+  "completed": 69,
+  "scheduled": 22032,
+  "unscored": 1,
+  "active": 48,
+  "errors": [],
+  "paused_models": [],
+  "api_calls_by_status": {
+    "completed": 129,
+    "inflight": 46,
+    "api_error": 7
+  },
+  "api_errors_by_message": {
+    "Model endpoint returned HTTP 426.": 2,
+    "Model endpoint returned HTTP 400.": 1,
+    "Model endpoint returned HTTP 504.": 4
+  },
+  "original_qwen_run": {
+    "completed": 748,
+    "scheduled": 972,
+    "active": 2,
+    "errors": [],
+    "paused_models": []
+  }
+}

@@ -69,3 +69,15 @@ Inspect `supervisor.json` and `progress.json`, then verify live processes. The
 summary reports scored completions, unscored rejections, model pauses, active
 requests, and counts by model/policy/budget. All generated patches and request,
 response, GPU and token records remain in the run directory for later analysis.
+
+Audit completed episodes without making any model or GPU calls:
+
+```bash
+python3 -m multi_model.audit
+```
+
+The audit verifies frozen inputs, per-model output budgets, saved request and
+response histories, feedback boundaries, candidate hashes, scored test sets,
+three GPU repeats, evaluator slots, and request-attempt limits. Its artifact
+hashes cover completed episodes only; partial results and API rejections remain
+separate. The live counts are a progress report, not a model ranking.
