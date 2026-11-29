@@ -1,0 +1,8 @@
+{
+  "checked_unix": 1795938716.049901,
+  "other_gpu_containers": [],
+  "external_kfd_pids": [],
+  "own_kfd_pids": [
+    2264085
+  ]
+}

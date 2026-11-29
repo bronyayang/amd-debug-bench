@@ -1,0 +1,13 @@
+{
+  "host": "shijyang@smci250-ccs-aus-c11-08.cs-aus.dcgpu",
+  "workspace": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-performance-20261129",
+  "container": "wavefix-performance-20261129-c11-08",
+  "container_id": "ca2b9e73d30254fc8ee7917ac848f65f114e6847c56ebb60524a8d7e2101aacd",
+  "image": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+  "gpus": [
+    0,
+    2,
+    4,
+    6
+  ]
+}

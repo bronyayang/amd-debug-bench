@@ -1,0 +1,14 @@
+{
+  "released_utc": "2026-11-29T08:36:19.461816+00:00",
+  "container_id": "ca2b9e73d30254fc8ee7917ac848f65f114e6847c56ebb60524a8d7e2101aacd",
+  "container": "wavefix-performance-20261129-c11-08",
+  "occupancy_before_release": {
+    "checked_unix": 1795941358.2617383,
+    "other_gpu_containers": [],
+    "external_kfd_pids": [],
+    "own_kfd_pids": []
+  },
+  "processes_before_release": "PID                 COMMAND\n2163544             sleep 43200\n",
+  "workspace_preserved": "/mnt/groupstorage/primus-safe-k8s/shijyang/wavefix-performance-20261129",
+  "removed": true
+}

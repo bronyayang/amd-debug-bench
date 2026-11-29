@@ -1,0 +1,573 @@
+{
+  "tasks": 81,
+  "seconds": 2065.1584510803223,
+  "processes": [
+    {
+      "case_id": "ch004",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 104.01602244377136
+    },
+    {
+      "case_id": "ch008",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 263.03528571128845
+    },
+    {
+      "case_id": "amd051",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 366.415819644928
+    },
+    {
+      "case_id": "amd055",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 424.6404597759247
+    },
+    {
+      "case_id": "amd059",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 550.288223028183
+    },
+    {
+      "case_id": "amd063",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 646.3672676086426
+    },
+    {
+      "case_id": "amd067",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 737.3884813785553
+    },
+    {
+      "case_id": "amd071",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 819.8723132610321
+    },
+    {
+      "case_id": "amd003",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 913.2461743354797
+    },
+    {
+      "case_id": "amd007",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1002.4598166942596
+    },
+    {
+      "case_id": "amd011",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1092.2332265377045
+    },
+    {
+      "case_id": "amd015",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1185.594643831253
+    },
+    {
+      "case_id": "amd019",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1259.5528790950775
+    },
+    {
+      "case_id": "amd023",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1356.8779180049896
+    },
+    {
+      "case_id": "amd027",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1462.1647794246674
+    },
+    {
+      "case_id": "amd031",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1549.641673564911
+    },
+    {
+      "case_id": "amd035",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1629.098948955536
+    },
+    {
+      "case_id": "amd039",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1710.8917133808136
+    },
+    {
+      "case_id": "amd043",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1792.4592552185059
+    },
+    {
+      "case_id": "amd047",
+      "gpu": 6,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1893.5927035808563
+    },
+    {
+      "case_id": "ch002",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 135.5316731929779
+    },
+    {
+      "case_id": "ch006",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 240.61762142181396
+    },
+    {
+      "case_id": "amd049",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 342.683420419693
+    },
+    {
+      "case_id": "amd053",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 451.8683078289032
+    },
+    {
+      "case_id": "amd057",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 542.0257704257965
+    },
+    {
+      "case_id": "amd061",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 633.1900119781494
+    },
+    {
+      "case_id": "amd065",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 728.9697604179382
+    },
+    {
+      "case_id": "amd069",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 811.3772957324982
+    },
+    {
+      "case_id": "amd001",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 896.74755692482
+    },
+    {
+      "case_id": "amd005",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 993.7345280647278
+    },
+    {
+      "case_id": "amd009",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1094.8308918476105
+    },
+    {
+      "case_id": "amd013",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1176.393922328949
+    },
+    {
+      "case_id": "amd017",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1273.7603566646576
+    },
+    {
+      "case_id": "amd021",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1371.1138877868652
+    },
+    {
+      "case_id": "amd025",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1457.139847278595
+    },
+    {
+      "case_id": "amd029",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1554.3255743980408
+    },
+    {
+      "case_id": "amd033",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1626.3361132144928
+    },
+    {
+      "case_id": "amd037",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1731.6680421829224
+    },
+    {
+      "case_id": "amd041",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1816.8770198822021
+    },
+    {
+      "case_id": "amd045",
+      "gpu": 2,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1902.2033727169037
+    },
+    {
+      "case_id": "ch001",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 115.96172976493835
+    },
+    {
+      "case_id": "ch005",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 257.4116337299347
+    },
+    {
+      "case_id": "ch009",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 356.289142370224
+    },
+    {
+      "case_id": "amd052",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 458.51486802101135
+    },
+    {
+      "case_id": "amd056",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 567.1357216835022
+    },
+    {
+      "case_id": "amd060",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 671.5601618289948
+    },
+    {
+      "case_id": "amd064",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 758.6324520111084
+    },
+    {
+      "case_id": "amd068",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 873.8573770523071
+    },
+    {
+      "case_id": "amd072",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 955.9743230342865
+    },
+    {
+      "case_id": "amd004",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1037.6656246185303
+    },
+    {
+      "case_id": "amd008",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1107.8586554527283
+    },
+    {
+      "case_id": "amd012",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1216.762862920761
+    },
+    {
+      "case_id": "amd016",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1299.079906463623
+    },
+    {
+      "case_id": "amd020",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1404.5723285675049
+    },
+    {
+      "case_id": "amd024",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1509.8958485126495
+    },
+    {
+      "case_id": "amd028",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1622.7803435325623
+    },
+    {
+      "case_id": "amd032",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1710.3937332630157
+    },
+    {
+      "case_id": "amd036",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1797.423476934433
+    },
+    {
+      "case_id": "amd040",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1882.8579132556915
+    },
+    {
+      "case_id": "amd044",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1972.048021554947
+    },
+    {
+      "case_id": "amd048",
+      "gpu": 0,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 2049.1565387248993
+    },
+    {
+      "case_id": "ch003",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 75.95780682563782
+    },
+    {
+      "case_id": "ch007",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 195.0347135066986
+    },
+    {
+      "case_id": "amd050",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 290.47869205474854
+    },
+    {
+      "case_id": "amd054",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 568.7539854049683
+    },
+    {
+      "case_id": "amd058",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 655.6344590187073
+    },
+    {
+      "case_id": "amd062",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 755.6515741348267
+    },
+    {
+      "case_id": "amd066",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 838.3032443523407
+    },
+    {
+      "case_id": "amd070",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 912.5326330661774
+    },
+    {
+      "case_id": "amd002",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1009.2736806869507
+    },
+    {
+      "case_id": "amd006",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1098.392921447754
+    },
+    {
+      "case_id": "amd010",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1191.8385977745056
+    },
+    {
+      "case_id": "amd014",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1304.6013469696045
+    },
+    {
+      "case_id": "amd018",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1402.287150144577
+    },
+    {
+      "case_id": "amd022",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1503.5077154636383
+    },
+    {
+      "case_id": "amd026",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1596.9407351016998
+    },
+    {
+      "case_id": "amd030",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1705.551010131836
+    },
+    {
+      "case_id": "amd034",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1789.2544393539429
+    },
+    {
+      "case_id": "amd038",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1878.8087685108185
+    },
+    {
+      "case_id": "amd042",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 1971.92853307724
+    },
+    {
+      "case_id": "amd046",
+      "gpu": 4,
+      "exit_code": 0,
+      "process_attempt": 1,
+      "elapsed_since_start": 2064.6627044677734
+    }
+  ]
+}

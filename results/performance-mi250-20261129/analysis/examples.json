@@ -1,0 +1,1512 @@
+[
+  {
+    "episode": {
+      "model": "gemini-3.8-flash",
+      "condition": "one_response",
+      "case_id": "ch001",
+      "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+      "ratio": "0.6285074835479801",
+      "group": "pipeline",
+      "level": "L3",
+      "status": "measured",
+      "complete": "True",
+      "unavailable_configs": "[]",
+      "error": "",
+      "seconds": "6.561784409102984",
+      "features_present": "[\"mfma\"]",
+      "removed_features": "[\"mfma\"]",
+      "matches_working_tokens": "False"
+    },
+    "configurations": [
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "visible-01",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0000046050423566",
+        "working_us": "14.453400174776712",
+        "repair_us": "8.133399983247122",
+        "latency_ratio": "0.5627326362582203",
+        "input_configuration": {
+          "params": [
+            7,
+            33,
+            17,
+            19,
+            24,
+            24,
+            24,
+            0,
+            0,
+            0
+          ],
+          "seed": 3100,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "visible-02",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0007581169777957",
+        "working_us": "10.05338096902484",
+        "repair_us": "6.6400475445247835",
+        "latency_ratio": "0.6604790532640937",
+        "input_configuration": {
+          "params": [
+            3,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            0,
+            0,
+            0
+          ],
+          "seed": 3197,
+          "faulty_should_fail": false,
+          "pattern": "zero",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "visible-03",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0",
+        "working_us": "21.088099479675293",
+        "repair_us": "12.128099799156189",
+        "latency_ratio": "0.5751158282824514",
+        "input_configuration": {
+          "params": [
+            17,
+            65,
+            33,
+            17,
+            40,
+            48,
+            24,
+            1,
+            37,
+            32
+          ],
+          "seed": 3294,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "visible-04",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.001492332868025",
+        "working_us": "12.588323477436514",
+        "repair_us": "8.329470367992625",
+        "latency_ratio": "0.6616822631641524",
+        "input_configuration": {
+          "params": [
+            4,
+            31,
+            19,
+            9,
+            24,
+            24,
+            16,
+            1,
+            0,
+            -2
+          ],
+          "seed": 3391,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-01",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0021948012603874",
+        "working_us": "21.840199828147888",
+        "repair_us": "15.952099859714508",
+        "latency_ratio": "0.7304008198292795",
+        "input_configuration": {
+          "params": [
+            3,
+            97,
+            47,
+            31,
+            56,
+            64,
+            40,
+            0,
+            0,
+            0
+          ],
+          "seed": 3488,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-02",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0039184502243619",
+        "working_us": "29.211572238377162",
+        "repair_us": "16.228714159556798",
+        "latency_ratio": "0.5555577093599936",
+        "input_configuration": {
+          "params": [
+            19,
+            129,
+            32,
+            33,
+            40,
+            40,
+            48,
+            1,
+            64,
+            110
+          ],
+          "seed": 3585,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-03",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0007680155328404",
+        "working_us": "10.420075058937073",
+        "repair_us": "5.86404986679554",
+        "latency_ratio": "0.5627646474356316",
+        "input_configuration": {
+          "params": [
+            1,
+            17,
+            7,
+            3,
+            8,
+            8,
+            8,
+            0,
+            0,
+            0
+          ],
+          "seed": 3682,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-04",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0023437928597299",
+        "working_us": "18.640136176889595",
+        "repair_us": "16.640091484243218",
+        "latency_ratio": "0.8927022488641434",
+        "input_configuration": {
+          "params": [
+            2,
+            64,
+            64,
+            16,
+            64,
+            72,
+            24,
+            0,
+            0,
+            0
+          ],
+          "seed": 3779,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-05",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0030721336611688",
+        "working_us": "29.79442796536854",
+        "repair_us": "18.217213451862335",
+        "latency_ratio": "0.6114302134961965",
+        "input_configuration": {
+          "params": [
+            13,
+            113,
+            63,
+            47,
+            72,
+            72,
+            56,
+            1,
+            17,
+            75
+          ],
+          "seed": 3876,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-06",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0038070019827516",
+        "working_us": "10.544049739837646",
+        "repair_us": "6.840025261044502",
+        "latency_ratio": "0.6487095024980243",
+        "input_configuration": {
+          "params": [
+            7,
+            15,
+            9,
+            17,
+            16,
+            16,
+            24,
+            1,
+            5,
+            5
+          ],
+          "seed": 3973,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-07",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0030581126852223",
+        "working_us": "14.977249716009412",
+        "repair_us": "3.5314285861594334",
+        "latency_ratio": "0.23578618592334982",
+        "input_configuration": {
+          "params": [
+            9,
+            35,
+            31,
+            33,
+            40,
+            40,
+            40,
+            1,
+            1,
+            -12
+          ],
+          "seed": 4070,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-08",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0023153190062302",
+        "working_us": "41.44019931554794",
+        "repair_us": "42.16029942035675",
+        "latency_ratio": "1.0173768494530053",
+        "input_configuration": {
+          "params": [
+            2,
+            255,
+            80,
+            65,
+            88,
+            96,
+            72,
+            0,
+            0,
+            0
+          ],
+          "seed": 4167,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-09",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0007758334736814",
+        "working_us": "14.731499765600477",
+        "repair_us": "8.720071188041143",
+        "latency_ratio": "0.5919337017133435",
+        "input_configuration": {
+          "params": [
+            5,
+            48,
+            17,
+            7,
+            24,
+            24,
+            8,
+            0,
+            0,
+            0
+          ],
+          "seed": 4264,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch001",
+        "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+        "test_id": "heldout-10",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0031127613358064",
+        "working_us": "25.7401242852211",
+        "repair_us": "23.79012480378151",
+        "latency_ratio": "0.9242428101810216",
+        "input_configuration": {
+          "params": [
+            2,
+            131,
+            48,
+            31,
+            56,
+            56,
+            32,
+            1,
+            0,
+            129
+          ],
+          "seed": 4361,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      }
+    ]
+  },
+  {
+    "episode": {
+      "model": "Claude-Haiku-4-5",
+      "condition": "feedback",
+      "case_id": "amd049",
+      "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+      "ratio": "0.8363531000775352",
+      "group": "operator",
+      "level": "L3",
+      "status": "measured",
+      "complete": "True",
+      "unavailable_configs": "[]",
+      "error": "",
+      "seconds": "4.995169095927849",
+      "features_present": "[]",
+      "removed_features": "[]",
+      "matches_working_tokens": "False"
+    },
+    "configurations": [
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "visible-01",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0015336678444262",
+        "working_us": "8.03082694227879",
+        "repair_us": "7.206211582972454",
+        "latency_ratio": "0.8973187487125271",
+        "input_configuration": {
+          "params": [
+            3,
+            5,
+            64,
+            16,
+            4,
+            4,
+            0
+          ],
+          "seed": 1,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "visible-02",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0084291068523745",
+        "working_us": "12.320117915377898",
+        "repair_us": "9.510676650439992",
+        "latency_ratio": "0.7719631188406746",
+        "input_configuration": {
+          "params": [
+            5,
+            7,
+            96,
+            16,
+            4,
+            4,
+            0
+          ],
+          "seed": 2,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "visible-03",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.003900111467041",
+        "working_us": "7.913923034301171",
+        "repair_us": "8.72624980715605",
+        "latency_ratio": "1.1026452707884604",
+        "input_configuration": {
+          "params": [
+            2,
+            9,
+            37,
+            16,
+            20,
+            8,
+            4
+          ],
+          "seed": 3,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "visible-04",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0069929563894153",
+        "working_us": "12.164823710918427",
+        "repair_us": "10.45658833840314",
+        "latency_ratio": "0.8595758218031491",
+        "input_configuration": {
+          "params": [
+            7,
+            3,
+            33,
+            8,
+            1,
+            -4,
+            2
+          ],
+          "seed": 4,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "heldout-01",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0052424610785409",
+        "working_us": "244.80249732732773",
+        "repair_us": "177.12150514125824",
+        "latency_ratio": "0.7235281791444611",
+        "input_configuration": {
+          "params": [
+            1,
+            11,
+            6144,
+            256,
+            16,
+            4,
+            0
+          ],
+          "seed": 101,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "heldout-02",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0",
+        "working_us": "68.10733179251353",
+        "repair_us": "51.013665894667305",
+        "latency_ratio": "0.7490187113786596",
+        "input_configuration": {
+          "params": [
+            11,
+            5,
+            777,
+            64,
+            5,
+            2,
+            -4
+          ],
+          "seed": 102,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "heldout-03",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0",
+        "working_us": "5.57843253419206",
+        "repair_us": "5.318973112750697",
+        "latency_ratio": "0.9534888304463576",
+        "input_configuration": {
+          "params": [
+            3,
+            17,
+            7,
+            16,
+            20,
+            -4,
+            4
+          ],
+          "seed": 103,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "heldout-04",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0037229671924395",
+        "working_us": "12.673058930565329",
+        "repair_us": "11.16714714204564",
+        "latency_ratio": "0.881172193961185",
+        "input_configuration": {
+          "params": [
+            2,
+            8,
+            128,
+            32,
+            4,
+            4,
+            8
+          ],
+          "seed": 104,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "heldout-05",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.000759841583256",
+        "working_us": "12.395411729812622",
+        "repair_us": "8.771823171307059",
+        "latency_ratio": "0.7076669466500779",
+        "input_configuration": {
+          "params": [
+            5,
+            9,
+            65,
+            16,
+            3,
+            0,
+            4
+          ],
+          "seed": 105,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd049",
+        "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+        "test_id": "heldout-06",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0036210490419084",
+        "working_us": "354.2435020208359",
+        "repair_us": "280.4024964570999",
+        "latency_ratio": "0.7915529709296043",
+        "input_configuration": {
+          "params": [
+            1,
+            3,
+            3584,
+            256,
+            3,
+            4,
+            0
+          ],
+          "seed": 106,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      }
+    ]
+  },
+  {
+    "episode": {
+      "model": "Kimi-K3.1-Pro",
+      "condition": "no_report",
+      "case_id": "ch006",
+      "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+      "ratio": "2.598937046692795",
+      "group": "pipeline",
+      "level": "L2",
+      "status": "measured",
+      "complete": "True",
+      "unavailable_configs": "[]",
+      "error": "",
+      "seconds": "9.345036644022912",
+      "features_present": "[\"mfma\"]",
+      "removed_features": "[\"mfma\"]",
+      "matches_working_tokens": "False"
+    },
+    "configurations": [
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "visible-01",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0015395710408366",
+        "working_us": "7.169724281491904",
+        "repair_us": "20.41674174111465",
+        "latency_ratio": "2.847632759577507",
+        "input_configuration": {
+          "params": [
+            3,
+            17,
+            19,
+            37,
+            26,
+            16,
+            4,
+            0,
+            1,
+            3,
+            4,
+            4
+          ],
+          "seed": 3100,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "visible-02",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0038431541825181",
+        "working_us": "6.507562473416328",
+        "repair_us": "16.6801568120718",
+        "latency_ratio": "2.5631958018399295",
+        "input_configuration": {
+          "params": [
+            2,
+            16,
+            16,
+            32,
+            0,
+            16,
+            2,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "seed": 3197,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "visible-03",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.000760998113133",
+        "working_us": "9.144434786361197",
+        "repair_us": "28.25417466785597",
+        "latency_ratio": "3.089767200264438",
+        "input_configuration": {
+          "params": [
+            4,
+            31,
+            17,
+            65,
+            31,
+            32,
+            3,
+            1,
+            0,
+            5,
+            2,
+            -4
+          ],
+          "seed": 3294,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "visible-04",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0015563444300242",
+        "working_us": "7.910846231075434",
+        "repair_us": "9.280115365982056",
+        "latency_ratio": "1.1730875679934025",
+        "input_configuration": {
+          "params": [
+            1,
+            7,
+            33,
+            7,
+            0,
+            16,
+            12,
+            1,
+            1,
+            7,
+            4,
+            0
+          ],
+          "seed": 3391,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-01",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0007558212916625",
+        "working_us": "14.112133781115213",
+        "repair_us": "63.08326721191406",
+        "latency_ratio": "4.470143791885801",
+        "input_configuration": {
+          "params": [
+            5,
+            19,
+            35,
+            111,
+            17,
+            64,
+            5,
+            1,
+            1,
+            9,
+            -4,
+            2
+          ],
+          "seed": 3488,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-02",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.002354746354153",
+        "working_us": "14.583000114985875",
+        "repair_us": "55.80049966062818",
+        "latency_ratio": "3.826407407299278",
+        "input_configuration": {
+          "params": [
+            3,
+            33,
+            31,
+            128,
+            64,
+            32,
+            4,
+            0,
+            0,
+            0,
+            8,
+            4
+          ],
+          "seed": 3585,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-03",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.001542016890596",
+        "working_us": "7.981615570875315",
+        "repair_us": "19.91403790620657",
+        "latency_ratio": "2.49498835534905",
+        "input_configuration": {
+          "params": [
+            2,
+            47,
+            9,
+            17,
+            40,
+            16,
+            8,
+            0,
+            1,
+            11,
+            4,
+            -8
+          ],
+          "seed": 3682,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-04",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0007697855204183",
+        "working_us": "7.7037778165605335",
+        "repair_us": "7.973407429677469",
+        "latency_ratio": "1.034999661145123",
+        "input_configuration": {
+          "params": [
+            3,
+            2,
+            3,
+            5,
+            4,
+            16,
+            16,
+            1,
+            0,
+            1,
+            4,
+            4
+          ],
+          "seed": 3779,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-05",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0039062050941392",
+        "working_us": "7.073172207536368",
+        "repair_us": "19.498121121834064",
+        "latency_ratio": "2.756630342049227",
+        "input_configuration": {
+          "params": [
+            4,
+            16,
+            48,
+            64,
+            0,
+            16,
+            4,
+            1,
+            1,
+            0,
+            2,
+            2
+          ],
+          "seed": 3876,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-06",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0015710152442763",
+        "working_us": "11.990705833715552",
+        "repair_us": "30.635588309344122",
+        "latency_ratio": "2.554944532389641",
+        "input_configuration": {
+          "params": [
+            3,
+            65,
+            17,
+            31,
+            2,
+            32,
+            1,
+            0,
+            0,
+            8,
+            4,
+            0
+          ],
+          "seed": 3973,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-07",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0030440633287645",
+        "working_us": "9.154869810394619",
+        "repair_us": "21.826303523519762",
+        "latency_ratio": "2.3841194878312466",
+        "input_configuration": {
+          "params": [
+            2,
+            9,
+            7,
+            81,
+            14,
+            32,
+            7,
+            1,
+            0,
+            3,
+            0,
+            4
+          ],
+          "seed": 4070,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-08",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0",
+        "working_us": "6.303090940822255",
+        "repair_us": "19.277757767475013",
+        "latency_ratio": "3.05846099135612",
+        "input_configuration": {
+          "params": [
+            3,
+            17,
+            19,
+            16,
+            0,
+            16,
+            1,
+            0,
+            1,
+            0,
+            4,
+            4
+          ],
+          "seed": 4167,
+          "faulty_should_fail": false,
+          "pattern": "zero",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-09",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0015673946871342",
+        "working_us": "13.626799980799358",
+        "repair_us": "33.34429860115051",
+        "latency_ratio": "2.44696470544323",
+        "input_configuration": {
+          "params": [
+            3,
+            7,
+            11,
+            257,
+            14,
+            64,
+            6,
+            0,
+            1,
+            5,
+            4,
+            1
+          ],
+          "seed": 4264,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "ch006",
+        "source_sha256": "ac8622498e8abf10fa64d59489932edc06fbc46af4ba1693d1099dfd93aaa5a4",
+        "test_id": "heldout-10",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.003048774644587",
+        "working_us": "15.017285943031311",
+        "repair_us": "65.59489241668157",
+        "latency_ratio": "4.367959208176396",
+        "input_configuration": {
+          "params": [
+            4,
+            35,
+            33,
+            129,
+            63,
+            32,
+            5,
+            1,
+            1,
+            2,
+            -2,
+            -4
+          ],
+          "seed": 4361,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      }
+    ]
+  },
+  {
+    "episode": {
+      "model": "gemini-3.8-flash",
+      "condition": "one_response",
+      "case_id": "amd068",
+      "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+      "ratio": "0.0712431546990458",
+      "group": "operator",
+      "level": "L3",
+      "status": "measured",
+      "complete": "True",
+      "unavailable_configs": "[]",
+      "error": "",
+      "seconds": "4.876970700919628",
+      "features_present": "[]",
+      "removed_features": "[]",
+      "matches_working_tokens": "False"
+    },
+    "configurations": [
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "visible-01",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0032401864597171",
+        "working_us": "791.3645207881927",
+        "repair_us": "45.60000076889992",
+        "latency_ratio": "0.057621992863014226",
+        "input_configuration": {
+          "params": [
+            3,
+            257,
+            17,
+            7
+          ],
+          "seed": 1,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "visible-02",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0064560057884608",
+        "working_us": "224.08150136470795",
+        "repair_us": "30.400500632822514",
+        "latency_ratio": "0.13566715881354088",
+        "input_configuration": {
+          "params": [
+            2,
+            128,
+            9,
+            8
+          ],
+          "seed": 2,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "visible-03",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0073195474530463",
+        "working_us": "1096.9659686088562",
+        "repair_us": "42.64049977064133",
+        "latency_ratio": "0.03887130593915954",
+        "input_configuration": {
+          "params": [
+            5,
+            193,
+            31,
+            6
+          ],
+          "seed": 3,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "visible-04",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0088535885263812",
+        "working_us": "344.9620008468628",
+        "repair_us": "42.24000126123428",
+        "latency_ratio": "0.12244827302003525",
+        "input_configuration": {
+          "params": [
+            1,
+            255,
+            7,
+            4
+          ],
+          "seed": 4,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "heldout-01",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.000055086414262",
+        "working_us": "2921.536087989807",
+        "repair_us": "74.40049946308136",
+        "latency_ratio": "0.02546622640361543",
+        "input_configuration": {
+          "params": [
+            7,
+            513,
+            33,
+            7
+          ],
+          "seed": 101,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "heldout-02",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0019154227581015",
+        "working_us": "250.2419948577881",
+        "repair_us": "29.759999364614487",
+        "latency_ratio": "0.11892488062016537",
+        "input_configuration": {
+          "params": [
+            2,
+            97,
+            13,
+            6
+          ],
+          "seed": 102,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "heldout-03",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0002981908289266",
+        "working_us": "11269.103050231934",
+        "repair_us": "127.20050662755966",
+        "latency_ratio": "0.011287544896924313",
+        "input_configuration": {
+          "params": [
+            3,
+            1023,
+            65,
+            7
+          ],
+          "seed": 103,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "heldout-04",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0071355376203521",
+        "working_us": "157.76100009679794",
+        "repair_us": "29.759999364614487",
+        "latency_ratio": "0.18863977374861052",
+        "input_configuration": {
+          "params": [
+            4,
+            65,
+            11,
+            8
+          ],
+          "seed": 104,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "heldout-05",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.003552405214054",
+        "working_us": "45.14024965465069",
+        "repair_us": "18.44000071287155",
+        "latency_ratio": "0.40850462400957777",
+        "input_configuration": {
+          "params": [
+            1,
+            129,
+            1,
+            7
+          ],
+          "seed": 105,
+          "faulty_should_fail": true,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      },
+      {
+        "case_id": "amd068",
+        "source_sha256": "a456e6fd5d483005cd398b11e3aaa2ed21f89d570c6dd4135e0986a9f173287a",
+        "test_id": "heldout-06",
+        "attempts": "1",
+        "accepted": "True",
+        "correct": "True",
+        "baseline_drift": "1.0004014244024166",
+        "working_us": "1594.6484804153442",
+        "repair_us": "54.800501093268394",
+        "latency_ratio": "0.03436525464157153",
+        "input_configuration": {
+          "params": [
+            3,
+            333,
+            27,
+            4
+          ],
+          "seed": 106,
+          "faulty_should_fail": false,
+          "pattern": "mixed",
+          "workspace_offset": 0,
+          "workspace_poison": 255
+        }
+      }
+    ]
+  }
+]

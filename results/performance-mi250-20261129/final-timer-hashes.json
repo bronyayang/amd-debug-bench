@@ -1,0 +1,10 @@
+{
+  "performance/__init__.py": "d8aa2a5b21c9e2d9885388a1d82e0892df68e863c74c07fcc2ce0c19e31e38a4",
+  "performance/analyze.py": "74ee67e419df491eb7ed93e8f0370b5b20e04dc39b6ebbd7e19954ba858b9092",
+  "performance/calibrate.py": "72030adede0d88987cc541b4400eaa1defb3f821772a337161438d00a758c8be",
+  "performance/cluster.py": "003fb5cf96eb9a4bd3e854be25fe9774e034ebde0538b6f2fb72ad11d846c7b9",
+  "performance/measure.py": "2d303b20d63d2605af49c3c33a45153ba98ffc4362429ad76641d811220127ad",
+  "performance/prepare.py": "bc543435e44edbbcca6cc41368baf5389142b77ea63a401184ebe587f664e107",
+  "performance/probes.py": "57fa62e80dcb3d4634746c74338ae2dfe218b6ef446dc365c1dcf1311c142184",
+  "performance-input/manifest.json": "14781914cc671b4e57d310fb4b06becdbd9e650957ff257624b31173d05b172e"
+}

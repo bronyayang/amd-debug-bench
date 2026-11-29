@@ -10,7 +10,16 @@ The Overleaf proposal is maintained separately.
 **Repair-scope breakdown: 48 L1, 15 L2, 18 L3.** All 81 are validated on MI250.
 The historical 72-task and nine-task experiment records remain available.
 
-**Unified experiment (November 18):** the [frozen protocol](ablation/PLAN.md)
+**Completed course evaluation (November 28):** seven deployments, 81 tasks,
+and four conditions completed all **2,268 episodes**. Qwen is withdrawn.
+See the [correctness and model-usage analysis](results/course-mi250-20261127/analysis/README.md).
+The completed [MI250 latency experiment](results/performance-mi250-20261129/analysis/README.md)
+measures all **1,891 successful episodes** (1,690 distinct sources) against
+their working implementations. All 16,373 configuration comparisons pass the
+timing checks. Ninety repairs are over 10% slower and nine exceed 2× latency;
+the original inputs and functional scores are unchanged.
+
+**Original unified experiment (November 18):** the [frozen protocol](ablation/PLAN.md)
 compares Claude-Sonnet-5-5, GPT-oss-20B, and Qwen3.8-Flash-Next on all 81 tasks
 under four conditions: no initial failure report, report plus one response,
 three self-review proposals, and up to three proposals with execution feedback.

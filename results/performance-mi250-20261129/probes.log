@@ -1,0 +1,1 @@
+[{"case_id": "amd004", "correct_source_dispatch": true, "double_latency_ratio": 1.8349077581233988}, {"case_id": "amd055", "correct_source_dispatch": true, "double_latency_ratio": 1.9016398758242636}, {"case_id": "ch001", "correct_source_dispatch": true, "double_latency_ratio": 1.906255056334014}]

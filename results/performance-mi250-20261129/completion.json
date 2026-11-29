@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "completed_utc": "2026-11-29T08:37:51.012871+00:00",
+  "unique_sources": 1690,
+  "successful_episodes": 1891,
+  "configurations": 16373,
+  "accepted_configurations": 16373,
+  "measurement_errors": 0,
+  "unavailable_sources": 0,
+  "drift_repeats": 0,
+  "measurement_seconds": 2065.1584510803223,
+  "hardware": "MI250/gfx90a only",
+  "new_model_requests": 0,
+  "container_released": true,
+  "artifacts_sha256": {
+    "manifest.json": "14781914cc671b4e57d310fb4b06becdbd9e650957ff257624b31173d05b172e",
+    "manifest-calibration.json": "8d426b63722d356b0ec61390d79e14461163cea091d57f1263103080e25ef34a",
+    "stage.tar.gz": "da57a9bf7d3b823658ee1a2dc6ab68cc16cec5ba7cd40d510d0e812455a81cfe",
+    "calibration-controls.tar.gz": "04115b7619b6cd96e9c2e7f8221f27a314e53e853c8f537758730099f3b6cb1f",
+    "final-timer.tar.gz": "e1b150e91fb872c761dc38e27685bade2b4109dcd0932d05c477a3533e1e1198",
+    "measurements.tar.gz": "87f4a38a5789dd942c24834d18983f515728dd2122bb65d3e6029df5cb587ad2",
+    "analysis/metrics.json": "18ab07aba83727d49ab9f0253f2fc07c4e44da0ef44ec737dd776bba854d1948",
+    "analysis/episodes.csv": "c1a57a5d6428ce72a93788195e300cd25cd5f7993b56660a9dcaa1b07bd3f9ba",
+    "analysis/configurations.csv": "3ff6c4328daf8bb91e3b6f276de4e1f114ef2fe1e7bd8583c0d4511b6363b8ea",
+    "analysis/unique-sources.csv": "2e481734918bbac2b93efd7cc0039aa65025c9a7a2f1a5a09bcec84b09283271",
+    "release.json": "70c096c0bea356c51d06da1e63ff485f7b01b6c1f045259cf8c5d400394a8a95"
+  }
+}
