@@ -1,0 +1,63 @@
+[
+  {
+    "model": "Claude-Haiku-4-5",
+    "condition": "feedback",
+    "case_id": "amd065",
+    "success": false,
+    "first_success": false,
+    "proposal_count": 2,
+    "source_sha256": "111729262708d750ce69c444f0720520d7cb32ee358a2559cbb830004635ba19",
+    "evidence": "runs/course-mi250-20261127/episodes/feedback/Claude-Haiku-4-5-fb4ffadf/amd065",
+    "note": "The selected second patch checks the start of the last double, not its complete byte span. Visible tests pass; heldout-03 fails at the descriptor boundary.",
+    "failed_tests": [
+      "heldout-03"
+    ]
+  },
+  {
+    "model": "gpt-5.5",
+    "condition": "self_review",
+    "case_id": "amd070",
+    "success": false,
+    "first_success": true,
+    "proposal_count": 3,
+    "source_sha256": "b155f1ba32433a2f509f381bfb517b29eaffbadf73cb4d80b725c25b82e8baeb",
+    "evidence": "runs/course-mi250-20261127/episodes/self_review/gpt-5-5-ffc50c70/amd070",
+    "note": "The first proposal passes all inputs. The third reinterprets the page table as int64_t and fails all ten configurations.",
+    "failed_tests": [
+      "visible-01",
+      "visible-02",
+      "visible-03",
+      "visible-04",
+      "heldout-01",
+      "heldout-02",
+      "heldout-03",
+      "heldout-04",
+      "heldout-05",
+      "heldout-06"
+    ]
+  },
+  {
+    "model": "Claude-Haiku-4-5",
+    "condition": "feedback",
+    "case_id": "amd049",
+    "success": true,
+    "first_success": false,
+    "proposal_count": 2,
+    "source_sha256": "07d6a383e28ed3e99e5e9026c56c9194938318b74ee95f0e5a4815d3c05884c8",
+    "evidence": "runs/course-mi250-20261127/episodes/feedback/Claude-Haiku-4-5-fb4ffadf/amd049",
+    "note": "The second proposal bounds each split interval and uses atomicAdd for every active split. It passes. The first mixes a plain output update for split zero with atomics and fails.",
+    "failed_tests": []
+  },
+  {
+    "model": "gemini-3.8-flash",
+    "condition": "one_response",
+    "case_id": "ch001",
+    "success": true,
+    "first_success": true,
+    "proposal_count": 1,
+    "source_sha256": "b80071892b3a500f98cd3fcd046c996a131111dc148e6f85779242cadcb467ea",
+    "evidence": "runs/course-mi250-20261127/episodes/one_response/gemini-3-8-flash-319034f3/ch001",
+    "note": "A passing direct GPU attention rewrite removes MFMA while preserving the specified FP16 probability rounding. No latency measurement was made.",
+    "failed_tests": []
+  }
+]

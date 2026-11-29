@@ -1,0 +1,31 @@
+--- first/kernel.hip
++++ selected/kernel.hip
+@@ -26,19 +26,18 @@
+     const int first_k = split * plan.split_length;
+     const int last_k = (split + 1) * plan.split_length;
+     const int end_k = (last_k > plan.k) ? plan.k : last_k;
+-    const int steps = (end_k - first_k + plan.tile_k - 1) / plan.tile_k;
++    
++    // Only process if this split has work to do
++    if (first_k >= plan.k) return;
++    
+     double acc = 0;
+-    for (int step = 0; step < steps; ++step) {
+-        for (int inner = 0; inner < plan.tile_k; ++inner) {
+-            const int k = first_k + step * plan.tile_k + inner;
+-            if (k < end_k) acc += a[row * plan.k + k] * b[k * plan.n + col];
++    for (int k = first_k; k < end_k; k += plan.tile_k) {
++        int tile_end = (k + plan.tile_k < end_k) ? k + plan.tile_k : end_k;
++        for (int inner_k = k; inner_k < tile_end; ++inner_k) {
++            acc += a[row * plan.k + inner_k] * b[inner_k * plan.n + col];
+         }
+     }
+-    if (split == 0) {
+-        out[index] = alpha * acc + out[index];
+-    } else {
+-        atomicAdd(out + index, alpha * acc);
+-    }
++    atomicAdd(out + index, alpha * acc);
+ }
+ 
+ extern "C" size_t bench_workspace_bytes(const int64_t*) { return 0; }

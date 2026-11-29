@@ -1,0 +1,953 @@
+model,condition,dimension,value,n,passed,percent,proposals,first_passed,recovered,regressed,recoveries_by_first_failure,failures,final_submission_issues,interface_details,final_finish_reasons,visible_pass_hidden_fail,prompt_tokens,completion_tokens,unknown_usage_proposals,empty_output_limit_proposals,api_errors,unknown_usage_calls,median_output_tokens
+Claude-Sonnet-5-5,no_report,level,L1,48,48,100.0,48,48,0,0,{},{},{},{},"{""end_turn"": 48}",0,48217,30065,0,0,0,0,629.5
+Claude-Sonnet-5-5,no_report,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""end_turn"": 15}",0,38467,32008,0,0,0,0,1816
+Claude-Sonnet-5-5,no_report,level,L3,18,18,100.0,18,18,0,0,{},{},{},{},"{""end_turn"": 18}",0,46485,40530,0,0,0,0,1891.0
+Claude-Sonnet-5-5,no_report,group,compact,48,48,100.0,48,48,0,0,{},{},{},{},"{""end_turn"": 48}",0,48217,30065,0,0,0,0,629.5
+Claude-Sonnet-5-5,no_report,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""end_turn"": 24}",0,52876,42404,0,0,0,0,1636.5
+Claude-Sonnet-5-5,no_report,group,pipeline,9,9,100.0,9,9,0,0,{},{},{},{},"{""end_turn"": 9}",0,32076,30134,0,0,0,0,3292
+Claude-Sonnet-5-5,no_report,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,4045,2907,0,0,0,0,1453.5
+Claude-Sonnet-5-5,no_report,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,11576,10817,0,0,0,0,3672
+Claude-Sonnet-5-5,no_report,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""end_turn"": 5}",0,5507,2808,0,0,0,0,552
+Claude-Sonnet-5-5,no_report,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,2123,831,0,0,0,0,415.5
+Claude-Sonnet-5-5,no_report,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,2135,1248,0,0,0,0,624.0
+Claude-Sonnet-5-5,no_report,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""end_turn"": 5}",0,4901,3999,0,0,0,0,758
+Claude-Sonnet-5-5,no_report,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,10045,9688,0,0,0,0,3193
+Claude-Sonnet-5-5,no_report,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,2015,1110,0,0,0,0,555.0
+Claude-Sonnet-5-5,no_report,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""end_turn"": 7}",0,6854,3984,0,0,0,0,535
+Claude-Sonnet-5-5,no_report,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,3966,2206,0,0,0,0,554.5
+Claude-Sonnet-5-5,no_report,family,norm,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,10455,9629,0,0,0,0,3240
+Claude-Sonnet-5-5,no_report,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,3852,3106,0,0,0,0,1553.0
+Claude-Sonnet-5-5,no_report,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,2400,2001,0,0,0,0,2001
+Claude-Sonnet-5-5,no_report,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,2162,1652,0,0,0,0,1652
+Claude-Sonnet-5-5,no_report,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,1969,1581,0,0,0,0,1581
+Claude-Sonnet-5-5,no_report,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,2192,1943,0,0,0,0,1943
+Claude-Sonnet-5-5,no_report,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,2213,1668,0,0,0,0,1668
+Claude-Sonnet-5-5,no_report,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,1664,1118,0,0,0,0,1118
+Claude-Sonnet-5-5,no_report,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,2944,2243,0,0,0,0,805
+Claude-Sonnet-5-5,no_report,family,packed_layout,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,2926,2031,0,0,0,0,763
+Claude-Sonnet-5-5,no_report,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,4073,3321,0,0,0,0,1660.5
+Claude-Sonnet-5-5,no_report,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,7107,6034,0,0,0,0,1793
+Claude-Sonnet-5-5,no_report,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,8594,7535,0,0,0,0,2980
+Claude-Sonnet-5-5,no_report,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,8737,6429,0,0,0,0,1444.5
+Claude-Sonnet-5-5,no_report,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""end_turn"": 12}",0,12614,8573,0,0,0,0,665.5
+Claude-Sonnet-5-5,no_report,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,1940,971,0,0,0,0,485.5
+Claude-Sonnet-5-5,no_report,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,2055,1331,0,0,0,0,665.5
+Claude-Sonnet-5-5,no_report,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,2105,1839,0,0,0,0,1839
+Claude-Sonnet-5-5,one_response,level,L1,48,47,97.91666666666667,48,47,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 48}",0,488222,28072,0,0,0,0,527.5
+Claude-Sonnet-5-5,one_response,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""end_turn"": 15}",0,199223,32014,0,0,0,0,1717
+Claude-Sonnet-5-5,one_response,level,L3,18,18,100.0,18,18,0,0,{},{},{},{},"{""end_turn"": 18}",0,230682,39313,0,0,0,0,1718.5
+Claude-Sonnet-5-5,one_response,group,compact,48,47,97.91666666666667,48,47,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 48}",0,488222,28072,0,0,0,0,527.5
+Claude-Sonnet-5-5,one_response,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""end_turn"": 24}",0,278174,40910,0,0,0,0,1563.0
+Claude-Sonnet-5-5,one_response,group,pipeline,9,9,100.0,9,9,0,0,{},{},{},{},"{""end_turn"": 9}",0,151731,30417,0,0,0,0,3452
+Claude-Sonnet-5-5,one_response,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,19599,3056,0,0,0,0,1528.0
+Claude-Sonnet-5-5,one_response,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,51353,11383,0,0,0,0,3728
+Claude-Sonnet-5-5,one_response,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""end_turn"": 5}",0,51850,3060,0,0,0,0,529
+Claude-Sonnet-5-5,one_response,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,19519,1055,0,0,0,0,527.5
+Claude-Sonnet-5-5,one_response,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,20103,869,0,0,0,0,434.5
+Claude-Sonnet-5-5,one_response,family,dpp_lane_operations,5,4,80.0,5,4,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 5}",0,49934,3314,0,0,0,0,612
+Claude-Sonnet-5-5,one_response,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,46591,9960,0,0,0,0,3452
+Claude-Sonnet-5-5,one_response,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,19342,1089,0,0,0,0,544.5
+Claude-Sonnet-5-5,one_response,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""end_turn"": 7}",0,69257,3467,0,0,0,0,500
+Claude-Sonnet-5-5,one_response,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,40227,2145,0,0,0,0,489.0
+Claude-Sonnet-5-5,one_response,family,norm,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,53787,9074,0,0,0,0,3018
+Claude-Sonnet-5-5,one_response,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,20767,2750,0,0,0,0,1375.0
+Claude-Sonnet-5-5,one_response,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,10781,1066,0,0,0,0,1066
+Claude-Sonnet-5-5,one_response,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,11530,1411,0,0,0,0,1411
+Claude-Sonnet-5-5,one_response,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,11348,1739,0,0,0,0,1739
+Claude-Sonnet-5-5,one_response,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,10631,1565,0,0,0,0,1565
+Claude-Sonnet-5-5,one_response,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,11562,1321,0,0,0,0,1321
+Claude-Sonnet-5-5,one_response,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,9952,1206,0,0,0,0,1206
+Claude-Sonnet-5-5,one_response,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,33566,1543,0,0,0,0,527
+Claude-Sonnet-5-5,one_response,family,packed_layout,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,33130,3496,0,0,0,0,1216
+Claude-Sonnet-5-5,one_response,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,20433,3277,0,0,0,0,1638.5
+Claude-Sonnet-5-5,one_response,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,41121,5595,0,0,0,0,1623
+Claude-Sonnet-5-5,one_response,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,46407,7542,0,0,0,0,2598
+Claude-Sonnet-5-5,one_response,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,45827,7602,0,0,0,0,1914.0
+Claude-Sonnet-5-5,one_response,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""end_turn"": 12}",0,111780,6895,0,0,0,0,518.0
+Claude-Sonnet-5-5,one_response,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,29072,951,0,0,0,0,475.5
+Claude-Sonnet-5-5,one_response,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,18990,1247,0,0,0,0,623.5
+Claude-Sonnet-5-5,one_response,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,9668,1721,0,0,0,0,1721
+Claude-Sonnet-5-5,self_review,level,L1,48,48,100.0,144,48,0,0,{},{},{},{},"{""end_turn"": 48}",0,1544763,102269,0,0,0,0,2069.5
+Claude-Sonnet-5-5,self_review,level,L2,15,15,100.0,45,15,0,0,{},{},{},{},"{""end_turn"": 15}",0,677706,102619,0,0,0,0,5326
+Claude-Sonnet-5-5,self_review,level,L3,18,18,100.0,54,18,0,0,{},{},{},{},"{""end_turn"": 18}",0,790977,131856,0,0,0,0,6259.5
+Claude-Sonnet-5-5,self_review,group,compact,48,48,100.0,144,48,0,0,{},{},{},{},"{""end_turn"": 48}",0,1544763,102269,0,0,0,0,2069.5
+Claude-Sonnet-5-5,self_review,group,operator,24,24,100.0,72,24,0,0,{},{},{},{},"{""end_turn"": 24}",0,941371,140682,0,0,0,0,5364.5
+Claude-Sonnet-5-5,self_review,group,pipeline,9,9,100.0,27,9,0,0,{},{},{},{},"{""end_turn"": 9}",0,527312,93793,0,0,0,0,10520
+Claude-Sonnet-5-5,self_review,family,amd_buffer_addressing,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,66907,10193,0,0,0,0,5096.5
+Claude-Sonnet-5-5,self_review,family,attention,3,3,100.0,9,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,181288,35720,0,0,0,0,11886
+Claude-Sonnet-5-5,self_review,family,buffer_addressing,5,5,100.0,15,5,0,0,{},{},{},{},"{""end_turn"": 5}",0,163238,9824,0,0,0,0,1855
+Claude-Sonnet-5-5,self_review,family,buffer_descriptors,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,61557,3260,0,0,0,0,1630.0
+Claude-Sonnet-5-5,self_review,family,buffer_payloads,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,63521,3662,0,0,0,0,1831.0
+Claude-Sonnet-5-5,self_review,family,dpp_lane_operations,5,5,100.0,15,5,0,0,{},{},{},{},"{""end_turn"": 5}",0,158113,12961,0,0,0,0,2456
+Claude-Sonnet-5-5,self_review,family,gemm,3,3,100.0,9,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,162362,30775,0,0,0,0,10520
+Claude-Sonnet-5-5,self_review,family,lane_indexing,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,61556,3808,0,0,0,0,1904.0
+Claude-Sonnet-5-5,self_review,family,lane_permutation,7,7,100.0,21,7,0,0,{},{},{},{},"{""end_turn"": 7}",0,220369,14584,0,0,0,0,2052
+Claude-Sonnet-5-5,self_review,family,lane_uniformity,4,4,100.0,12,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,127032,6710,0,0,0,0,1688.0
+Claude-Sonnet-5-5,self_review,family,norm,3,3,100.0,9,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,183662,27298,0,0,0,0,9109
+Claude-Sonnet-5-5,self_review,family,numerical_contract,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,70715,10466,0,0,0,0,5233.0
+Claude-Sonnet-5-5,self_review,family,operator_dispatch,1,1,100.0,3,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,35460,4270,0,0,0,0,4270
+Claude-Sonnet-5-5,self_review,family,operator_epilogue,1,1,100.0,3,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,39252,5305,0,0,0,0,5305
+Claude-Sonnet-5-5,self_review,family,operator_partitioning,1,1,100.0,3,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,37925,5403,0,0,0,0,5403
+Claude-Sonnet-5-5,self_review,family,operator_pipeline,1,1,100.0,3,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,36505,6392,0,0,0,0,6392
+Claude-Sonnet-5-5,self_review,family,operator_scheduling,1,1,100.0,3,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,38541,4711,0,0,0,0,4711
+Claude-Sonnet-5-5,self_review,family,operator_workspace,1,1,100.0,3,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,32969,4136,0,0,0,0,4136
+Claude-Sonnet-5-5,self_review,family,packed_arithmetic,3,3,100.0,9,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,106327,7074,0,0,0,0,2533
+Claude-Sonnet-5-5,self_review,family,packed_layout,3,3,100.0,9,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,104663,10181,0,0,0,0,3923
+Claude-Sonnet-5-5,self_review,family,route_metadata,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,69452,11574,0,0,0,0,5787.0
+Claude-Sonnet-5-5,self_review,family,split_partitioning,3,3,100.0,9,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,136092,17281,0,0,0,0,5882
+Claude-Sonnet-5-5,self_review,family,tail_and_shape_masks,3,3,100.0,9,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,159752,25370,0,0,0,0,9067
+Claude-Sonnet-5-5,self_review,family,tensor_layout,4,4,100.0,12,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,155277,25436,0,0,0,0,6473.0
+Claude-Sonnet-5-5,self_review,family,wave_collectives,12,12,100.0,36,12,0,0,{},{},{},{},"{""end_turn"": 12}",0,356766,26541,0,0,0,0,2125.5
+Claude-Sonnet-5-5,self_review,family,wave_partitioning,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,90110,2623,0,0,0,0,1311.5
+Claude-Sonnet-5-5,self_review,family,wave_scans,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,60811,5059,0,0,0,0,2529.5
+Claude-Sonnet-5-5,self_review,family,workspace_lifetime,1,1,100.0,3,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,33224,6127,0,0,0,0,6127
+Claude-Sonnet-5-5,feedback,level,L1,48,48,100.0,50,46,2,0,"{""invalid_submission"": 2}",{},{},{},"{""end_turn"": 48}",0,512878,28174,0,0,0,0,561.5
+Claude-Sonnet-5-5,feedback,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""end_turn"": 15}",0,199763,30460,0,0,0,0,1589
+Claude-Sonnet-5-5,feedback,level,L3,18,18,100.0,18,18,0,0,{},{},{},{},"{""end_turn"": 18}",0,231330,39810,0,0,0,0,1803.5
+Claude-Sonnet-5-5,feedback,group,compact,48,48,100.0,50,46,2,0,"{""invalid_submission"": 2}",{},{},{},"{""end_turn"": 48}",0,512878,28174,0,0,0,0,561.5
+Claude-Sonnet-5-5,feedback,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""end_turn"": 24}",0,279038,40344,0,0,0,0,1572.5
+Claude-Sonnet-5-5,feedback,group,pipeline,9,9,100.0,9,9,0,0,{},{},{},{},"{""end_turn"": 9}",0,152055,29926,0,0,0,0,3344
+Claude-Sonnet-5-5,feedback,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,19671,3072,0,0,0,0,1536.0
+Claude-Sonnet-5-5,feedback,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,51461,11199,0,0,0,0,3646
+Claude-Sonnet-5-5,feedback,family,buffer_addressing,5,5,100.0,6,4,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 5}",0,63014,3765,0,0,0,0,891
+Claude-Sonnet-5-5,feedback,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,19591,1106,0,0,0,0,553.0
+Claude-Sonnet-5-5,feedback,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,20175,1025,0,0,0,0,512.5
+Claude-Sonnet-5-5,feedback,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""end_turn"": 5}",0,50114,3079,0,0,0,0,612
+Claude-Sonnet-5-5,feedback,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,46699,9553,0,0,0,0,3315
+Claude-Sonnet-5-5,feedback,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,19414,1089,0,0,0,0,544.5
+Claude-Sonnet-5-5,feedback,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""end_turn"": 7}",0,69509,3627,0,0,0,0,549
+Claude-Sonnet-5-5,feedback,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,40371,1781,0,0,0,0,424.0
+Claude-Sonnet-5-5,feedback,family,norm,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,53895,9174,0,0,0,0,2972
+Claude-Sonnet-5-5,feedback,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,20839,2665,0,0,0,0,1332.5
+Claude-Sonnet-5-5,feedback,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,10817,1134,0,0,0,0,1134
+Claude-Sonnet-5-5,feedback,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,11566,1413,0,0,0,0,1413
+Claude-Sonnet-5-5,feedback,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,11384,1556,0,0,0,0,1556
+Claude-Sonnet-5-5,feedback,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,10667,1794,0,0,0,0,1794
+Claude-Sonnet-5-5,feedback,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,11598,1622,0,0,0,0,1622
+Claude-Sonnet-5-5,feedback,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,9988,1254,0,0,0,0,1254
+Claude-Sonnet-5-5,feedback,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,33674,1801,0,0,0,0,617
+Claude-Sonnet-5-5,feedback,family,packed_layout,3,3,100.0,4,2,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 3}",0,45182,3042,0,0,0,0,969
+Claude-Sonnet-5-5,feedback,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,20505,3269,0,0,0,0,1634.5
+Claude-Sonnet-5-5,feedback,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,41229,5577,0,0,0,0,1601
+Claude-Sonnet-5-5,feedback,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""end_turn"": 3}",0,46515,7457,0,0,0,0,2675
+Claude-Sonnet-5-5,feedback,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,45971,6730,0,0,0,0,1607.0
+Claude-Sonnet-5-5,feedback,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""end_turn"": 12}",0,112212,6532,0,0,0,0,487.5
+Claude-Sonnet-5-5,feedback,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,29144,908,0,0,0,0,454.0
+Claude-Sonnet-5-5,feedback,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,19062,1405,0,0,0,0,702.5
+Claude-Sonnet-5-5,feedback,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,9704,1815,0,0,0,0,1815
+GPT-oss-20B,no_report,level,L1,48,42,87.5,48,42,0,0,{},"{""compilation"": 2, ""interface"": 1, ""numerical"": 3}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 48}",0,32540,64623,0,0,0,0,1229.0
+GPT-oss-20B,no_report,level,L2,15,9,60.0,15,9,0,0,{},"{""compilation"": 1, ""interface"": 2, ""numerical"": 3}","{""invalid_submission"": 2}","{""ABI_or_header"": 1, ""no_complete_cpp_block"": 1}","{""stop"": 15}",0,25039,63628,0,0,0,0,3889
+GPT-oss-20B,no_report,level,L3,18,8,44.44444444444444,18,8,0,0,{},"{""interface"": 1, ""numerical"": 9}","{""invalid_submission"": 1}","{""ABI_or_header"": 1}","{""stop"": 18}",0,30313,70126,0,0,0,0,3742.0
+GPT-oss-20B,no_report,group,compact,48,42,87.5,48,42,0,0,{},"{""compilation"": 2, ""interface"": 1, ""numerical"": 3}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 48}",0,32540,64623,0,0,0,0,1229.0
+GPT-oss-20B,no_report,group,operator,24,15,62.5,24,15,0,0,{},"{""compilation"": 1, ""interface"": 1, ""numerical"": 7}","{""invalid_submission"": 1}","{""ABI_or_header"": 1}","{""stop"": 24}",0,34480,94912,0,0,0,0,3485.0
+GPT-oss-20B,no_report,group,pipeline,9,2,22.22222222222222,9,2,0,0,{},"{""interface"": 2, ""numerical"": 5}","{""invalid_submission"": 2}","{""ABI_or_header"": 1, ""no_complete_cpp_block"": 1}","{""stop"": 9}",0,20872,38842,0,0,0,0,4257
+GPT-oss-20B,no_report,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2608,5344,0,0,0,0,2672.0
+GPT-oss-20B,no_report,family,attention,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""stop"": 3}",0,7619,11205,0,0,0,0,3889
+GPT-oss-20B,no_report,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,3668,6960,0,0,0,0,1229
+GPT-oss-20B,no_report,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1422,1736,0,0,0,0,868.0
+GPT-oss-20B,no_report,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1416,2051,0,0,0,0,1025.5
+GPT-oss-20B,no_report,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,3318,6754,0,0,0,0,1341
+GPT-oss-20B,no_report,family,gemm,3,0,0.0,3,0,0,0,{},"{""interface"": 1, ""numerical"": 2}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""stop"": 3}",0,6513,12253,0,0,0,0,4061
+GPT-oss-20B,no_report,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1353,2818,0,0,0,0,1409.0
+GPT-oss-20B,no_report,family,lane_permutation,7,6,85.71428571428571,7,6,0,0,{},"{""compilation"": 1}",{},{},"{""stop"": 7}",0,4653,8006,0,0,0,0,1016
+GPT-oss-20B,no_report,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,2670,4269,0,0,0,0,834.0
+GPT-oss-20B,no_report,family,norm,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""ABI_or_header"": 1}","{""stop"": 3}",0,6740,15384,0,0,0,0,5010
+GPT-oss-20B,no_report,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2500,9895,0,0,0,0,4947.5
+GPT-oss-20B,no_report,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1553,4677,0,0,0,0,4677
+GPT-oss-20B,no_report,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1473,3206,0,0,0,0,3206
+GPT-oss-20B,no_report,family,operator_partitioning,1,0,0.0,1,0,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 1}",0,1317,3272,0,0,0,0,3272
+GPT-oss-20B,no_report,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1445,2119,0,0,0,0,2119
+GPT-oss-20B,no_report,family,operator_scheduling,1,0,0.0,1,0,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 1}",0,1454,2634,0,0,0,0,2634
+GPT-oss-20B,no_report,family,operator_workspace,1,0,0.0,1,0,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 1}",0,1049,5205,0,0,0,0,5205
+GPT-oss-20B,no_report,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,1980,5464,0,0,0,0,1535
+GPT-oss-20B,no_report,family,packed_layout,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 3}",0,1973,3798,0,0,0,0,1392
+GPT-oss-20B,no_report,family,route_metadata,2,1,50.0,2,1,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 2}",0,2641,8702,0,0,0,0,4351.0
+GPT-oss-20B,no_report,family,split_partitioning,3,2,66.66666666666667,3,2,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 3}",0,4643,13277,0,0,0,0,3541
+GPT-oss-20B,no_report,family,tail_and_shape_masks,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""ABI_or_header"": 1}","{""stop"": 3}",0,5582,12229,0,0,0,0,3720
+GPT-oss-20B,no_report,family,tensor_layout,4,3,75.0,4,3,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 4}",0,5673,19033,0,0,0,0,4329.5
+GPT-oss-20B,no_report,family,wave_collectives,12,8,66.66666666666667,12,8,0,0,{},"{""compilation"": 2, ""numerical"": 2}",{},{},"{""stop"": 12}",0,8540,20935,0,0,0,0,1546.5
+GPT-oss-20B,no_report,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1318,2204,0,0,0,0,1102.0
+GPT-oss-20B,no_report,family,wave_scans,2,1,50.0,2,1,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 2}",0,1398,3057,0,0,0,0,1528.5
+GPT-oss-20B,no_report,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1373,1890,0,0,0,0,1890
+GPT-oss-20B,one_response,level,L1,48,43,89.58333333333333,48,43,0,0,{},"{""interface"": 2, ""numerical"": 3}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 48}",0,421866,87558,0,0,0,0,1583.0
+GPT-oss-20B,one_response,level,L2,15,13,86.66666666666667,15,13,0,0,{},"{""compilation"": 1, ""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 15}",0,155270,67506,0,0,0,0,3784
+GPT-oss-20B,one_response,level,L3,18,9,50.0,18,9,0,0,{},"{""compilation"": 3, ""execution"": 1, ""integrity"": 1, ""numerical"": 4}",{},{},"{""stop"": 18}",0,180595,74492,0,0,0,0,3583.0
+GPT-oss-20B,one_response,group,compact,48,43,89.58333333333333,48,43,0,0,{},"{""interface"": 2, ""numerical"": 3}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 48}",0,421866,87558,0,0,0,0,1583.0
+GPT-oss-20B,one_response,group,operator,24,18,75.0,24,18,0,0,{},"{""compilation"": 2, ""execution"": 1, ""integrity"": 1, ""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 24}",0,216701,84983,0,0,0,0,3460.5
+GPT-oss-20B,one_response,group,pipeline,9,4,44.44444444444444,9,4,0,0,{},"{""compilation"": 2, ""numerical"": 3}",{},{},"{""stop"": 9}",0,119164,57015,0,0,0,0,4959
+GPT-oss-20B,one_response,family,amd_buffer_addressing,2,1,50.0,2,1,0,0,{},"{""compilation"": 1}",{},{},"{""stop"": 2}",0,15266,11909,0,0,0,0,5954.5
+GPT-oss-20B,one_response,family,attention,3,2,66.66666666666667,3,2,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 3}",0,40271,13281,0,0,0,0,4757
+GPT-oss-20B,one_response,family,buffer_addressing,5,4,80.0,5,4,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 5}",0,44741,9078,0,0,0,0,1798
+GPT-oss-20B,one_response,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16925,2658,0,0,0,0,1329.0
+GPT-oss-20B,one_response,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,17179,1889,0,0,0,0,944.5
+GPT-oss-20B,one_response,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,42311,6159,0,0,0,0,1335
+GPT-oss-20B,one_response,family,gemm,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""stop"": 3}",0,36960,27818,0,0,0,0,7161
+GPT-oss-20B,one_response,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16673,3186,0,0,0,0,1593.0
+GPT-oss-20B,one_response,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""stop"": 7}",0,60108,10724,0,0,0,0,1190
+GPT-oss-20B,one_response,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,34686,6745,0,0,0,0,1801.5
+GPT-oss-20B,one_response,family,norm,3,1,33.333333333333336,3,1,0,0,{},"{""compilation"": 2}",{},{},"{""stop"": 3}",0,41933,15916,0,0,0,0,4708
+GPT-oss-20B,one_response,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16001,3121,0,0,0,0,1560.5
+GPT-oss-20B,one_response,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8298,2043,0,0,0,0,2043
+GPT-oss-20B,one_response,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9127,3090,0,0,0,0,3090
+GPT-oss-20B,one_response,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8950,1437,0,0,0,0,1437
+GPT-oss-20B,one_response,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8256,4053,0,0,0,0,4053
+GPT-oss-20B,one_response,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9127,3474,0,0,0,0,3474
+GPT-oss-20B,one_response,family,operator_workspace,1,0,0.0,1,0,0,0,{},"{""integrity"": 1}",{},{},"{""stop"": 1}",0,7682,6278,0,0,0,0,6278
+GPT-oss-20B,one_response,family,packed_arithmetic,3,2,66.66666666666667,3,2,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 3}",0,28806,4835,0,0,0,0,1989
+GPT-oss-20B,one_response,family,packed_layout,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 3}",0,29123,5778,0,0,0,0,2023
+GPT-oss-20B,one_response,family,route_metadata,2,1,50.0,2,1,0,0,{},"{""compilation"": 1}",{},{},"{""stop"": 2}",0,15768,10448,0,0,0,0,5224.0
+GPT-oss-20B,one_response,family,split_partitioning,3,2,66.66666666666667,3,2,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 3}",0,32485,8589,0,0,0,0,2613
+GPT-oss-20B,one_response,family,tail_and_shape_masks,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 3}",0,35782,10605,0,0,0,0,4290
+GPT-oss-20B,one_response,family,tensor_layout,4,3,75.0,4,3,0,0,{},"{""execution"": 1}",{},{},"{""stop"": 4}",0,36131,12377,0,0,0,0,3193.0
+GPT-oss-20B,one_response,family,wave_collectives,12,11,91.66666666666667,12,11,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 12}",0,95156,27474,0,0,0,0,2008.0
+GPT-oss-20B,one_response,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,26353,4760,0,0,0,0,2380.0
+GPT-oss-20B,one_response,family,wave_scans,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,16296,8236,0,0,0,0,4118.0
+GPT-oss-20B,one_response,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7337,3595,0,0,0,0,3595
+GPT-oss-20B,self_review,level,L1,48,43,89.58333333333333,144,42,1,0,"{""invalid_submission"": 1}","{""compilation"": 2, ""numerical"": 3}",{},{},"{""stop"": 48}",0,1316026,162728,0,0,0,0,2506.5
+GPT-oss-20B,self_review,level,L2,15,9,60.0,45,6,3,0,"{""compilation"": 1, ""invalid_submission"": 2}","{""compilation"": 3, ""numerical"": 3}",{},{},"{""stop"": 15}",0,514269,115271,0,0,1,1,5888
+GPT-oss-20B,self_review,level,L3,18,14,77.77777777777777,54,8,6,0,"{""compilation"": 1, ""execution"": 1, ""invalid_submission"": 1, ""numerical"": 3}","{""compilation"": 2, ""numerical"": 2}",{},{},"{""stop"": 18}",0,604355,197970,0,0,0,0,9892.5
+GPT-oss-20B,self_review,group,compact,48,43,89.58333333333333,144,42,1,0,"{""invalid_submission"": 1}","{""compilation"": 2, ""numerical"": 3}",{},{},"{""stop"": 48}",0,1316026,162728,0,0,0,0,2506.5
+GPT-oss-20B,self_review,group,operator,24,18,75.0,72,10,8,0,"{""compilation"": 2, ""execution"": 1, ""invalid_submission"": 2, ""numerical"": 3}","{""compilation"": 4, ""numerical"": 2}",{},{},"{""stop"": 24}",0,716896,194408,0,0,1,1,7706.0
+GPT-oss-20B,self_review,group,pipeline,9,5,55.55555555555556,27,4,1,0,"{""invalid_submission"": 1}","{""compilation"": 1, ""numerical"": 3}",{},{},"{""stop"": 9}",0,401728,118833,0,0,0,0,12474
+GPT-oss-20B,self_review,family,amd_buffer_addressing,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,51171,14066,0,0,1,1,7033.0
+GPT-oss-20B,self_review,family,attention,3,1,33.333333333333336,9,1,0,0,{},"{""compilation"": 1, ""numerical"": 1}",{},{},"{""stop"": 3}",0,138377,41870,0,0,0,0,9963
+GPT-oss-20B,self_review,family,buffer_addressing,5,5,100.0,15,5,0,0,{},{},{},{},"{""stop"": 5}",0,139496,16246,0,0,0,0,2918
+GPT-oss-20B,self_review,family,buffer_descriptors,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,52908,5003,0,0,0,0,2501.5
+GPT-oss-20B,self_review,family,buffer_payloads,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,52950,4194,0,0,0,0,2097.0
+GPT-oss-20B,self_review,family,dpp_lane_operations,5,4,80.0,15,4,0,0,{},"{""compilation"": 1}",{},{},"{""stop"": 5}",0,132560,11316,0,0,0,0,2289
+GPT-oss-20B,self_review,family,gemm,3,1,33.333333333333336,9,0,1,0,"{""invalid_submission"": 1}","{""numerical"": 2}",{},{},"{""stop"": 3}",0,122564,36869,0,0,0,0,13387
+GPT-oss-20B,self_review,family,lane_indexing,2,1,50.0,6,1,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 2}",0,51754,5171,0,0,0,0,2585.5
+GPT-oss-20B,self_review,family,lane_permutation,7,6,85.71428571428571,21,6,0,0,{},"{""compilation"": 1}",{},{},"{""stop"": 7}",0,187070,16609,0,0,0,0,2321
+GPT-oss-20B,self_review,family,lane_uniformity,4,4,100.0,12,4,0,0,{},{},{},{},"{""stop"": 4}",0,107892,11403,0,0,0,0,2430.5
+GPT-oss-20B,self_review,family,norm,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,140787,40094,0,0,0,0,12474
+GPT-oss-20B,self_review,family,numerical_contract,2,2,100.0,6,1,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 2}",0,52886,9153,0,0,0,0,4576.5
+GPT-oss-20B,self_review,family,operator_dispatch,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,26652,3292,0,0,0,0,3292
+GPT-oss-20B,self_review,family,operator_epilogue,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,30209,4498,0,0,0,0,4498
+GPT-oss-20B,self_review,family,operator_partitioning,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,29135,7650,0,0,0,0,7650
+GPT-oss-20B,self_review,family,operator_pipeline,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,27357,6176,0,0,0,0,6176
+GPT-oss-20B,self_review,family,operator_scheduling,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,30020,12967,0,0,0,0,12967
+GPT-oss-20B,self_review,family,operator_workspace,1,0,0.0,3,0,0,0,{},"{""compilation"": 1}",{},{},"{""stop"": 1}",0,25217,13068,0,0,0,0,13068
+GPT-oss-20B,self_review,family,packed_arithmetic,3,2,66.66666666666667,9,2,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 3}",0,90645,22425,0,0,0,0,3840
+GPT-oss-20B,self_review,family,packed_layout,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,90913,13633,0,0,0,0,2823
+GPT-oss-20B,self_review,family,route_metadata,2,2,100.0,6,1,1,0,"{""execution"": 1}",{},{},{},"{""stop"": 2}",0,53312,17111,0,0,0,0,8555.5
+GPT-oss-20B,self_review,family,split_partitioning,3,2,66.66666666666667,9,0,2,0,"{""numerical"": 2}","{""compilation"": 1}",{},{},"{""stop"": 3}",0,107978,34065,0,0,0,0,11032
+GPT-oss-20B,self_review,family,tail_and_shape_masks,3,2,66.66666666666667,9,2,0,0,{},"{""compilation"": 1}",{},{},"{""stop"": 3}",0,118387,19058,0,0,0,0,5888
+GPT-oss-20B,self_review,family,tensor_layout,4,2,50.0,12,1,1,0,"{""numerical"": 1}","{""numerical"": 2}",{},{},"{""stop"": 4}",0,117911,38074,0,0,0,0,8928.5
+GPT-oss-20B,self_review,family,wave_collectives,12,10,83.33333333333333,36,9,1,0,"{""invalid_submission"": 1}","{""compilation"": 1, ""numerical"": 1}",{},{},"{""stop"": 12}",0,298885,36832,0,0,0,0,2449.0
+GPT-oss-20B,self_review,family,wave_partitioning,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,81080,17973,0,0,0,0,8986.5
+GPT-oss-20B,self_review,family,wave_scans,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,51515,6998,0,0,0,0,3499.0
+GPT-oss-20B,self_review,family,workspace_lifetime,1,1,100.0,3,0,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 1}",0,25019,10155,0,0,0,0,10155
+GPT-oss-20B,feedback,level,L1,48,48,100.0,61,37,11,0,"{""compilation"": 5, ""invalid_submission"": 2, ""numerical"": 4}",{},{},{},"{""stop"": 48}",0,549299,91378,0,0,0,0,1456.0
+GPT-oss-20B,feedback,level,L2,15,11,73.33333333333333,26,9,2,0,"{""numerical"": 2}","{""numerical"": 4}",{},{},"{""stop"": 15}",0,327860,99982,0,0,1,1,2509
+GPT-oss-20B,feedback,level,L3,18,15,83.33333333333333,29,11,4,0,"{""compilation"": 1, ""numerical"": 3}","{""execution"": 1, ""numerical"": 2}",{},{},"{""stop"": 18}",0,323478,123212,0,0,2,2,3821.0
+GPT-oss-20B,feedback,group,compact,48,48,100.0,61,37,11,0,"{""compilation"": 5, ""invalid_submission"": 2, ""numerical"": 4}",{},{},{},"{""stop"": 48}",0,549299,91378,0,0,0,0,1456.0
+GPT-oss-20B,feedback,group,operator,24,21,87.5,36,17,4,0,"{""numerical"": 4}","{""execution"": 1, ""numerical"": 2}",{},{},"{""stop"": 24}",0,372019,125144,0,0,1,1,2743.5
+GPT-oss-20B,feedback,group,pipeline,9,5,55.55555555555556,19,3,2,0,"{""compilation"": 1, ""numerical"": 1}","{""numerical"": 4}",{},{},"{""stop"": 9}",0,279319,98050,0,0,2,2,13093
+GPT-oss-20B,feedback,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15310,4460,0,0,0,0,2230.0
+GPT-oss-20B,feedback,family,attention,3,3,100.0,4,2,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 3}",0,56784,26576,0,0,1,1,6145
+GPT-oss-20B,feedback,family,buffer_addressing,5,5,100.0,6,4,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 5}",0,55208,7651,0,0,0,0,1374
+GPT-oss-20B,feedback,family,buffer_descriptors,2,2,100.0,3,1,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 2}",0,25303,2654,0,0,0,0,1327.0
+GPT-oss-20B,feedback,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,17223,1506,0,0,0,0,753.0
+GPT-oss-20B,feedback,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,42421,7500,0,0,0,0,1198
+GPT-oss-20B,feedback,family,gemm,3,0,0.0,9,0,0,0,{},"{""numerical"": 3}",{},{},"{""stop"": 3}",0,132265,44141,0,0,0,0,13547
+GPT-oss-20B,feedback,family,lane_indexing,2,2,100.0,4,0,2,0,"{""numerical"": 2}",{},{},{},"{""stop"": 2}",0,35709,7998,0,0,0,0,3999.0
+GPT-oss-20B,feedback,family,lane_permutation,7,7,100.0,8,6,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 7}",0,70300,9674,0,0,0,0,1233
+GPT-oss-20B,feedback,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,34774,3535,0,0,0,0,846.0
+GPT-oss-20B,feedback,family,norm,3,2,66.66666666666667,6,1,1,0,"{""numerical"": 1}","{""numerical"": 1}",{},{},"{""stop"": 3}",0,90270,27333,0,0,1,1,6311
+GPT-oss-20B,feedback,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16045,3455,0,0,0,0,1727.5
+GPT-oss-20B,feedback,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8320,1681,0,0,0,0,1681
+GPT-oss-20B,feedback,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9149,1915,0,0,0,0,1915
+GPT-oss-20B,feedback,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8972,2474,0,0,0,0,2474
+GPT-oss-20B,feedback,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8278,10264,0,0,0,0,10264
+GPT-oss-20B,feedback,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9149,3245,0,0,0,0,3245
+GPT-oss-20B,feedback,family,operator_workspace,1,0,0.0,3,0,0,0,{},"{""execution"": 1}",{},{},"{""stop"": 1}",0,26018,15603,0,0,1,1,15603
+GPT-oss-20B,feedback,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,28872,7290,0,0,0,0,1784
+GPT-oss-20B,feedback,family,packed_layout,3,3,100.0,4,2,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 3}",0,39342,5736,0,0,0,0,2202
+GPT-oss-20B,feedback,family,route_metadata,2,2,100.0,4,1,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 2}",0,34406,15684,0,0,0,0,7842.0
+GPT-oss-20B,feedback,family,split_partitioning,3,2,66.66666666666667,6,1,1,0,"{""numerical"": 1}","{""numerical"": 1}",{},{},"{""stop"": 3}",0,79999,17105,0,0,0,0,4300
+GPT-oss-20B,feedback,family,tail_and_shape_masks,3,3,100.0,5,2,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 3}",0,73992,12740,0,0,0,0,2509
+GPT-oss-20B,feedback,family,tensor_layout,4,3,75.0,7,2,1,0,"{""numerical"": 1}","{""numerical"": 1}",{},{},"{""stop"": 4}",0,68509,32132,0,0,0,0,7273.0
+GPT-oss-20B,feedback,family,wave_collectives,12,12,100.0,18,8,4,0,"{""compilation"": 4}",{},{},{},"{""stop"": 12}",0,154359,31221,0,0,0,0,1906.5
+GPT-oss-20B,feedback,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,26397,4722,0,0,0,0,2361.0
+GPT-oss-20B,feedback,family,wave_scans,2,2,100.0,3,1,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 2}",0,25904,4037,0,0,0,0,2018.5
+GPT-oss-20B,feedback,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7359,2240,0,0,0,0,2240
+gpt-5.5,no_report,level,L1,48,47,97.91666666666667,48,47,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 48}",0,29708,111744,0,0,0,0,2194.5
+gpt-5.5,no_report,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""stop"": 15}",0,24154,73759,0,0,0,0,4845
+gpt-5.5,no_report,level,L3,18,18,100.0,18,18,0,0,{},{},{},{},"{""stop"": 18}",0,29251,83887,0,0,0,0,4596.5
+gpt-5.5,no_report,group,compact,48,47,97.91666666666667,48,47,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 48}",0,29708,111744,0,0,0,0,2194.5
+gpt-5.5,no_report,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""stop"": 24}",0,33064,119239,0,0,0,0,4853.5
+gpt-5.5,no_report,group,pipeline,9,9,100.0,9,9,0,0,{},{},{},{},"{""stop"": 9}",0,20341,38407,0,0,0,0,4320
+gpt-5.5,no_report,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2490,9194,0,0,0,0,4597.0
+gpt-5.5,no_report,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,7442,15473,0,0,0,0,5316
+gpt-5.5,no_report,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,3373,8861,0,0,0,0,1602
+gpt-5.5,no_report,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1304,2426,0,0,0,0,1213.0
+gpt-5.5,no_report,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1298,4251,0,0,0,0,2125.5
+gpt-5.5,no_report,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,3023,13105,0,0,0,0,2255
+gpt-5.5,no_report,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,6336,9502,0,0,0,0,3545
+gpt-5.5,no_report,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1235,5284,0,0,0,0,2642.0
+gpt-5.5,no_report,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""stop"": 7}",0,4240,17757,0,0,0,0,2741
+gpt-5.5,no_report,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,2434,5450,0,0,0,0,1287.0
+gpt-5.5,no_report,family,norm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,6563,13432,0,0,0,0,4379
+gpt-5.5,no_report,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2382,13027,0,0,0,0,6513.5
+gpt-5.5,no_report,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1494,5322,0,0,0,0,5322
+gpt-5.5,no_report,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1414,4603,0,0,0,0,4603
+gpt-5.5,no_report,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1258,1728,0,0,0,0,1728
+gpt-5.5,no_report,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1386,4862,0,0,0,0,4862
+gpt-5.5,no_report,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1395,2601,0,0,0,0,2601
+gpt-5.5,no_report,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,990,1712,0,0,0,0,1712
+gpt-5.5,no_report,family,packed_arithmetic,3,2,66.66666666666667,3,2,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 3}",0,1803,11685,0,0,0,0,3936
+gpt-5.5,no_report,family,packed_layout,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,1796,8005,0,0,0,0,2387
+gpt-5.5,no_report,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2523,7667,0,0,0,0,3833.5
+gpt-5.5,no_report,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,4466,17460,0,0,0,0,5143
+gpt-5.5,no_report,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,5405,17389,0,0,0,0,5098
+gpt-5.5,no_report,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,5437,24019,0,0,0,0,6321.0
+gpt-5.5,no_report,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""stop"": 12}",0,7832,25654,0,0,0,0,1958.0
+gpt-5.5,no_report,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1200,4977,0,0,0,0,2488.5
+gpt-5.5,no_report,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1280,7508,0,0,0,0,3754.0
+gpt-5.5,no_report,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1314,6436,0,0,0,0,6436
+gpt-5.5,one_response,level,L1,48,48,100.0,48,48,0,0,{},{},{},{},"{""stop"": 48}",0,419034,93095,0,0,0,0,1736.5
+gpt-5.5,one_response,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""stop"": 15}",0,154385,54993,0,0,0,0,3536
+gpt-5.5,one_response,level,L3,18,18,100.0,18,18,0,0,{},{},{},{},"{""stop"": 18}",0,179533,70722,0,0,0,0,3338.0
+gpt-5.5,one_response,group,compact,48,48,100.0,48,48,0,0,{},{},{},{},"{""stop"": 48}",0,419034,93095,0,0,0,0,1736.5
+gpt-5.5,one_response,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""stop"": 24}",0,215285,96863,0,0,0,0,3676.5
+gpt-5.5,one_response,group,pipeline,9,9,100.0,9,9,0,0,{},{},{},{},"{""stop"": 9}",0,118633,28852,0,0,0,0,2788
+gpt-5.5,one_response,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15148,10902,0,0,0,0,5451.0
+gpt-5.5,one_response,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,40094,8242,0,0,0,0,2292
+gpt-5.5,one_response,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,44446,8472,0,0,0,0,1697
+gpt-5.5,one_response,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16807,3444,0,0,0,0,1722.0
+gpt-5.5,one_response,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,17061,5996,0,0,0,0,2998.0
+gpt-5.5,one_response,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,42016,10763,0,0,0,0,2234
+gpt-5.5,one_response,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,36783,10839,0,0,0,0,2788
+gpt-5.5,one_response,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16555,5807,0,0,0,0,2903.5
+gpt-5.5,one_response,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""stop"": 7}",0,59695,16934,0,0,0,0,1732
+gpt-5.5,one_response,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,34450,3872,0,0,0,0,723.0
+gpt-5.5,one_response,family,norm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,41756,9771,0,0,0,0,3279
+gpt-5.5,one_response,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15883,9010,0,0,0,0,4505.0
+gpt-5.5,one_response,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8239,4029,0,0,0,0,4029
+gpt-5.5,one_response,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9068,2444,0,0,0,0,2444
+gpt-5.5,one_response,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8891,2677,0,0,0,0,2677
+gpt-5.5,one_response,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8197,3397,0,0,0,0,3397
+gpt-5.5,one_response,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9068,2096,0,0,0,0,2096
+gpt-5.5,one_response,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7623,2277,0,0,0,0,2277
+gpt-5.5,one_response,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,28629,5646,0,0,0,0,1902
+gpt-5.5,one_response,family,packed_layout,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,28946,8340,0,0,0,0,2753
+gpt-5.5,one_response,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15650,8809,0,0,0,0,4404.5
+gpt-5.5,one_response,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,32308,19516,0,0,0,0,6231
+gpt-5.5,one_response,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,35605,11615,0,0,0,0,3902
+gpt-5.5,one_response,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,35895,15131,0,0,0,0,3953.5
+gpt-5.5,one_response,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""stop"": 12}",0,94448,16275,0,0,0,0,1237.0
+gpt-5.5,one_response,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,26235,4504,0,0,0,0,2252.0
+gpt-5.5,one_response,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16178,5585,0,0,0,0,2792.5
+gpt-5.5,one_response,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7278,2417,0,0,0,0,2417
+gpt-5.5,self_review,level,L1,48,48,100.0,144,48,0,0,{},{},{},{},"{""stop"": 48}",0,1292667,159999,0,0,0,0,3047.0
+gpt-5.5,self_review,level,L2,15,15,100.0,45,15,0,0,{},{},{},{},"{""stop"": 15}",0,510616,106554,0,0,0,0,6924
+gpt-5.5,self_review,level,L3,18,17,94.44444444444444,54,18,0,1,{},"{""numerical"": 1}",{},{},"{""stop"": 18}",0,595912,132745,0,0,0,0,7238.0
+gpt-5.5,self_review,group,compact,48,48,100.0,144,48,0,0,{},{},{},{},"{""stop"": 48}",0,1292667,159999,0,0,0,0,3047.0
+gpt-5.5,self_review,group,operator,24,23,95.83333333333333,72,24,0,1,{},"{""numerical"": 1}",{},{},"{""stop"": 24}",0,710255,161458,0,0,0,0,6514.5
+gpt-5.5,self_review,group,pipeline,9,9,100.0,27,9,0,0,{},{},{},{},"{""stop"": 9}",0,396273,77841,0,0,0,0,7950
+gpt-5.5,self_review,family,amd_buffer_addressing,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,50311,12283,0,0,0,0,6141.5
+gpt-5.5,self_review,family,attention,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,134225,28486,0,0,0,0,9677
+gpt-5.5,self_review,family,buffer_addressing,5,5,100.0,15,5,0,0,{},{},{},{},"{""stop"": 5}",0,136959,13012,0,0,0,0,2542
+gpt-5.5,self_review,family,buffer_descriptors,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,51907,3799,0,0,0,0,1899.5
+gpt-5.5,self_review,family,buffer_payloads,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,52337,4632,0,0,0,0,2316.0
+gpt-5.5,self_review,family,dpp_lane_operations,5,5,100.0,15,5,0,0,{},{},{},{},"{""stop"": 5}",0,129256,17734,0,0,0,0,3502
+gpt-5.5,self_review,family,gemm,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,121383,23135,0,0,0,0,7100
+gpt-5.5,self_review,family,lane_indexing,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,51219,7306,0,0,0,0,3653.0
+gpt-5.5,self_review,family,lane_permutation,7,7,100.0,21,7,0,0,{},{},{},{},"{""stop"": 7}",0,184117,20797,0,0,0,0,2599
+gpt-5.5,self_review,family,lane_uniformity,4,4,100.0,12,4,0,0,{},{},{},{},"{""stop"": 4}",0,106205,14098,0,0,0,0,3604.5
+gpt-5.5,self_review,family,norm,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,140665,26220,0,0,0,0,7950
+gpt-5.5,self_review,family,numerical_contract,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,52235,15883,0,0,0,0,7941.5
+gpt-5.5,self_review,family,operator_dispatch,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,27176,6210,0,0,0,0,6210
+gpt-5.5,self_review,family,operator_epilogue,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,30034,4727,0,0,0,0,4727
+gpt-5.5,self_review,family,operator_partitioning,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,28430,6090,0,0,0,0,6090
+gpt-5.5,self_review,family,operator_pipeline,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,27119,5078,0,0,0,0,5078
+gpt-5.5,self_review,family,operator_scheduling,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,29485,5543,0,0,0,0,5543
+gpt-5.5,self_review,family,operator_workspace,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,24759,5338,0,0,0,0,5338
+gpt-5.5,self_review,family,packed_arithmetic,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,89279,11813,0,0,0,0,4114
+gpt-5.5,self_review,family,packed_layout,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,89129,13238,0,0,0,0,3881
+gpt-5.5,self_review,family,route_metadata,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,51449,10405,0,0,0,0,5202.5
+gpt-5.5,self_review,family,split_partitioning,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,107024,25192,0,0,0,0,8395
+gpt-5.5,self_review,family,tail_and_shape_masks,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,118587,26812,0,0,0,0,8731
+gpt-5.5,self_review,family,tensor_layout,4,3,75.0,12,4,0,1,{},"{""numerical"": 1}",{},{},"{""stop"": 4}",0,119446,30718,0,0,0,0,7481.5
+gpt-5.5,self_review,family,wave_collectives,12,12,100.0,36,12,0,0,{},{},{},{},"{""stop"": 12}",0,292986,46195,0,0,0,0,3600.5
+gpt-5.5,self_review,family,wave_partitioning,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,79986,3786,0,0,0,0,1893.0
+gpt-5.5,self_review,family,wave_scans,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,50109,6305,0,0,0,0,3152.5
+gpt-5.5,self_review,family,workspace_lifetime,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,23378,4463,0,0,0,0,4463
+gpt-5.5,feedback,level,L1,48,48,100.0,48,48,0,0,{},{},{},{},"{""stop"": 48}",0,420090,63909,0,0,0,0,1189.5
+gpt-5.5,feedback,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""stop"": 15}",0,154715,32892,0,0,0,0,2099
+gpt-5.5,feedback,level,L3,18,18,100.0,18,18,0,0,{},{},{},{},"{""stop"": 18}",0,179929,48402,0,0,0,0,2719.0
+gpt-5.5,feedback,group,compact,48,48,100.0,48,48,0,0,{},{},{},{},"{""stop"": 48}",0,420090,63909,0,0,0,0,1189.5
+gpt-5.5,feedback,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""stop"": 24}",0,215813,57044,0,0,0,0,2420.0
+gpt-5.5,feedback,group,pipeline,9,9,100.0,9,9,0,0,{},{},{},{},"{""stop"": 9}",0,118831,24250,0,0,0,0,2677
+gpt-5.5,feedback,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15192,2596,0,0,0,0,1298.0
+gpt-5.5,feedback,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,40160,10024,0,0,0,0,3304
+gpt-5.5,feedback,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,44556,4146,0,0,0,0,783
+gpt-5.5,feedback,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16851,2585,0,0,0,0,1292.5
+gpt-5.5,feedback,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,17105,2344,0,0,0,0,1172.0
+gpt-5.5,feedback,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,42126,9327,0,0,0,0,1374
+gpt-5.5,feedback,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,36849,7730,0,0,0,0,2677
+gpt-5.5,feedback,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16599,2248,0,0,0,0,1124.0
+gpt-5.5,feedback,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""stop"": 7}",0,59849,9465,0,0,0,0,1190
+gpt-5.5,feedback,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,34538,4879,0,0,0,0,1223.0
+gpt-5.5,feedback,family,norm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,41822,6496,0,0,0,0,2178
+gpt-5.5,feedback,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15927,2411,0,0,0,0,1205.5
+gpt-5.5,feedback,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8261,1343,0,0,0,0,1343
+gpt-5.5,feedback,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9090,2421,0,0,0,0,2421
+gpt-5.5,feedback,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8913,3159,0,0,0,0,3159
+gpt-5.5,feedback,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8219,3424,0,0,0,0,3424
+gpt-5.5,feedback,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9090,1322,0,0,0,0,1322
+gpt-5.5,feedback,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7645,1089,0,0,0,0,1089
+gpt-5.5,feedback,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,28695,6517,0,0,0,0,2436
+gpt-5.5,feedback,family,packed_layout,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,29012,5732,0,0,0,0,1843
+gpt-5.5,feedback,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15694,4865,0,0,0,0,2432.5
+gpt-5.5,feedback,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,32374,11063,0,0,0,0,3697
+gpt-5.5,feedback,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,35671,5391,0,0,0,0,1743
+gpt-5.5,feedback,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,35983,14240,0,0,0,0,3766.5
+gpt-5.5,feedback,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""stop"": 12}",0,94712,13275,0,0,0,0,859.0
+gpt-5.5,feedback,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,26279,1876,0,0,0,0,938.0
+gpt-5.5,feedback,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16222,2489,0,0,0,0,1244.5
+gpt-5.5,feedback,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7300,2746,0,0,0,0,2746
+gemini-3.8-flash,no_report,level,L1,48,29,60.416666666666664,48,29,0,0,{},"{""compilation"": 1, ""interface"": 18}","{""empty_other"": 10, ""invalid_submission"": 8}","{""empty"": 10, ""multiple_cpp_blocks"": 3, ""no_complete_cpp_block"": 5}","{""content_filter"": 14, ""length"": 3, ""stop"": 31}",0,35083,417782,0,0,0,0,8307.0
+gemini-3.8-flash,no_report,level,L2,15,5,33.333333333333336,15,5,0,0,{},"{""interface"": 10}","{""empty_other"": 1, ""invalid_submission"": 9}","{""ABI_or_header"": 2, ""empty"": 1, ""multiple_cpp_blocks"": 1, ""no_complete_cpp_block"": 6}","{""content_filter"": 4, ""length"": 6, ""stop"": 5}",0,29303,213087,0,0,0,0,15979
+gemini-3.8-flash,no_report,level,L3,18,2,11.11111111111111,18,2,0,0,{},"{""interface"": 16}","{""empty_other"": 4, ""invalid_submission"": 12}","{""ABI_or_header"": 1, ""empty"": 4, ""no_complete_cpp_block"": 11}","{""content_filter"": 8, ""length"": 7, ""stop"": 3}",0,35595,269451,0,0,1,1,15807.0
+gemini-3.8-flash,no_report,group,compact,48,29,60.416666666666664,48,29,0,0,{},"{""compilation"": 1, ""interface"": 18}","{""empty_other"": 10, ""invalid_submission"": 8}","{""empty"": 10, ""multiple_cpp_blocks"": 3, ""no_complete_cpp_block"": 5}","{""content_filter"": 14, ""length"": 3, ""stop"": 31}",0,35083,417782,0,0,0,0,8307.0
+gemini-3.8-flash,no_report,group,operator,24,7,29.166666666666668,24,7,0,0,{},"{""interface"": 17}","{""empty_other"": 1, ""invalid_submission"": 16}","{""ABI_or_header"": 2, ""empty"": 1, ""multiple_cpp_blocks"": 1, ""no_complete_cpp_block"": 13}","{""content_filter"": 6, ""length"": 11, ""stop"": 7}",0,39601,338976,0,0,0,0,15940.5
+gemini-3.8-flash,no_report,group,pipeline,9,0,0.0,9,0,0,0,{},"{""interface"": 9}","{""empty_other"": 4, ""invalid_submission"": 5}","{""ABI_or_header"": 1, ""empty"": 4, ""no_complete_cpp_block"": 4}","{""content_filter"": 6, ""length"": 2, ""stop"": 1}",0,25297,143562,0,0,1,1,15758
+gemini-3.8-flash,no_report,family,amd_buffer_addressing,2,0,0.0,2,0,0,0,{},"{""interface"": 2}","{""empty_other"": 1, ""invalid_submission"": 1}","{""empty"": 1, ""no_complete_cpp_block"": 1}","{""content_filter"": 1, ""length"": 1}",0,2979,31420,0,0,0,0,15710.0
+gemini-3.8-flash,no_report,family,attention,3,0,0.0,3,0,0,0,{},"{""interface"": 3}","{""empty_other"": 1, ""invalid_submission"": 2}","{""ABI_or_header"": 1, ""empty"": 1, ""no_complete_cpp_block"": 1}","{""content_filter"": 3}",0,9230,47646,0,0,0,0,15758
+gemini-3.8-flash,no_report,family,buffer_addressing,5,3,60.0,5,3,0,0,{},"{""interface"": 2}","{""empty_other"": 1, ""invalid_submission"": 1}","{""empty"": 1, ""no_complete_cpp_block"": 1}","{""content_filter"": 1, ""length"": 1, ""stop"": 3}",0,4066,59996,0,0,0,0,11541
+gemini-3.8-flash,no_report,family,buffer_descriptors,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""content_filter"": 1, ""stop"": 1}",0,1561,17090,0,0,0,0,8545.0
+gemini-3.8-flash,no_report,family,buffer_payloads,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,1562,18359,0,0,0,0,9179.5
+gemini-3.8-flash,no_report,family,dpp_lane_operations,5,3,60.0,5,3,0,0,{},"{""interface"": 2}","{""empty_other"": 1, ""invalid_submission"": 1}","{""empty"": 1, ""multiple_cpp_blocks"": 1}","{""content_filter"": 1, ""length"": 1, ""stop"": 3}",0,3544,41658,0,0,0,0,4040
+gemini-3.8-flash,no_report,family,gemm,3,0,0.0,3,0,0,0,{},"{""interface"": 3}","{""invalid_submission"": 3}","{""no_complete_cpp_block"": 3}","{""content_filter"": 1, ""length"": 2}",0,7922,48701,0,0,1,1,16380
+gemini-3.8-flash,no_report,family,lane_indexing,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 1}",0,1462,12398,0,0,0,0,6199.0
+gemini-3.8-flash,no_report,family,lane_permutation,7,4,57.142857142857146,7,4,0,0,{},"{""interface"": 3}","{""empty_other"": 2, ""invalid_submission"": 1}","{""empty"": 2, ""multiple_cpp_blocks"": 1}","{""content_filter"": 2, ""length"": 1, ""stop"": 4}",0,4970,70810,0,0,0,0,9842
+gemini-3.8-flash,no_report,family,lane_uniformity,4,2,50.0,4,2,0,0,{},"{""interface"": 2}","{""empty_other"": 1, ""invalid_submission"": 1}","{""empty"": 1, ""no_complete_cpp_block"": 1}","{""content_filter"": 2, ""stop"": 2}",0,2859,23814,0,0,0,0,4624.0
+gemini-3.8-flash,no_report,family,norm,3,0,0.0,3,0,0,0,{},"{""interface"": 3}","{""empty_other"": 3}","{""empty"": 3}","{""content_filter"": 2, ""stop"": 1}",0,8145,47215,0,0,0,0,15739
+gemini-3.8-flash,no_report,family,numerical_contract,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1, ""stop"": 1}",0,2839,32359,0,0,0,0,16179.5
+gemini-3.8-flash,no_report,family,operator_dispatch,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""content_filter"": 1}",0,1798,15902,0,0,0,0,15902
+gemini-3.8-flash,no_report,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1634,7373,0,0,0,0,7373
+gemini-3.8-flash,no_report,family,operator_partitioning,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""length"": 1}",0,1502,16380,0,0,0,0,16380
+gemini-3.8-flash,no_report,family,operator_pipeline,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""length"": 1}",0,1618,16380,0,0,0,0,16380
+gemini-3.8-flash,no_report,family,operator_scheduling,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""length"": 1}",0,1636,16380,0,0,0,0,16380
+gemini-3.8-flash,no_report,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1166,11435,0,0,0,0,11435
+gemini-3.8-flash,no_report,family,packed_arithmetic,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 2}",0,2122,25334,0,0,0,0,7037
+gemini-3.8-flash,no_report,family,packed_layout,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 2}",0,2126,27521,0,0,0,0,7920
+gemini-3.8-flash,no_report,family,route_metadata,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""content_filter"": 1, ""stop"": 1}",0,2997,17793,0,0,0,0,8896.5
+gemini-3.8-flash,no_report,family,split_partitioning,3,0,0.0,3,0,0,0,{},"{""interface"": 3}","{""invalid_submission"": 3}","{""no_complete_cpp_block"": 3}","{""content_filter"": 1, ""length"": 2}",0,5370,48604,0,0,0,0,16380
+gemini-3.8-flash,no_report,family,tail_and_shape_masks,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""ABI_or_header"": 1, ""no_complete_cpp_block"": 1}","{""length"": 2, ""stop"": 1}",0,6534,45416,0,0,0,0,16380
+gemini-3.8-flash,no_report,family,tensor_layout,4,1,25.0,4,1,0,0,{},"{""interface"": 3}","{""invalid_submission"": 3}","{""ABI_or_header"": 1, ""no_complete_cpp_block"": 2}","{""content_filter"": 1, ""length"": 2, ""stop"": 1}",0,6637,49340,0,0,0,0,12364.0
+gemini-3.8-flash,no_report,family,wave_collectives,12,7,58.333333333333336,12,7,0,0,{},"{""compilation"": 1, ""interface"": 4}","{""empty_other"": 2, ""invalid_submission"": 2}","{""empty"": 2, ""no_complete_cpp_block"": 2}","{""content_filter"": 4, ""stop"": 8}",0,9220,101050,0,0,0,0,8307.0
+gemini-3.8-flash,no_report,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1420,7627,0,0,0,0,3813.5
+gemini-3.8-flash,no_report,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1497,26549,0,0,0,0,13274.5
+gemini-3.8-flash,no_report,family,workspace_lifetime,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""content_filter"": 1}",0,1565,15770,0,0,0,0,15770
+gemini-3.8-flash,one_response,level,L1,48,45,93.75,48,45,0,0,{},"{""interface"": 3}","{""empty_other"": 1, ""invalid_submission"": 2}","{""empty"": 1, ""multiple_cpp_blocks"": 2}","{""content_filter"": 1, ""stop"": 47}",0,535937,320455,0,0,0,0,5607.0
+gemini-3.8-flash,one_response,level,L2,15,6,40.0,15,6,0,0,{},"{""interface"": 9}","{""empty_at_output_limit"": 1, ""empty_other"": 2, ""invalid_submission"": 6}","{""empty"": 3, ""multiple_cpp_blocks"": 2, ""no_complete_cpp_block"": 4}","{""content_filter"": 3, ""length"": 6, ""stop"": 6}",0,208095,166495,0,1,0,0,12022
+gemini-3.8-flash,one_response,level,L3,18,7,38.888888888888886,18,7,0,0,{},"{""interface"": 11}","{""empty_at_output_limit"": 1, ""empty_other"": 4, ""invalid_submission"": 6}","{""empty"": 5, ""multiple_cpp_blocks"": 2, ""no_complete_cpp_block"": 4}","{""content_filter"": 3, ""length"": 7, ""stop"": 8}",0,244594,216528,0,1,0,0,15737.5
+gemini-3.8-flash,one_response,group,compact,48,45,93.75,48,45,0,0,{},"{""interface"": 3}","{""empty_other"": 1, ""invalid_submission"": 2}","{""empty"": 1, ""multiple_cpp_blocks"": 2}","{""content_filter"": 1, ""stop"": 47}",0,535937,320455,0,0,0,0,5607.0
+gemini-3.8-flash,one_response,group,operator,24,11,45.833333333333336,24,11,0,0,{},"{""interface"": 13}","{""empty_at_output_limit"": 1, ""empty_other"": 6, ""invalid_submission"": 6}","{""empty"": 7, ""multiple_cpp_blocks"": 2, ""no_complete_cpp_block"": 4}","{""content_filter"": 6, ""length"": 6, ""stop"": 12}",0,287313,272839,0,1,0,0,12360.0
+gemini-3.8-flash,one_response,group,pipeline,9,2,22.22222222222222,9,2,0,0,{},"{""interface"": 7}","{""empty_at_output_limit"": 1, ""invalid_submission"": 6}","{""empty"": 1, ""multiple_cpp_blocks"": 2, ""no_complete_cpp_block"": 4}","{""length"": 7, ""stop"": 2}",0,165376,110184,0,1,0,0,16380
+gemini-3.8-flash,one_response,family,amd_buffer_addressing,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""content_filter"": 1, ""stop"": 1}",0,20288,23068,0,0,0,0,11534.0
+gemini-3.8-flash,one_response,family,attention,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 1, ""no_complete_cpp_block"": 1}","{""length"": 2, ""stop"": 1}",0,55280,36867,0,0,0,0,16380
+gemini-3.8-flash,one_response,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,57162,37346,0,0,0,0,5054
+gemini-3.8-flash,one_response,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,21236,14221,0,0,0,0,7110.5
+gemini-3.8-flash,one_response,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,21617,25234,0,0,0,0,12617.0
+gemini-3.8-flash,one_response,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,53100,24383,0,0,0,0,4295
+gemini-3.8-flash,one_response,family,gemm,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""no_complete_cpp_block"": 2}","{""length"": 2, ""stop"": 1}",0,53654,40557,0,0,0,0,16380
+gemini-3.8-flash,one_response,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,19725,7687,0,0,0,0,3843.5
+gemini-3.8-flash,one_response,family,lane_permutation,7,6,85.71428571428571,7,6,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 7}",0,76140,46104,0,0,0,0,6400
+gemini-3.8-flash,one_response,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,43804,35222,0,0,0,0,10213.5
+gemini-3.8-flash,one_response,family,norm,3,0,0.0,3,0,0,0,{},"{""interface"": 3}","{""empty_at_output_limit"": 1, ""invalid_submission"": 2}","{""empty"": 1, ""multiple_cpp_blocks"": 1, ""no_complete_cpp_block"": 1}","{""length"": 3}",0,56442,32760,0,1,0,0,16380
+gemini-3.8-flash,one_response,family,numerical_contract,2,0,0.0,2,0,0,0,{},"{""interface"": 2}","{""empty_other"": 2}","{""empty"": 2}","{""content_filter"": 2}",0,20870,14183,0,0,0,0,7091.5
+gemini-3.8-flash,one_response,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,10473,9964,0,0,0,0,9964
+gemini-3.8-flash,one_response,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,11423,7381,0,0,0,0,7381
+gemini-3.8-flash,one_response,family,operator_partitioning,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""stop"": 1}",0,11382,15737,0,0,0,0,15737
+gemini-3.8-flash,one_response,family,operator_pipeline,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1}",0,10494,16380,0,0,0,0,16380
+gemini-3.8-flash,one_response,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,11623,13441,0,0,0,0,13441
+gemini-3.8-flash,one_response,family,operator_workspace,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1}",0,10360,7713,0,0,0,0,7713
+gemini-3.8-flash,one_response,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,44172,9143,0,0,0,0,2981
+gemini-3.8-flash,one_response,family,packed_layout,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 2}",0,45614,28977,0,0,0,0,7492
+gemini-3.8-flash,one_response,family,route_metadata,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""length"": 1, ""stop"": 1}",0,20477,19473,0,0,0,0,9736.5
+gemini-3.8-flash,one_response,family,split_partitioning,3,0,0.0,3,0,0,0,{},"{""interface"": 3}","{""empty_at_output_limit"": 1, ""empty_other"": 1, ""invalid_submission"": 1}","{""empty"": 2, ""no_complete_cpp_block"": 1}","{""content_filter"": 1, ""length"": 2}",0,44590,32118,0,1,0,0,15738
+gemini-3.8-flash,one_response,family,tail_and_shape_masks,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1, ""stop"": 2}",0,48063,36781,0,0,0,0,12698
+gemini-3.8-flash,one_response,family,tensor_layout,4,2,50.0,4,2,0,0,{},"{""interface"": 2}","{""empty_other"": 1, ""invalid_submission"": 1}","{""empty"": 1, ""no_complete_cpp_block"": 1}","{""content_filter"": 1, ""length"": 1, ""stop"": 2}",0,49560,54231,0,0,0,0,13700.5
+gemini-3.8-flash,one_response,family,wave_collectives,12,11,91.66666666666667,12,11,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 12}",0,109336,76125,0,0,0,0,5271.0
+gemini-3.8-flash,one_response,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,33417,6644,0,0,0,0,3322.0
+gemini-3.8-flash,one_response,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,18879,15392,0,0,0,0,7696.0
+gemini-3.8-flash,one_response,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9445,16346,0,0,0,0,16346
+gemini-3.8-flash,self_review,level,L1,48,44,91.66666666666667,144,45,0,1,{},"{""compilation"": 1, ""interface"": 3}","{""empty_other"": 3}","{""empty"": 3}","{""content_filter"": 3, ""stop"": 45}",0,1659774,538597,0,0,0,0,10652.0
+gemini-3.8-flash,self_review,level,L2,15,10,66.66666666666667,45,8,4,2,"{""empty_other"": 1, ""invalid_submission"": 3}","{""interface"": 5}","{""empty_other"": 3, ""invalid_submission"": 2}","{""empty"": 3, ""no_complete_cpp_block"": 2}","{""content_filter"": 3, ""length"": 2, ""stop"": 10}",0,667141,334595,0,1,0,0,20579
+gemini-3.8-flash,self_review,level,L3,18,13,72.22222222222223,54,10,3,0,"{""invalid_submission"": 3}","{""interface"": 5}","{""empty_other"": 2, ""invalid_submission"": 3}","{""empty"": 2, ""multiple_cpp_blocks"": 1, ""no_complete_cpp_block"": 2}","{""content_filter"": 3, ""length"": 1, ""stop"": 14}",0,794144,395924,0,0,0,0,21199.5
+gemini-3.8-flash,self_review,group,compact,48,44,91.66666666666667,144,45,0,1,{},"{""compilation"": 1, ""interface"": 3}","{""empty_other"": 3}","{""empty"": 3}","{""content_filter"": 3, ""stop"": 45}",0,1659774,538597,0,0,0,0,10652.0
+gemini-3.8-flash,self_review,group,operator,24,17,70.83333333333333,72,13,5,1,"{""empty_other"": 1, ""invalid_submission"": 4}","{""interface"": 7}","{""empty_other"": 5, ""invalid_submission"": 2}","{""empty"": 5, ""multiple_cpp_blocks"": 1, ""no_complete_cpp_block"": 1}","{""content_filter"": 6, ""stop"": 18}",0,923911,459464,0,0,0,0,17758.0
+gemini-3.8-flash,self_review,group,pipeline,9,6,66.66666666666667,27,5,2,1,"{""invalid_submission"": 2}","{""interface"": 3}","{""invalid_submission"": 3}","{""no_complete_cpp_block"": 3}","{""length"": 3, ""stop"": 6}",0,537374,271055,0,1,0,0,30166
+gemini-3.8-flash,self_review,family,amd_buffer_addressing,2,2,100.0,6,0,2,0,"{""empty_other"": 1, ""invalid_submission"": 1}",{},{},{},"{""stop"": 2}",0,63478,41875,0,0,0,0,20937.5
+gemini-3.8-flash,self_review,family,attention,3,3,100.0,9,2,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 3}",0,184327,90220,0,0,0,0,32831
+gemini-3.8-flash,self_review,family,buffer_addressing,5,5,100.0,15,5,0,0,{},{},{},{},"{""stop"": 5}",0,178895,62259,0,0,0,0,10976
+gemini-3.8-flash,self_review,family,buffer_descriptors,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,65960,25867,0,0,0,0,12933.5
+gemini-3.8-flash,self_review,family,buffer_payloads,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,66952,34139,0,0,0,0,17069.5
+gemini-3.8-flash,self_review,family,dpp_lane_operations,5,4,80.0,15,4,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 4}",0,164097,48260,0,0,0,0,8528
+gemini-3.8-flash,self_review,family,gemm,3,2,66.66666666666667,9,1,1,0,"{""invalid_submission"": 1}","{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""length"": 1, ""stop"": 2}",0,171752,98680,0,0,0,0,30166
+gemini-3.8-flash,self_review,family,lane_indexing,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,61992,21828,0,0,0,0,10914.0
+gemini-3.8-flash,self_review,family,lane_permutation,7,7,100.0,21,7,0,0,{},{},{},{},"{""stop"": 7}",0,236163,75138,0,0,0,0,10066
+gemini-3.8-flash,self_review,family,lane_uniformity,4,4,100.0,12,4,0,0,{},{},{},{},"{""stop"": 4}",0,135398,36212,0,0,0,0,9910.0
+gemini-3.8-flash,self_review,family,norm,3,1,33.333333333333336,9,2,0,1,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""no_complete_cpp_block"": 2}","{""length"": 2, ""stop"": 1}",0,181295,82155,0,1,0,0,24864
+gemini-3.8-flash,self_review,family,numerical_contract,2,1,50.0,6,0,1,0,"{""invalid_submission"": 1}","{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 1}",0,63672,38997,0,0,0,0,19498.5
+gemini-3.8-flash,self_review,family,operator_dispatch,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,33997,20579,0,0,0,0,20579
+gemini-3.8-flash,self_review,family,operator_epilogue,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,37285,12073,0,0,0,0,12073
+gemini-3.8-flash,self_review,family,operator_partitioning,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,37258,16469,0,0,0,0,16469
+gemini-3.8-flash,self_review,family,operator_pipeline,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,35229,34918,0,0,0,0,34918
+gemini-3.8-flash,self_review,family,operator_scheduling,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,37611,25096,0,0,0,0,25096
+gemini-3.8-flash,self_review,family,operator_workspace,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,33624,14322,0,0,0,0,14322
+gemini-3.8-flash,self_review,family,packed_arithmetic,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,135300,30640,0,0,0,0,6954
+gemini-3.8-flash,self_review,family,packed_layout,3,1,33.333333333333336,9,1,0,0,{},"{""interface"": 2}","{""empty_other"": 2}","{""empty"": 2}","{""content_filter"": 2, ""stop"": 1}",0,138636,31414,0,0,0,0,9240
+gemini-3.8-flash,self_review,family,route_metadata,2,1,50.0,6,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""content_filter"": 1, ""stop"": 1}",0,64430,40152,0,0,0,0,20076.0
+gemini-3.8-flash,self_review,family,split_partitioning,3,2,66.66666666666667,9,2,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 2}",0,141388,43463,0,0,0,0,14812
+gemini-3.8-flash,self_review,family,tail_and_shape_masks,3,2,66.66666666666667,9,2,1,1,"{""invalid_submission"": 1}","{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 2}",0,159102,66881,0,0,0,0,21399
+gemini-3.8-flash,self_review,family,tensor_layout,4,1,25.0,12,1,0,0,{},"{""interface"": 3}","{""empty_other"": 2, ""invalid_submission"": 1}","{""empty"": 2, ""multiple_cpp_blocks"": 1}","{""content_filter"": 2, ""stop"": 2}",0,157949,81387,0,0,0,0,19103.0
+gemini-3.8-flash,self_review,family,wave_collectives,12,11,91.66666666666667,36,12,0,1,{},"{""compilation"": 1}",{},{},"{""stop"": 12}",0,342888,141962,0,0,0,0,11700.0
+gemini-3.8-flash,self_review,family,wave_partitioning,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,102216,18871,0,0,0,0,9435.5
+gemini-3.8-flash,self_review,family,wave_scans,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,58945,25092,0,0,0,0,12546.0
+gemini-3.8-flash,self_review,family,workspace_lifetime,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,31220,10167,0,0,0,0,10167
+gemini-3.8-flash,feedback,level,L1,48,47,97.91666666666667,52,45,2,0,"{""empty_at_output_limit"": 1, ""invalid_submission"": 1}","{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 47}",0,587384,326855,0,1,0,0,6321.0
+gemini-3.8-flash,feedback,level,L2,15,13,86.66666666666667,28,5,8,0,"{""empty_at_output_limit"": 1, ""empty_other"": 1, ""invalid_submission"": 6}","{""interface"": 2}","{""empty_other"": 2}","{""empty"": 2}","{""content_filter"": 2, ""stop"": 13}",0,398260,289425,0,1,0,0,21108
+gemini-3.8-flash,feedback,level,L3,18,15,83.33333333333333,37,4,11,0,"{""empty_other"": 1, ""invalid_submission"": 10}","{""interface"": 3}","{""empty_other"": 3}","{""empty"": 3}","{""content_filter"": 2, ""stop"": 16}",0,514603,422172,0,0,1,1,21205.5
+gemini-3.8-flash,feedback,group,compact,48,47,97.91666666666667,52,45,2,0,"{""empty_at_output_limit"": 1, ""invalid_submission"": 1}","{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 47}",0,587384,326855,0,1,0,0,6321.0
+gemini-3.8-flash,feedback,group,operator,24,19,79.16666666666667,45,9,10,0,"{""empty_other"": 1, ""invalid_submission"": 9}","{""interface"": 5}","{""empty_other"": 5}","{""empty"": 5}","{""content_filter"": 4, ""stop"": 20}",0,539006,481377,0,0,0,0,19702.0
+gemini-3.8-flash,feedback,group,pipeline,9,9,100.0,20,0,9,0,"{""empty_at_output_limit"": 1, ""empty_other"": 1, ""invalid_submission"": 7}",{},{},{},"{""stop"": 9}",0,373857,230220,0,1,1,1,24102
+gemini-3.8-flash,feedback,family,amd_buffer_addressing,2,1,50.0,4,1,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 1}",0,40248,56446,0,0,0,0,28223.0
+gemini-3.8-flash,feedback,family,attention,3,3,100.0,8,0,3,0,"{""empty_at_output_limit"": 1, ""empty_other"": 1, ""invalid_submission"": 1}",{},{},{},"{""stop"": 3}",0,149249,92879,0,1,0,0,24574
+gemini-3.8-flash,feedback,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,57277,31163,0,0,0,0,6340
+gemini-3.8-flash,feedback,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,21282,12788,0,0,0,0,6394.0
+gemini-3.8-flash,feedback,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,21663,15027,0,0,0,0,7513.5
+gemini-3.8-flash,feedback,family,dpp_lane_operations,5,5,100.0,6,4,1,0,"{""empty_at_output_limit"": 1}",{},{},{},"{""stop"": 5}",0,63387,20281,0,1,0,0,4129
+gemini-3.8-flash,feedback,family,gemm,3,3,100.0,6,0,3,0,"{""invalid_submission"": 3}",{},{},{},"{""stop"": 3}",0,109519,66345,0,0,1,1,21108
+gemini-3.8-flash,feedback,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,19771,15237,0,0,0,0,7618.5
+gemini-3.8-flash,feedback,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""stop"": 7}",0,76301,54126,0,0,0,0,6503
+gemini-3.8-flash,feedback,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,43896,20421,0,0,0,0,6011.0
+gemini-3.8-flash,feedback,family,norm,3,3,100.0,6,0,3,0,"{""invalid_submission"": 3}",{},{},{},"{""stop"": 3}",0,115089,70996,0,0,0,0,21645
+gemini-3.8-flash,feedback,family,numerical_contract,2,1,50.0,5,0,1,0,"{""invalid_submission"": 1}","{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 1}",0,54309,42776,0,0,0,0,21388.0
+gemini-3.8-flash,feedback,family,operator_dispatch,1,1,100.0,2,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,21683,19914,0,0,0,0,19914
+gemini-3.8-flash,feedback,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,11446,4840,0,0,0,0,4840
+gemini-3.8-flash,feedback,family,operator_partitioning,1,1,100.0,2,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,23501,20892,0,0,0,0,20892
+gemini-3.8-flash,feedback,family,operator_pipeline,1,1,100.0,2,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,21725,19510,0,0,0,0,19510
+gemini-3.8-flash,feedback,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,11646,11803,0,0,0,0,11803
+gemini-3.8-flash,feedback,family,operator_workspace,1,0,0.0,3,0,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1}",0,31287,14463,0,0,0,0,14463
+gemini-3.8-flash,feedback,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,44241,14644,0,0,0,0,4546
+gemini-3.8-flash,feedback,family,packed_layout,3,2,66.66666666666667,5,2,0,0,{},"{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 2}",0,76091,35636,0,0,0,0,11452
+gemini-3.8-flash,feedback,family,route_metadata,2,2,100.0,3,1,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 2}",0,30304,24274,0,0,0,0,12137.0
+gemini-3.8-flash,feedback,family,split_partitioning,3,2,66.66666666666667,7,0,2,0,"{""invalid_submission"": 2}","{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""content_filter"": 1, ""stop"": 2}",0,103226,91618,0,0,0,0,27436
+gemini-3.8-flash,feedback,family,tail_and_shape_masks,3,3,100.0,4,2,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 3}",0,65442,44756,0,0,0,0,12289
+gemini-3.8-flash,feedback,family,tensor_layout,4,3,75.0,7,2,1,0,"{""empty_other"": 1}","{""interface"": 1}","{""empty_other"": 1}","{""empty"": 1}","{""stop"": 4}",0,85802,89170,0,0,0,0,16320.5
+gemini-3.8-flash,feedback,family,wave_collectives,12,12,100.0,13,11,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 12}",0,119375,89808,0,0,0,0,6301.5
+gemini-3.8-flash,feedback,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,33463,10890,0,0,0,0,5445.0
+gemini-3.8-flash,feedback,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,18925,13976,0,0,0,0,6988.0
+gemini-3.8-flash,feedback,family,workspace_lifetime,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,30099,33773,0,0,0,0,33773
+DeepSeek-V4-Pro,no_report,level,L1,48,33,68.75,48,33,0,0,{},"{""compilation"": 1, ""interface"": 8, ""numerical"": 6}","{""invalid_submission"": 8}","{""multiple_cpp_blocks"": 8}","{""stop"": 48}",0,31054,33348,0,0,0,0,400.5
+DeepSeek-V4-Pro,no_report,level,L2,15,9,60.0,15,9,0,0,{},"{""interface"": 4, ""numerical"": 2}","{""invalid_submission"": 4}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 3}","{""length"": 1, ""stop"": 14}",0,25444,51173,0,0,0,0,1560
+DeepSeek-V4-Pro,no_report,level,L3,18,5,27.77777777777778,18,5,0,0,{},"{""interface"": 8, ""numerical"": 5}","{""invalid_submission"": 8}","{""multiple_cpp_blocks"": 8}","{""length"": 1, ""stop"": 17}",0,30808,80911,0,0,0,0,2237.0
+DeepSeek-V4-Pro,no_report,group,compact,48,33,68.75,48,33,0,0,{},"{""compilation"": 1, ""interface"": 8, ""numerical"": 6}","{""invalid_submission"": 8}","{""multiple_cpp_blocks"": 8}","{""stop"": 48}",0,31054,33348,0,0,0,0,400.5
+DeepSeek-V4-Pro,no_report,group,operator,24,12,50.0,24,12,0,0,{},"{""interface"": 8, ""numerical"": 4}","{""invalid_submission"": 8}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 7}","{""stop"": 24}",0,34866,70147,0,0,0,0,1564.0
+DeepSeek-V4-Pro,no_report,group,pipeline,9,2,22.22222222222222,9,2,0,0,{},"{""interface"": 4, ""numerical"": 3}","{""invalid_submission"": 4}","{""multiple_cpp_blocks"": 4}","{""length"": 2, ""stop"": 7}",0,21386,61937,0,0,0,0,2663
+DeepSeek-V4-Pro,no_report,family,amd_buffer_addressing,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,2634,4165,0,0,0,0,2082.5
+DeepSeek-V4-Pro,no_report,family,attention,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 3}",0,7752,22015,0,0,0,0,7366
+DeepSeek-V4-Pro,no_report,family,buffer_addressing,5,3,60.0,5,3,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 5}",0,3543,3396,0,0,0,0,412
+DeepSeek-V4-Pro,no_report,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1370,868,0,0,0,0,434.0
+DeepSeek-V4-Pro,no_report,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1365,699,0,0,0,0,349.5
+DeepSeek-V4-Pro,no_report,family,dpp_lane_operations,5,3,60.0,5,3,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 5}",0,3161,10687,0,0,0,0,382
+DeepSeek-V4-Pro,no_report,family,gemm,3,0,0.0,3,0,0,0,{},"{""interface"": 1, ""numerical"": 2}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1, ""stop"": 2}",0,6711,19812,0,0,0,0,1788
+DeepSeek-V4-Pro,no_report,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1296,752,0,0,0,0,376.0
+DeepSeek-V4-Pro,no_report,family,lane_permutation,7,4,57.142857142857146,7,4,0,0,{},"{""interface"": 1, ""numerical"": 2}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 7}",0,4424,3738,0,0,0,0,371
+DeepSeek-V4-Pro,no_report,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,2547,1737,0,0,0,0,398.0
+DeepSeek-V4-Pro,no_report,family,norm,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1, ""stop"": 2}",0,6923,20110,0,0,0,0,1997
+DeepSeek-V4-Pro,no_report,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2504,2265,0,0,0,0,1132.5
+DeepSeek-V4-Pro,no_report,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1575,1333,0,0,0,0,1333
+DeepSeek-V4-Pro,no_report,family,operator_epilogue,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 1}",0,1479,6855,0,0,0,0,6855
+DeepSeek-V4-Pro,no_report,family,operator_partitioning,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 1}",0,1317,5497,0,0,0,0,5497
+DeepSeek-V4-Pro,no_report,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1469,1087,0,0,0,0,1087
+DeepSeek-V4-Pro,no_report,family,operator_scheduling,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 1}",0,1484,2470,0,0,0,0,2470
+DeepSeek-V4-Pro,no_report,family,operator_workspace,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 1}",0,1055,5518,0,0,0,0,5518
+DeepSeek-V4-Pro,no_report,family,packed_arithmetic,3,2,66.66666666666667,3,2,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 3}",0,1883,2934,0,0,0,0,757
+DeepSeek-V4-Pro,no_report,family,packed_layout,3,0,0.0,3,0,0,0,{},"{""interface"": 3}","{""invalid_submission"": 3}","{""multiple_cpp_blocks"": 3}","{""stop"": 3}",0,1881,3016,0,0,0,0,1110
+DeepSeek-V4-Pro,no_report,family,route_metadata,2,0,0.0,2,0,0,0,{},"{""numerical"": 2}",{},{},"{""stop"": 2}",0,2676,3167,0,0,0,0,1583.5
+DeepSeek-V4-Pro,no_report,family,split_partitioning,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 3}",0,4726,16129,0,0,0,0,2723
+DeepSeek-V4-Pro,no_report,family,tail_and_shape_masks,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""ABI_or_header"": 1}","{""stop"": 3}",0,5700,2894,0,0,0,0,746
+DeepSeek-V4-Pro,no_report,family,tensor_layout,4,3,75.0,4,3,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 4}",0,5702,4906,0,0,0,0,1189.0
+DeepSeek-V4-Pro,no_report,family,wave_collectives,12,9,75.0,12,9,0,0,{},"{""compilation"": 1, ""numerical"": 2}",{},{},"{""stop"": 12}",0,8166,5854,0,0,0,0,346.5
+DeepSeek-V4-Pro,no_report,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1250,652,0,0,0,0,326.0
+DeepSeek-V4-Pro,no_report,family,wave_scans,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,1330,846,0,0,0,0,423.0
+DeepSeek-V4-Pro,no_report,family,workspace_lifetime,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 1}",0,1383,12030,0,0,0,0,12030
+DeepSeek-V4-Pro,one_response,level,L1,48,35,72.91666666666667,48,35,0,0,{},"{""compilation"": 2, ""interface"": 5, ""numerical"": 6}","{""invalid_submission"": 5}","{""multiple_cpp_blocks"": 5}","{""stop"": 48}",0,375216,25060,0,0,0,0,350.5
+DeepSeek-V4-Pro,one_response,level,L2,15,6,40.0,15,6,0,0,{},"{""interface"": 7, ""numerical"": 2}","{""invalid_submission"": 7}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 6}","{""length"": 1, ""stop"": 14}",0,155952,47548,0,0,0,0,1504
+DeepSeek-V4-Pro,one_response,level,L3,18,6,33.333333333333336,18,6,0,0,{},"{""compilation"": 1, ""interface"": 3, ""numerical"": 8}","{""invalid_submission"": 3}","{""multiple_cpp_blocks"": 3}","{""stop"": 18}",0,180892,34854,0,0,0,0,1778.5
+DeepSeek-V4-Pro,one_response,group,compact,48,35,72.91666666666667,48,35,0,0,{},"{""compilation"": 2, ""interface"": 5, ""numerical"": 6}","{""invalid_submission"": 5}","{""multiple_cpp_blocks"": 5}","{""stop"": 48}",0,375216,25060,0,0,0,0,350.5
+DeepSeek-V4-Pro,one_response,group,operator,24,10,41.666666666666664,24,10,0,0,{},"{""compilation"": 1, ""interface"": 8, ""numerical"": 5}","{""invalid_submission"": 8}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 7}","{""stop"": 24}",0,217754,50469,0,0,0,0,1214.5
+DeepSeek-V4-Pro,one_response,group,pipeline,9,2,22.22222222222222,9,2,0,0,{},"{""interface"": 2, ""numerical"": 5}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""length"": 1, ""stop"": 8}",0,119090,31933,0,0,0,0,1859
+DeepSeek-V4-Pro,one_response,family,amd_buffer_addressing,2,1,50.0,2,1,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 2}",0,15380,2030,0,0,0,0,1015.0
+DeepSeek-V4-Pro,one_response,family,attention,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""stop"": 3}",0,40191,6263,0,0,0,0,1874
+DeepSeek-V4-Pro,one_response,family,buffer_addressing,5,4,80.0,5,4,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 5}",0,39847,3191,0,0,0,0,438
+DeepSeek-V4-Pro,one_response,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,14982,749,0,0,0,0,374.5
+DeepSeek-V4-Pro,one_response,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15438,1208,0,0,0,0,604.0
+DeepSeek-V4-Pro,one_response,family,dpp_lane_operations,5,3,60.0,5,3,0,0,{},"{""compilation"": 1, ""numerical"": 1}",{},{},"{""stop"": 5}",0,38389,1908,0,0,0,0,384
+DeepSeek-V4-Pro,one_response,family,gemm,3,0,0.0,3,0,0,0,{},"{""interface"": 1, ""numerical"": 2}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 3}",0,36948,5099,0,0,0,0,1736
+DeepSeek-V4-Pro,one_response,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,14731,958,0,0,0,0,479.0
+DeepSeek-V4-Pro,one_response,family,lane_permutation,7,6,85.71428571428571,7,6,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 7}",0,53286,3832,0,0,0,0,418
+DeepSeek-V4-Pro,one_response,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,30949,1308,0,0,0,0,358.5
+DeepSeek-V4-Pro,one_response,family,norm,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1, ""stop"": 2}",0,41951,20571,0,0,0,0,2366
+DeepSeek-V4-Pro,one_response,family,numerical_contract,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,16115,2821,0,0,0,0,1410.5
+DeepSeek-V4-Pro,one_response,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8389,1000,0,0,0,0,1000
+DeepSeek-V4-Pro,one_response,family,operator_epilogue,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 1}",0,9124,960,0,0,0,0,960
+DeepSeek-V4-Pro,one_response,family,operator_partitioning,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 1}",0,8955,2710,0,0,0,0,2710
+DeepSeek-V4-Pro,one_response,family,operator_pipeline,1,0,0.0,1,0,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 1}",0,8248,1235,0,0,0,0,1235
+DeepSeek-V4-Pro,one_response,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9114,3918,0,0,0,0,3918
+DeepSeek-V4-Pro,one_response,family,operator_workspace,1,0,0.0,1,0,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 1}",0,7717,884,0,0,0,0,884
+DeepSeek-V4-Pro,one_response,family,packed_arithmetic,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 3}",0,26616,4551,0,0,0,0,604
+DeepSeek-V4-Pro,one_response,family,packed_layout,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""stop"": 3}",0,26196,910,0,0,0,0,311
+DeepSeek-V4-Pro,one_response,family,route_metadata,2,1,50.0,2,1,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 2}",0,15892,2537,0,0,0,0,1268.5
+DeepSeek-V4-Pro,one_response,family,split_partitioning,3,0,0.0,3,0,0,0,{},"{""compilation"": 1, ""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 3}",0,32570,10201,0,0,0,0,1104
+DeepSeek-V4-Pro,one_response,family,tail_and_shape_masks,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""ABI_or_header"": 1}","{""stop"": 3}",0,36115,4436,0,0,0,0,1242
+DeepSeek-V4-Pro,one_response,family,tensor_layout,4,2,50.0,4,2,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 4}",0,36213,10453,0,0,0,0,1622.5
+DeepSeek-V4-Pro,one_response,family,wave_collectives,12,6,50.0,12,6,0,0,{},"{""compilation"": 1, ""interface"": 2, ""numerical"": 3}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 12}",0,84589,7418,0,0,0,0,312.0
+DeepSeek-V4-Pro,one_response,family,wave_partitioning,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,22373,605,0,0,0,0,302.5
+DeepSeek-V4-Pro,one_response,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,14355,686,0,0,0,0,343.0
+DeepSeek-V4-Pro,one_response,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7387,5020,0,0,0,0,5020
+DeepSeek-V4-Pro,self_review,level,L1,48,41,85.41666666666667,144,31,11,1,"{""compilation"": 1, ""invalid_submission"": 5, ""numerical"": 5}","{""compilation"": 1, ""interface"": 2, ""numerical"": 4}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 48}",0,1314473,143722,0,0,1,1,1387.5
+DeepSeek-V4-Pro,self_review,level,L2,15,9,60.0,45,8,3,2,"{""invalid_submission"": 2, ""numerical"": 1}","{""interface"": 4, ""numerical"": 2}","{""invalid_submission"": 4}","{""multiple_cpp_blocks"": 4}","{""length"": 1, ""stop"": 14}",0,654284,175355,0,0,0,0,5865
+DeepSeek-V4-Pro,self_review,level,L3,18,11,61.111111111111114,54,6,7,2,"{""invalid_submission"": 7}","{""compilation"": 1, ""interface"": 4, ""numerical"": 2}","{""invalid_submission"": 4}","{""multiple_cpp_blocks"": 4}","{""stop"": 18}",0,779901,174083,0,0,1,1,5150.0
+DeepSeek-V4-Pro,self_review,group,compact,48,41,85.41666666666667,144,31,11,1,"{""compilation"": 1, ""invalid_submission"": 5, ""numerical"": 5}","{""compilation"": 1, ""interface"": 2, ""numerical"": 4}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 48}",0,1314473,143722,0,0,1,1,1387.5
+DeepSeek-V4-Pro,self_review,group,operator,24,16,66.66666666666667,72,11,9,4,"{""invalid_submission"": 8, ""numerical"": 1}","{""compilation"": 1, ""interface"": 4, ""numerical"": 3}","{""invalid_submission"": 4}","{""multiple_cpp_blocks"": 4}","{""stop"": 24}",0,810104,140257,0,0,0,0,4261.5
+DeepSeek-V4-Pro,self_review,group,pipeline,9,4,44.44444444444444,27,3,1,0,"{""invalid_submission"": 1}","{""interface"": 4, ""numerical"": 1}","{""invalid_submission"": 4}","{""multiple_cpp_blocks"": 4}","{""length"": 1, ""stop"": 8}",0,624081,209181,0,0,1,1,23311
+DeepSeek-V4-Pro,self_review,family,amd_buffer_addressing,2,1,50.0,6,1,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 2}",0,55989,11890,0,0,0,0,5945.0
+DeepSeek-V4-Pro,self_review,family,attention,3,1,33.333333333333336,9,1,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""stop"": 3}",0,209913,73638,0,0,0,0,28470
+DeepSeek-V4-Pro,self_review,family,buffer_addressing,5,4,80.0,15,2,2,0,"{""invalid_submission"": 1, ""numerical"": 1}","{""numerical"": 1}",{},{},"{""stop"": 5}",0,134489,10720,0,0,0,0,1990
+DeepSeek-V4-Pro,self_review,family,buffer_descriptors,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,47949,2333,0,0,0,0,1166.5
+DeepSeek-V4-Pro,self_review,family,buffer_payloads,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,48444,1406,0,0,0,0,703.0
+DeepSeek-V4-Pro,self_review,family,dpp_lane_operations,5,5,100.0,15,3,2,0,"{""compilation"": 1, ""invalid_submission"": 1}",{},{},{},"{""stop"": 5}",0,134008,16301,0,0,0,0,3077
+DeepSeek-V4-Pro,self_review,family,gemm,3,1,33.333333333333336,9,1,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""length"": 1, ""stop"": 2}",0,211908,85647,0,0,1,1,30787
+DeepSeek-V4-Pro,self_review,family,lane_indexing,2,1,50.0,6,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,46184,3846,0,0,0,0,1923.0
+DeepSeek-V4-Pro,self_review,family,lane_permutation,7,7,100.0,21,5,2,0,"{""numerical"": 2}",{},{},{},"{""stop"": 7}",0,183157,23639,0,0,0,0,1451
+DeepSeek-V4-Pro,self_review,family,lane_uniformity,4,4,100.0,12,4,0,0,{},{},{},{},"{""stop"": 4}",0,98911,5454,0,0,1,1,1225.0
+DeepSeek-V4-Pro,self_review,family,norm,3,2,66.66666666666667,9,1,1,0,"{""invalid_submission"": 1}","{""numerical"": 1}",{},{},"{""stop"": 3}",0,202260,49896,0,0,0,0,20334
+DeepSeek-V4-Pro,self_review,family,numerical_contract,2,1,50.0,6,2,0,1,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,54369,6638,0,0,0,0,3319.0
+DeepSeek-V4-Pro,self_review,family,operator_dispatch,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,36576,6908,0,0,0,0,6908
+DeepSeek-V4-Pro,self_review,family,operator_epilogue,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,30312,3198,0,0,0,0,3198
+DeepSeek-V4-Pro,self_review,family,operator_partitioning,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,38989,8015,0,0,0,0,8015
+DeepSeek-V4-Pro,self_review,family,operator_pipeline,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,27562,2732,0,0,0,0,2732
+DeepSeek-V4-Pro,self_review,family,operator_scheduling,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,31395,3490,0,0,0,0,3490
+DeepSeek-V4-Pro,self_review,family,operator_workspace,1,0,0.0,3,0,0,0,{},"{""compilation"": 1}",{},{},"{""stop"": 1}",0,26498,2862,0,0,0,0,2862
+DeepSeek-V4-Pro,self_review,family,packed_arithmetic,3,1,33.333333333333336,9,2,0,1,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 3}",0,84942,4482,0,0,0,0,1413
+DeepSeek-V4-Pro,self_review,family,packed_layout,3,3,100.0,9,0,3,0,"{""invalid_submission"": 2, ""numerical"": 1}",{},{},{},"{""stop"": 3}",0,164831,54022,0,0,0,0,19500
+DeepSeek-V4-Pro,self_review,family,route_metadata,2,1,50.0,6,0,1,0,"{""invalid_submission"": 1}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 2}",0,63678,12305,0,0,0,0,6152.5
+DeepSeek-V4-Pro,self_review,family,split_partitioning,3,2,66.66666666666667,9,1,2,1,"{""invalid_submission"": 1, ""numerical"": 1}","{""numerical"": 1}",{},{},"{""stop"": 3}",0,134119,26413,0,0,0,0,5626
+DeepSeek-V4-Pro,self_review,family,tail_and_shape_masks,3,2,66.66666666666667,9,2,0,0,{},"{""numerical"": 1}",{},{},"{""stop"": 3}",0,123890,14975,0,0,0,0,5865
+DeepSeek-V4-Pro,self_review,family,tensor_layout,4,3,75.0,12,2,2,1,"{""invalid_submission"": 2}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 4}",0,123756,13960,0,0,0,0,3528.5
+DeepSeek-V4-Pro,self_review,family,wave_collectives,12,8,66.66666666666667,36,8,1,1,"{""invalid_submission"": 1}","{""compilation"": 1, ""interface"": 1, ""numerical"": 2}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 12}",0,293538,41917,0,0,0,0,1287.0
+DeepSeek-V4-Pro,self_review,family,wave_partitioning,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,69772,1554,0,0,0,0,777.0
+DeepSeek-V4-Pro,self_review,family,wave_scans,2,2,100.0,6,1,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 2}",0,45748,2511,0,0,0,0,1255.5
+DeepSeek-V4-Pro,self_review,family,workspace_lifetime,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 1}",0,25471,2408,0,0,0,0,2408
+DeepSeek-V4-Pro,feedback,level,L1,48,47,97.91666666666667,68,34,13,0,"{""invalid_submission"": 1, ""numerical"": 12}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 48}",0,573917,46442,0,0,0,0,410.0
+DeepSeek-V4-Pro,feedback,level,L2,15,14,93.33333333333333,27,6,8,0,"{""invalid_submission"": 4, ""numerical"": 4}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1, ""stop"": 14}",0,334582,62183,0,0,0,0,2829
+DeepSeek-V4-Pro,feedback,level,L3,18,17,94.44444444444444,32,8,9,0,"{""compilation"": 1, ""invalid_submission"": 3, ""numerical"": 5}","{""compilation"": 1}",{},{},"{""stop"": 18}",0,379105,61715,0,0,0,0,3295.0
+DeepSeek-V4-Pro,feedback,group,compact,48,47,97.91666666666667,68,34,13,0,"{""invalid_submission"": 1, ""numerical"": 12}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 48}",0,573917,46442,0,0,0,0,410.0
+DeepSeek-V4-Pro,feedback,group,operator,24,24,100.0,40,11,13,0,"{""compilation"": 1, ""invalid_submission"": 5, ""numerical"": 7}",{},{},{},"{""stop"": 24}",0,404108,56551,0,0,0,0,2309.5
+DeepSeek-V4-Pro,feedback,group,pipeline,9,7,77.77777777777777,19,3,4,0,"{""invalid_submission"": 2, ""numerical"": 2}","{""compilation"": 1, ""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1, ""stop"": 8}",0,309579,67347,0,0,0,0,5753
+DeepSeek-V4-Pro,feedback,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15424,1486,0,0,0,0,743.0
+DeepSeek-V4-Pro,feedback,family,attention,3,3,100.0,7,1,2,0,"{""numerical"": 2}",{},{},{},"{""stop"": 3}",0,111387,16114,0,0,0,0,5753
+DeepSeek-V4-Pro,feedback,family,buffer_addressing,5,5,100.0,7,3,2,0,"{""numerical"": 2}",{},{},{},"{""stop"": 5}",0,58397,3406,0,0,0,0,430
+DeepSeek-V4-Pro,feedback,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15026,723,0,0,0,0,361.5
+DeepSeek-V4-Pro,feedback,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15482,670,0,0,0,0,335.0
+DeepSeek-V4-Pro,feedback,family,dpp_lane_operations,5,5,100.0,7,3,2,0,"{""invalid_submission"": 1, ""numerical"": 1}",{},{},{},"{""stop"": 5}",0,56364,5054,0,0,0,0,841
+DeepSeek-V4-Pro,feedback,family,gemm,3,1,33.333333333333336,7,1,0,0,{},"{""compilation"": 1, ""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""length"": 1, ""stop"": 2}",0,113697,32550,0,0,0,0,11023
+DeepSeek-V4-Pro,feedback,family,lane_indexing,2,2,100.0,4,1,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 2}",0,34632,3840,0,0,0,0,1920.0
+DeepSeek-V4-Pro,feedback,family,lane_permutation,7,6,85.71428571428571,10,5,1,0,"{""numerical"": 1}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""stop"": 7}",0,83214,9170,0,0,0,0,529
+DeepSeek-V4-Pro,feedback,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,31037,1036,0,0,0,0,220.5
+DeepSeek-V4-Pro,feedback,family,norm,3,3,100.0,5,1,2,0,"{""invalid_submission"": 2}",{},{},{},"{""stop"": 3}",0,84495,18683,0,0,0,0,4492
+DeepSeek-V4-Pro,feedback,family,numerical_contract,2,2,100.0,4,1,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 2}",0,35461,3778,0,0,0,0,1889.0
+DeepSeek-V4-Pro,feedback,family,operator_dispatch,1,1,100.0,2,0,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 1}",0,18782,2230,0,0,0,0,2230
+DeepSeek-V4-Pro,feedback,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9146,841,0,0,0,0,841
+DeepSeek-V4-Pro,feedback,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8977,1207,0,0,0,0,1207
+DeepSeek-V4-Pro,feedback,family,operator_pipeline,1,1,100.0,2,0,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 1}",0,18019,4170,0,0,0,0,4170
+DeepSeek-V4-Pro,feedback,family,operator_scheduling,1,1,100.0,2,0,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 1}",0,19986,2389,0,0,0,0,2389
+DeepSeek-V4-Pro,feedback,family,operator_workspace,1,1,100.0,2,0,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 1}",0,20523,4324,0,0,0,0,4324
+DeepSeek-V4-Pro,feedback,family,packed_arithmetic,3,3,100.0,5,2,1,0,"{""numerical"": 1}",{},{},{},"{""stop"": 3}",0,51150,4128,0,0,0,0,358
+DeepSeek-V4-Pro,feedback,family,packed_layout,3,3,100.0,7,0,3,0,"{""numerical"": 3}",{},{},{},"{""stop"": 3}",0,69074,10678,0,0,0,0,1711
+DeepSeek-V4-Pro,feedback,family,route_metadata,2,2,100.0,5,0,2,0,"{""invalid_submission"": 1, ""numerical"": 1}",{},{},{},"{""stop"": 2}",0,47525,7045,0,0,0,0,3522.5
+DeepSeek-V4-Pro,feedback,family,split_partitioning,3,3,100.0,6,1,2,0,"{""numerical"": 2}",{},{},{},"{""stop"": 3}",0,73449,8063,0,0,0,0,3111
+DeepSeek-V4-Pro,feedback,family,tail_and_shape_masks,3,3,100.0,4,2,1,0,"{""invalid_submission"": 1}",{},{},{},"{""stop"": 3}",0,53371,6552,0,0,0,0,1319
+DeepSeek-V4-Pro,feedback,family,tensor_layout,4,4,100.0,6,2,2,0,"{""invalid_submission"": 2}",{},{},{},"{""stop"": 4}",0,60385,10232,0,0,0,0,2090.5
+DeepSeek-V4-Pro,feedback,family,wave_collectives,12,12,100.0,18,8,4,0,"{""invalid_submission"": 1, ""numerical"": 3}",{},{},{},"{""stop"": 12}",0,138376,9489,0,0,0,0,449.5
+DeepSeek-V4-Pro,feedback,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,22417,487,0,0,0,0,243.5
+DeepSeek-V4-Pro,feedback,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,14399,687,0,0,0,0,343.5
+DeepSeek-V4-Pro,feedback,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7409,1308,0,0,0,0,1308
+Kimi-K3.1-Pro,no_report,level,L1,48,48,100.0,48,48,0,0,{},{},{},{},"{""stop"": 48}",0,33834,107450,0,0,0,0,1839.0
+Kimi-K3.1-Pro,no_report,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""stop"": 15}",0,25424,94714,0,0,0,0,6371
+Kimi-K3.1-Pro,no_report,level,L3,18,17,94.44444444444444,18,17,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""length"": 1, ""stop"": 17}",0,30842,131722,0,0,0,0,6957.5
+Kimi-K3.1-Pro,no_report,group,compact,48,48,100.0,48,48,0,0,{},{},{},{},"{""stop"": 48}",0,33834,107450,0,0,0,0,1839.0
+Kimi-K3.1-Pro,no_report,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""stop"": 24}",0,35136,134242,0,0,0,0,5248.0
+Kimi-K3.1-Pro,no_report,group,pipeline,9,8,88.88888888888889,9,8,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""length"": 1, ""stop"": 8}",0,21130,92194,0,0,0,0,9025
+Kimi-K3.1-Pro,no_report,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2664,15836,0,0,0,0,7918.0
+Kimi-K3.1-Pro,no_report,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,7697,28785,0,0,0,0,9025
+Kimi-K3.1-Pro,no_report,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,3803,12834,0,0,0,0,2254
+Kimi-K3.1-Pro,no_report,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1476,3661,0,0,0,0,1830.5
+Kimi-K3.1-Pro,no_report,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1471,8505,0,0,0,0,4252.5
+Kimi-K3.1-Pro,no_report,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,3453,9064,0,0,0,0,1800
+Kimi-K3.1-Pro,no_report,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,6599,24636,0,0,0,0,7730
+Kimi-K3.1-Pro,no_report,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1407,4340,0,0,0,0,2170.0
+Kimi-K3.1-Pro,no_report,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""stop"": 7}",0,4841,15199,0,0,0,0,2155
+Kimi-K3.1-Pro,no_report,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,2778,5778,0,0,0,0,1475.0
+Kimi-K3.1-Pro,no_report,family,norm,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""no_complete_cpp_block"": 1}","{""length"": 1, ""stop"": 2}",0,6834,38773,0,0,0,0,13434
+Kimi-K3.1-Pro,no_report,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2546,11840,0,0,0,0,5920.0
+Kimi-K3.1-Pro,no_report,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1570,7005,0,0,0,0,7005
+Kimi-K3.1-Pro,no_report,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1500,3153,0,0,0,0,3153
+Kimi-K3.1-Pro,no_report,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1344,3067,0,0,0,0,3067
+Kimi-K3.1-Pro,no_report,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1470,5281,0,0,0,0,5281
+Kimi-K3.1-Pro,no_report,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1503,3449,0,0,0,0,3449
+Kimi-K3.1-Pro,no_report,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1078,6104,0,0,0,0,6104
+Kimi-K3.1-Pro,no_report,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,2060,6930,0,0,0,0,1787
+Kimi-K3.1-Pro,no_report,family,packed_layout,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,2054,15372,0,0,0,0,4482
+Kimi-K3.1-Pro,no_report,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,2709,9697,0,0,0,0,4848.5
+Kimi-K3.1-Pro,no_report,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,4727,21117,0,0,0,0,4359
+Kimi-K3.1-Pro,no_report,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,5659,16011,0,0,0,0,4847
+Kimi-K3.1-Pro,no_report,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,5776,14459,0,0,0,0,3390.0
+Kimi-K3.1-Pro,no_report,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""stop"": 12}",0,8861,27539,0,0,0,0,1658.5
+Kimi-K3.1-Pro,no_report,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1372,1906,0,0,0,0,953.0
+Kimi-K3.1-Pro,no_report,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,1451,3447,0,0,0,0,1723.5
+Kimi-K3.1-Pro,no_report,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,1397,10098,0,0,0,0,10098
+Kimi-K3.1-Pro,one_response,level,L1,48,48,100.0,48,48,0,0,{},{},{},{},"{""stop"": 48}",0,422854,99380,0,0,0,0,1734.5
+Kimi-K3.1-Pro,one_response,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""stop"": 15}",0,155014,72010,0,0,0,0,5355
+Kimi-K3.1-Pro,one_response,level,L3,18,18,100.0,18,18,0,0,{},{},{},{},"{""stop"": 18}",0,180365,93473,0,0,0,0,5014.0
+Kimi-K3.1-Pro,one_response,group,compact,48,48,100.0,48,48,0,0,{},{},{},{},"{""stop"": 48}",0,422854,99380,0,0,0,0,1734.5
+Kimi-K3.1-Pro,one_response,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""stop"": 24}",0,216566,105644,0,0,0,0,3860.0
+Kimi-K3.1-Pro,one_response,group,pipeline,9,9,100.0,9,9,0,0,{},{},{},{},"{""stop"": 9}",0,118813,59839,0,0,0,0,6460
+Kimi-K3.1-Pro,one_response,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15286,9026,0,0,0,0,4513.0
+Kimi-K3.1-Pro,one_response,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,40193,20423,0,0,0,0,6684
+Kimi-K3.1-Pro,one_response,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,44852,10146,0,0,0,0,1859
+Kimi-K3.1-Pro,one_response,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16979,3529,0,0,0,0,1764.5
+Kimi-K3.1-Pro,one_response,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,17231,6096,0,0,0,0,3048.0
+Kimi-K3.1-Pro,one_response,family,dpp_lane_operations,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,42386,10619,0,0,0,0,1765
+Kimi-K3.1-Pro,one_response,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,36899,17893,0,0,0,0,6370
+Kimi-K3.1-Pro,one_response,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16718,4337,0,0,0,0,2168.5
+Kimi-K3.1-Pro,one_response,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""stop"": 7}",0,60260,19150,0,0,0,0,2700
+Kimi-K3.1-Pro,one_response,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,34767,5004,0,0,0,0,1227.0
+Kimi-K3.1-Pro,one_response,family,norm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,41721,21523,0,0,0,0,6683
+Kimi-K3.1-Pro,one_response,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15983,9397,0,0,0,0,4698.5
+Kimi-K3.1-Pro,one_response,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8287,7156,0,0,0,0,7156
+Kimi-K3.1-Pro,one_response,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9144,2339,0,0,0,0,2339
+Kimi-K3.1-Pro,one_response,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8960,4112,0,0,0,0,4112
+Kimi-K3.1-Pro,one_response,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8240,3299,0,0,0,0,3299
+Kimi-K3.1-Pro,one_response,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9167,3548,0,0,0,0,3548
+Kimi-K3.1-Pro,one_response,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7673,5492,0,0,0,0,5492
+Kimi-K3.1-Pro,one_response,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,28853,5957,0,0,0,0,2052
+Kimi-K3.1-Pro,one_response,family,packed_layout,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,29189,11295,0,0,0,0,3722
+Kimi-K3.1-Pro,one_response,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15757,12795,0,0,0,0,6397.5
+Kimi-K3.1-Pro,one_response,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,32455,16250,0,0,0,0,5783
+Kimi-K3.1-Pro,one_response,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,35651,12787,0,0,0,0,3608
+Kimi-K3.1-Pro,one_response,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,36135,11101,0,0,0,0,2742.0
+Kimi-K3.1-Pro,one_response,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""stop"": 12}",0,95389,21927,0,0,0,0,1479.0
+Kimi-K3.1-Pro,one_response,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,26386,3791,0,0,0,0,1895.5
+Kimi-K3.1-Pro,one_response,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16340,2884,0,0,0,0,1442.0
+Kimi-K3.1-Pro,one_response,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7332,2987,0,0,0,0,2987
+Kimi-K3.1-Pro,self_review,level,L1,48,48,100.0,144,48,0,0,{},{},{},{},"{""stop"": 48}",0,1305392,182125,0,0,0,0,3500.0
+Kimi-K3.1-Pro,self_review,level,L2,15,15,100.0,45,15,0,0,{},{},{},{},"{""stop"": 15}",0,509241,154466,0,0,0,0,10217
+Kimi-K3.1-Pro,self_review,level,L3,18,18,100.0,54,17,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 18}",0,597056,210317,0,0,0,0,9570.5
+Kimi-K3.1-Pro,self_review,group,compact,48,48,100.0,144,48,0,0,{},{},{},{},"{""stop"": 48}",0,1305392,182125,0,0,0,0,3500.0
+Kimi-K3.1-Pro,self_review,group,operator,24,24,100.0,72,23,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 24}",0,710602,217316,0,0,0,0,8899.5
+Kimi-K3.1-Pro,self_review,group,pipeline,9,9,100.0,27,9,0,0,{},{},{},{},"{""stop"": 9}",0,395695,147467,0,0,0,0,14944
+Kimi-K3.1-Pro,self_review,family,amd_buffer_addressing,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,50198,15111,0,0,0,0,7555.5
+Kimi-K3.1-Pro,self_review,family,attention,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,133759,43218,0,0,0,0,14411
+Kimi-K3.1-Pro,self_review,family,buffer_addressing,5,5,100.0,15,5,0,0,{},{},{},{},"{""stop"": 5}",0,138841,19224,0,0,0,0,4044
+Kimi-K3.1-Pro,self_review,family,buffer_descriptors,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,52270,6180,0,0,0,0,3090.0
+Kimi-K3.1-Pro,self_review,family,buffer_payloads,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,52912,5395,0,0,0,0,2697.5
+Kimi-K3.1-Pro,self_review,family,dpp_lane_operations,5,5,100.0,15,5,0,0,{},{},{},{},"{""stop"": 5}",0,131067,19839,0,0,0,0,3692
+Kimi-K3.1-Pro,self_review,family,gemm,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,123075,36959,0,0,0,0,10217
+Kimi-K3.1-Pro,self_review,family,lane_indexing,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,51582,9792,0,0,0,0,4896.0
+Kimi-K3.1-Pro,self_review,family,lane_permutation,7,7,100.0,21,7,0,0,{},{},{},{},"{""stop"": 7}",0,185972,30680,0,0,0,0,4592
+Kimi-K3.1-Pro,self_review,family,lane_uniformity,4,4,100.0,12,4,0,0,{},{},{},{},"{""stop"": 4}",0,107322,11819,0,0,0,0,3067.0
+Kimi-K3.1-Pro,self_review,family,norm,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,138861,67290,0,0,0,0,22590
+Kimi-K3.1-Pro,self_review,family,numerical_contract,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,51561,17858,0,0,0,0,8929.0
+Kimi-K3.1-Pro,self_review,family,operator_dispatch,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,27750,6060,0,0,0,0,6060
+Kimi-K3.1-Pro,self_review,family,operator_epilogue,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,30054,7477,0,0,0,0,7477
+Kimi-K3.1-Pro,self_review,family,operator_partitioning,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,29211,9075,0,0,0,0,9075
+Kimi-K3.1-Pro,self_review,family,operator_pipeline,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,27164,6958,0,0,0,0,6958
+Kimi-K3.1-Pro,self_review,family,operator_scheduling,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,30365,9629,0,0,0,0,9629
+Kimi-K3.1-Pro,self_review,family,operator_workspace,1,1,100.0,3,0,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 1}",0,25020,9020,0,0,0,0,9020
+Kimi-K3.1-Pro,self_review,family,packed_arithmetic,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,89380,12810,0,0,0,0,4414
+Kimi-K3.1-Pro,self_review,family,packed_layout,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,89809,21095,0,0,0,0,6384
+Kimi-K3.1-Pro,self_review,family,route_metadata,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,51840,19894,0,0,0,0,9947.0
+Kimi-K3.1-Pro,self_review,family,split_partitioning,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,105553,33595,0,0,0,0,12303
+Kimi-K3.1-Pro,self_review,family,tail_and_shape_masks,3,3,100.0,9,3,0,0,{},{},{},{},"{""stop"": 3}",0,118074,30875,0,0,0,0,10174
+Kimi-K3.1-Pro,self_review,family,tensor_layout,4,4,100.0,12,4,0,0,{},{},{},{},"{""stop"": 4}",0,118144,32458,0,0,0,0,8745.0
+Kimi-K3.1-Pro,self_review,family,wave_collectives,12,12,100.0,36,12,0,0,{},{},{},{},"{""stop"": 12}",0,296309,45027,0,0,0,0,3126.0
+Kimi-K3.1-Pro,self_review,family,wave_partitioning,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,80553,3868,0,0,0,0,1934.0
+Kimi-K3.1-Pro,self_review,family,wave_scans,2,2,100.0,6,2,0,0,{},{},{},{},"{""stop"": 2}",0,50721,6923,0,0,0,0,3461.5
+Kimi-K3.1-Pro,self_review,family,workspace_lifetime,1,1,100.0,3,1,0,0,{},{},{},{},"{""stop"": 1}",0,24322,8779,0,0,0,0,8779
+Kimi-K3.1-Pro,feedback,level,L1,48,48,100.0,49,47,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 48}",0,433054,79392,0,0,0,0,1417.5
+Kimi-K3.1-Pro,feedback,level,L2,15,15,100.0,15,15,0,0,{},{},{},{},"{""stop"": 15}",0,155344,58384,0,0,0,0,3168
+Kimi-K3.1-Pro,feedback,level,L3,18,18,100.0,18,18,0,0,{},{},{},{},"{""stop"": 18}",0,180761,79749,0,0,0,0,4287.0
+Kimi-K3.1-Pro,feedback,group,compact,48,48,100.0,49,47,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 48}",0,433054,79392,0,0,0,0,1417.5
+Kimi-K3.1-Pro,feedback,group,operator,24,24,100.0,24,24,0,0,{},{},{},{},"{""stop"": 24}",0,217094,79402,0,0,0,0,2744.0
+Kimi-K3.1-Pro,feedback,group,pipeline,9,9,100.0,9,9,0,0,{},{},{},{},"{""stop"": 9}",0,119011,58731,0,0,0,0,5546
+Kimi-K3.1-Pro,feedback,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15330,5078,0,0,0,0,2539.0
+Kimi-K3.1-Pro,feedback,family,attention,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,40259,16120,0,0,0,0,4860
+Kimi-K3.1-Pro,feedback,family,buffer_addressing,5,5,100.0,5,5,0,0,{},{},{},{},"{""stop"": 5}",0,44962,8548,0,0,0,0,1748
+Kimi-K3.1-Pro,feedback,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,17023,3318,0,0,0,0,1659.0
+Kimi-K3.1-Pro,feedback,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,17275,2986,0,0,0,0,1493.0
+Kimi-K3.1-Pro,feedback,family,dpp_lane_operations,5,5,100.0,6,4,1,0,"{""compilation"": 1}",{},{},{},"{""stop"": 5}",0,51640,8706,0,0,0,0,1404
+Kimi-K3.1-Pro,feedback,family,gemm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,36965,19465,0,0,0,0,5476
+Kimi-K3.1-Pro,feedback,family,lane_indexing,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16762,2839,0,0,0,0,1419.5
+Kimi-K3.1-Pro,feedback,family,lane_permutation,7,7,100.0,7,7,0,0,{},{},{},{},"{""stop"": 7}",0,60414,11570,0,0,0,0,1755
+Kimi-K3.1-Pro,feedback,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,34855,4511,0,0,0,0,1036.5
+Kimi-K3.1-Pro,feedback,family,norm,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,41787,23146,0,0,0,0,6370
+Kimi-K3.1-Pro,feedback,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16027,4842,0,0,0,0,2421.0
+Kimi-K3.1-Pro,feedback,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8309,6960,0,0,0,0,6960
+Kimi-K3.1-Pro,feedback,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9166,2161,0,0,0,0,2161
+Kimi-K3.1-Pro,feedback,family,operator_partitioning,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8982,3359,0,0,0,0,3359
+Kimi-K3.1-Pro,feedback,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,8262,1788,0,0,0,0,1788
+Kimi-K3.1-Pro,feedback,family,operator_scheduling,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,9189,4289,0,0,0,0,4289
+Kimi-K3.1-Pro,feedback,family,operator_workspace,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7695,2610,0,0,0,0,2610
+Kimi-K3.1-Pro,feedback,family,packed_arithmetic,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,28919,6455,0,0,0,0,1857
+Kimi-K3.1-Pro,feedback,family,packed_layout,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,29255,12429,0,0,0,0,3481
+Kimi-K3.1-Pro,feedback,family,route_metadata,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,15801,11012,0,0,0,0,5506.0
+Kimi-K3.1-Pro,feedback,family,split_partitioning,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,32521,9990,0,0,0,0,3337
+Kimi-K3.1-Pro,feedback,family,tail_and_shape_masks,3,3,100.0,3,3,0,0,{},{},{},{},"{""stop"": 3}",0,35717,9639,0,0,0,0,3168
+Kimi-K3.1-Pro,feedback,family,tensor_layout,4,4,100.0,4,4,0,0,{},{},{},{},"{""stop"": 4}",0,36223,12307,0,0,0,0,2951.5
+Kimi-K3.1-Pro,feedback,family,wave_collectives,12,12,100.0,12,12,0,0,{},{},{},{},"{""stop"": 12}",0,95653,17769,0,0,0,0,1171.5
+Kimi-K3.1-Pro,feedback,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,26430,1568,0,0,0,0,784.0
+Kimi-K3.1-Pro,feedback,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""stop"": 2}",0,16384,1493,0,0,0,0,746.5
+Kimi-K3.1-Pro,feedback,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""stop"": 1}",0,7354,2567,0,0,0,0,2567
+Claude-Haiku-4-5,no_report,level,L1,48,30,62.5,48,30,0,0,{},"{""compilation"": 1, ""interface"": 14, ""numerical"": 3}","{""invalid_submission"": 14}","{""multiple_cpp_blocks"": 14}","{""end_turn"": 48}",0,35940,38389,0,0,0,0,766.0
+Claude-Haiku-4-5,no_report,level,L2,15,9,60.0,15,9,0,0,{},"{""interface"": 2, ""numerical"": 4}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 15}",0,29883,24969,0,0,0,0,1420
+Claude-Haiku-4-5,no_report,level,L3,18,5,27.77777777777778,18,5,0,0,{},"{""interface"": 6, ""numerical"": 7}","{""invalid_submission"": 6}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 5}","{""end_turn"": 18}",0,36250,33007,0,0,0,0,1520.0
+Claude-Haiku-4-5,no_report,group,compact,48,30,62.5,48,30,0,0,{},"{""compilation"": 1, ""interface"": 14, ""numerical"": 3}","{""invalid_submission"": 14}","{""multiple_cpp_blocks"": 14}","{""end_turn"": 48}",0,35940,38389,0,0,0,0,766.0
+Claude-Haiku-4-5,no_report,group,operator,24,12,50.0,24,12,0,0,{},"{""interface"": 3, ""numerical"": 9}","{""invalid_submission"": 3}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 2}","{""end_turn"": 24}",0,40652,35472,0,0,0,0,1405.0
+Claude-Haiku-4-5,no_report,group,pipeline,9,2,22.22222222222222,9,2,0,0,{},"{""interface"": 5, ""numerical"": 2}","{""invalid_submission"": 5}","{""multiple_cpp_blocks"": 5}","{""end_turn"": 9}",0,25481,22504,0,0,0,0,2387
+Claude-Haiku-4-5,no_report,family,amd_buffer_addressing,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,3042,2967,0,0,0,0,1483.5
+Claude-Haiku-4-5,no_report,family,attention,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 3}",0,9289,8507,0,0,0,0,2880
+Claude-Haiku-4-5,no_report,family,buffer_addressing,5,4,80.0,5,4,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 5}",0,4142,3681,0,0,0,0,681
+Claude-Haiku-4-5,no_report,family,buffer_descriptors,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 2}",0,1593,1441,0,0,0,0,720.5
+Claude-Haiku-4-5,no_report,family,buffer_payloads,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,1593,1384,0,0,0,0,692.0
+Claude-Haiku-4-5,no_report,family,dpp_lane_operations,5,1,20.0,5,1,0,0,{},"{""interface"": 4}","{""invalid_submission"": 4}","{""multiple_cpp_blocks"": 4}","{""end_turn"": 5}",0,3655,5540,0,0,0,0,1124
+Claude-Haiku-4-5,no_report,family,gemm,3,0,0.0,3,0,0,0,{},"{""interface"": 2, ""numerical"": 1}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 3}",0,7987,6651,0,0,0,0,2274
+Claude-Haiku-4-5,no_report,family,lane_indexing,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 2}",0,1501,1596,0,0,0,0,798.0
+Claude-Haiku-4-5,no_report,family,lane_permutation,7,6,85.71428571428571,7,6,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 7}",0,5096,5340,0,0,0,0,815
+Claude-Haiku-4-5,no_report,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,2952,3058,0,0,0,0,743.0
+Claude-Haiku-4-5,no_report,family,norm,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 3}",0,8205,7346,0,0,0,0,2387
+Claude-Haiku-4-5,no_report,family,numerical_contract,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,2931,2193,0,0,0,0,1096.5
+Claude-Haiku-4-5,no_report,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,1846,1558,0,0,0,0,1558
+Claude-Haiku-4-5,no_report,family,operator_epilogue,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,1698,1233,0,0,0,0,1233
+Claude-Haiku-4-5,no_report,family,operator_partitioning,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,1533,1487,0,0,0,0,1487
+Claude-Haiku-4-5,no_report,family,operator_pipeline,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,1673,1400,0,0,0,0,1400
+Claude-Haiku-4-5,no_report,family,operator_scheduling,1,0,0.0,1,0,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 1}",0,1675,1878,0,0,0,0,1878
+Claude-Haiku-4-5,no_report,family,operator_workspace,1,0,0.0,1,0,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 1}",0,1224,922,0,0,0,0,922
+Claude-Haiku-4-5,no_report,family,packed_arithmetic,3,2,66.66666666666667,3,2,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 3}",0,2185,2770,0,0,0,0,771
+Claude-Haiku-4-5,no_report,family,packed_layout,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""end_turn"": 3}",0,2177,2928,0,0,0,0,986
+Claude-Haiku-4-5,no_report,family,route_metadata,2,0,0.0,2,0,0,0,{},"{""numerical"": 2}",{},{},"{""end_turn"": 2}",0,3074,2826,0,0,0,0,1413.0
+Claude-Haiku-4-5,no_report,family,split_partitioning,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""end_turn"": 3}",0,5501,4885,0,0,0,0,1493
+Claude-Haiku-4-5,no_report,family,tail_and_shape_masks,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 3}",0,6678,5477,0,0,0,0,1961
+Claude-Haiku-4-5,no_report,family,tensor_layout,4,2,50.0,4,2,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""ABI_or_header"": 1}","{""end_turn"": 4}",0,6816,6110,0,0,0,0,1374.5
+Claude-Haiku-4-5,no_report,family,wave_collectives,12,7,58.333333333333336,12,7,0,0,{},"{""compilation"": 1, ""interface"": 3, ""numerical"": 1}","{""invalid_submission"": 3}","{""multiple_cpp_blocks"": 3}","{""end_turn"": 12}",0,9428,9619,0,0,0,0,748.0
+Claude-Haiku-4-5,no_report,family,wave_partitioning,2,0,0.0,2,0,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 2}",0,1443,1014,0,0,0,0,507.0
+Claude-Haiku-4-5,no_report,family,wave_scans,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,1533,1260,0,0,0,0,630.0
+Claude-Haiku-4-5,no_report,family,workspace_lifetime,1,0,0.0,1,0,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 1}",0,1603,1294,0,0,0,0,1294
+Claude-Haiku-4-5,one_response,level,L1,48,23,47.916666666666664,48,23,0,0,{},"{""compilation"": 2, ""interface"": 16, ""numerical"": 7}","{""invalid_submission"": 16}","{""multiple_cpp_blocks"": 16}","{""end_turn"": 48}",0,454863,38424,0,0,0,0,700.5
+Claude-Haiku-4-5,one_response,level,L2,15,4,26.666666666666668,15,4,0,0,{},"{""interface"": 7, ""numerical"": 4}","{""invalid_submission"": 7}","{""multiple_cpp_blocks"": 7}","{""end_turn"": 15}",0,175950,25259,0,0,0,0,1418
+Claude-Haiku-4-5,one_response,level,L3,18,3,16.666666666666668,18,3,0,0,{},"{""interface"": 8, ""numerical"": 7}","{""invalid_submission"": 8}","{""multiple_cpp_blocks"": 8}","{""end_turn"": 18}",0,204240,33130,0,0,0,0,1846.5
+Claude-Haiku-4-5,one_response,group,compact,48,23,47.916666666666664,48,23,0,0,{},"{""compilation"": 2, ""interface"": 16, ""numerical"": 7}","{""invalid_submission"": 16}","{""multiple_cpp_blocks"": 16}","{""end_turn"": 48}",0,454863,38424,0,0,0,0,700.5
+Claude-Haiku-4-5,one_response,group,operator,24,5,20.833333333333332,24,5,0,0,{},"{""interface"": 14, ""numerical"": 5}","{""invalid_submission"": 14}","{""multiple_cpp_blocks"": 14}","{""end_turn"": 24}",0,245269,37472,0,0,0,0,1422.5
+Claude-Haiku-4-5,one_response,group,pipeline,9,2,22.22222222222222,9,2,0,0,{},"{""interface"": 1, ""numerical"": 6}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 9}",0,134921,20917,0,0,0,0,2134
+Claude-Haiku-4-5,one_response,family,amd_buffer_addressing,2,0,0.0,2,0,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 2}",0,17217,2613,0,0,0,0,1306.5
+Claude-Haiku-4-5,one_response,family,attention,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""end_turn"": 3}",0,45685,8298,0,0,0,0,2594
+Claude-Haiku-4-5,one_response,family,buffer_addressing,5,2,40.0,5,2,0,0,{},"{""interface"": 2, ""numerical"": 1}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 5}",0,48274,4124,0,0,0,0,782
+Claude-Haiku-4-5,one_response,family,buffer_descriptors,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 2}",0,18138,1177,0,0,0,0,588.5
+Claude-Haiku-4-5,one_response,family,buffer_payloads,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 2}",0,18695,1093,0,0,0,0,546.5
+Claude-Haiku-4-5,one_response,family,dpp_lane_operations,5,0,0.0,5,0,0,0,{},"{""interface"": 4, ""numerical"": 1}","{""invalid_submission"": 4}","{""multiple_cpp_blocks"": 4}","{""end_turn"": 5}",0,46454,6646,0,0,0,0,1298
+Claude-Haiku-4-5,one_response,family,gemm,3,0,0.0,3,0,0,0,{},"{""interface"": 1, ""numerical"": 2}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 3}",0,41797,6146,0,0,0,0,2069
+Claude-Haiku-4-5,one_response,family,lane_indexing,2,1,50.0,2,1,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 2}",0,17965,1274,0,0,0,0,637.0
+Claude-Haiku-4-5,one_response,family,lane_permutation,7,6,85.71428571428571,7,6,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 7}",0,64468,4645,0,0,0,0,656
+Claude-Haiku-4-5,one_response,family,lane_uniformity,4,4,100.0,4,4,0,0,{},{},{},{},"{""end_turn"": 4}",0,37466,2140,0,0,0,0,470.5
+Claude-Haiku-4-5,one_response,family,norm,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""end_turn"": 3}",0,47439,6473,0,0,0,0,2134
+Claude-Haiku-4-5,one_response,family,numerical_contract,2,0,0.0,2,0,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 2}",0,18148,2079,0,0,0,0,1039.5
+Claude-Haiku-4-5,one_response,family,operator_dispatch,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,9457,1485,0,0,0,0,1485
+Claude-Haiku-4-5,one_response,family,operator_epilogue,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,10289,1306,0,0,0,0,1306
+Claude-Haiku-4-5,one_response,family,operator_partitioning,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,10119,2603,0,0,0,0,2603
+Claude-Haiku-4-5,one_response,family,operator_pipeline,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,9330,2802,0,0,0,0,2802
+Claude-Haiku-4-5,one_response,family,operator_scheduling,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,10219,1400,0,0,0,0,1400
+Claude-Haiku-4-5,one_response,family,operator_workspace,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,8727,873,0,0,0,0,873
+Claude-Haiku-4-5,one_response,family,packed_arithmetic,3,1,33.333333333333336,3,1,0,0,{},"{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 3}",0,31460,3122,0,0,0,0,1080
+Claude-Haiku-4-5,one_response,family,packed_layout,3,1,33.333333333333336,3,1,0,0,{},"{""numerical"": 2}",{},{},"{""end_turn"": 3}",0,31034,3607,0,0,0,0,1248
+Claude-Haiku-4-5,one_response,family,route_metadata,2,0,0.0,2,0,0,0,{},"{""numerical"": 2}",{},{},"{""end_turn"": 2}",0,17889,2669,0,0,0,0,1334.5
+Claude-Haiku-4-5,one_response,family,split_partitioning,3,0,0.0,3,0,0,0,{},"{""interface"": 2, ""numerical"": 1}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 3}",0,36627,4979,0,0,0,0,1519
+Claude-Haiku-4-5,one_response,family,tail_and_shape_masks,3,2,66.66666666666667,3,2,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 3}",0,40711,5681,0,0,0,0,1986
+Claude-Haiku-4-5,one_response,family,tensor_layout,4,2,50.0,4,2,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 4}",0,40755,5893,0,0,0,0,1434.5
+Claude-Haiku-4-5,one_response,family,wave_collectives,12,4,33.333333333333336,12,4,0,0,{},"{""compilation"": 2, ""interface"": 5, ""numerical"": 1}","{""invalid_submission"": 5}","{""multiple_cpp_blocks"": 5}","{""end_turn"": 12}",0,103103,9200,0,0,0,0,668.0
+Claude-Haiku-4-5,one_response,family,wave_partitioning,2,1,50.0,2,1,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 2}",0,27640,1368,0,0,0,0,684.0
+Claude-Haiku-4-5,one_response,family,wave_scans,2,1,50.0,2,1,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 2}",0,17584,1337,0,0,0,0,668.5
+Claude-Haiku-4-5,one_response,family,workspace_lifetime,1,0,0.0,1,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,8363,1780,0,0,0,0,1780
+Claude-Haiku-4-5,self_review,level,L1,48,34,70.83333333333333,144,21,15,2,"{""invalid_submission"": 14, ""numerical"": 1}","{""compilation"": 3, ""interface"": 6, ""numerical"": 5}","{""invalid_submission"": 6}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 5}","{""end_turn"": 48}",0,1484460,99737,0,0,0,0,1946.5
+Claude-Haiku-4-5,self_review,level,L2,15,7,46.666666666666664,45,4,4,1,"{""invalid_submission"": 2, ""numerical"": 2}","{""interface"": 6, ""numerical"": 2}","{""invalid_submission"": 6}","{""multiple_cpp_blocks"": 6}","{""end_turn"": 15}",0,608084,80660,0,0,0,0,4395
+Claude-Haiku-4-5,self_review,level,L3,18,9,50.0,54,5,6,2,"{""invalid_submission"": 3, ""numerical"": 3}","{""interface"": 2, ""numerical"": 7}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 18}",0,714703,98466,0,0,0,0,5361.5
+Claude-Haiku-4-5,self_review,group,compact,48,34,70.83333333333333,144,21,15,2,"{""invalid_submission"": 14, ""numerical"": 1}","{""compilation"": 3, ""interface"": 6, ""numerical"": 5}","{""invalid_submission"": 6}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 5}","{""end_turn"": 48}",0,1484460,99737,0,0,0,0,1946.5
+Claude-Haiku-4-5,self_review,group,operator,24,11,45.833333333333336,72,7,7,3,"{""invalid_submission"": 4, ""numerical"": 3}","{""interface"": 7, ""numerical"": 6}","{""invalid_submission"": 7}","{""multiple_cpp_blocks"": 7}","{""end_turn"": 24}",0,851891,110830,0,0,0,0,4187.5
+Claude-Haiku-4-5,self_review,group,pipeline,9,5,55.55555555555556,27,2,3,0,"{""invalid_submission"": 1, ""numerical"": 2}","{""interface"": 1, ""numerical"": 3}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 9}",0,470896,68296,0,0,0,0,7728
+Claude-Haiku-4-5,self_review,family,amd_buffer_addressing,2,1,50.0,6,1,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 2}",0,59294,7858,0,0,0,0,3929.0
+Claude-Haiku-4-5,self_review,family,attention,3,2,66.66666666666667,9,1,1,0,"{""numerical"": 1}","{""numerical"": 1}",{},{},"{""end_turn"": 3}",0,160532,24027,0,0,0,0,8130
+Claude-Haiku-4-5,self_review,family,buffer_addressing,5,5,100.0,15,2,3,0,"{""invalid_submission"": 3}",{},{},{},"{""end_turn"": 5}",0,156383,10324,0,0,0,0,2033
+Claude-Haiku-4-5,self_review,family,buffer_descriptors,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,58152,3347,0,0,0,0,1673.5
+Claude-Haiku-4-5,self_review,family,buffer_payloads,2,2,100.0,6,1,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 2}",0,59923,3205,0,0,0,0,1602.5
+Claude-Haiku-4-5,self_review,family,dpp_lane_operations,5,3,60.0,15,0,3,0,"{""invalid_submission"": 3}","{""compilation"": 1, ""numerical"": 1}",{},{},"{""end_turn"": 5}",0,162230,16796,0,0,0,0,2754
+Claude-Haiku-4-5,self_review,family,gemm,3,2,66.66666666666667,9,0,2,0,"{""invalid_submission"": 1, ""numerical"": 1}","{""numerical"": 1}",{},{},"{""end_turn"": 3}",0,146721,21381,0,0,0,0,7028
+Claude-Haiku-4-5,self_review,family,lane_indexing,2,1,50.0,6,1,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 2}",0,58905,4294,0,0,0,0,2147.0
+Claude-Haiku-4-5,self_review,family,lane_permutation,7,4,57.142857142857146,21,3,2,1,"{""invalid_submission"": 2}","{""interface"": 2, ""numerical"": 1}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 7}",0,208102,13000,0,0,0,0,1711
+Claude-Haiku-4-5,self_review,family,lane_uniformity,4,4,100.0,12,3,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 4}",0,119336,6331,0,0,0,0,1688.5
+Claude-Haiku-4-5,self_review,family,norm,3,1,33.333333333333336,9,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 3}",0,163643,22888,0,0,0,0,7337
+Claude-Haiku-4-5,self_review,family,numerical_contract,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,60924,6613,0,0,0,0,3306.5
+Claude-Haiku-4-5,self_review,family,operator_dispatch,1,0,0.0,3,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,33831,5910,0,0,0,0,5910
+Claude-Haiku-4-5,self_review,family,operator_epilogue,1,0,0.0,3,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,34909,3888,0,0,0,0,3888
+Claude-Haiku-4-5,self_review,family,operator_partitioning,1,0,0.0,3,0,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 1}",0,39060,6988,0,0,0,0,6988
+Claude-Haiku-4-5,self_review,family,operator_pipeline,1,0,0.0,3,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,33029,5528,0,0,0,0,5528
+Claude-Haiku-4-5,self_review,family,operator_scheduling,1,0,0.0,3,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,36108,5195,0,0,0,0,5195
+Claude-Haiku-4-5,self_review,family,operator_workspace,1,0,0.0,3,0,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 1}",0,28921,2578,0,0,0,0,2578
+Claude-Haiku-4-5,self_review,family,packed_arithmetic,3,1,33.333333333333336,9,0,1,0,"{""invalid_submission"": 1}","{""compilation"": 1, ""numerical"": 1}",{},{},"{""end_turn"": 3}",0,101732,5428,0,0,0,0,1920
+Claude-Haiku-4-5,self_review,family,packed_layout,3,2,66.66666666666667,9,0,2,0,"{""invalid_submission"": 1, ""numerical"": 1}","{""numerical"": 1}",{},{},"{""end_turn"": 3}",0,102275,7108,0,0,0,0,2264
+Claude-Haiku-4-5,self_review,family,route_metadata,2,1,50.0,6,1,1,1,"{""numerical"": 1}","{""numerical"": 1}",{},{},"{""end_turn"": 2}",0,62261,8223,0,0,0,0,4111.5
+Claude-Haiku-4-5,self_review,family,split_partitioning,3,2,66.66666666666667,9,1,2,1,"{""invalid_submission"": 1, ""numerical"": 1}","{""numerical"": 1}",{},{},"{""end_turn"": 3}",0,125793,14785,0,0,0,0,3985
+Claude-Haiku-4-5,self_review,family,tail_and_shape_masks,3,1,33.333333333333336,9,1,1,1,"{""numerical"": 1}","{""interface"": 2}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 3}",0,140539,17888,0,0,0,0,6289
+Claude-Haiku-4-5,self_review,family,tensor_layout,4,3,75.0,12,1,2,0,"{""invalid_submission"": 2}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 4}",0,140668,17918,0,0,0,0,4131.5
+Claude-Haiku-4-5,self_review,family,wave_collectives,12,6,50.0,36,6,1,1,"{""invalid_submission"": 1}","{""compilation"": 1, ""interface"": 4, ""numerical"": 1}","{""invalid_submission"": 4}","{""ABI_or_header"": 1, ""multiple_cpp_blocks"": 3}","{""end_turn"": 12}",0,339064,25338,0,0,0,0,1772.5
+Claude-Haiku-4-5,self_review,family,wave_partitioning,2,2,100.0,6,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,86231,3432,0,0,0,0,1716.0
+Claude-Haiku-4-5,self_review,family,wave_scans,2,2,100.0,6,1,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 2}",0,57868,4148,0,0,0,0,2074.0
+Claude-Haiku-4-5,self_review,family,workspace_lifetime,1,1,100.0,3,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 1}",0,30813,4444,0,0,0,0,4444
+Claude-Haiku-4-5,feedback,level,L1,48,47,97.91666666666667,79,22,25,0,"{""compilation"": 4, ""invalid_submission"": 17, ""numerical"": 4}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 48}",0,794911,52167,0,0,0,0,838.0
+Claude-Haiku-4-5,feedback,level,L2,15,10,66.66666666666667,33,3,7,0,"{""invalid_submission"": 7}","{""interface"": 2, ""numerical"": 3}","{""invalid_submission"": 2}","{""multiple_cpp_blocks"": 2}","{""end_turn"": 15}",0,452757,52995,0,0,0,0,2462
+Claude-Haiku-4-5,feedback,level,L3,18,9,50.0,40,5,4,0,"{""invalid_submission"": 2, ""numerical"": 2}","{""interface"": 3, ""numerical"": 6}","{""invalid_submission"": 3}","{""multiple_cpp_blocks"": 3}","{""end_turn"": 18}",1,512043,73160,0,0,0,0,2966.5
+Claude-Haiku-4-5,feedback,group,compact,48,47,97.91666666666667,79,22,25,0,"{""compilation"": 4, ""invalid_submission"": 17, ""numerical"": 4}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 48}",0,794911,52167,0,0,0,0,838.0
+Claude-Haiku-4-5,feedback,group,operator,24,15,62.5,54,4,11,0,"{""invalid_submission"": 9, ""numerical"": 2}","{""interface"": 4, ""numerical"": 5}","{""invalid_submission"": 4}","{""multiple_cpp_blocks"": 4}","{""end_turn"": 24}",1,632188,79799,0,0,0,0,2522.5
+Claude-Haiku-4-5,feedback,group,pipeline,9,4,44.44444444444444,19,4,0,0,{},"{""interface"": 1, ""numerical"": 4}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 9}",0,332612,46356,0,0,0,0,6382
+Claude-Haiku-4-5,feedback,family,amd_buffer_addressing,2,1,50.0,3,1,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 2}",1,27409,3629,0,0,0,0,1814.5
+Claude-Haiku-4-5,feedback,family,attention,3,2,66.66666666666667,5,2,0,0,{},"{""numerical"": 1}",{},{},"{""end_turn"": 3}",0,86365,12717,0,0,0,0,2593
+Claude-Haiku-4-5,feedback,family,buffer_addressing,5,5,100.0,10,1,4,0,"{""invalid_submission"": 3, ""numerical"": 1}",{},{},{},"{""end_turn"": 5}",0,105345,7280,0,0,0,0,1101
+Claude-Haiku-4-5,feedback,family,buffer_descriptors,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,18182,1354,0,0,0,0,677.0
+Claude-Haiku-4-5,feedback,family,buffer_payloads,2,2,100.0,4,0,2,0,"{""invalid_submission"": 1, ""numerical"": 1}",{},{},{},"{""end_turn"": 2}",0,39315,1761,0,0,0,0,880.5
+Claude-Haiku-4-5,feedback,family,dpp_lane_operations,5,5,100.0,9,1,4,0,"{""compilation"": 1, ""invalid_submission"": 3}",{},{},{},"{""end_turn"": 5}",0,90787,8161,0,0,0,0,1674
+Claude-Haiku-4-5,feedback,family,gemm,3,1,33.333333333333336,7,1,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 3}",0,117801,16957,0,0,0,0,6382
+Claude-Haiku-4-5,feedback,family,lane_indexing,2,2,100.0,3,1,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 2}",0,28543,2823,0,0,0,0,1411.5
+Claude-Haiku-4-5,feedback,family,lane_permutation,7,6,85.71428571428571,12,3,3,0,"{""invalid_submission"": 3}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 7}",0,117421,7959,0,0,0,0,986
+Claude-Haiku-4-5,feedback,family,lane_uniformity,4,4,100.0,5,3,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 4}",0,47036,2504,0,0,0,0,650.0
+Claude-Haiku-4-5,feedback,family,norm,3,1,33.333333333333336,7,1,0,0,{},"{""numerical"": 2}",{},{},"{""end_turn"": 3}",0,128446,16682,0,0,0,0,6498
+Claude-Haiku-4-5,feedback,family,numerical_contract,2,2,100.0,4,0,2,0,"{""invalid_submission"": 2}",{},{},{},"{""end_turn"": 2}",0,38470,3335,0,0,0,0,1667.5
+Claude-Haiku-4-5,feedback,family,operator_dispatch,1,1,100.0,2,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 1}",0,20394,2457,0,0,0,0,2457
+Claude-Haiku-4-5,feedback,family,operator_epilogue,1,1,100.0,2,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 1}",0,21930,2188,0,0,0,0,2188
+Claude-Haiku-4-5,feedback,family,operator_partitioning,1,1,100.0,2,0,1,0,"{""numerical"": 1}",{},{},{},"{""end_turn"": 1}",0,22386,2490,0,0,0,0,2490
+Claude-Haiku-4-5,feedback,family,operator_pipeline,1,0,0.0,3,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,33410,5099,0,0,0,0,5099
+Claude-Haiku-4-5,feedback,family,operator_scheduling,1,1,100.0,2,0,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 1}",0,22231,2195,0,0,0,0,2195
+Claude-Haiku-4-5,feedback,family,operator_workspace,1,0,0.0,3,0,0,0,{},"{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 1}",0,30469,11536,0,0,0,0,11536
+Claude-Haiku-4-5,feedback,family,packed_arithmetic,3,3,100.0,5,2,1,0,"{""numerical"": 1}",{},{},{},"{""end_turn"": 3}",0,58607,2753,0,0,0,0,630
+Claude-Haiku-4-5,feedback,family,packed_layout,3,3,100.0,6,1,2,0,"{""invalid_submission"": 1, ""numerical"": 1}",{},{},{},"{""end_turn"": 3}",0,68258,4823,0,0,0,0,1723
+Claude-Haiku-4-5,feedback,family,route_metadata,2,0,0.0,6,0,0,0,{},"{""interface"": 1, ""numerical"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 2}",0,63244,6872,0,0,0,0,3436.0
+Claude-Haiku-4-5,feedback,family,split_partitioning,3,2,66.66666666666667,9,0,2,0,"{""invalid_submission"": 1, ""numerical"": 1}","{""numerical"": 1}",{},{},"{""end_turn"": 3}",0,129447,14274,0,0,0,0,4289
+Claude-Haiku-4-5,feedback,family,tail_and_shape_masks,3,2,66.66666666666667,6,1,1,0,"{""invalid_submission"": 1}","{""numerical"": 1}",{},{},"{""end_turn"": 3}",0,100308,11126,0,0,0,0,3393
+Claude-Haiku-4-5,feedback,family,tensor_layout,4,3,75.0,8,1,2,0,"{""invalid_submission"": 2}","{""numerical"": 1}",{},{},"{""end_turn"": 4}",0,87468,9461,0,0,0,0,2168.5
+Claude-Haiku-4-5,feedback,family,wave_collectives,12,11,91.66666666666667,21,5,6,0,"{""compilation"": 3, ""invalid_submission"": 3}","{""interface"": 1}","{""invalid_submission"": 1}","{""multiple_cpp_blocks"": 1}","{""end_turn"": 12}",0,192809,13729,0,0,0,0,824.0
+Claude-Haiku-4-5,feedback,family,wave_partitioning,2,2,100.0,2,2,0,0,{},{},{},{},"{""end_turn"": 2}",0,27684,1046,0,0,0,0,523.0
+Claude-Haiku-4-5,feedback,family,wave_scans,2,2,100.0,3,1,1,0,"{""invalid_submission"": 1}",{},{},{},"{""end_turn"": 2}",0,27561,1836,0,0,0,0,918.0
+Claude-Haiku-4-5,feedback,family,workspace_lifetime,1,1,100.0,1,1,0,0,{},{},{},{},"{""end_turn"": 1}",0,8385,1275,0,0,0,0,1275
