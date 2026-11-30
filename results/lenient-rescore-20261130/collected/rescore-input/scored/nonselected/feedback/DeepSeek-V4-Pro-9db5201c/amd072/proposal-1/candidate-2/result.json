@@ -1,0 +1,11 @@
+{
+  "task_id": "amd072",
+  "source_sha256": "08c73973306cf47c9073c22db4131ab8d2d0d8f84c2e321de4c359b4ae256d26",
+  "source_path": "sources/nonselected/feedback/DeepSeek-V4-Pro-9db5201c/amd072/proposal-1/candidate-2.hip",
+  "uid": "feedback/DeepSeek-V4-Pro-9db5201c/amd072/proposal-1/candidate-2",
+  "outcome": "pass",
+  "gpu": 0,
+  "phase": "nonselected",
+  "report_sha256": "55f87df9051977ac04a5d4155680de699cf73c00bc2b1c0873cbf82150f5ab40",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

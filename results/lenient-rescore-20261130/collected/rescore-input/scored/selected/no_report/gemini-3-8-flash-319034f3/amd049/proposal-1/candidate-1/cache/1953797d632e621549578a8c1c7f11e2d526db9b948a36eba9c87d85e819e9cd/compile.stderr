@@ -1,0 +1,22 @@
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.hip:46:47: error: expected ')'
+   46 |     dim3 grid((unsigned int)((n + block.x - 1)
+      |                                               ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.hip:46:29: note: to match this '('
+   46 |     dim3 grid((unsigned int)((n + block.x - 1)
+      |                             ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.hip:46:47: error: expected ')'
+   46 |     dim3 grid((unsigned int)((n + block.x - 1)
+      |                                               ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.hip:46:14: note: to match this '('
+   46 |     dim3 grid((unsigned int)((n + block.x - 1)
+      |              ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.hip:46:47: error: expected ';' at end of declaration
+   46 |     dim3 grid((unsigned int)((n + block.x - 1)
+      |                                               ^
+      |                                               ;
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.hip:46:47: error: expected '}'
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.hip:33:75: note: to match this '{'
+   33 |                              void*, const int64_t* p, hipStream_t stream) {
+      |                                                                           ^
+4 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.hip -o "/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/1953797d632e621549578a8c1c7f11e2d526db9b948a36eba9c87d85e819e9cd/kernel.so"

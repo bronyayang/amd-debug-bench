@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/venv/bin/python3",
+    "-m",
+    "ablation.runner",
+    "_worker",
+    "--case",
+    "ch008",
+    "--candidate",
+    "/workspace/rescore-input/sources/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1.hip",
+    "--cache",
+    "/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache",
+    "--split",
+    "all",
+    "--repeats",
+    "3",
+    "--output",
+    "/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/report.json"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 2.755307801067829
+}

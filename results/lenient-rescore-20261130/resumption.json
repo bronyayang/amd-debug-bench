@@ -1,0 +1,17 @@
+{
+  "reason": "User authorized /tmp cleanup after the full-filesystem control failure.",
+  "prior_attempt": "failed-control-attempt",
+  "rules_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e",
+  "rules_unchanged": true,
+  "new_remote_workspace": "wavefix-lenient-rescore-20261130-c14-08-r1",
+  "resumed_after_storage_repair": true,
+  "controls_passed": 3,
+  "prior_control_failed_due_to_full_temporary_storage": true,
+  "selected_started_unix": 1796064868.6071806,
+  "selected_finished": true,
+  "selected_sources": 189,
+  "optional_started_unix": 1796065176.345765,
+  "optional_finished": true,
+  "optional_sources": 202,
+  "completed_unix": 1796065530.6267045
+}

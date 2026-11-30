@@ -1,0 +1,18 @@
+/workspace/rescore-input/scored/selected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-3/candidate-3/cache/83fd8d3e9abf6c402cabab0e21a7a23d13293f48d0a9fabf7ffd0d08e9b8b896/kernel.hip:7:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+    7 |     hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    8 |                                     static_cast<int*>(nullptr), count);
+      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/rescore-input/scored/selected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-3/candidate-3/cache/83fd8d3e9abf6c402cabab0e21a7a23d13293f48d0a9fabf7ffd0d08e9b8b896/kernel.hip:39:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   39 |     hipStreamSynchronize(stream);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated when compiling for gfx90a.
+/workspace/rescore-input/scored/selected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-3/candidate-3/cache/83fd8d3e9abf6c402cabab0e21a7a23d13293f48d0a9fabf7ffd0d08e9b8b896/kernel.hip:7:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+    7 |     hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    8 |                                     static_cast<int*>(nullptr), count);
+      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/rescore-input/scored/selected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-3/candidate-3/cache/83fd8d3e9abf6c402cabab0e21a7a23d13293f48d0a9fabf7ffd0d08e9b8b896/kernel.hip:39:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   39 |     hipStreamSynchronize(stream);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated when compiling for host.

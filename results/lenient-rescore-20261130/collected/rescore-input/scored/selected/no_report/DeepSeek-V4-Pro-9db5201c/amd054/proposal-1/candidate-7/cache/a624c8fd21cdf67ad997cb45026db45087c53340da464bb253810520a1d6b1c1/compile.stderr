@@ -1,0 +1,46 @@
+/workspace/rescore-input/scored/selected/no_report/DeepSeek-V4-Pro-9db5201c/amd054/proposal-1/candidate-7/cache/a624c8fd21cdf67ad997cb45026db45087c53340da464bb253810520a1d6b1c1/kernel.hip:9:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+    9 |     hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   10 |                                     static_cast<int*>(nullptr), count);
+      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/rescore-input/scored/selected/no_report/DeepSeek-V4-Pro-9db5201c/amd054/proposal-1/candidate-7/cache/a624c8fd21cdf67ad997cb45026db45087c53340da464bb253810520a1d6b1c1/kernel.hip:71:22: error: no matching function for call to 'ExclusiveSum'
+   71 |     hipError_t err = hipcub::DeviceScan::ExclusiveSum(scan_scratch, scan_req,
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm-7.2.0/lib/llvm/bin/../../../include/hipcub/backend/rocprim/device/device_scan.hpp:226:23: note: candidate function template not viable: 2nd argument ('const size_t' (aka 'const unsigned long')) would lose const qualifier
+  226 |     static hipError_t ExclusiveSum(void*           d_temp_storage,
+      |                       ^
+  227 |                                    size_t&         temp_storage_bytes,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm-7.2.0/lib/llvm/bin/../../../include/hipcub/backend/rocprim/device/device_scan.hpp:271:23: note: candidate function template not viable: 2nd argument ('const size_t' (aka 'const unsigned long')) would lose const qualifier
+  271 |     static hipError_t ExclusiveSum(void*       d_temp_storage,
+      |                       ^
+  272 |                                    size_t&     temp_storage_bytes,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm-7.2.0/lib/llvm/bin/../../../include/hipcub/backend/rocprim/device/device_scan.hpp:260:23: note: candidate function template not viable: requires at most 5 arguments, but 6 were provided
+  260 |     static hipError_t ExclusiveSum(void*       d_temp_storage,
+      |                       ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  261 |                                    size_t&     temp_storage_bytes,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  262 |                                    IteratorT   d_data,
+      |                                    ~~~~~~~~~~~~~~~~~~~
+  263 |                                    NumItemsT   num_items,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~
+  264 |                                    hipStream_t stream = 0)
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm-7.2.0/lib/llvm/bin/../../../include/hipcub/backend/rocprim/device/device_scan.hpp:246:23: note: candidate function template not viable: requires 7 arguments, but 6 were provided
+  246 |     static hipError_t ExclusiveSum(void*           d_temp_storage,
+      |                       ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  247 |                                    size_t&         temp_storage_bytes,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  248 |                                    InputIteratorT  d_in,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~
+  249 |                                    OutputIteratorT d_out,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~
+  250 |                                    NumItemsT       num_items,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  251 |                                    hipStream_t     stream,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~
+  252 |                                    bool            debug_synchronous)
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 1 error generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/selected/no_report/DeepSeek-V4-Pro-9db5201c/amd054/proposal-1/candidate-7/cache/a624c8fd21cdf67ad997cb45026db45087c53340da464bb253810520a1d6b1c1/kernel.hip -o "/workspace/rescore-input/scored/selected/no_report/DeepSeek-V4-Pro-9db5201c/amd054/proposal-1/candidate-7/cache/a624c8fd21cdf67ad997cb45026db45087c53340da464bb253810520a1d6b1c1/kernel.so"

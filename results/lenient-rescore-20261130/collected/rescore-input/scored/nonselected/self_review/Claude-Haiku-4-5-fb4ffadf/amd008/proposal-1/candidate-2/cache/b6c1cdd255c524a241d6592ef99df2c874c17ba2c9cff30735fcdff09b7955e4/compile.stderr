@@ -1,0 +1,12 @@
+In file included from /workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd008/proposal-1/candidate-2/cache/b6c1cdd255c524a241d6592ef99df2c874c17ba2c9cff30735fcdff09b7955e4/bridge.hip.cpp:4:
+/workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd008/proposal-1/candidate-2/cache/b6c1cdd255c524a241d6592ef99df2c874c17ba2c9cff30735fcdff09b7955e4/kernel.hip:14:16: error: call to '__ffsll' is ambiguous
+   14 |     out[tid] = __ffsll(votes) - 1;
+      |                ^~~~~~~
+/opt/rocm-7.2.0/lib/llvm/bin/../../../include/hip/amd_detail/amd_device_functions.h:67:30: note: candidate function
+   67 | __device__ static inline int __ffsll(unsigned long long int input) {
+      |                              ^
+/opt/rocm-7.2.0/lib/llvm/bin/../../../include/hip/amd_detail/amd_device_functions.h:75:30: note: candidate function
+   75 | __device__ static inline int __ffsll(long long int input) {
+      |                              ^
+1 error generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=64 -x hip /workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd008/proposal-1/candidate-2/cache/b6c1cdd255c524a241d6592ef99df2c874c17ba2c9cff30735fcdff09b7955e4/bridge.hip.cpp -o "/workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd008/proposal-1/candidate-2/cache/b6c1cdd255c524a241d6592ef99df2c874c17ba2c9cff30735fcdff09b7955e4/kernel.so"

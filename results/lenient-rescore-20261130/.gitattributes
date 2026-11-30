@@ -1,0 +1,5 @@
+# Preserve the exact audited evidence bytes across Git checkouts.
+* -text
+*.csv whitespace=cr-at-eol
+sources/** -whitespace
+collected/** -whitespace

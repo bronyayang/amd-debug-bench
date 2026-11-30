@@ -1,0 +1,9 @@
+policy,set,rejected,valid,pass,visible_pass_hidden_fail,numerical_fail_visible,runtime_error,compile_error,no_valid_block
+no_report,A,45,42,29,1,8,0,4,3
+no_report,B,24,4,0,0,0,0,4,20
+one_response,A,54,47,40,0,5,0,2,7
+one_response,B,8,1,0,0,0,0,1,7
+self_review,A,58,54,41,0,10,0,3,4
+self_review,B,10,3,0,0,0,0,3,7
+feedback,A,51,46,35,1,9,0,1,5
+feedback,B,14,2,0,0,0,0,2,12

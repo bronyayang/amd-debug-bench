@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/ablation/runner.py", line 73, in <module>
+    sys.exit(bench.main())
+  File "/workspace/bench.py", line 452, in main
+    elif args.command == '_worker': worker(args)
+  File "/workspace/bench.py", line 232, in worker
+    library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
+  File "/workspace/bench.py", line 139, in compile_candidate
+    raise RuntimeError(f'Compilation failed: {proc.stderr[-5000:]}')
+RuntimeError: Compilation failed: /workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:56: error: expected ')'
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                                        ^
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:52: note: to match this '('
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                                    ^
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:56: error: expected ')'
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                                        ^
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:33: note: to match this '('
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                 ^
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:56: error: expected ';' at end of declaration
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                                        ^
+      |                                                        ;
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:56: error: expected '}'
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:152:49: note: to match this '{'
+  152 |                             hipStream_t stream) {
+      |                                                 ^
+4 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip -o "/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.so"
+

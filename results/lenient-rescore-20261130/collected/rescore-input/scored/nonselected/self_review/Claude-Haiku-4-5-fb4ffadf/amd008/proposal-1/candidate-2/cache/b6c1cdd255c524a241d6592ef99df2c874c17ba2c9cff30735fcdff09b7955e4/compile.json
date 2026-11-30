@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/rocm/bin/hipcc",
+    "-O2",
+    "-std=c++17",
+    "-shared",
+    "-fPIC",
+    "--offload-arch=gfx90a",
+    "-DBENCH_ROW_WIDTH=64",
+    "/workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd008/proposal-1/candidate-2/cache/b6c1cdd255c524a241d6592ef99df2c874c17ba2c9cff30735fcdff09b7955e4/bridge.hip.cpp",
+    "-o",
+    "/workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd008/proposal-1/candidate-2/cache/b6c1cdd255c524a241d6592ef99df2c874c17ba2c9cff30735fcdff09b7955e4/kernel.so"
+  ],
+  "returncode": 1,
+  "elapsed_seconds": 0.7555190548300743,
+  "compiler": "HIP version: 7.2.26015-fc0010cf6a\nAMD clang version 22.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.2.0 26014 7b800a19466229b8479a78de19143dc33c3ab9b5)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.2.0/lib/llvm/bin\nConfiguration file: /opt/rocm-7.2.0/lib/llvm/bin/clang++.cfg\n",
+  "source_sha256": "672f72f02e92c30303604c20930c0daf68840fc5bad86b0624f60a174f7d40ba"
+}

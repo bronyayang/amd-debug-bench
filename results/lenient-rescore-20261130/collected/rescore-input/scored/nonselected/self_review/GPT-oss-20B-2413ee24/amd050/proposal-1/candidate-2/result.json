@@ -1,0 +1,11 @@
+{
+  "task_id": "amd050",
+  "source_sha256": "9383eb26d190f559efc2f81219b37cabd541a500a3dc62ca5688605575d055d8",
+  "source_path": "sources/nonselected/self_review/GPT-oss-20B-2413ee24/amd050/proposal-1/candidate-2.hip",
+  "uid": "self_review/GPT-oss-20B-2413ee24/amd050/proposal-1/candidate-2",
+  "outcome": "pass",
+  "gpu": 2,
+  "phase": "nonselected",
+  "report_sha256": "ffc3afd95f5e235a9bd6ae58de414597981d35db08411dd5202946e35f438a24",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

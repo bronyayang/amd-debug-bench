@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/ablation/runner.py", line 73, in <module>
+    sys.exit(bench.main())
+  File "/workspace/bench.py", line 452, in main
+    elif args.command == '_worker': worker(args)
+  File "/workspace/bench.py", line 232, in worker
+    library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
+  File "/workspace/bench.py", line 139, in compile_candidate
+    raise RuntimeError(f'Compilation failed: {proc.stderr[-5000:]}')
+RuntimeError: Compilation failed: In file included from /workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-6/cache/5850b41afe0f3418a7c7d4b5df0a40d6398297778394295caa44d8bed4828c1e/bridge.hip.cpp:4:
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-6/cache/5850b41afe0f3418a7c7d4b5df0a40d6398297778394295caa44d8bed4828c1e/kernel.hip:1:1: error: unknown type name 'Wait'
+    1 | Wait! Look at `shape`: `[rows, 64]`.
+      | ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-6/cache/5850b41afe0f3418a7c7d4b5df0a40d6398297778394295caa44d8bed4828c1e/kernel.hip:1:5: error: expected unqualified-id
+    1 | Wait! Look at `shape`: `[rows, 64]`.
+      |     ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-6/cache/5850b41afe0f3418a7c7d4b5df0a40d6398297778394295caa44d8bed4828c1e/kernel.hip:16:53: error: expected unqualified-id
+   16 | `int total_elements = (n == gridDim.x) ? n * 64 : n;`?
+      |                                                     ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-6/cache/5850b41afe0f3418a7c7d4b5df0a40d6398297778394295caa44d8bed4828c1e/bridge.hip.cpp:12:24: error: use of undeclared identifier 'candidate_kernel'
+   12 |     hipLaunchKernelGGL(candidate_kernel, dim3(n / BENCH_ROW_WIDTH), dim3(BENCH_ROW_WIDTH), 0,
+      |                        ^~~~~~~~~~~~~~~~
+4 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=64 -x hip /workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-6/cache/5850b41afe0f3418a7c7d4b5df0a40d6398297778394295caa44d8bed4828c1e/bridge.hip.cpp -o "/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-6/cache/5850b41afe0f3418a7c7d4b5df0a40d6398297778394295caa44d8bed4828c1e/kernel.so"
+

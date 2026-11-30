@@ -1,0 +1,6 @@
+{
+  "case_id": "amd072",
+  "status": "process_failed",
+  "exit_code": -6,
+  "stderr_tail": "Memory access fault by GPU node-4 (Agent handle: 0x563ed0306c20) on address 0x7f51b7b01000. Reason: Unknown.\n"
+}

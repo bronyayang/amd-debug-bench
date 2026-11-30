@@ -1,0 +1,9 @@
+set,policy,rejected,with_valid_candidate,no_valid_candidate,primary_sources_scored,passes
+A,no_report,45,42,3,42,29
+A,one_response,54,47,7,47,40
+A,self_review,24,23,1,23,19
+A,feedback,8,7,1,7,1
+B,no_report,24,4,20,4,0
+B,one_response,8,1,7,1,0
+B,self_review,4,0,4,0,0
+B,feedback,0,0,0,0,0

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/venv/bin/python3",
+    "-m",
+    "ablation.runner",
+    "_worker",
+    "--case",
+    "amd068",
+    "--candidate",
+    "/workspace/rescore-input/sources/nonselected/feedback/gemini-3-8-flash-319034f3/amd068/proposal-1/candidate-3.hip",
+    "--cache",
+    "/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd068/proposal-1/candidate-3/cache",
+    "--split",
+    "all",
+    "--repeats",
+    "3",
+    "--output",
+    "/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd068/proposal-1/candidate-3/report.json"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 2.5754196159541607
+}

@@ -19,6 +19,14 @@ their working implementations. All 16,373 configuration comparisons pass the
 timing checks. Ninety repairs are over 10% slower and nine exceed 2× latency;
 the original inputs and functional scores are unchanged.
 
+**Completed lenient-extraction rescore (November 30):** rescoring saved responses
+on MI250 recovered passing kernels from 89 of 131 multiple-block submissions
+and none of 36 submissions without a complete recognized block. Counterfactual
+one-response and self-review success rises to **482/567 (85.0%)** and
+**505/567 (89.1%)**, respectively; feedback retains its original score because
+changing extraction could change its later proposals. See the
+[report and evidence](results/lenient-rescore-20261130/README.md).
+
 **Original unified experiment (November 18):** the [frozen protocol](ablation/PLAN.md)
 compares Claude-Sonnet-5-5, GPT-oss-20B, and Qwen3.8-Flash-Next on all 81 tasks
 under four conditions: no initial failure report, report plus one response,

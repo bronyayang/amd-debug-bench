@@ -1,0 +1,26 @@
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip:61:56: error: expected a type
+   61 |             static_cast<const double*>(x), static_cast<
+      |                                                        ^
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip:61:56: error: expected '>'
+   61 |             static_cast<const double*>(x), static_cast<
+      |                                                        ^
+      |                                                        >
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip:61:55: note: to match this '<'
+   61 |             static_cast<const double*>(x), static_cast<
+      |                                                       ^
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip:61:56: error: expected ';' after expression
+   61 |             static_cast<const double*>(x), static_cast<
+      |                                                        ^
+      |                                                        ;
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip:61:56: error: expected '}'
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip:59:20: note: to match this '{'
+   59 |     if (tiles > 0) {
+      |                    ^
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip:61:56: error: expected '}'
+   61 |             static_cast<const double*>(x), static_cast<
+      |                                                        ^
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip:51:85: note: to match this '{'
+   51 |                              void* workspace, const int64_t* p, hipStream_t stream) {
+      |                                                                                     ^
+5 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.hip -o "/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/d3da0cba7925ec1d12871f12fe177c599da019b730ce1518142ba477110625d8/kernel.so"

@@ -1,0 +1,15 @@
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd051/proposal-1/candidate-1/cache/eea9c4dd0c83af0012465b4bcff3ca066f5fe6c2a399e25275cf4c8458dbcf5a/kernel.hip:39:10: error: expected ')'
+   39 |     (void
+      |          ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd051/proposal-1/candidate-1/cache/eea9c4dd0c83af0012465b4bcff3ca066f5fe6c2a399e25275cf4c8458dbcf5a/kernel.hip:39:5: note: to match this '('
+   39 |     (void
+      |     ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd051/proposal-1/candidate-1/cache/eea9c4dd0c83af0012465b4bcff3ca066f5fe6c2a399e25275cf4c8458dbcf5a/kernel.hip:39:10: error: expected expression
+   39 |     (void
+      |          ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd051/proposal-1/candidate-1/cache/eea9c4dd0c83af0012465b4bcff3ca066f5fe6c2a399e25275cf4c8458dbcf5a/kernel.hip:39:10: error: expected '}'
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd051/proposal-1/candidate-1/cache/eea9c4dd0c83af0012465b4bcff3ca066f5fe6c2a399e25275cf4c8458dbcf5a/kernel.hip:38:85: note: to match this '{'
+   38 |                              void* workspace, const int64_t* p, hipStream_t stream) {
+      |                                                                                     ^
+3 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd051/proposal-1/candidate-1/cache/eea9c4dd0c83af0012465b4bcff3ca066f5fe6c2a399e25275cf4c8458dbcf5a/kernel.hip -o "/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd051/proposal-1/candidate-1/cache/eea9c4dd0c83af0012465b4bcff3ca066f5fe6c2a399e25275cf4c8458dbcf5a/kernel.so"

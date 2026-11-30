@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/ablation/runner.py", line 73, in <module>
+    sys.exit(bench.main())
+  File "/workspace/bench.py", line 452, in main
+    elif args.command == '_worker': worker(args)
+  File "/workspace/bench.py", line 232, in worker
+    library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
+  File "/workspace/bench.py", line 139, in compile_candidate
+    raise RuntimeError(f'Compilation failed: {proc.stderr[-5000:]}')
+RuntimeError: Compilation failed: /workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd052/proposal-1/candidate-2/cache/28cd970b6317b4b70fcd3115bb90299c8f9a70253b88fde6e427d46d547357ee/kernel.hip:2:35: error: unknown type name 'GatedPlan'
+    2 |                                   GatedPlan p) {
+      |                                   ^
+/workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd052/proposal-1/candidate-2/cache/28cd970b6317b4b70fcd3115bb90299c8f9a70253b88fde6e427d46d547357ee/kernel.hip:3:22: error: use of undeclared identifier 'blockIdx'
+    3 |     const int tile = blockIdx.x;
+      |                      ^~~~~~~~
+/workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd052/proposal-1/candidate-2/cache/28cd970b6317b4b70fcd3115bb90299c8f9a70253b88fde6e427d46d547357ee/kernel.hip:4:51: error: use of undeclared identifier 'threadIdx'
+    4 |     const int column = tile * (p.tile_rows / 2) + threadIdx.x;
+      |                                                   ^~~~~~~~~
+/workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd052/proposal-1/candidate-2/cache/28cd970b6317b4b70fcd3115bb90299c8f9a70253b88fde6e427d46d547357ee/kernel.hip:5:23: error: use of undeclared identifier 'blockIdx'
+    5 |     const int token = blockIdx.y;
+      |                       ^~~~~~~~
+/workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd052/proposal-1/candidate-2/cache/28cd970b6317b4b70fcd3115bb90299c8f9a70253b88fde6e427d46d547357ee/kernel.hip:6:9: error: use of undeclared identifier 'threadIdx'
+    6 |     if (threadIdx.x >= p.tile_rows / 2 || column >= p.padded) return;
+      |         ^~~~~~~~~
+5 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd052/proposal-1/candidate-2/cache/28cd970b6317b4b70fcd3115bb90299c8f9a70253b88fde6e427d46d547357ee/kernel.hip -o "/workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd052/proposal-1/candidate-2/cache/28cd970b6317b4b70fcd3115bb90299c8f9a70253b88fde6e427d46d547357ee/kernel.so"
+

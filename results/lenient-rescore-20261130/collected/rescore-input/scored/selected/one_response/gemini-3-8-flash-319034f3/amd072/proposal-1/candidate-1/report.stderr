@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/ablation/runner.py", line 73, in <module>
+    sys.exit(bench.main())
+  File "/workspace/bench.py", line 452, in main
+    elif args.command == '_worker': worker(args)
+  File "/workspace/bench.py", line 232, in worker
+    library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
+  File "/workspace/bench.py", line 139, in compile_candidate
+    raise RuntimeError(f'Compilation failed: {proc.stderr[-5000:]}')
+RuntimeError: Compilation failed: /workspace/rescore-input/scored/selected/one_response/gemini-3-8-flash-319034f3/amd072/proposal-1/candidate-1/cache/60fca4a8e0474b95a99eb7fd13afd66287bf0d484b48c6ddfee26da400ccd6e3/kernel.hip:47:21: error: expected '}'
+   47 |     (void)workspace;
+      |                     ^
+/workspace/rescore-input/scored/selected/one_response/gemini-3-8-flash-319034f3/amd072/proposal-1/candidate-1/cache/60fca4a8e0474b95a99eb7fd13afd66287bf0d484b48c6ddfee26da400ccd6e3/kernel.hip:46:84: note: to match this '{'
+   46 |                             void* workspace, const int64_t* p, hipStream_t stream) {
+      |                                                                                    ^
+1 error generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/selected/one_response/gemini-3-8-flash-319034f3/amd072/proposal-1/candidate-1/cache/60fca4a8e0474b95a99eb7fd13afd66287bf0d484b48c6ddfee26da400ccd6e3/kernel.hip -o "/workspace/rescore-input/scored/selected/one_response/gemini-3-8-flash-319034f3/amd072/proposal-1/candidate-1/cache/60fca4a8e0474b95a99eb7fd13afd66287bf0d484b48c6ddfee26da400ccd6e3/kernel.so"
+

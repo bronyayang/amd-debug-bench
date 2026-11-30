@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/ablation/runner.py", line 73, in <module>
+    sys.exit(bench.main())
+  File "/workspace/bench.py", line 452, in main
+    elif args.command == '_worker': worker(args)
+  File "/workspace/bench.py", line 232, in worker
+    library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
+  File "/workspace/bench.py", line 139, in compile_candidate
+    raise RuntimeError(f'Compilation failed: {proc.stderr[-5000:]}')
+RuntimeError: Compilation failed: In file included from /workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd043/proposal-1/candidate-1/cache/cf5a3517a02e42e431358c5c84a189e7c70e00c1722fbb61d3e0cb5b20314a31/bridge.hip.cpp:2:
+In file included from /opt/rocm-7.2.0/lib/llvm/bin/../../../include/hip/hip_runtime.h:57:
+In file included from /opt/rocm-7.2.0/lib/llvm/bin/../../../include/hip/amd_detail/amd_hip_runtime.h:102:
+In file included from /opt/rocm-7.2.0/lib/llvm/bin/../../../include/hip/amd_detail/amd_hip_atomic.h:26:
+In file included from /opt/rocm-7.2.0/lib/llvm/bin/../../../include/hip/amd_detail/amd_device_functions.h:335:
+/opt/rocm-7.2.0/lib/llvm/bin/../../../include/hip/amd_detail/amd_warp_sync_functions.h:277:62: error: static assertion failed due to requirement 'sizeof(unsigned int) == 8': The mask must be a 64-bit integer. Implicitly promoting a smaller integer is almost always an error.
+  277 |   static_assert(__hip_internal::is_integral<MaskT>::value && sizeof(MaskT) == 8,
+      |                                                              ^~~~~~~~~~~~~~~~~~
+/workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd043/proposal-1/candidate-1/cache/cf5a3517a02e42e431358c5c84a189e7c70e00c1722fbb61d3e0cb5b20314a31/kernel.hip:20:22: note: in instantiation of function template specialization '__shfl_sync<unsigned int, int>' requested here
+   20 |     int32_t result = __shfl_sync(0xFFFFFFFFU, value, target_lane, 64);
+      |                      ^
+/opt/rocm-7.2.0/lib/llvm/bin/../../../include/hip/amd_detail/amd_warp_sync_functions.h:277:76: note: expression evaluates to '4 == 8'
+  277 |   static_assert(__hip_internal::is_integral<MaskT>::value && sizeof(MaskT) == 8,
+      |                                                              ~~~~~~~~~~~~~~^~~~
+1 error generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=64 -x hip /workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd043/proposal-1/candidate-1/cache/cf5a3517a02e42e431358c5c84a189e7c70e00c1722fbb61d3e0cb5b20314a31/bridge.hip.cpp -o "/workspace/rescore-input/scored/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd043/proposal-1/candidate-1/cache/cf5a3517a02e42e431358c5c84a189e7c70e00c1722fbb61d3e0cb5b20314a31/kernel.so"
+

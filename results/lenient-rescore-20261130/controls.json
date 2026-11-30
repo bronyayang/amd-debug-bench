@@ -1,0 +1,23 @@
+[
+  {
+    "task_id": "amd001",
+    "implementation_group": "compact",
+    "source_sha256": "ec49bdac672178d7193af90d602aa2bf467847844230e74d084e0f384879bc17",
+    "evidence": "runs/ablation-mi250-20261118/episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd001",
+    "source_path": "sources/controls/amd001.hip"
+  },
+  {
+    "task_id": "amd059",
+    "implementation_group": "operator",
+    "source_sha256": "7df1e274bf02349a873b8945a02051e7a4dd3cc786533ed3489621444afd0a6e",
+    "evidence": "runs/ablation-mi250-20261118/episodes/no_report/Claude-Sonnet-5-5-e2b61886/amd059",
+    "source_path": "sources/controls/amd059.hip"
+  },
+  {
+    "task_id": "ch001",
+    "implementation_group": "pipeline",
+    "source_sha256": "cd7ee7f37205ff5348de788eba578b22e398e10d869fb1dd1066b8cdfec25ec0",
+    "evidence": "runs/ablation-mi250-20261118/episodes/no_report/Claude-Sonnet-5-5-e2b61886/ch001",
+    "source_path": "sources/controls/ch001.hip"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "task_id": "amd002",
+  "source_sha256": "1c5303f9ebf2af681f99f971d650ffe999ef33278f92f929e6f0a00afbda5965",
+  "source_path": "sources/selected/one_response/Claude-Haiku-4-5-fb4ffadf/amd002/proposal-1/candidate-2.hip",
+  "uid": "one_response/Claude-Haiku-4-5-fb4ffadf/amd002/proposal-1/candidate-2",
+  "outcome": "pass",
+  "gpu": 6,
+  "phase": "selected",
+  "report_sha256": "1503312ef4a9ce1f32c7e567652c83a43cbc676fb98fc68e7e89add8345c5528",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

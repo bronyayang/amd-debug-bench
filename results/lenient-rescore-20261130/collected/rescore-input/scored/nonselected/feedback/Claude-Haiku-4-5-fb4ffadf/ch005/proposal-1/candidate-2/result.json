@@ -1,0 +1,11 @@
+{
+  "task_id": "ch005",
+  "source_sha256": "8819e79d9bec36994b910ae191f541f4772340cb6cf028c2c5a4b7f117ec4d04",
+  "source_path": "sources/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/ch005/proposal-1/candidate-2.hip",
+  "uid": "feedback/Claude-Haiku-4-5-fb4ffadf/ch005/proposal-1/candidate-2",
+  "outcome": "numerical_fail_visible",
+  "gpu": 0,
+  "phase": "nonselected",
+  "report_sha256": "a73cfea06373ec93431749804ef941525d218071d1a95d6679f516a9e6ca98ff",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

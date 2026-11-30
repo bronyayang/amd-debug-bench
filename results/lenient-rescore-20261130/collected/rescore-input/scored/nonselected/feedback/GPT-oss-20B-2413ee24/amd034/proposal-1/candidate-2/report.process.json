@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/venv/bin/python3",
+    "-m",
+    "ablation.runner",
+    "_worker",
+    "--case",
+    "amd034",
+    "--candidate",
+    "/workspace/rescore-input/sources/nonselected/feedback/GPT-oss-20B-2413ee24/amd034/proposal-1/candidate-2.hip",
+    "--cache",
+    "/workspace/rescore-input/scored/nonselected/feedback/GPT-oss-20B-2413ee24/amd034/proposal-1/candidate-2/cache",
+    "--split",
+    "all",
+    "--repeats",
+    "3",
+    "--output",
+    "/workspace/rescore-input/scored/nonselected/feedback/GPT-oss-20B-2413ee24/amd034/proposal-1/candidate-2/report.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 4.063798774033785
+}

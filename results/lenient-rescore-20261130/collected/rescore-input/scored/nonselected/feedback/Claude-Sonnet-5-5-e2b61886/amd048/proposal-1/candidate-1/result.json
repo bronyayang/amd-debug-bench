@@ -1,0 +1,11 @@
+{
+  "task_id": "amd048",
+  "source_sha256": "831fd0297f85f20cbc6fe1bb99d3d6b41442965fdcf8e078cfd946c1de6d0188",
+  "source_path": "sources/nonselected/feedback/Claude-Sonnet-5-5-e2b61886/amd048/proposal-1/candidate-1.hip",
+  "uid": "feedback/Claude-Sonnet-5-5-e2b61886/amd048/proposal-1/candidate-1",
+  "outcome": "pass",
+  "gpu": 4,
+  "phase": "nonselected",
+  "report_sha256": "49c660b36c2e0569ebb135eefc0d3b79a70ece663c32793360637da3a92addc4",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "amd018",
+  "source_sha256": "3b70587038382a858a253c2b59f3824dda1ca98cc7f667937ba774679256c234",
+  "source_path": "sources/selected/no_report/gemini-3-8-flash-319034f3/amd018/proposal-1/candidate-9.hip",
+  "uid": "no_report/gemini-3-8-flash-319034f3/amd018/proposal-1/candidate-9",
+  "outcome": "pass",
+  "gpu": 6,
+  "phase": "selected",
+  "report_sha256": "c36ed933f06af5068b517f9baa9ca19a8c66873d26384680f795d43cf4787de6",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

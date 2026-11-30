@@ -1,0 +1,11 @@
+{
+  "task_id": "ch005",
+  "source_sha256": "9472444467714f65cb6f12faab8c6169a05768f8cfbb8449c15ee514e4c0aedc",
+  "source_path": "sources/selected/one_response/DeepSeek-V4-Pro-9db5201c/ch005/proposal-1/candidate-1.hip",
+  "uid": "one_response/DeepSeek-V4-Pro-9db5201c/ch005/proposal-1/candidate-1",
+  "outcome": "numerical_fail_visible",
+  "gpu": 4,
+  "phase": "selected",
+  "report_sha256": "733f94d1bb1d2ddc2e90b40df7be450114d738e3c9836756aa1bcf910bf20123",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

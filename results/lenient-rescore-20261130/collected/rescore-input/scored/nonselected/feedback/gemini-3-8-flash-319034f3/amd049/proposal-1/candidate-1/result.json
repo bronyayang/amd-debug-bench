@@ -1,0 +1,11 @@
+{
+  "task_id": "amd049",
+  "source_sha256": "fa5ea11124635e37a8e0c3b328bf6b886ec5f736513455750c3a409887f8249d",
+  "source_path": "sources/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1.hip",
+  "uid": "feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1",
+  "outcome": "compile_error",
+  "gpu": 0,
+  "phase": "nonselected",
+  "report_sha256": "932d1f2f2be1824e90452a47a209f957ae519f61b78502050048cd7a8a8c04d3",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

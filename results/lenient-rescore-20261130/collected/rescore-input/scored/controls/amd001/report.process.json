@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/venv/bin/python3",
+    "-m",
+    "ablation.runner",
+    "_worker",
+    "--case",
+    "amd001",
+    "--candidate",
+    "/workspace/rescore-input/sources/controls/amd001.hip",
+    "--cache",
+    "/workspace/rescore-input/scored/controls/amd001/cache",
+    "--split",
+    "all",
+    "--repeats",
+    "3",
+    "--output",
+    "/workspace/rescore-input/scored/controls/amd001/report.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 5.5609458312392235
+}

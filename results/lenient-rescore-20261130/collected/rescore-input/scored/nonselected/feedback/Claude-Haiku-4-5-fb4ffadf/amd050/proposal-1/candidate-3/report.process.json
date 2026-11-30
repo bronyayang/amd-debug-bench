@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/venv/bin/python3",
+    "-m",
+    "ablation.runner",
+    "_worker",
+    "--case",
+    "amd050",
+    "--candidate",
+    "/workspace/rescore-input/sources/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/amd050/proposal-1/candidate-3.hip",
+    "--cache",
+    "/workspace/rescore-input/scored/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/amd050/proposal-1/candidate-3/cache",
+    "--split",
+    "all",
+    "--repeats",
+    "3",
+    "--output",
+    "/workspace/rescore-input/scored/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/amd050/proposal-1/candidate-3/report.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 3.7520302906632423
+}

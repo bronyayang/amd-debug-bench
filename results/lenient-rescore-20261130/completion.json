@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "unix": 1796065530.626864,
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e",
+  "selected_episodes": 167,
+  "selected_sources_scored": 189,
+  "nonselected_proposals": 178,
+  "nonselected_sources_scored": 202,
+  "successful_controls": 3,
+  "selected_passes": {
+    "A": {
+      "no_report": 29,
+      "one_response": 40,
+      "self_review": 19,
+      "feedback": 1
+    },
+    "B": {
+      "no_report": 0,
+      "one_response": 0,
+      "self_review": 0,
+      "feedback": 0
+    }
+  },
+  "original_scores_unchanged": true,
+  "paper_unchanged": true,
+  "model_calls": 0,
+  "container_released": true,
+  "image_removed": "sha256:c45bc3e84d4c3f6839fdf84a4f4a66958665ab4290c24a1cc3a8dd99375e6a2d",
+  "previous_failure_preserved": "failed-control-attempt",
+  "cleanup_receipt": "tmp-cleanup/cleanup-receipt.json",
+  "report_sha256": "66d071cd72b0c0bd2f0e469ffc6f2e9d31118a86dc907854093bc5d57fa2ba18",
+  "csv_sha256": {
+    "adjusted_scores.csv": "a2214dc61d72b2a9bf366b42c27b5c1d2939d3af658214d71de9ada0400cef1a",
+    "candidate_checks.csv": "bb88c20830846682c37ec1d4586dc151843a40c8a1462f3a21a2271f1cc48dd9",
+    "episodes.csv": "ac43a51fe3ee08e9c284c6f69720a409944be666d976e4fcab2e1e38eedd2c1d",
+    "extraction_summary.csv": "241fe1ece197884c3df3bd21835cba318b95d9a4fcbc39faeb7eab2700050864",
+    "first_proposals.csv": "27055ea8d359080eb373105cc4cac7fdc7f5105a054d4ee2e2b74187ff92bbfd",
+    "nonselected_episodes.csv": "d0b46a591b8d87276df13a1af1ebfdbf65810e139cf5735e11a338d721f3822f",
+    "nonselected_summary.csv": "a06f67d81d508929be87937fe42900647eb51e8f9a89b6136d15226e765c2cef",
+    "original_episodes.csv": "123b00a66cc7332d4736e204d912d3d302fde74ba7571b6934d524dd1ded3ef1",
+    "planned_sources.csv": "3396486dfc7ad78508dd48a3367f0770872fe78e3819beff401d85dfc3356343",
+    "selected_summary.csv": "170f5fd6a2f305321a80dcf660fadfdea37dde582056aa7b9a672beec01d6279",
+    "sensitivity.csv": "3a761ed6da9290daa37ffb9e7c864c81f97281a68c513623dde527a01cc6eb9e",
+    "set_b_classification.csv": "032956ffbf4d401773882ee9db94da213a1f53d54c968f21c1be759b5bdfb68f"
+  }
+}

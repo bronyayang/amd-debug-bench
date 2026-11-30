@@ -1,0 +1,2311 @@
+{
+  "case_id": "amd059",
+  "source_sha256": "2b09e9312524f149929cec793054019d3c3822113e7c5433d39b213a59de071d",
+  "library_sha256": "b2b4865bc8a744ab66c5efee30497b6a5e332645a3fe77b311affbbf9ca43977",
+  "compiler": "HIP version: 7.2.26015-fc0010cf6a\nAMD clang version 22.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.2.0 26014 7b800a19466229b8479a78de19143dc33c3ab9b5)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.2.0/lib/llvm/bin\nConfiguration file: /opt/rocm-7.2.0/lib/llvm/bin/clang++.cfg\n",
+  "arch": "gfx90a",
+  "wave_size": 64,
+  "tests": [
+    {
+      "test_id": "visible-01",
+      "shape": [
+        [
+          3,
+          17,
+          19
+        ]
+      ],
+      "params": [
+        3,
+        17,
+        19,
+        4,
+        4,
+        4,
+        4
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 2176,
+        "y": 2432,
+        "z": 3876
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            3,
+            17,
+            19
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.9609375,
+          0.8828125,
+          -0.984375,
+          -0.283203125,
+          1.015625,
+          -0.74609375,
+          0.0517578125,
+          -0.2080078125,
+          0.96875,
+          1.2265625,
+          -0.52734375,
+          -0.018798828125,
+          0.98828125,
+          0.11181640625,
+          -0.71484375,
+          0.6484375,
+          -0.408203125,
+          -0.03515625,
+          -1.2265625,
+          1.21875,
+          0.392578125,
+          1.0625,
+          1.171875,
+          -0.58203125
+        ],
+        "y": [
+          -1.234375,
+          0.7578125,
+          1.203125,
+          1.015625,
+          0.40625,
+          -0.39453125,
+          -0.65234375,
+          0.6875,
+          1.0859375,
+          1.1484375,
+          -0.8125,
+          0.2138671875,
+          0.03271484375,
+          -0.181640625,
+          0.734375,
+          1.0859375,
+          0.5625,
+          0.5,
+          0.4765625,
+          0.384765625,
+          0.091796875,
+          -0.62890625,
+          0.69921875,
+          -0.953125
+        ],
+        "z": [
+          -0.9140893816947937,
+          0.8685843348503113,
+          0.6594365239143372,
+          -0.6123274564743042,
+          -0.011412282474339008,
+          -0.12627233564853668,
+          0.37898242473602295,
+          0.7218083739280701,
+          -1.0153510570526123,
+          -1.179131269454956,
+          0.8394127488136292,
+          -0.1680823266506195,
+          0.6557002067565918,
+          -1.2447348833084106,
+          -0.1365320086479187,
+          0.5538500547409058,
+          -0.6780944466590881,
+          1.113176703453064,
+          1.0035686492919922,
+          -1.173525094985962,
+          -1.1863853931427002,
+          0.10353118181228638,
+          1.0978728532791138,
+          -0.29698941111564636
+        ]
+      },
+      "input_sha256": {
+        "x": "811315cbc995c1397fcecf44101f57506ddbdfafdcdad176e9d2a9200df80ac1",
+        "y": "4f3c0f7e9729d59463b314d58c66c1a337cd4b1b18011cb58ca6c7c2b4335c37",
+        "z": "446a014abd07147a31d04730ffc2dc1f53e14d51959a450d34f0847f4256a6f5"
+      },
+      "reference_sha256": {
+        "gemm": "86978a024850f7c6a76e672230030ef48d7db5d104e49097680a3ad68c83cbdc"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                17,
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "d9557d424ca3d3deeff8fa1742feac4b18104f59c96fea9181af27a08ee70361"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                17,
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "d9557d424ca3d3deeff8fa1742feac4b18104f59c96fea9181af27a08ee70361"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                17,
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "d9557d424ca3d3deeff8fa1742feac4b18104f59c96fea9181af27a08ee70361"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-02",
+      "shape": [
+        [
+          2,
+          32,
+          17
+        ]
+      ],
+      "params": [
+        2,
+        32,
+        17,
+        8,
+        4,
+        4,
+        4
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 5120,
+        "y": 2720,
+        "z": 4352
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            2,
+            32,
+            17
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.8203125,
+          -0.87109375,
+          -0.98828125,
+          -0.498046875,
+          -0.1845703125,
+          -1.234375,
+          -0.1943359375,
+          0.47265625,
+          0.8359375,
+          -0.7734375,
+          -1.2421875,
+          0.73828125,
+          -0.298828125,
+          -0.46484375,
+          -0.86328125,
+          -0.578125,
+          -0.5859375,
+          -0.609375,
+          -0.66796875,
+          0.043701171875,
+          0.78125,
+          -0.478515625,
+          -0.208984375,
+          -0.041015625
+        ],
+        "y": [
+          0.03466796875,
+          0.15234375,
+          -0.9296875,
+          0.07861328125,
+          0.65234375,
+          0.5078125,
+          1.140625,
+          0.2412109375,
+          -0.322265625,
+          0.92578125,
+          1.1953125,
+          1.1796875,
+          -0.96484375,
+          0.44140625,
+          -0.85546875,
+          -0.5859375,
+          0.69140625,
+          0.93359375,
+          0.2294921875,
+          -0.44921875,
+          -0.035400390625,
+          -0.48046875,
+          -0.5859375,
+          -0.73828125
+        ],
+        "z": [
+          1.1400856971740723,
+          1.1195687055587769,
+          -1.108621597290039,
+          -1.0378199815750122,
+          0.8387472033500671,
+          0.5899249911308289,
+          0.42432600259780884,
+          -0.479658842086792,
+          0.2648604214191437,
+          0.2670043408870697,
+          0.20301003754138947,
+          -0.8540428280830383,
+          -0.17332589626312256,
+          -0.2661704421043396,
+          0.5575302243232727,
+          1.237048864364624,
+          1.1234886646270752,
+          0.110442616045475,
+          -0.13786453008651733,
+          -0.5793981552124023,
+          -1.160189151763916,
+          -1.1813879013061523,
+          -0.08776534348726273,
+          -0.45383718609809875
+        ]
+      },
+      "input_sha256": {
+        "x": "c3042bff7e252281fa7550c47dfe0faf54ff225a38bd7b43da573a32511784fd",
+        "y": "2959f5bcaa00562fae4eeba93ecc0fb67c767a8715db9ae2b755edf260cd328b",
+        "z": "511fd0e2cdbbab8dd14e13ca11da1d6fb07318ae5cfc8d3708c568f029469274"
+      },
+      "reference_sha256": {
+        "gemm": "cf98b43b53c0b24fef219b21cef1e1f95e89a98e851027a66416dac4a7978eac"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                32,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "23db816e889623d576d40f1d8f108174a84cd7ecf343c9c703facc3c4c4c9ed9"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                32,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "23db816e889623d576d40f1d8f108174a84cd7ecf343c9c703facc3c4c4c9ed9"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                32,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "23db816e889623d576d40f1d8f108174a84cd7ecf343c9c703facc3c4c4c9ed9"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-03",
+      "shape": [
+        [
+          4,
+          19,
+          33
+        ]
+      ],
+      "params": [
+        4,
+        19,
+        33,
+        2,
+        8,
+        4,
+        2
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 3648,
+        "y": 6336,
+        "z": 10032
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            4,
+            19,
+            33
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.734375,
+          0.275390625,
+          0.875,
+          0.375,
+          -0.373046875,
+          -0.65625,
+          0.58203125,
+          1.0703125,
+          0.9453125,
+          -0.248046875,
+          0.61328125,
+          0.77734375,
+          -0.3125,
+          0.640625,
+          -0.28515625,
+          -0.75,
+          -1.25,
+          0.5625,
+          0.6328125,
+          -1.140625,
+          -1.09375,
+          -0.453125,
+          -0.73046875,
+          0.578125
+        ],
+        "y": [
+          -0.306640625,
+          0.546875,
+          0.625,
+          -0.490234375,
+          0.10400390625,
+          -1.0625,
+          0.2451171875,
+          -0.1279296875,
+          0.66796875,
+          0.90234375,
+          -1.1171875,
+          1.1640625,
+          -0.8203125,
+          1.15625,
+          1.2109375,
+          -0.6953125,
+          -0.51953125,
+          -0.88671875,
+          1.0234375,
+          0.640625,
+          1.1640625,
+          0.765625,
+          -0.3515625,
+          0.68359375
+        ],
+        "z": [
+          -0.6550884246826172,
+          0.11057306081056595,
+          -0.32511207461357117,
+          0.25980010628700256,
+          0.3143007457256317,
+          -1.0861778259277344,
+          -1.217079997062683,
+          0.8436726927757263,
+          -0.6016149520874023,
+          -0.6641725897789001,
+          1.239112138748169,
+          -0.07434123009443283,
+          0.841153621673584,
+          -0.05911697819828987,
+          0.3476703464984894,
+          -0.8734589219093323,
+          0.3371516466140747,
+          0.9201132655143738,
+          0.05795302614569664,
+          0.6031296253204346,
+          0.42852869629859924,
+          -1.0899213552474976,
+          0.6455756425857544,
+          0.22774896025657654
+        ]
+      },
+      "input_sha256": {
+        "x": "0d5f593081a0c4ae2a1290c424640c2d46972d540d0fbe5864890a31a88a6229",
+        "y": "6311d9bb205adfb8e79b2f174dbe5ee8efc7a07d260617df63a4dbb191729158",
+        "z": "1d4a154510af5e96c25bc73a2c9f26abbf57d25e6881036027d6f2f88c3df611"
+      },
+      "reference_sha256": {
+        "gemm": "e4841ed54d69efe9a49cc0185596b87aae99a81f08cc000af8462770587dd52c"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                4,
+                19,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "7d0b4315c1001f659260c2955c5004d829c764ab299b713e383d19b26e545f20"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                4,
+                19,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "7d0b4315c1001f659260c2955c5004d829c764ab299b713e383d19b26e545f20"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                4,
+                19,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "7d0b4315c1001f659260c2955c5004d829c764ab299b713e383d19b26e545f20"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-04",
+      "shape": [
+        [
+          3,
+          16,
+          32
+        ]
+      ],
+      "params": [
+        3,
+        16,
+        32,
+        16,
+        1,
+        16,
+        16
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 2048,
+        "y": 4096,
+        "z": 6144
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            3,
+            16,
+            32
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.15234375,
+          0.004608154296875,
+          0.486328125,
+          -0.640625,
+          -0.68359375,
+          0.94140625,
+          0.466796875,
+          0.64453125,
+          -0.390625,
+          0.2080078125,
+          -0.30078125,
+          0.451171875,
+          1.140625,
+          -0.0308837890625,
+          -0.11083984375,
+          0.50390625,
+          -0.00982666015625,
+          -0.33203125,
+          -1.1953125,
+          0.796875,
+          0.0238037109375,
+          0.87109375,
+          -0.390625,
+          0.9609375
+        ],
+        "y": [
+          -0.74609375,
+          -0.369140625,
+          -0.34765625,
+          -0.16015625,
+          -0.40234375,
+          -0.828125,
+          0.83203125,
+          0.07666015625,
+          -0.3046875,
+          0.322265625,
+          -1.0,
+          -0.51171875,
+          -0.359375,
+          -0.0439453125,
+          0.90625,
+          -0.13671875,
+          -0.2294921875,
+          0.25390625,
+          0.68359375,
+          -0.451171875,
+          0.447265625,
+          -0.34375,
+          -1.203125,
+          -1.0625
+        ],
+        "z": [
+          -0.6598798036575317,
+          -0.9920849204063416,
+          -0.25985440611839294,
+          -0.8625693321228027,
+          -1.0837122201919556,
+          -0.24602246284484863,
+          1.044887661933899,
+          0.7511308789253235,
+          0.6629065275192261,
+          -0.6951795816421509,
+          0.09170001745223999,
+          -0.5582934021949768,
+          -0.8183386921882629,
+          -0.9845417737960815,
+          -0.7139989137649536,
+          1.0686891078948975,
+          0.822300136089325,
+          0.7666308879852295,
+          0.7511196136474609,
+          -0.7664109468460083,
+          -0.47537511587142944,
+          0.3174390196800232,
+          0.5797367691993713,
+          0.8866208791732788
+        ]
+      },
+      "input_sha256": {
+        "x": "f12210c074e793985fe5bebee6b9710020729f698c089b2f704642f5fefe32b1",
+        "y": "06f01c2b2f79127b0d50e9165f60a021a6a8e0bc22eff15b3df168d3ac5c9966",
+        "z": "bd453fbb60ecea64685eed0f61c17044d93a97e100dedc359b3a40f8c9dbea6c"
+      },
+      "reference_sha256": {
+        "gemm": "e3be232cd16a12fa972bd38101e51e926492383dae2cee3d43a223e9036c10e0"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                16,
+                32
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "42e028c9b8fc4e6be94814673401d80f3d14b23918ef3ce9c5b944ae4020792d"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                16,
+                32
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "42e028c9b8fc4e6be94814673401d80f3d14b23918ef3ce9c5b944ae4020792d"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                16,
+                32
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "42e028c9b8fc4e6be94814673401d80f3d14b23918ef3ce9c5b944ae4020792d"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-01",
+      "shape": [
+        [
+          5,
+          31,
+          17
+        ]
+      ],
+      "params": [
+        5,
+        31,
+        17,
+        8,
+        2,
+        8,
+        16
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 8928,
+        "y": 4896,
+        "z": 10540
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            5,
+            31,
+            17
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.29296875,
+          -0.42578125,
+          -0.1044921875,
+          -1.0703125,
+          -0.57421875,
+          0.64453125,
+          0.94140625,
+          0.53125,
+          -0.419921875,
+          1.0625,
+          -0.2138671875,
+          1.125,
+          -0.404296875,
+          0.51953125,
+          1.2109375,
+          0.85546875,
+          -0.44921875,
+          -0.68359375,
+          -0.2890625,
+          -0.91796875,
+          -0.53125,
+          -0.6015625,
+          0.6171875,
+          1.046875
+        ],
+        "y": [
+          0.0020904541015625,
+          0.1904296875,
+          0.171875,
+          -0.42578125,
+          -0.6171875,
+          0.478515625,
+          0.04931640625,
+          1.2109375,
+          -0.263671875,
+          -0.3828125,
+          0.34375,
+          0.1533203125,
+          1.09375,
+          0.08642578125,
+          0.55078125,
+          -0.52734375,
+          -0.0181884765625,
+          -0.2080078125,
+          -1.21875,
+          0.2275390625,
+          0.76171875,
+          0.5,
+          -1.1328125,
+          -0.318359375
+        ],
+        "z": [
+          0.20288033783435822,
+          -0.7631137371063232,
+          1.1631277799606323,
+          1.059941053390503,
+          -0.0821533054113388,
+          0.4086766242980957,
+          -0.7136925458908081,
+          -0.6957593560218811,
+          -0.5286939144134521,
+          0.4810568690299988,
+          -0.719058096408844,
+          1.177764892578125,
+          -1.0741113424301147,
+          -0.7667834162712097,
+          -1.0278410911560059,
+          0.6747298240661621,
+          -0.3337125778198242,
+          -0.07079434394836426,
+          -0.43492934107780457,
+          0.34356728196144104,
+          -0.2402641773223877,
+          -0.7293307185173035,
+          -0.17461490631103516,
+          -0.4892754554748535
+        ]
+      },
+      "input_sha256": {
+        "x": "e3c4fd782281d102fcae9f04186d18111c902eeb4aac36a4edac7dc6a7a5a4d2",
+        "y": "0399ad96e04d69dff20e12d349b3bdd00f53dc791266dcf4106b96cb510f057f",
+        "z": "83af7bd195001f1a603b46915e385b099b7dda11a12ba890866e33b3c37ff0e8"
+      },
+      "reference_sha256": {
+        "gemm": "e3907dd979c6f7fd050357f8e00ce112ab0d5ac05f39f9c03ff1f59c8e70bb7f"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                5,
+                31,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "3976b0f6b406979e3c986fae795db645cf8f0de0addd2adfd8890ff93cd745e5"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                5,
+                31,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "3976b0f6b406979e3c986fae795db645cf8f0de0addd2adfd8890ff93cd745e5"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                5,
+                31,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "3976b0f6b406979e3c986fae795db645cf8f0de0addd2adfd8890ff93cd745e5"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-02",
+      "shape": [
+        [
+          2,
+          7,
+          35
+        ]
+      ],
+      "params": [
+        2,
+        7,
+        35,
+        1,
+        8,
+        4,
+        3
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 560,
+        "y": 2800,
+        "z": 1960
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            2,
+            7,
+            35
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.498046875,
+          -0.1279296875,
+          0.52734375,
+          1.09375,
+          0.9296875,
+          -0.33984375,
+          0.6875,
+          -0.69921875,
+          -0.28515625,
+          1.234375,
+          0.5859375,
+          -0.248046875,
+          0.109375,
+          -0.1572265625,
+          0.51953125,
+          0.055908203125,
+          -0.11767578125,
+          -0.2021484375,
+          0.94921875,
+          0.77734375,
+          -0.64453125,
+          -0.255859375,
+          1.0,
+          0.57421875
+        ],
+        "y": [
+          0.51953125,
+          0.1767578125,
+          0.94140625,
+          -0.1640625,
+          0.33984375,
+          0.0247802734375,
+          0.259765625,
+          -0.02685546875,
+          -0.84375,
+          -0.94140625,
+          -0.2578125,
+          1.25,
+          0.0233154296875,
+          -0.00176239013671875,
+          -0.1298828125,
+          0.6875,
+          -0.365234375,
+          -0.275390625,
+          -0.41015625,
+          0.1796875,
+          -0.0517578125,
+          0.2578125,
+          1.0859375,
+          -0.392578125
+        ],
+        "z": [
+          -0.8795719742774963,
+          0.28991320729255676,
+          -0.8257854580879211,
+          0.5312673449516296,
+          0.26958122849464417,
+          -0.28915631771087646,
+          0.2937440872192383,
+          0.16563108563423157,
+          -1.141944408416748,
+          0.07529564946889877,
+          0.29914548993110657,
+          0.049022525548934937,
+          0.9486554861068726,
+          0.5882779359817505,
+          -0.3072001039981842,
+          -0.682900607585907,
+          -0.9298767447471619,
+          0.7755043506622314,
+          0.47446587681770325,
+          0.27329394221305847,
+          -0.1456703394651413,
+          0.002602391643449664,
+          -0.6949382424354553,
+          0.07602304965257645
+        ]
+      },
+      "input_sha256": {
+        "x": "dc894226fc8c1cc12d5c583813953041182dcfed01eb945ca5da22dfabc1bb66",
+        "y": "8922ef76ce14129eb08d91adb507d1e64f154ccd88d8c24108a526810b9fe7ab",
+        "z": "b8616a932787e140a0fa4e5e5da32a6383807762f87365d11de41972a8235181"
+      },
+      "reference_sha256": {
+        "gemm": "4df8a11fc1ac56b0212a1127f9c01bb014817a756af52f28958541f4c46b5986"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                7,
+                35
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "e2a8c0f5ff4d80950ff23dc848438a162afde7250edf91fac149cd2d80fa2d73"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                7,
+                35
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "e2a8c0f5ff4d80950ff23dc848438a162afde7250edf91fac149cd2d80fa2d73"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                7,
+                35
+              ],
+              "passed": true,
+              "max_abs_error": 9.5367431640625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "e2a8c0f5ff4d80950ff23dc848438a162afde7250edf91fac149cd2d80fa2d73"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-03",
+      "shape": [
+        [
+          3,
+          33,
+          31
+        ]
+      ],
+      "params": [
+        3,
+        33,
+        31,
+        16,
+        8,
+        8,
+        16
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 33792,
+        "y": 31744,
+        "z": 12276
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            3,
+            33,
+            31
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.8359375,
+          0.5,
+          0.443359375,
+          -0.8203125,
+          0.0673828125,
+          0.310546875,
+          0.330078125,
+          0.1767578125,
+          0.5078125,
+          0.96484375,
+          1.1484375,
+          -0.0458984375,
+          -0.44921875,
+          -0.462890625,
+          -0.9140625,
+          0.0947265625,
+          -0.58984375,
+          1.125,
+          0.73046875,
+          -1.203125,
+          -0.66015625,
+          0.09375,
+          1.1015625,
+          1.1015625
+        ],
+        "y": [
+          1.0,
+          1.0,
+          0.6171875,
+          -0.8203125,
+          0.259765625,
+          1.1484375,
+          0.83984375,
+          -0.177734375,
+          0.25390625,
+          -0.322265625,
+          0.7265625,
+          -0.65234375,
+          0.462890625,
+          -0.9296875,
+          1.1328125,
+          0.5703125,
+          1.15625,
+          -0.2138671875,
+          -0.89453125,
+          0.9140625,
+          -1.1953125,
+          -0.6875,
+          -0.5859375,
+          -0.86328125
+        ],
+        "z": [
+          1.1976252794265747,
+          -0.10925430804491043,
+          0.5471175909042358,
+          0.5872156023979187,
+          -0.7127458453178406,
+          -1.0549050569534302,
+          0.25685808062553406,
+          -0.9452012181282043,
+          -0.2944334149360657,
+          0.9742570519447327,
+          0.9303757548332214,
+          -0.9532773494720459,
+          -1.0444151163101196,
+          -0.6937848329544067,
+          0.8202278017997742,
+          -1.1881887912750244,
+          -0.6870428919792175,
+          -0.9819080829620361,
+          -0.9309043884277344,
+          0.05856246128678322,
+          -0.7914206385612488,
+          -0.22639164328575134,
+          0.5829644203186035,
+          0.5574888586997986
+        ]
+      },
+      "input_sha256": {
+        "x": "f35359056289c9edc2167b34f1e7c5da3a877ae508c5d4a2a02e8a39d0e96717",
+        "y": "afcafcb57e9c1bb616a80814f6daa952f29018b4509c6bb3fcd128cfcbf45967",
+        "z": "5928660929469b340ec069e3e4a7b54bd593e707803832d1ecec45da37c1c525"
+      },
+      "reference_sha256": {
+        "gemm": "c99f0525508097bfd0228940b15f9bc01e924e33fa5158c05966dbe6cf9802ac"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                33,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 5.7220458984375e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "164a4a05b79c76befebfcd4a0552131142f1fedeb76dc9d8e4d024709822e7c8"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                33,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 5.7220458984375e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "164a4a05b79c76befebfcd4a0552131142f1fedeb76dc9d8e4d024709822e7c8"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                3,
+                33,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 5.7220458984375e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "164a4a05b79c76befebfcd4a0552131142f1fedeb76dc9d8e4d024709822e7c8"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-04",
+      "shape": [
+        [
+          2,
+          19,
+          21
+        ]
+      ],
+      "params": [
+        2,
+        19,
+        21,
+        8,
+        1,
+        16,
+        8
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 912,
+        "y": 1008,
+        "z": 3192
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            2,
+            19,
+            21
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.6015625,
+          0.96875,
+          0.0390625,
+          0.2099609375,
+          -1.1328125,
+          -1.1328125,
+          -0.65234375,
+          -0.45703125,
+          -0.1181640625,
+          0.28125,
+          0.2255859375,
+          -0.365234375,
+          -1.234375,
+          -0.7890625,
+          1.2109375,
+          -0.52734375,
+          0.74609375,
+          -0.359375,
+          0.2294921875,
+          -1.0,
+          0.63671875,
+          -0.33984375,
+          0.74609375,
+          0.8984375
+        ],
+        "y": [
+          -0.82421875,
+          -0.94140625,
+          0.8671875,
+          1.1328125,
+          0.48046875,
+          0.796875,
+          0.76171875,
+          -0.48828125,
+          0.75390625,
+          0.00701904296875,
+          0.79296875,
+          0.296875,
+          -1.046875,
+          0.64453125,
+          0.87890625,
+          0.9453125,
+          -0.98828125,
+          0.494140625,
+          0.00994873046875,
+          -1.015625,
+          0.73046875,
+          0.4140625,
+          -0.345703125,
+          0.27734375
+        ],
+        "z": [
+          1.14990234375,
+          0.9296591877937317,
+          0.5797632336616516,
+          -0.6809439659118652,
+          -0.42339417338371277,
+          0.5345265865325928,
+          0.766773521900177,
+          -1.2081918716430664,
+          -0.8332656621932983,
+          0.988512396812439,
+          -0.9547086954116821,
+          0.3883221447467804,
+          -0.42573899030685425,
+          0.36375534534454346,
+          0.9056856036186218,
+          0.20380091667175293,
+          -0.27214425802230835,
+          -0.44418999552726746,
+          0.30356600880622864,
+          0.3207831382751465,
+          -0.2260514497756958,
+          -0.08412827551364899,
+          0.09082400053739548,
+          -0.6041391491889954
+        ]
+      },
+      "input_sha256": {
+        "x": "399c183a42ced50388ea8f789d5ab743d34d01595b52a8adf48a07f3c2d1f98b",
+        "y": "551c77faa6bc5ffc2fdd140605cf4c189eee93fa106add3e3972db86ec00faeb",
+        "z": "1a148306556b2eba3844c98646c29965de0113663cc3f82747ee323101dacf12"
+      },
+      "reference_sha256": {
+        "gemm": "fd53ebe7ecfd77a91e4606789b8972995b1e16179ebd255f97c41349707a4da9"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                19,
+                21
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "2976f17c945caae3a788425999ae7d138e621d1984b93cd46d10e050e2aba068"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                19,
+                21
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "2976f17c945caae3a788425999ae7d138e621d1984b93cd46d10e050e2aba068"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                19,
+                21
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "2976f17c945caae3a788425999ae7d138e621d1984b93cd46d10e050e2aba068"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-05",
+      "shape": [
+        [
+          2,
+          47,
+          33
+        ]
+      ],
+      "params": [
+        2,
+        47,
+        33,
+        16,
+        4,
+        16,
+        16
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 18048,
+        "y": 12672,
+        "z": 12408
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            2,
+            47,
+            33
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          1.234375,
+          -0.6484375,
+          0.2158203125,
+          -0.60546875,
+          0.494140625,
+          -0.2197265625,
+          1.1484375,
+          -0.2392578125,
+          0.2216796875,
+          0.337890625,
+          -1.0234375,
+          -0.625,
+          -0.003753662109375,
+          0.275390625,
+          0.388671875,
+          0.057373046875,
+          -0.5078125,
+          -1.1484375,
+          0.38671875,
+          0.86328125,
+          1.1484375,
+          0.2158203125,
+          -1.203125,
+          1.046875
+        ],
+        "y": [
+          -0.515625,
+          0.6796875,
+          0.5078125,
+          0.0712890625,
+          1.203125,
+          -0.9453125,
+          -0.177734375,
+          0.5859375,
+          -0.423828125,
+          -1.03125,
+          -0.296875,
+          0.828125,
+          0.2197265625,
+          0.6484375,
+          0.2216796875,
+          -0.0888671875,
+          -0.75,
+          -0.1982421875,
+          0.306640625,
+          -0.353515625,
+          0.7421875,
+          0.578125,
+          0.35546875,
+          -0.5546875
+        ],
+        "z": [
+          0.9452483654022217,
+          -0.3772033751010895,
+          0.7268091440200806,
+          1.1289687156677246,
+          -0.4694530963897705,
+          0.6708049178123474,
+          -0.4132532775402069,
+          -0.8405286073684692,
+          -0.37924233078956604,
+          0.6280703544616699,
+          -0.8810821771621704,
+          0.3981335163116455,
+          -0.37184104323387146,
+          -0.8274192810058594,
+          -0.17470678687095642,
+          -0.28384390473365784,
+          -0.09911085665225983,
+          0.9528118968009949,
+          1.050906777381897,
+          -0.6818797588348389,
+          1.219614863395691,
+          0.2800460159778595,
+          1.14936363697052,
+          0.791899561882019
+        ]
+      },
+      "input_sha256": {
+        "x": "b67947354a809c1ddbf412b3843b413a6357545c8ffaf5e0f7ae2d14a696842a",
+        "y": "8846726a9999fa603568ba952ede0a036d33cbe87e8752b2220124405ee4edc5",
+        "z": "1a1c724c43d8b135d5d3d27ba1ae0d44191332712545f185e062a5b6c15666e9"
+      },
+      "reference_sha256": {
+        "gemm": "9b72f6def3e7a0b29f262d457730e13d8a807126603affb402cd70420b451512"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                47,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 2.86102294921875e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "aa2fb671dbf95c0a80c2ca38dee39a140033d074798301948881b94cbab01f62"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                47,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 2.86102294921875e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "aa2fb671dbf95c0a80c2ca38dee39a140033d074798301948881b94cbab01f62"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                2,
+                47,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 2.86102294921875e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "aa2fb671dbf95c0a80c2ca38dee39a140033d074798301948881b94cbab01f62"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-06",
+      "shape": [
+        [
+          1,
+          17,
+          65
+        ]
+      ],
+      "params": [
+        1,
+        17,
+        65,
+        64,
+        4,
+        16,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 0,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 8704,
+        "y": 33280,
+        "z": 4420
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "gemm",
+          "dtype": "float32",
+          "shape": [
+            1,
+            17,
+            65
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.036865234375,
+          -0.25390625,
+          -1.171875,
+          1.2109375,
+          -1.140625,
+          0.734375,
+          -0.142578125,
+          -1.046875,
+          0.0155029296875,
+          0.294921875,
+          -0.296875,
+          0.0859375,
+          -0.8671875,
+          0.96875,
+          -0.291015625,
+          0.1708984375,
+          -1.2109375,
+          0.60546875,
+          -0.263671875,
+          0.02392578125,
+          0.061279296875,
+          -1.0625,
+          0.1591796875,
+          0.87109375
+        ],
+        "y": [
+          -0.291015625,
+          -0.57421875,
+          1.2421875,
+          0.60546875,
+          -0.5546875,
+          0.037841796875,
+          1.15625,
+          1.109375,
+          -0.3125,
+          -0.5546875,
+          0.9765625,
+          -0.90234375,
+          -0.609375,
+          0.59765625,
+          -0.515625,
+          0.6171875,
+          0.98828125,
+          -0.1298828125,
+          0.7890625,
+          0.48046875,
+          0.87109375,
+          0.259765625,
+          0.337890625,
+          0.384765625
+        ],
+        "z": [
+          0.5267093181610107,
+          1.002768874168396,
+          -1.2080907821655273,
+          1.1051580905914307,
+          0.8025087118148804,
+          -1.1082875728607178,
+          0.7658188939094543,
+          0.7612404823303223,
+          -0.7807299494743347,
+          1.178328037261963,
+          -0.3401627242565155,
+          -0.12277853488922119,
+          0.38439929485321045,
+          0.47550755739212036,
+          0.6163423657417297,
+          -0.5546824336051941,
+          -0.039993178099393845,
+          -0.9064475297927856,
+          -0.5629740953445435,
+          -0.023172061890363693,
+          -1.0637203454971313,
+          -0.3779139518737793,
+          0.7876725792884827,
+          -0.8029820322990417
+        ]
+      },
+      "input_sha256": {
+        "x": "e42f98dd23f0115c71c1deb0adb8293afa9da5d0ca18efee8acd7d595a77f941",
+        "y": "4bc440675200a15fee79f8b9d0fea910e3a5d298d882a430fadb51ef25840dcb",
+        "z": "61b9c298139b46ed01b9fed46c955bdf69d02b1aabdcd440f1a822ed7b9af6ad"
+      },
+      "reference_sha256": {
+        "gemm": "45b9fd20c0f797f5bc3c526b4c4dbde6be2f2dad12a60342b8535216e27ba7f8"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                1,
+                17,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 5.7220458984375e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "f4a6db7dd00901e93744481f3e2df35229a70c91967f37f13c901131eb9004f0"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                1,
+                17,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 5.7220458984375e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "f4a6db7dd00901e93744481f3e2df35229a70c91967f37f13c901131eb9004f0"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "gemm",
+              "dtype": "float32",
+              "shape": [
+                1,
+                17,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 5.7220458984375e-06,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "f4a6db7dd00901e93744481f3e2df35229a70c91967f37f13c901131eb9004f0"
+        }
+      ]
+    }
+  ],
+  "status": "executed"
+}

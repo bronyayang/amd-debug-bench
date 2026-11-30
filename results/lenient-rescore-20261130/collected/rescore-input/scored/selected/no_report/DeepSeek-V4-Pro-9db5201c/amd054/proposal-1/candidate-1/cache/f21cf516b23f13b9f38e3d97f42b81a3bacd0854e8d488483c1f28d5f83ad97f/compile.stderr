@@ -1,0 +1,12 @@
+/workspace/rescore-input/scored/selected/no_report/DeepSeek-V4-Pro-9db5201c/amd054/proposal-1/candidate-1/cache/f21cf516b23f13b9f38e3d97f42b81a3bacd0854e8d488483c1f28d5f83ad97f/kernel.hip:7:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+    7 |     hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    8 |                                     static_cast<int*>(nullptr), count);
+      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx90a.
+/workspace/rescore-input/scored/selected/no_report/DeepSeek-V4-Pro-9db5201c/amd054/proposal-1/candidate-1/cache/f21cf516b23f13b9f38e3d97f42b81a3bacd0854e8d488483c1f28d5f83ad97f/kernel.hip:7:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+    7 |     hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    8 |                                     static_cast<int*>(nullptr), count);
+      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.

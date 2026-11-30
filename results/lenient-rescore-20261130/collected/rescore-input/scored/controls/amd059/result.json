@@ -1,0 +1,11 @@
+{
+  "task_id": "amd059",
+  "source_sha256": "7df1e274bf02349a873b8945a02051e7a4dd3cc786533ed3489621444afd0a6e",
+  "source_path": "sources/controls/amd059.hip",
+  "uid": "amd059",
+  "outcome": "pass",
+  "gpu": 0,
+  "phase": "controls",
+  "report_sha256": "5df91a4571f694954b92d1c37ededc4532fec77b9f716f49234bd90e783496e3",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

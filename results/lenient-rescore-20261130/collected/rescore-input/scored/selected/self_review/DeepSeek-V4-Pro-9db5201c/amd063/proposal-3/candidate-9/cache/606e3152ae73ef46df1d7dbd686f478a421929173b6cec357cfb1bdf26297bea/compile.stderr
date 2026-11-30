@@ -1,0 +1,4 @@
+/workspace/rescore-input/scored/selected/self_review/DeepSeek-V4-Pro-9db5201c/amd063/proposal-3/candidate-9/cache/606e3152ae73ef46df1d7dbd686f478a421929173b6cec357cfb1bdf26297bea/kernel.hip:12:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+   12 | __global__ void dot_rows(const int* x, const int* y, int* out, int cols) {
+      |                 ^
+1 warning generated when compiling for gfx90a.

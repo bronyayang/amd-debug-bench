@@ -1,0 +1,14 @@
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-5/cache/7ce92b1eb76c0bc97aefd732e844dc620e6fad1ab91b31d6bb9f5fe806698082/bridge.hip.cpp:9:8: error: expected unqualified-id
+    9 | extern "C" int bench_launch(const int32_t* x, const int32_t* aux,
+      |        ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-5/cache/7ce92b1eb76c0bc97aefd732e844dc620e6fad1ab91b31d6bb9f5fe806698082/bridge.hip.cpp:17:8: error: expected unqualified-id
+   17 | extern "C" int bench_wave_size() {
+      |        ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-5/cache/7ce92b1eb76c0bc97aefd732e844dc620e6fad1ab91b31d6bb9f5fe806698082/bridge.hip.cpp:23:2: error: expected '}'
+   23 | }
+      |  ^
+/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-5/cache/7ce92b1eb76c0bc97aefd732e844dc620e6fad1ab91b31d6bb9f5fe806698082/kernel.hip:2:55: note: to match this '{'
+    2 |                                  int32_t* out, int n) {
+      |                                                       ^
+3 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=64 -x hip /workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-5/cache/7ce92b1eb76c0bc97aefd732e844dc620e6fad1ab91b31d6bb9f5fe806698082/bridge.hip.cpp -o "/workspace/rescore-input/scored/selected/no_report/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-5/cache/7ce92b1eb76c0bc97aefd732e844dc620e6fad1ab91b31d6bb9f5fe806698082/kernel.so"

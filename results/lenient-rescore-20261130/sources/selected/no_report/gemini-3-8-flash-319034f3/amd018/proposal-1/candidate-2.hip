@@ -1,0 +1,10 @@
+__global__ void candidate_kernel(const int32_t* x, const int32_t* aux,
+                                 int32_t* out, int n) {
+    const int tid = blockIdx.x * blockDim.x + threadIdx.x;
+    const int lane = threadIdx.x % 64;
+    const int wave = threadIdx.x / 64;
+    const int base = blockIdx.x * 64;
+    const int distance = aux[base];
+    const int next = __shfl_down(x[tid], distance, 32);
+    out[tid] = lane + distance < 64 ? next - x[tid] : 0;
+}

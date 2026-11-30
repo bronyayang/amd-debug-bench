@@ -1,0 +1,5 @@
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd068/proposal-1/candidate-3/cache/8e84b39e4135b90b750b12410e613208aefadaf302a64118baeb58f1e2d4e354/kernel.hip:2:120: error: unknown type name 'hipStream_t'
+    2 | extern "C" int bench_launch(const void* x, const void* y, const void* z, void* out, void* workspace, const int64_t* p, hipStream_t stream);
+      |                                                                                                                        ^
+1 error generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd068/proposal-1/candidate-3/cache/8e84b39e4135b90b750b12410e613208aefadaf302a64118baeb58f1e2d4e354/kernel.hip -o "/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd068/proposal-1/candidate-3/cache/8e84b39e4135b90b750b12410e613208aefadaf302a64118baeb58f1e2d4e354/kernel.so"

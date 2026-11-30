@@ -1,0 +1,11 @@
+{
+  "task_id": "ch001",
+  "source_sha256": "cd7ee7f37205ff5348de788eba578b22e398e10d869fb1dd1066b8cdfec25ec0",
+  "source_path": "sources/controls/ch001.hip",
+  "uid": "ch001",
+  "outcome": "pass",
+  "gpu": 0,
+  "phase": "controls",
+  "report_sha256": "1ad1f0aaa076e55e7586d45d4af3a81e13a9106017506f0074521e6dda97c886",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

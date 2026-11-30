@@ -1,0 +1,11 @@
+{
+  "task_id": "amd001",
+  "source_sha256": "ec49bdac672178d7193af90d602aa2bf467847844230e74d084e0f384879bc17",
+  "source_path": "sources/controls/amd001.hip",
+  "uid": "amd001",
+  "outcome": "pass",
+  "gpu": 0,
+  "phase": "controls",
+  "report_sha256": "480e817fef5c2eb2244917c96190c4b9bb082e37fc18656c80efc928b7e01362",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

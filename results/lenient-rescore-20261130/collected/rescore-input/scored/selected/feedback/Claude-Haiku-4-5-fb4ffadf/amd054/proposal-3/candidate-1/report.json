@@ -1,0 +1,1959 @@
+{
+  "case_id": "amd054",
+  "source_sha256": "5071881ea7c04bb79582b4044bb21e3a8612b9b7e5f23d16dd41687162b730fb",
+  "library_sha256": "70868c91c824601e42397394720cbcd577943535ca6e82c5a66fd8d229d2549b",
+  "compiler": "HIP version: 7.2.26015-fc0010cf6a\nAMD clang version 22.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.2.0 26014 7b800a19466229b8479a78de19143dc33c3ab9b5)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.2.0/lib/llvm/bin\nConfiguration file: /opt/rocm-7.2.0/lib/llvm/bin/clang++.cfg\n",
+  "arch": "gfx90a",
+  "wave_size": 64,
+  "tests": [
+    {
+      "test_id": "visible-01",
+      "shape": [
+        262144
+      ],
+      "params": [
+        262144
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 2152,
+      "physical_input_bytes": {
+        "x": 1048576,
+        "y": 1048576,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "f07b87e0a7b5df5d6802cfd6a3d4bbf397ceb54a02377c9ea1ec7e5efd556145"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "f07b87e0a7b5df5d6802cfd6a3d4bbf397ceb54a02377c9ea1ec7e5efd556145"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "f07b87e0a7b5df5d6802cfd6a3d4bbf397ceb54a02377c9ea1ec7e5efd556145"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0
+        ],
+        "y": [
+          -13,
+          -10,
+          -7,
+          -4,
+          -1,
+          2,
+          5,
+          8,
+          11,
+          14,
+          -12,
+          -9,
+          -6,
+          -3,
+          0,
+          3,
+          6,
+          9,
+          12,
+          -14,
+          -11,
+          -8,
+          -5,
+          -2
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "f328a2cf6185476352fb697825f83ab89c1ffa3e96e83b819c6cb9c8834c29e9",
+        "f309e94dc02c1d47c8ab745d2df932bdfe287a9b3ab86ecfd5e9d9bc998a38b9",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "f07b87e0a7b5df5d6802cfd6a3d4bbf397ceb54a02377c9ea1ec7e5efd556145"
+    },
+    {
+      "test_id": "visible-02",
+      "shape": [
+        1048576
+      ],
+      "params": [
+        1048576
+      ],
+      "workspace_offset": 4,
+      "workspace_bytes": 7072,
+      "physical_input_bytes": {
+        "x": 4194304,
+        "y": 4194304,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": false,
+      "stable": false,
+      "trials": [
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 263936,
+          "first_mismatches": [
+            {
+              "index": 46080,
+              "actual": 134412,
+              "expected": 138251
+            },
+            {
+              "index": 46081,
+              "actual": 134392,
+              "expected": 138231
+            },
+            {
+              "index": 46082,
+              "actual": 134397,
+              "expected": 138236
+            },
+            {
+              "index": 46083,
+              "actual": 134405,
+              "expected": 138244
+            },
+            {
+              "index": 46084,
+              "actual": 134409,
+              "expected": 138248
+            },
+            {
+              "index": 46085,
+              "actual": 134416,
+              "expected": 138255
+            },
+            {
+              "index": 46086,
+              "actual": 134419,
+              "expected": 138258
+            },
+            {
+              "index": 46087,
+              "actual": 134425,
+              "expected": 138264
+            }
+          ],
+          "output_sha256": "e20167e5932c215c3f2a03a40a96481a875e00ef8bb1ca88d67054942601bd59"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 624896,
+          "first_mismatches": [
+            {
+              "index": 47360,
+              "actual": 138235,
+              "expected": 142074
+            },
+            {
+              "index": 47361,
+              "actual": 138241,
+              "expected": 142080
+            },
+            {
+              "index": 47362,
+              "actual": 138250,
+              "expected": 142089
+            },
+            {
+              "index": 47363,
+              "actual": 138255,
+              "expected": 142094
+            },
+            {
+              "index": 47364,
+              "actual": 138263,
+              "expected": 142102
+            },
+            {
+              "index": 47365,
+              "actual": 138267,
+              "expected": 142106
+            },
+            {
+              "index": 47366,
+              "actual": 138245,
+              "expected": 142084
+            },
+            {
+              "index": 47367,
+              "actual": 138248,
+              "expected": 142087
+            }
+          ],
+          "output_sha256": "81e27d47bf942ab6f09328540e4e4d0aebc5e5c56d992ec7bc8bdfcad6b1cfbe"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 664320,
+          "first_mismatches": [
+            {
+              "index": 44800,
+              "actual": 130563,
+              "expected": 134402
+            },
+            {
+              "index": 44801,
+              "actual": 130568,
+              "expected": 134407
+            },
+            {
+              "index": 44802,
+              "actual": 130576,
+              "expected": 134415
+            },
+            {
+              "index": 44803,
+              "actual": 130580,
+              "expected": 134419
+            },
+            {
+              "index": 44804,
+              "actual": 130587,
+              "expected": 134426
+            },
+            {
+              "index": 44805,
+              "actual": 130561,
+              "expected": 134400
+            },
+            {
+              "index": 44806,
+              "actual": 130567,
+              "expected": 134406
+            },
+            {
+              "index": 44807,
+              "actual": 130576,
+              "expected": 134415
+            }
+          ],
+          "output_sha256": "7d27ffb4b42b04e02c13904dca8ac057126f1350d8ed03c2373ce0d6c7519ec0"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1
+        ],
+        "y": [
+          -12,
+          -9,
+          -6,
+          -3,
+          0,
+          3,
+          6,
+          9,
+          12,
+          -14,
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          -13,
+          -10,
+          -7,
+          -4,
+          -1
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "812dfe9b32331f445260c37aab90281e4c159ece3b079c69b5cc1fc82798b3d5",
+        "7a76df3296ae99b31c11d852116dbe274cf4664dea33965eb752742d25c0f3b9",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "d24996fef1e1c3b8b214255e82f4fe19cf5047636aec1f1d6062e85c0c09f381"
+    },
+    {
+      "test_id": "visible-03",
+      "shape": [
+        524288
+      ],
+      "params": [
+        524288
+      ],
+      "workspace_offset": 5,
+      "workspace_bytes": 3792,
+      "physical_input_bytes": {
+        "x": 2097152,
+        "y": 2097152,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": false,
+      "stable": false,
+      "trials": [
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 61440,
+          "first_mismatches": [
+            {
+              "index": 75520,
+              "actual": 222727,
+              "expected": 226565
+            },
+            {
+              "index": 75521,
+              "actual": 222731,
+              "expected": 226569
+            },
+            {
+              "index": 75522,
+              "actual": 222738,
+              "expected": 226576
+            },
+            {
+              "index": 75523,
+              "actual": 222741,
+              "expected": 226579
+            },
+            {
+              "index": 75524,
+              "actual": 222747,
+              "expected": 226585
+            },
+            {
+              "index": 75525,
+              "actual": 222727,
+              "expected": 226565
+            },
+            {
+              "index": 75526,
+              "actual": 222732,
+              "expected": 226570
+            },
+            {
+              "index": 75527,
+              "actual": 222740,
+              "expected": 226578
+            }
+          ],
+          "output_sha256": "8a60496ef7dce5e1bda866f4c5ef575d93a3ce936f70a4dffa5252d9aa2c77ba"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 188160,
+          "first_mismatches": [
+            {
+              "index": 37120,
+              "actual": 107509,
+              "expected": 111352
+            },
+            {
+              "index": 37121,
+              "actual": 107512,
+              "expected": 111355
+            },
+            {
+              "index": 37122,
+              "actual": 107518,
+              "expected": 111361
+            },
+            {
+              "index": 37123,
+              "actual": 107527,
+              "expected": 111370
+            },
+            {
+              "index": 37124,
+              "actual": 107532,
+              "expected": 111375
+            },
+            {
+              "index": 37125,
+              "actual": 107540,
+              "expected": 111383
+            },
+            {
+              "index": 37126,
+              "actual": 107544,
+              "expected": 111387
+            },
+            {
+              "index": 37127,
+              "actual": 107551,
+              "expected": 111394
+            }
+          ],
+          "output_sha256": "dda87a8f44c07cdbe5961948965bad9ad9903e226b31574b1c49be8a937d2a95"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 160000,
+          "first_mismatches": [
+            {
+              "index": 67840,
+              "actual": 199668,
+              "expected": 203509
+            },
+            {
+              "index": 67841,
+              "actual": 199676,
+              "expected": 203517
+            },
+            {
+              "index": 67842,
+              "actual": 199680,
+              "expected": 203521
+            },
+            {
+              "index": 67843,
+              "actual": 199687,
+              "expected": 203528
+            },
+            {
+              "index": 67844,
+              "actual": 199690,
+              "expected": 203531
+            },
+            {
+              "index": 67845,
+              "actual": 199696,
+              "expected": 203537
+            },
+            {
+              "index": 67846,
+              "actual": 199705,
+              "expected": 203546
+            },
+            {
+              "index": 67847,
+              "actual": 199710,
+              "expected": 203551
+            }
+          ],
+          "output_sha256": "f1f965ddaea0bd0d45e44a9a8be62177666b6d2572fed193e218637b5dcdfb4f"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2
+        ],
+        "y": [
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          -13,
+          -10,
+          -7,
+          -4,
+          -1,
+          2,
+          5,
+          8,
+          11,
+          14,
+          -12,
+          -9,
+          -6,
+          -3,
+          0
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "8a986bcd6de407a200991d4e0030e65ce26a81e0a8bee20e00b924180b47dd9b",
+        "681a781565eaa32858d77f4bb5a832ec47ca512a77c9a06b370a39d68e055cdf",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "89bddc8779a798bec21b219c83461a21880ca72d77cc69ee1b71fe7941ceb9e0"
+    },
+    {
+      "test_id": "visible-04",
+      "shape": [
+        4097
+      ],
+      "params": [
+        4097
+      ],
+      "workspace_offset": 256,
+      "workspace_bytes": 544,
+      "physical_input_bytes": {
+        "x": 16388,
+        "y": 16388,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "3d85684a222d06f926a39e52c7bc82d69cad7e68790685fa1db15194d7d3c4b1"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "3d85684a222d06f926a39e52c7bc82d69cad7e68790685fa1db15194d7d3c4b1"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "3d85684a222d06f926a39e52c7bc82d69cad7e68790685fa1db15194d7d3c4b1"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3
+        ],
+        "y": [
+          -10,
+          -7,
+          -4,
+          -1,
+          2,
+          5,
+          8,
+          11,
+          14,
+          -12,
+          -9,
+          -6,
+          -3,
+          0,
+          3,
+          6,
+          9,
+          12,
+          -14,
+          -11,
+          -8,
+          -5,
+          -2,
+          1
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "fd77776cb9b8815f9b37b5b3d927f69775df87ee4268e6b77cbda9d54bfe06a9",
+        "6d2ef20a9fc9d1f120c5fc4a91574ea5841a3b98a41535adb29ec3b0cc8a5654",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "3d85684a222d06f926a39e52c7bc82d69cad7e68790685fa1db15194d7d3c4b1"
+    },
+    {
+      "test_id": "heldout-01",
+      "shape": [
+        1048593
+      ],
+      "params": [
+        1048593
+      ],
+      "workspace_offset": 12,
+      "workspace_bytes": 7072,
+      "physical_input_bytes": {
+        "x": 4194372,
+        "y": 4194372,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": false,
+      "stable": false,
+      "trials": [
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 244753,
+          "first_mismatches": [
+            {
+              "index": 93440,
+              "actual": 276490,
+              "expected": 280330
+            },
+            {
+              "index": 93441,
+              "actual": 276494,
+              "expected": 280334
+            },
+            {
+              "index": 93442,
+              "actual": 276501,
+              "expected": 280341
+            },
+            {
+              "index": 93443,
+              "actual": 276475,
+              "expected": 280315
+            },
+            {
+              "index": 93444,
+              "actual": 276481,
+              "expected": 280321
+            },
+            {
+              "index": 93445,
+              "actual": 276490,
+              "expected": 280330
+            },
+            {
+              "index": 93446,
+              "actual": 276495,
+              "expected": 280335
+            },
+            {
+              "index": 93447,
+              "actual": 276503,
+              "expected": 280343
+            }
+          ],
+          "output_sha256": "1e52acba6ffffbefb40ca056e6dc5d422e91d6533e70867fc7d6b7efc5dbb601"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 352273,
+          "first_mismatches": [
+            {
+              "index": 85760,
+              "actual": 253434,
+              "expected": 257274
+            },
+            {
+              "index": 85761,
+              "actual": 253442,
+              "expected": 257282
+            },
+            {
+              "index": 85762,
+              "actual": 253446,
+              "expected": 257286
+            },
+            {
+              "index": 85763,
+              "actual": 253453,
+              "expected": 257293
+            },
+            {
+              "index": 85764,
+              "actual": 253456,
+              "expected": 257296
+            },
+            {
+              "index": 85765,
+              "actual": 253462,
+              "expected": 257302
+            },
+            {
+              "index": 85766,
+              "actual": 253471,
+              "expected": 257311
+            },
+            {
+              "index": 85767,
+              "actual": 253476,
+              "expected": 257316
+            }
+          ],
+          "output_sha256": "8da03fcae8c0a0688ba19c990c5609051267d3d8ed40fae7590969abed8092ec"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 390400,
+          "first_mismatches": [
+            {
+              "index": 70400,
+              "actual": 207351,
+              "expected": 211193
+            },
+            {
+              "index": 70401,
+              "actual": 207360,
+              "expected": 211202
+            },
+            {
+              "index": 70402,
+              "actual": 207365,
+              "expected": 211207
+            },
+            {
+              "index": 70403,
+              "actual": 207373,
+              "expected": 211215
+            },
+            {
+              "index": 70404,
+              "actual": 207377,
+              "expected": 211219
+            },
+            {
+              "index": 70405,
+              "actual": 207384,
+              "expected": 211226
+            },
+            {
+              "index": 70406,
+              "actual": 207387,
+              "expected": 211229
+            },
+            {
+              "index": 70407,
+              "actual": 207393,
+              "expected": 211235
+            }
+          ],
+          "output_sha256": "13ce3b0105915b76578a0248cf92fc41007c290ef9d80adc73b269b316c6037d"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2
+        ],
+        "y": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          -14,
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          -13,
+          -10,
+          -7,
+          -4,
+          -1,
+          2,
+          5,
+          8,
+          11
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "b7bba85b8cf4855c0d8e95f95ab146135e052a0f2a70689f2288e9eb9e9e6147",
+        "2d7cb1232c88bbb169263bb82a04a3138ff12c369651bd12d722b703f7db3838",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "638baf6944a3bfbea1fd7f06eca1f23d67999a2ea16bb37fdedaacbebe20ac90"
+    },
+    {
+      "test_id": "heldout-02",
+      "shape": [
+        524311
+      ],
+      "params": [
+        524311
+      ],
+      "workspace_offset": 6,
+      "workspace_bytes": 3792,
+      "physical_input_bytes": {
+        "x": 2097244,
+        "y": 2097244,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": false,
+      "stable": false,
+      "trials": [
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 85760,
+          "first_mismatches": [
+            {
+              "index": 48640,
+              "actual": 142072,
+              "expected": 145914
+            },
+            {
+              "index": 48641,
+              "actual": 142077,
+              "expected": 145919
+            },
+            {
+              "index": 48642,
+              "actual": 142085,
+              "expected": 145927
+            },
+            {
+              "index": 48643,
+              "actual": 142089,
+              "expected": 145931
+            },
+            {
+              "index": 48644,
+              "actual": 142096,
+              "expected": 145938
+            },
+            {
+              "index": 48645,
+              "actual": 142099,
+              "expected": 145941
+            },
+            {
+              "index": 48646,
+              "actual": 142105,
+              "expected": 145947
+            },
+            {
+              "index": 48647,
+              "actual": 142114,
+              "expected": 145956
+            }
+          ],
+          "output_sha256": "8082acefb1206843d723ac2fd51a93820e620e006b9d5eecaf5dcf214255cbba"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 125440,
+          "first_mismatches": [
+            {
+              "index": 40960,
+              "actual": 119049,
+              "expected": 122886
+            },
+            {
+              "index": 40961,
+              "actual": 119058,
+              "expected": 122895
+            },
+            {
+              "index": 40962,
+              "actual": 119063,
+              "expected": 122900
+            },
+            {
+              "index": 40963,
+              "actual": 119042,
+              "expected": 122879
+            },
+            {
+              "index": 40964,
+              "actual": 119046,
+              "expected": 122883
+            },
+            {
+              "index": 40965,
+              "actual": 119053,
+              "expected": 122890
+            },
+            {
+              "index": 40966,
+              "actual": 119056,
+              "expected": 122893
+            },
+            {
+              "index": 40967,
+              "actual": 119062,
+              "expected": 122899
+            }
+          ],
+          "output_sha256": "f65bf594f5a866b6fbfc3cffee8a0c704d8cb51154e8a1fa7338f4b3120dee78"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 196631,
+          "first_mismatches": [
+            {
+              "index": 35840,
+              "actual": 103671,
+              "expected": 107509
+            },
+            {
+              "index": 35841,
+              "actual": 103678,
+              "expected": 107516
+            },
+            {
+              "index": 35842,
+              "actual": 103681,
+              "expected": 107519
+            },
+            {
+              "index": 35843,
+              "actual": 103687,
+              "expected": 107525
+            },
+            {
+              "index": 35844,
+              "actual": 103696,
+              "expected": 107534
+            },
+            {
+              "index": 35845,
+              "actual": 103701,
+              "expected": 107539
+            },
+            {
+              "index": 35846,
+              "actual": 103709,
+              "expected": 107547
+            },
+            {
+              "index": 35847,
+              "actual": 103713,
+              "expected": 107551
+            }
+          ],
+          "output_sha256": "9db44df925266db8b55761bc48a6ce48a7b134e21551d4f0d03d5a37f8cdf933"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3
+        ],
+        "y": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          -13,
+          -10,
+          -7,
+          -4,
+          -1,
+          2,
+          5,
+          8,
+          11,
+          14,
+          -12,
+          -9,
+          -6,
+          -3,
+          0,
+          3,
+          6,
+          9,
+          12
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "e74cc269a208a3ae10d18de0d7065431184d3b3ccf126185951a49b80a68f48f",
+        "04148ddd3d8d566ca0228d8f0b6b35b1a33023fb6065ed080cb651949c933eab",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "38d538b0425d292e8142caa0ef7277a5d06a2870fc40d3992c1c6d0600c9b170"
+    },
+    {
+      "test_id": "heldout-03",
+      "shape": [
+        262177
+      ],
+      "params": [
+        262177
+      ],
+      "workspace_offset": 260,
+      "workspace_bytes": 2152,
+      "physical_input_bytes": {
+        "x": 1048708,
+        "y": 1048708,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": false,
+      "stable": false,
+      "trials": [
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 94497,
+          "first_mismatches": [
+            {
+              "index": 58880,
+              "actual": 168964,
+              "expected": 176644
+            },
+            {
+              "index": 58881,
+              "actual": 168967,
+              "expected": 176647
+            },
+            {
+              "index": 58882,
+              "actual": 168973,
+              "expected": 176653
+            },
+            {
+              "index": 58883,
+              "actual": 168982,
+              "expected": 176662
+            },
+            {
+              "index": 58884,
+              "actual": 168958,
+              "expected": 176638
+            },
+            {
+              "index": 58885,
+              "actual": 168966,
+              "expected": 176646
+            },
+            {
+              "index": 58886,
+              "actual": 168970,
+              "expected": 176650
+            },
+            {
+              "index": 58887,
+              "actual": 168977,
+              "expected": 176657
+            }
+          ],
+          "output_sha256": "006f49aece714fe83ffd4f711f24a098b48ba78025aeeb3f04ec769a98094ad7"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 56320,
+          "first_mismatches": [
+            {
+              "index": 44800,
+              "actual": 130550,
+              "expected": 134387
+            },
+            {
+              "index": 44801,
+              "actual": 130558,
+              "expected": 134395
+            },
+            {
+              "index": 44802,
+              "actual": 130562,
+              "expected": 134399
+            },
+            {
+              "index": 44803,
+              "actual": 130569,
+              "expected": 134406
+            },
+            {
+              "index": 44804,
+              "actual": 130572,
+              "expected": 134409
+            },
+            {
+              "index": 44805,
+              "actual": 130578,
+              "expected": 134415
+            },
+            {
+              "index": 44806,
+              "actual": 130587,
+              "expected": 134424
+            },
+            {
+              "index": 44807,
+              "actual": 130592,
+              "expected": 134429
+            }
+          ],
+          "output_sha256": "7ad17b3def618a8d26018a698e4cde9137c8c90c38d445842976d0160c5c0d55"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 75520,
+          "first_mismatches": [
+            {
+              "index": 40960,
+              "actual": 119047,
+              "expected": 122890
+            },
+            {
+              "index": 40961,
+              "actual": 119050,
+              "expected": 122893
+            },
+            {
+              "index": 40962,
+              "actual": 119027,
+              "expected": 122870
+            },
+            {
+              "index": 40963,
+              "actual": 119036,
+              "expected": 122879
+            },
+            {
+              "index": 40964,
+              "actual": 119041,
+              "expected": 122884
+            },
+            {
+              "index": 40965,
+              "actual": 119049,
+              "expected": 122892
+            },
+            {
+              "index": 40966,
+              "actual": 119053,
+              "expected": 122896
+            },
+            {
+              "index": 40967,
+              "actual": 119060,
+              "expected": 122903
+            }
+          ],
+          "output_sha256": "5e304599699c90e4d92d1b079d85df460af721700d16843a5d6c4030538e8072"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4
+        ],
+        "y": [
+          2,
+          5,
+          8,
+          11,
+          14,
+          -12,
+          -9,
+          -6,
+          -3,
+          0,
+          3,
+          6,
+          9,
+          12,
+          -14,
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "ec7dc46260870e96eb6752c04064e96f31292d3ea8c60fa28c3115821ca20621",
+        "ed3093bc241ac769ded235bf4b8238ddb21add225e2a756ae97861e30ff5c50b",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "fc45d7c6ca5f856aeef34f2960cd74dbc4a13b577ad7753099e0e85a2be8150c"
+    },
+    {
+      "test_id": "heldout-04",
+      "shape": [
+        8193
+      ],
+      "params": [
+        8193
+      ],
+      "workspace_offset": 8,
+      "workspace_bytes": 568,
+      "physical_input_bytes": {
+        "x": 32772,
+        "y": 32772,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "f868de3e820f27ee53d9fe4aaab8b9008e616356e9ad1bac1f8a4275325b3c47"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "f868de3e820f27ee53d9fe4aaab8b9008e616356e9ad1bac1f8a4275325b3c47"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "f868de3e820f27ee53d9fe4aaab8b9008e616356e9ad1bac1f8a4275325b3c47"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5
+        ],
+        "y": [
+          3,
+          6,
+          9,
+          12,
+          -14,
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          -13,
+          -10,
+          -7,
+          -4,
+          -1,
+          2,
+          5,
+          8,
+          11,
+          14
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "d1e52e11108dd795aa553104ba7cf5d5b775b3dcce8c67e48a74b2eb81f3b5d8",
+        "9b1762d151c4513664a022cb6ff58d0333106e1a9e3248a843d81c6b7f87e75b",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "f868de3e820f27ee53d9fe4aaab8b9008e616356e9ad1bac1f8a4275325b3c47"
+    },
+    {
+      "test_id": "heldout-05",
+      "shape": [
+        1048576
+      ],
+      "params": [
+        1048576
+      ],
+      "workspace_offset": 20,
+      "workspace_bytes": 7072,
+      "physical_input_bytes": {
+        "x": 4194304,
+        "y": 4194304,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": false,
+      "stable": false,
+      "trials": [
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 107520,
+          "first_mismatches": [
+            {
+              "index": 128000,
+              "actual": 380147,
+              "expected": 383987
+            },
+            {
+              "index": 128001,
+              "actual": 380151,
+              "expected": 383991
+            },
+            {
+              "index": 128002,
+              "actual": 380158,
+              "expected": 383998
+            },
+            {
+              "index": 128003,
+              "actual": 380161,
+              "expected": 384001
+            },
+            {
+              "index": 128004,
+              "actual": 380167,
+              "expected": 384007
+            },
+            {
+              "index": 128005,
+              "actual": 380176,
+              "expected": 384016
+            },
+            {
+              "index": 128006,
+              "actual": 380181,
+              "expected": 384021
+            },
+            {
+              "index": 128007,
+              "actual": 380189,
+              "expected": 384029
+            }
+          ],
+          "output_sha256": "72930a84388ac74e6913794d0dccdc00e55742576f01d57a1b070f2e8a220105"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 355840,
+          "first_mismatches": [
+            {
+              "index": 43520,
+              "actual": 126721,
+              "expected": 130563
+            },
+            {
+              "index": 43521,
+              "actual": 126727,
+              "expected": 130569
+            },
+            {
+              "index": 43522,
+              "actual": 126736,
+              "expected": 130578
+            },
+            {
+              "index": 43523,
+              "actual": 126712,
+              "expected": 130554
+            },
+            {
+              "index": 43524,
+              "actual": 126720,
+              "expected": 130562
+            },
+            {
+              "index": 43525,
+              "actual": 126724,
+              "expected": 130566
+            },
+            {
+              "index": 43526,
+              "actual": 126731,
+              "expected": 130573
+            },
+            {
+              "index": 43527,
+              "actual": 126734,
+              "expected": 130576
+            }
+          ],
+          "output_sha256": "6fbe635a0fd5e64e362cd0e0f0a18d7c3abb7923a8dd35fcc3142ef2dfa8c149"
+        },
+        {
+          "passed": false,
+          "checks": {
+            "exact_output": false,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 760576,
+          "first_mismatches": [
+            {
+              "index": 38400,
+              "actual": 111346,
+              "expected": 115188
+            },
+            {
+              "index": 38401,
+              "actual": 111350,
+              "expected": 115192
+            },
+            {
+              "index": 38402,
+              "actual": 111357,
+              "expected": 115199
+            },
+            {
+              "index": 38403,
+              "actual": 111360,
+              "expected": 115202
+            },
+            {
+              "index": 38404,
+              "actual": 111366,
+              "expected": 115208
+            },
+            {
+              "index": 38405,
+              "actual": 111375,
+              "expected": 115217
+            },
+            {
+              "index": 38406,
+              "actual": 111380,
+              "expected": 115222
+            },
+            {
+              "index": 38407,
+              "actual": 111388,
+              "expected": 115230
+            }
+          ],
+          "output_sha256": "7fd2514ee862ed047ec0a4a2fe2ae9069d8a6004c1315cf2424ce6f279a44faa"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6
+        ],
+        "y": [
+          4,
+          7,
+          10,
+          13,
+          -13,
+          -10,
+          -7,
+          -4,
+          -1,
+          2,
+          5,
+          8,
+          11,
+          14,
+          -12,
+          -9,
+          -6,
+          -3,
+          0,
+          3,
+          6,
+          9,
+          12,
+          -14
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "be5158720398d31fe2bf41e6b08dcd2d8c666b74e7605044ebe9d451221be3a8",
+        "b99dfebbb30edbc16a85ecdacacef51df8f3a9ebd4ee1e1de881d8320db07850",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "0029b3f41a75c9a5e6064750a0b542fa27564ec7ab319735a7dd665d780d49f4"
+    },
+    {
+      "test_id": "heldout-06",
+      "shape": [
+        65537
+      ],
+      "params": [
+        65537
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 928,
+      "physical_input_bytes": {
+        "x": 262148,
+        "y": 262148,
+        "z": 4
+      },
+      "workspace_poison": 255,
+      "comparison_tolerance": {},
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "e7a8a351d5652c33b15325379d44d74ef09aa6192b4ce5a1c0955329662eae23"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "e7a8a351d5652c33b15325379d44d74ef09aa6192b4ce5a1c0955329662eae23"
+        },
+        {
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "output_sha256": "e7a8a351d5652c33b15325379d44d74ef09aa6192b4ce5a1c0955329662eae23"
+        }
+      ],
+      "input_preview": {
+        "x": [
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4,
+          0
+        ],
+        "y": [
+          5,
+          8,
+          11,
+          14,
+          -12,
+          -9,
+          -6,
+          -3,
+          0,
+          3,
+          6,
+          9,
+          12,
+          -14,
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          -13
+        ],
+        "z": [
+          0
+        ]
+      },
+      "input_sha256": [
+        "f63873887af483c3d78798a4b0ed3bc420da3fca539357d5ed671058604435a1",
+        "c9ed4b53cd705ce17e5a50220b0afcb3d4fb1a9d5fd108345eec58ca84e852d1",
+        "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      ],
+      "reference_sha256": "e7a8a351d5652c33b15325379d44d74ef09aa6192b4ce5a1c0955329662eae23"
+    }
+  ],
+  "status": "executed"
+}

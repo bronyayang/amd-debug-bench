@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/ablation/runner.py", line 73, in <module>
+    sys.exit(bench.main())
+  File "/workspace/bench.py", line 452, in main
+    elif args.command == '_worker': worker(args)
+  File "/workspace/bench.py", line 232, in worker
+    library, compiler = compile_candidate(args.candidate, args.cache, arch, args.case)
+  File "/workspace/bench.py", line 139, in compile_candidate
+    raise RuntimeError(f'Compilation failed: {proc.stderr[-5000:]}')
+RuntimeError: Compilation failed: In file included from /workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-2/candidate-4/cache/f9d81053625af9b98549660528ec32e40aa388078f62860c04e441600aaacd19/bridge.hip.cpp:4:
+/workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-2/candidate-4/cache/f9d81053625af9b98549660528ec32e40aa388078f62860c04e441600aaacd19/kernel.hip:16:16: error: argument to '__builtin_amdgcn_update_dpp' must be a constant integer
+   16 |     out[tid] = __builtin_amdgcn_update_dpp(value, value, dpp_ctrl, 0xf, 0x5, false);
+      |                ^                                         ~~~~~~~~
+1 error generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=64 -x hip /workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-2/candidate-4/cache/f9d81053625af9b98549660528ec32e40aa388078f62860c04e441600aaacd19/bridge.hip.cpp -o "/workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-2/candidate-4/cache/f9d81053625af9b98549660528ec32e40aa388078f62860c04e441600aaacd19/kernel.so"
+

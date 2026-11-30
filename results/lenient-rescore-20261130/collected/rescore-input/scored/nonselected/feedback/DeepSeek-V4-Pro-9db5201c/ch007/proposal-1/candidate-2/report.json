@@ -1,0 +1,4743 @@
+{
+  "case_id": "ch007",
+  "source_sha256": "7400213b77a923c20cc30e43690fcf3e7430053a458e06afffec2c30840c4001",
+  "library_sha256": "6b40a975e390d18ad7bf696651e9f294ca8362b3a2da544e3b73f7b20f843c5b",
+  "compiler": "HIP version: 7.2.26015-fc0010cf6a\nAMD clang version 22.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.2.0 26014 7b800a19466229b8479a78de19143dc33c3ab9b5)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.2.0/lib/llvm/bin\nConfiguration file: /opt/rocm-7.2.0/lib/llvm/bin/clang++.cfg\n",
+  "arch": "gfx90a",
+  "wave_size": 64,
+  "tests": [
+    {
+      "test_id": "visible-01",
+      "shape": [
+        [
+          3,
+          513
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          513
+        ]
+      ],
+      "params": [
+        3,
+        513,
+        520,
+        0,
+        10
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 3520,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 3120,
+        "y": 3120,
+        "z": 4104
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            3,
+            513
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            3
+          ],
+          "byte_offset": 1540,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            3,
+            513
+          ],
+          "byte_offset": 1552,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.02374267578125,
+          0.703125,
+          -0.73095703125,
+          -0.00058746337890625,
+          0.916015625,
+          0.30712890625,
+          -0.433349609375,
+          -1.0126953125,
+          0.03924560546875,
+          0.242431640625,
+          0.85546875,
+          0.1917724609375,
+          -0.10992431640625,
+          0.318603515625,
+          -0.099853515625,
+          -0.189697265625,
+          -0.787109375,
+          1.0419921875,
+          0.2210693359375,
+          -1.0732421875,
+          0.951171875,
+          1.0458984375,
+          -0.39697265625,
+          0.9208984375
+        ],
+        "y": [
+          -1.091796875,
+          -0.3974609375,
+          0.69873046875,
+          0.861328125,
+          -0.023834228515625,
+          -0.97265625,
+          0.8837890625,
+          -0.283203125,
+          0.501953125,
+          0.1783447265625,
+          0.806640625,
+          -0.385498046875,
+          -0.6796875,
+          0.9189453125,
+          1.0869140625,
+          0.74658203125,
+          -0.2427978515625,
+          -0.19140625,
+          0.463134765625,
+          -0.32177734375,
+          -0.348388671875,
+          -0.873046875,
+          0.137451171875,
+          -0.68212890625
+        ],
+        "z": [
+          1.0413246154785156,
+          1.0160255432128906,
+          1.2483280897140503,
+          0.7537642121315002,
+          1.0909298658370972,
+          0.7815884351730347,
+          0.8423910737037659,
+          0.8736022114753723,
+          0.8133967518806458,
+          1.1153491735458374,
+          1.0128653049468994,
+          1.1008700132369995,
+          0.8806965947151184,
+          1.1459604501724243,
+          1.2472134828567505,
+          0.9309130907058716,
+          0.9877806901931763,
+          0.7804865837097168,
+          1.0031476020812988,
+          0.9017985463142395,
+          1.153098225593567,
+          0.9778175950050354,
+          0.7958701848983765,
+          1.1472597122192383
+        ]
+      },
+      "input_sha256": {
+        "x": "303567ed1ca93f282c9f139ad97512464913edbcdd3365a9feda839b737467c4",
+        "y": "d8f1e29bcef78ac4d487280847359769723e09d69c8bb18d074cef83cc8a2c0d",
+        "z": "3aa6924c6f8ff4a323e96003c5c864ab6f24939ac9ee3e27367cf49bb32e4959"
+      },
+      "reference_sha256": {
+        "quantized": "663abc7337bb4a666d5552c1c831a5ffb1e75bab66a6d48069240b533092e24c",
+        "scales": "43130a66ab4a4428b0a2423a433145fa765a295359ca3ea61074898c9a460351",
+        "normalized": "b0fc47cb8687f9bbbe4608faa399ab4d5abc54fad82b40928f05b93049925260"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                513
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                513
+              ],
+              "passed": true,
+              "max_abs_error": 1.9073486328125e-06,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "008978371c3a95b78702ecc9dcf72665d70533c0175aae75b83cfa2a2530fda9"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                513
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                513
+              ],
+              "passed": true,
+              "max_abs_error": 1.9073486328125e-06,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "008978371c3a95b78702ecc9dcf72665d70533c0175aae75b83cfa2a2530fda9"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                513
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                513
+              ],
+              "passed": true,
+              "max_abs_error": 1.9073486328125e-06,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "008978371c3a95b78702ecc9dcf72665d70533c0175aae75b83cfa2a2530fda9"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-02",
+      "shape": [
+        [
+          2,
+          64
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          64
+        ]
+      ],
+      "params": [
+        2,
+        64,
+        64,
+        1,
+        10
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 512,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 256,
+        "y": 256,
+        "z": 512
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            2,
+            64
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            2
+          ],
+          "byte_offset": 128,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            2,
+            64
+          ],
+          "byte_offset": 136,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "z": [
+          0.8300942182540894,
+          1.0345215797424316,
+          1.1307061910629272,
+          1.096022367477417,
+          0.9915162920951843,
+          0.9205295443534851,
+          1.1264064311981201,
+          0.8778645992279053,
+          1.0071934461593628,
+          1.1453297138214111,
+          0.7866749167442322,
+          1.2105828523635864,
+          0.8032878637313843,
+          1.1248306035995483,
+          1.0349462032318115,
+          1.0495091676712036,
+          1.1837584972381592,
+          0.9223621487617493,
+          0.8793138861656189,
+          0.872263491153717,
+          0.9156277179718018,
+          0.9278500080108643,
+          1.1301987171173096,
+          0.8710882663726807
+        ]
+      },
+      "input_sha256": {
+        "x": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+        "y": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+        "z": "b7d9e7b37ec19de9d5fec46739b332d1da107efca37f79a8d07bc31b793edb9d"
+      },
+      "reference_sha256": {
+        "quantized": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+        "scales": "80b8fd6d60fa85fd14a38b5295cb92abd80dfec5ca406c9f969609a79d36809d",
+        "normalized": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "a3d462a5fe53f9d1827f88c4cf9d02cc1134f10e0936e87ef1e76b9dae4f9cd1"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "a3d462a5fe53f9d1827f88c4cf9d02cc1134f10e0936e87ef1e76b9dae4f9cd1"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                64
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "a3d462a5fe53f9d1827f88c4cf9d02cc1134f10e0936e87ef1e76b9dae4f9cd1"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-03",
+      "shape": [
+        [
+          5,
+          1025
+        ],
+        [
+          5
+        ],
+        [
+          5,
+          1025
+        ]
+      ],
+      "params": [
+        5,
+        1025,
+        1040,
+        1,
+        100
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 10816,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 10400,
+        "y": 10400,
+        "z": 8200
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            5,
+            1025
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            5
+          ],
+          "byte_offset": 5128,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            5,
+            1025
+          ],
+          "byte_offset": 5148,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.9375,
+          1.09375,
+          1.0859375,
+          0.984375,
+          0.6796875,
+          0.28515625,
+          -1.0390625,
+          0.0869140625,
+          -0.2236328125,
+          0.55078125,
+          0.6015625,
+          0.9765625,
+          0.83203125,
+          0.1171875,
+          0.9140625,
+          0.044189453125,
+          0.67578125,
+          0.74609375,
+          -0.66015625,
+          -0.275390625,
+          0.7421875,
+          0.69140625,
+          0.6015625,
+          -0.67578125
+        ],
+        "y": [
+          0.84375,
+          -0.6484375,
+          -0.392578125,
+          -0.412109375,
+          0.32421875,
+          0.443359375,
+          0.7734375,
+          0.62890625,
+          -0.51953125,
+          -0.86328125,
+          -0.5234375,
+          -0.12109375,
+          0.93359375,
+          -0.56640625,
+          -0.8203125,
+          0.3671875,
+          -0.033935546875,
+          0.5546875,
+          -0.08642578125,
+          -0.60546875,
+          0.40234375,
+          -0.25,
+          -1.0234375,
+          0.014404296875
+        ],
+        "z": [
+          1.1595416069030762,
+          1.2349921464920044,
+          0.7567934393882751,
+          1.0856736898422241,
+          1.0594197511672974,
+          1.1995632648468018,
+          0.8964419364929199,
+          0.8447876572608948,
+          1.0773512125015259,
+          0.8874242305755615,
+          1.0846128463745117,
+          1.1344605684280396,
+          0.827309250831604,
+          1.1464711427688599,
+          0.8889420032501221,
+          1.2063689231872559,
+          0.8737566471099854,
+          0.784346878528595,
+          1.207316279411316,
+          1.212322473526001,
+          0.9143221974372864,
+          1.2189840078353882,
+          1.1921287775039673,
+          1.0521409511566162
+        ]
+      },
+      "input_sha256": {
+        "x": "b236de565f73426165a91001466fad30cef5885c711ff0cb222ba24193dbd945",
+        "y": "7a9f81312cbb1fc511d6206c401d87b3aa4cc9aac721027833b823c574c5c3ce",
+        "z": "0b617774037da324f7c94fe58430d6a36512ccb9f1b3417c0473a4c36c6fd846"
+      },
+      "reference_sha256": {
+        "quantized": "117d25c1cbe0372621b3bdb9c934817c9f475dd9660c4b6214bea2d743d864d4",
+        "scales": "d71d0c4c6775f7395dd7cb11a14fecee9da7018397f9352a1222c3f2e37d2ca2",
+        "normalized": "a8335c66098d55c47240e0d03560b53261e97391fdc8e69b9a0c954a5057cc07"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                5,
+                1025
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                5,
+                1025
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "3ac57ee8f28a44f8ae9793ddc628856bd4a2ac996b389fa0d741972dd9ce331a"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                5,
+                1025
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                5,
+                1025
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "3ac57ee8f28a44f8ae9793ddc628856bd4a2ac996b389fa0d741972dd9ce331a"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                5,
+                1025
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                5,
+                1025
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "3ac57ee8f28a44f8ae9793ddc628856bd4a2ac996b389fa0d741972dd9ce331a"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-04",
+      "shape": [
+        [
+          1,
+          127
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          127
+        ]
+      ],
+      "params": [
+        1,
+        127,
+        128,
+        0,
+        1
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 512,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 256,
+        "y": 256,
+        "z": 1016
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            1,
+            127
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            1
+          ],
+          "byte_offset": 128,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            1,
+            127
+          ],
+          "byte_offset": 132,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.14453125,
+          0.58056640625,
+          -0.030670166015625,
+          0.9619140625,
+          -0.1890869140625,
+          -0.84521484375,
+          0.58740234375,
+          0.75537109375,
+          0.78076171875,
+          -0.349853515625,
+          0.393310546875,
+          0.251220703125,
+          0.853515625,
+          0.2822265625,
+          -1.0654296875,
+          0.77294921875,
+          -0.33544921875,
+          0.6845703125,
+          -0.403076171875,
+          0.5078125,
+          0.970703125,
+          0.6396484375,
+          -0.4169921875,
+          0.6357421875
+        ],
+        "y": [
+          0.82666015625,
+          0.279541015625,
+          -0.206787109375,
+          0.0989990234375,
+          0.263427734375,
+          -0.50244140625,
+          -0.99169921875,
+          0.7705078125,
+          0.26513671875,
+          -0.88232421875,
+          0.93115234375,
+          -0.35009765625,
+          -0.8837890625,
+          0.55615234375,
+          1.048828125,
+          0.1343994140625,
+          -0.2138671875,
+          -0.55322265625,
+          0.560546875,
+          -0.3720703125,
+          0.04638671875,
+          -0.330078125,
+          -0.2061767578125,
+          0.56396484375
+        ],
+        "z": [
+          1.052559733390808,
+          1.1559727191925049,
+          0.7674360871315002,
+          1.0819485187530518,
+          1.1587882041931152,
+          1.2435104846954346,
+          0.8323833346366882,
+          0.9943308234214783,
+          0.8386933207511902,
+          1.1113227605819702,
+          1.220847249031067,
+          0.915479302406311,
+          1.0680675506591797,
+          0.8752707839012146,
+          0.8144879937171936,
+          0.8793300986289978,
+          0.7674581408500671,
+          0.7501782178878784,
+          1.1408791542053223,
+          1.0528570413589478,
+          1.02006995677948,
+          0.9596763253211975,
+          1.1727999448776245,
+          0.9905688166618347
+        ]
+      },
+      "input_sha256": {
+        "x": "92e6269551402dafed0c1a46800d5969b44cb0aeab1b8c71f53c197ec0fef34a",
+        "y": "10572c0474ba0d0f194d7f8344a03ca86c00bc8b2041d520b9313c3ac7d6d27c",
+        "z": "c62a79e9b015eac14366c3a1af93490c8b9500beb72161db3833113e8c9e0625"
+      },
+      "reference_sha256": {
+        "quantized": "9a2df9177b0eda7d61c55c96e99ecfa7a2a43cfee4d2fa9237686d02575b60b5",
+        "scales": "f824a44a6b420cc4eb7e3eb464e9659cd799c3c8483e60c0b0d009966b57a412",
+        "normalized": "0db796f67b0875f8dbd040e516c75d918a695f6267cfe3f7600f10724dbba77c"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                127
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                1,
+                127
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "410d8f4f5f81c516b5d7a998bf4b11074bf060c444eb50751e32cfb57aa78e3f"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                127
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                1,
+                127
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "410d8f4f5f81c516b5d7a998bf4b11074bf060c444eb50751e32cfb57aa78e3f"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                127
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                1,
+                127
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "410d8f4f5f81c516b5d7a998bf4b11074bf060c444eb50751e32cfb57aa78e3f"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-01",
+      "shape": [
+        [
+          7,
+          257
+        ],
+        [
+          7
+        ],
+        [
+          7,
+          257
+        ]
+      ],
+      "params": [
+        7,
+        257,
+        264,
+        1,
+        10
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 4288,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 3696,
+        "y": 3696,
+        "z": 2056
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            7,
+            257
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            7
+          ],
+          "byte_offset": 1800,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            7,
+            257
+          ],
+          "byte_offset": 1828,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.68359375,
+          -0.7265625,
+          -0.043701171875,
+          -0.1630859375,
+          -1.046875,
+          -0.6171875,
+          -0.8203125,
+          0.5859375,
+          -0.6640625,
+          -0.0169677734375,
+          -0.640625,
+          0.028076171875,
+          0.8828125,
+          1.03125,
+          -1.0390625,
+          0.498046875,
+          -0.423828125,
+          0.78125,
+          0.047607421875,
+          0.1728515625,
+          -1.0078125,
+          0.298828125,
+          0.72265625,
+          -0.98828125
+        ],
+        "y": [
+          -0.77734375,
+          -0.8203125,
+          1.078125,
+          -0.283203125,
+          0.2099609375,
+          0.9765625,
+          0.9375,
+          -0.388671875,
+          0.578125,
+          0.7265625,
+          -0.5625,
+          0.81640625,
+          -0.38671875,
+          -0.9609375,
+          -0.1533203125,
+          0.7890625,
+          0.333984375,
+          0.10498046875,
+          -0.279296875,
+          -0.55078125,
+          0.369140625,
+          -0.98046875,
+          -0.66015625,
+          -0.72265625
+        ],
+        "z": [
+          0.9956973195075989,
+          1.0162369012832642,
+          1.1168525218963623,
+          0.9165067076683044,
+          1.0473074913024902,
+          0.9097139239311218,
+          0.9896270036697388,
+          1.1923964023590088,
+          1.2377374172210693,
+          0.7927290201187134,
+          0.8465731739997864,
+          1.0887945890426636,
+          1.1610510349273682,
+          0.9466499090194702,
+          0.7918835878372192,
+          1.160940408706665,
+          0.9771737456321716,
+          1.1457188129425049,
+          1.070670247077942,
+          0.8242177367210388,
+          0.797884464263916,
+          1.1784988641738892,
+          1.2468292713165283,
+          1.0481210947036743
+        ]
+      },
+      "input_sha256": {
+        "x": "e5cdaa3b0d3eb6734a37386bb2a76db54f233c6d95a6b983ae1e5d52ba29e915",
+        "y": "79b4a8cd923b438c55b7342f1b35f5ac67768ffece54301ad150a84148b419c9",
+        "z": "ba1d1dc64ab55d9601ad2750e98b4c4903830cbd5720a888b5c926e8b958442d"
+      },
+      "reference_sha256": {
+        "quantized": "03ee22fee65ec56bc2e97c89ccad8ef39c11553de3a81a4e5e2e58e852fa82bc",
+        "scales": "706df99e91024a40a7b2e360c2760c565d097bffbfb0b21d6f317f3f52176051",
+        "normalized": "00f0f0e0c3017fb21cea8ca80e3ecf04cc4a6222559ea51bbffb637b3b6ba2a1"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                7,
+                257
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                7,
+                257
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "480b4955daa07b09ba432578f797cb9e41bbb83147f5b0d38cf01487493ea827"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                7,
+                257
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                7,
+                257
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "480b4955daa07b09ba432578f797cb9e41bbb83147f5b0d38cf01487493ea827"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                7,
+                257
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                7,
+                257
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "480b4955daa07b09ba432578f797cb9e41bbb83147f5b0d38cf01487493ea827"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-02",
+      "shape": [
+        [
+          2,
+          2051
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          2051
+        ]
+      ],
+      "params": [
+        2,
+        2051,
+        2064,
+        0,
+        10
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 8576,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 8256,
+        "y": 8256,
+        "z": 16408
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            2,
+            2051
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            2
+          ],
+          "byte_offset": 4104,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            2,
+            2051
+          ],
+          "byte_offset": 4112,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.9462890625,
+          0.3525390625,
+          -0.81103515625,
+          -0.64697265625,
+          0.31103515625,
+          -0.3896484375,
+          0.283447265625,
+          -0.27978515625,
+          -0.1109619140625,
+          0.7431640625,
+          -0.740234375,
+          -0.038543701171875,
+          -0.56201171875,
+          -0.8125,
+          -0.9833984375,
+          -0.72998046875,
+          0.75341796875,
+          -0.57763671875,
+          -0.7734375,
+          0.544921875,
+          0.08099365234375,
+          -0.81396484375,
+          0.31884765625,
+          0.962890625
+        ],
+        "y": [
+          -0.7216796875,
+          0.55029296875,
+          0.65478515625,
+          -0.298095703125,
+          -0.1016845703125,
+          -0.275390625,
+          -0.95263671875,
+          0.30029296875,
+          1.001953125,
+          0.9013671875,
+          -0.859375,
+          -1.017578125,
+          -0.970703125,
+          -1.00390625,
+          -0.350341796875,
+          0.64794921875,
+          0.5927734375,
+          0.09344482421875,
+          0.81640625,
+          -0.264404296875,
+          0.783203125,
+          -0.91064453125,
+          -0.2347412109375,
+          0.6171875
+        ],
+        "z": [
+          1.188902735710144,
+          0.8350170850753784,
+          1.0751985311508179,
+          1.107635259628296,
+          1.159033179283142,
+          0.9413385391235352,
+          1.0946228504180908,
+          1.1059930324554443,
+          0.9709682464599609,
+          1.0766993761062622,
+          0.8696017861366272,
+          0.89964759349823,
+          0.9380748271942139,
+          1.0526999235153198,
+          0.8862307667732239,
+          1.2279820442199707,
+          1.005868673324585,
+          0.8052688241004944,
+          1.1857844591140747,
+          0.9960346221923828,
+          1.1153532266616821,
+          1.1141760349273682,
+          1.0145041942596436,
+          1.234060287475586
+        ]
+      },
+      "input_sha256": {
+        "x": "16de34defa04eab67317654d7420e42ee7e19df0d7c29411d2a7c2655b382cf8",
+        "y": "5c963dae33eb6aa352099312fddaf8a90acbc400e5635aaa25f60831df91101a",
+        "z": "e0aa2004176862689114821e09957011eb2a13f76ba3c2610272a8ee332ad515"
+      },
+      "reference_sha256": {
+        "quantized": "933900e892d11bf87077e41dab16f10c66030fbf5907290402c756dcc991fbae",
+        "scales": "73b227da3aac2c584a282734f99bca0f0116dc31872650669475c7193bf406c5",
+        "normalized": "ba05970bd1da71b092ca7af174643e10904f610e78bf718f27ea075b872f3afa"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                2051
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                2051
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "5705913303bfebae0d4e5dfe054d08ba26cabef2c370b14a877a27b20ab73793"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                2051
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                2051
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "5705913303bfebae0d4e5dfe054d08ba26cabef2c370b14a877a27b20ab73793"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                2051
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                2051
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "5705913303bfebae0d4e5dfe054d08ba26cabef2c370b14a877a27b20ab73793"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-03",
+      "shape": [
+        [
+          4,
+          511
+        ],
+        [
+          4
+        ],
+        [
+          4,
+          511
+        ]
+      ],
+      "params": [
+        4,
+        511,
+        512,
+        1,
+        50
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 4352,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 4096,
+        "y": 4096,
+        "z": 4088
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            4,
+            511
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            4
+          ],
+          "byte_offset": 2044,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            4,
+            511
+          ],
+          "byte_offset": 2060,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.6484375,
+          0.6171875,
+          -0.7265625,
+          -0.2890625,
+          -0.275390625,
+          1.0703125,
+          1.09375,
+          -0.173828125,
+          1.0703125,
+          0.2890625,
+          -0.921875,
+          0.94140625,
+          0.3984375,
+          -0.35546875,
+          0.2041015625,
+          0.498046875,
+          0.94921875,
+          0.400390625,
+          0.30078125,
+          0.376953125,
+          -0.57421875,
+          -0.8046875,
+          0.6875,
+          0.62890625
+        ],
+        "y": [
+          -0.87890625,
+          -0.8046875,
+          0.06640625,
+          -0.1962890625,
+          0.0257568359375,
+          -0.455078125,
+          -0.384765625,
+          0.10791015625,
+          -0.212890625,
+          0.2001953125,
+          1.0390625,
+          0.75,
+          -0.6953125,
+          -0.60546875,
+          -1.0859375,
+          0.859375,
+          -0.59765625,
+          0.8984375,
+          -0.671875,
+          -0.474609375,
+          0.8671875,
+          -0.5625,
+          -0.5234375,
+          -0.3046875
+        ],
+        "z": [
+          1.0917590856552124,
+          0.791217029094696,
+          0.9298087358474731,
+          0.7798800468444824,
+          0.9634119868278503,
+          0.8155518770217896,
+          1.1463134288787842,
+          1.0591334104537964,
+          0.9468898177146912,
+          0.8968467116355896,
+          1.0611367225646973,
+          1.1884171962738037,
+          0.9686486124992371,
+          1.231695532798767,
+          1.0860310792922974,
+          1.2250713109970093,
+          1.1198283433914185,
+          0.8868455290794373,
+          0.9192538857460022,
+          0.8649916052818298,
+          0.7996670007705688,
+          0.8965139985084534,
+          0.807792603969574,
+          0.9359508156776428
+        ]
+      },
+      "input_sha256": {
+        "x": "17bf24d90a8cc735ad132e4febcc02c2eefde30c99c4c0fac8713afdffc88a96",
+        "y": "8c7958986a6e74fee91d79c6a35e52366c5b706a83a9599c585d79a628fdb4f8",
+        "z": "715560af7c7e370eb724d28f0351cc5c02471e0bf599c59b9d5127020d5e408e"
+      },
+      "reference_sha256": {
+        "quantized": "b280d5f786e7bbc7953ba3d4aeb51818f974f365f8a916bb3af4b49bf0e07a1a",
+        "scales": "445ef7b098ff363bb1d20932857de5c2f7edcd53420cc124d87377ed74c3465d",
+        "normalized": "0ccd06f93c18999348ca4515e4b7b984ccdebbe37b42c147cb8800574c0557b2"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                4,
+                511
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                4,
+                511
+              ],
+              "passed": true,
+              "max_abs_error": 0.0001220703125,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "5ce65343827aadb9b4bf9894701eeec68de0f8210ab3f3470d8b5cea9298e491"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                4,
+                511
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                4,
+                511
+              ],
+              "passed": true,
+              "max_abs_error": 0.0001220703125,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "5ce65343827aadb9b4bf9894701eeec68de0f8210ab3f3470d8b5cea9298e491"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                4,
+                511
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                4,
+                511
+              ],
+              "passed": true,
+              "max_abs_error": 0.0001220703125,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "5ce65343827aadb9b4bf9894701eeec68de0f8210ab3f3470d8b5cea9298e491"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-04",
+      "shape": [
+        [
+          3,
+          65
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          65
+        ]
+      ],
+      "params": [
+        3,
+        65,
+        80,
+        0,
+        5
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 832,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 480,
+        "y": 480,
+        "z": 520
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            3,
+            65
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            3
+          ],
+          "byte_offset": 196,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            3,
+            65
+          ],
+          "byte_offset": 208,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.60009765625,
+          0.308837890625,
+          -0.053466796875,
+          -0.427978515625,
+          0.56884765625,
+          0.63330078125,
+          -0.78369140625,
+          0.10833740234375,
+          0.1856689453125,
+          -0.45556640625,
+          0.443603515625,
+          0.35009765625,
+          0.147705078125,
+          -0.129638671875,
+          0.31884765625,
+          0.135986328125,
+          -1.07421875,
+          0.18896484375,
+          0.020294189453125,
+          0.79296875,
+          1.07421875,
+          -0.06475830078125,
+          -0.509765625,
+          -0.73193359375
+        ],
+        "y": [
+          -0.912109375,
+          1.060546875,
+          -0.00896453857421875,
+          0.9921875,
+          -0.86865234375,
+          1.05859375,
+          -0.66748046875,
+          0.274658203125,
+          -0.31640625,
+          1.08984375,
+          -0.68310546875,
+          -0.71533203125,
+          0.3291015625,
+          -1.052734375,
+          0.81005859375,
+          0.1435546875,
+          0.275390625,
+          -0.86962890625,
+          1.056640625,
+          0.2218017578125,
+          0.779296875,
+          1.0576171875,
+          -0.182861328125,
+          0.45458984375
+        ],
+        "z": [
+          0.9675760865211487,
+          0.8265004754066467,
+          0.9931452870368958,
+          0.7590952515602112,
+          0.8352690935134888,
+          1.1085965633392334,
+          1.0465466976165771,
+          1.1567188501358032,
+          0.8293974995613098,
+          1.1421765089035034,
+          1.1026673316955566,
+          0.9748534560203552,
+          1.2101134061813354,
+          0.8636947274208069,
+          1.00099778175354,
+          1.1536872386932373,
+          1.0349299907684326,
+          0.9744950532913208,
+          0.8673175573348999,
+          1.1600837707519531,
+          1.115860104560852,
+          1.1695587635040283,
+          0.8859527111053467,
+          1.2468631267547607
+        ]
+      },
+      "input_sha256": {
+        "x": "f33cfc96833fa09a500ff4bfb6e2e0ed90e91ec0af7d742e0b0b1a8ca9b15bef",
+        "y": "a3d5f6da994936a4a25889d51d3305f53e4d5613d181d6dafd35215638ee76a6",
+        "z": "22ef3b18a9aead45dd0c6bf66a7aa3d6cb77b855651d3b6c4508d9c1b534c158"
+      },
+      "reference_sha256": {
+        "quantized": "dcd56dde165e97f66fa1b0bc49c17ae33c14440a5d7f459f65c2d98c32513f1f",
+        "scales": "ba012764fc23ef822036dd080366f7e499bd02f11ef2b7c10d6b62744d182041",
+        "normalized": "c4fc761e32c5e18c9c1fe923dbcaec718f8cf4ba5b180ee23e860d5a7ee3c352"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "890f198a2edd69f3fa62ef74a3cd0f0723911710864d811e242b3ad7570bdc85"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "890f198a2edd69f3fa62ef74a3cd0f0723911710864d811e242b3ad7570bdc85"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "890f198a2edd69f3fa62ef74a3cd0f0723911710864d811e242b3ad7570bdc85"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-05",
+      "shape": [
+        [
+          1,
+          33
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          33
+        ]
+      ],
+      "params": [
+        1,
+        33,
+        40,
+        1,
+        10
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 384,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 80,
+        "y": 80,
+        "z": 264
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            1,
+            33
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            1
+          ],
+          "byte_offset": 36,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            1,
+            33
+          ],
+          "byte_offset": 40,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.98046875,
+          0.671875,
+          0.435546875,
+          -1.0234375,
+          -0.08349609375,
+          -0.78515625,
+          -0.2314453125,
+          0.61328125,
+          0.83984375,
+          -1.078125,
+          -0.9765625,
+          -0.8203125,
+          -0.11328125,
+          1.0703125,
+          -0.625,
+          0.423828125,
+          -0.74609375,
+          -0.60546875,
+          0.138671875,
+          -0.0703125,
+          -0.271484375,
+          0.63671875,
+          0.46875,
+          -0.33203125
+        ],
+        "y": [
+          0.3984375,
+          -0.73828125,
+          -0.58203125,
+          -0.50390625,
+          0.671875,
+          0.89453125,
+          -0.6328125,
+          -0.52734375,
+          0.234375,
+          0.93359375,
+          -0.353515625,
+          0.95703125,
+          0.859375,
+          -0.46484375,
+          0.96875,
+          0.51171875,
+          -1.0234375,
+          0.25390625,
+          0.3828125,
+          0.27734375,
+          -0.384765625,
+          0.0257568359375,
+          0.287109375,
+          -0.2216796875
+        ],
+        "z": [
+          1.1410902738571167,
+          0.8439734578132629,
+          1.0574066638946533,
+          0.9751669764518738,
+          1.011408805847168,
+          0.8306883573532104,
+          0.8197000026702881,
+          1.1033565998077393,
+          0.7772948741912842,
+          0.976055383682251,
+          1.1065055131912231,
+          0.9129577875137329,
+          1.1719591617584229,
+          0.9375381469726562,
+          0.8877390623092651,
+          0.9047268629074097,
+          1.109734058380127,
+          0.8368169069290161,
+          1.1829503774642944,
+          0.9463434815406799,
+          1.0814296007156372,
+          1.0240132808685303,
+          0.7970197200775146,
+          0.7939485907554626
+        ]
+      },
+      "input_sha256": {
+        "x": "5ecbbb2b2d9d5142a475fb3c2b0c30296400c82ea096a6129cb0a629be753b19",
+        "y": "1eee267941610735e6697305498a7c2017adb61da06c62573d164e6b1fb277a0",
+        "z": "18ac0a62a60f1e3e7f900052620c1a563f72b72c4310cb6b00dbea35e7c79efe"
+      },
+      "reference_sha256": {
+        "quantized": "b55e270871a60de9da5f4a5d2f6fd0ae5a1c7bae15264e0b35b3fd0b7efea855",
+        "scales": "d8bd16d50c789782eacb29ea359aaa8af0f06eff22e6fbe09ec50173d437bc9b",
+        "normalized": "274d427415a0ffd95b18ce30dfbebd51bcca627811431ac3ce433c3efb19f75a"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                1,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "ff076a3d979636111a8cba7266ada95c821b393864dfbfe31ebb27e638a8954e"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                1,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "ff076a3d979636111a8cba7266ada95c821b393864dfbfe31ebb27e638a8954e"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                1,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                1,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "ff076a3d979636111a8cba7266ada95c821b393864dfbfe31ebb27e638a8954e"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-06",
+      "shape": [
+        [
+          3,
+          4093
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          4093
+        ]
+      ],
+      "params": [
+        3,
+        4093,
+        4096,
+        1,
+        1
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 24832,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 24576,
+        "y": 24576,
+        "z": 32744
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            3,
+            4093
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            3
+          ],
+          "byte_offset": 12280,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            3,
+            4093
+          ],
+          "byte_offset": 12292,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.359375,
+          0.828125,
+          0.220703125,
+          -0.85546875,
+          0.7421875,
+          -0.55859375,
+          0.46484375,
+          0.08740234375,
+          1.0625,
+          -0.859375,
+          0.357421875,
+          0.78125,
+          0.404296875,
+          -0.6796875,
+          -0.26171875,
+          0.765625,
+          0.345703125,
+          -0.68359375,
+          0.3359375,
+          -0.97265625,
+          -0.357421875,
+          1.015625,
+          0.68359375,
+          0.50390625
+        ],
+        "y": [
+          -0.63671875,
+          -0.07470703125,
+          0.94140625,
+          0.3125,
+          -0.5546875,
+          -0.296875,
+          0.33984375,
+          0.21484375,
+          -0.2734375,
+          0.9296875,
+          -0.92578125,
+          0.54296875,
+          -0.2265625,
+          0.9453125,
+          -0.953125,
+          -0.474609375,
+          0.392578125,
+          -0.94921875,
+          -0.5,
+          -1.0546875,
+          -0.828125,
+          0.6484375,
+          -0.734375,
+          0.30859375
+        ],
+        "z": [
+          1.1026880741119385,
+          0.9041678309440613,
+          1.182147741317749,
+          0.9705650806427002,
+          0.9372660517692566,
+          0.8309226036071777,
+          1.0871046781539917,
+          1.2291282415390015,
+          1.1259976625442505,
+          0.7896320819854736,
+          0.8407080173492432,
+          1.158292531967163,
+          0.9433697462081909,
+          1.222856879234314,
+          1.1215143203735352,
+          0.7615897059440613,
+          0.7867147922515869,
+          0.7926435470581055,
+          1.1505709886550903,
+          0.8427084684371948,
+          0.844683825969696,
+          0.9192934632301331,
+          0.7673439383506775,
+          0.7997276186943054
+        ]
+      },
+      "input_sha256": {
+        "x": "570400aef7d20fb8ee81e96c5f86ca5b57c549f28b394b8544f13988537a192f",
+        "y": "992eaa5c7b19d7d20a0c809f6385c98ec56e1b9bd5d878981c28b0fa73b1828d",
+        "z": "fee67691cc95a07437d63665989f5ceae3aa1404e1d3ec229e1113f15fcdb08a"
+      },
+      "reference_sha256": {
+        "quantized": "1026332266e426b6232ad3651842d82fe0fa9830241ea64bb99b4e58acdb582f",
+        "scales": "541ae3758f36c000765e3e292fa04081a3594291b1f785c5ace42ca12a3b7c50",
+        "normalized": "a5becf718de7ec2f81f82e8643b2231fc2743f1467be0327760bc031901e130e"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                4093
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                4093
+              ],
+              "passed": true,
+              "max_abs_error": 0.00048828125,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "1db0dd079746e9d76e657defc29ba32c316bf6ef535e7774b357067d08e02dd9"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                4093
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                4093
+              ],
+              "passed": true,
+              "max_abs_error": 0.00048828125,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "1db0dd079746e9d76e657defc29ba32c316bf6ef535e7774b357067d08e02dd9"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                4093
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                4093
+              ],
+              "passed": true,
+              "max_abs_error": 0.00048828125,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "1db0dd079746e9d76e657defc29ba32c316bf6ef535e7774b357067d08e02dd9"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-07",
+      "shape": [
+        [
+          2,
+          1024
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          1024
+        ]
+      ],
+      "params": [
+        2,
+        1024,
+        1040,
+        0,
+        100
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 4352,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 4160,
+        "y": 4160,
+        "z": 8192
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            2,
+            1024
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            2
+          ],
+          "byte_offset": 2048,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            2,
+            1024
+          ],
+          "byte_offset": 2056,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.8701171875,
+          -0.83544921875,
+          -0.0440673828125,
+          0.60498046875,
+          0.57568359375,
+          -0.195556640625,
+          -0.31884765625,
+          -0.875,
+          -0.0836181640625,
+          -0.673828125,
+          0.67822265625,
+          -0.57177734375,
+          0.82275390625,
+          0.1395263671875,
+          -0.29541015625,
+          0.814453125,
+          -0.72705078125,
+          0.043609619140625,
+          0.193359375,
+          0.900390625,
+          -0.3017578125,
+          -0.810546875,
+          0.438232421875,
+          0.365478515625
+        ],
+        "y": [
+          0.89599609375,
+          -0.36376953125,
+          -0.734375,
+          0.794921875,
+          -0.79248046875,
+          1.0859375,
+          -0.363037109375,
+          -0.02093505859375,
+          -0.303466796875,
+          0.5419921875,
+          0.42822265625,
+          -0.87255859375,
+          -0.0474853515625,
+          0.791015625,
+          -0.49365234375,
+          0.89013671875,
+          0.377197265625,
+          -0.22802734375,
+          -0.80712890625,
+          0.572265625,
+          0.994140625,
+          -0.284912109375,
+          0.7705078125,
+          0.65673828125
+        ],
+        "z": [
+          1.0917006731033325,
+          1.1845189332962036,
+          0.8262588977813721,
+          1.0286377668380737,
+          1.2236002683639526,
+          0.9248849153518677,
+          1.0024609565734863,
+          0.7536326050758362,
+          0.8492861390113831,
+          0.9108735918998718,
+          1.059481143951416,
+          1.038654088973999,
+          1.147834300994873,
+          0.7762319445610046,
+          1.224470853805542,
+          1.1127145290374756,
+          1.1542378664016724,
+          1.1180919408798218,
+          1.1773685216903687,
+          1.1784509420394897,
+          0.9209896326065063,
+          1.192456841468811,
+          1.0995149612426758,
+          0.9631705284118652
+        ]
+      },
+      "input_sha256": {
+        "x": "128a655608c257a19db5d6ff07f136f185883d22fa5c77cb966ca95e78633a50",
+        "y": "786192134127f8bf76be929211f5f4d68b7f648f2ed7f5813637287c5ccd637b",
+        "z": "441b2de9e16190ca70026855ad82b650675efad9e677a9af3786a2f8cb35dabc"
+      },
+      "reference_sha256": {
+        "quantized": "edcb598bf8f1112b1845befbb465a3e946da0b884dc916231fae5e963f161835",
+        "scales": "b64b811118336c96dfed4530ba51047fed49d61ca42ed0a639c183d34c34eb1a",
+        "normalized": "b86149cb2ec50e738cfd84b00791aecf28033f18d874d1ae062c95bb5c92908b"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                1024
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                1024
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "7a0d2657adf752dad7242bccfe7193fb4b94ff2ec53c21dd045cf6b4be17d282"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                1024
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                1024
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "7a0d2657adf752dad7242bccfe7193fb4b94ff2ec53c21dd045cf6b4be17d282"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                1024
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                1024
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "7a0d2657adf752dad7242bccfe7193fb4b94ff2ec53c21dd045cf6b4be17d282"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-08",
+      "shape": [
+        [
+          4,
+          17
+        ],
+        [
+          4
+        ],
+        [
+          4,
+          17
+        ]
+      ],
+      "params": [
+        4,
+        17,
+        24,
+        0,
+        10
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 512,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 192,
+        "y": 192,
+        "z": 136
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            4,
+            17
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            4
+          ],
+          "byte_offset": 68,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            4,
+            17
+          ],
+          "byte_offset": 84,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ],
+        "y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ],
+        "z": [
+          0.9185554385185242,
+          1.0333303213119507,
+          1.0753085613250732,
+          0.863054633140564,
+          0.7959176301956177,
+          1.1753370761871338,
+          0.9708045721054077,
+          0.9619742631912231,
+          1.0799355506896973,
+          0.7589187026023865,
+          0.9577311277389526,
+          0.9879441857337952,
+          0.9332848191261292,
+          0.9832372665405273,
+          1.2407795190811157,
+          0.8675948977470398,
+          1.0486024618148804,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "input_sha256": {
+        "x": "bc11238dcf4df40d59d9a8703c30fd5dd9933fe3abe05b2430c1c7dbb5652cc4",
+        "y": "bc11238dcf4df40d59d9a8703c30fd5dd9933fe3abe05b2430c1c7dbb5652cc4",
+        "z": "3636b655f41d5ab7d04bd037eb1234d636c4c54ee10d00c90836c6487f430292"
+      },
+      "reference_sha256": {
+        "quantized": "1751ac12e70e15b4f76c16775cd329ae55973b612521dab2de828a5cdb6c8ab3",
+        "scales": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4",
+        "normalized": "b707241545a346265aab1ffb32ff64b55bf8f8dc1b56a46ef33ce3d15db11d33"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                4,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                4,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "0325d2710b64b0fcdae1bf27e28927f164a4e412e02acbaff778408f1bdd8cc5"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                4,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                4,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "0325d2710b64b0fcdae1bf27e28927f164a4e412e02acbaff778408f1bdd8cc5"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                4,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                4,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "0325d2710b64b0fcdae1bf27e28927f164a4e412e02acbaff778408f1bdd8cc5"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-09",
+      "shape": [
+        [
+          3,
+          255
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          255
+        ]
+      ],
+      "params": [
+        3,
+        255,
+        256,
+        1,
+        10
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 1792,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 1536,
+        "y": 1536,
+        "z": 2040
+      },
+      "tensor_dtypes": {
+        "x": "torch.bfloat16",
+        "y": "torch.bfloat16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            3,
+            255
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            3
+          ],
+          "byte_offset": 768,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            3,
+            255
+          ],
+          "byte_offset": 780,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.5859375,
+          0.2294921875,
+          -0.7265625,
+          -0.48828125,
+          -0.62890625,
+          0.2060546875,
+          -0.310546875,
+          -0.80078125,
+          0.390625,
+          0.4296875,
+          0.84375,
+          -0.98828125,
+          0.390625,
+          -0.279296875,
+          0.6484375,
+          -0.6875,
+          0.703125,
+          0.1103515625,
+          0.4296875,
+          1.0703125,
+          -0.78125,
+          -0.56640625,
+          1.0703125,
+          0.267578125
+        ],
+        "y": [
+          0.01953125,
+          -0.34765625,
+          -0.2421875,
+          -0.09765625,
+          -0.050537109375,
+          0.00055694580078125,
+          -0.62109375,
+          0.984375,
+          0.078125,
+          1.046875,
+          0.828125,
+          -0.1474609375,
+          1.0234375,
+          -0.70703125,
+          0.39453125,
+          0.2236328125,
+          -0.8984375,
+          0.07177734375,
+          0.796875,
+          0.515625,
+          0.65234375,
+          -0.63671875,
+          0.3515625,
+          -0.251953125
+        ],
+        "z": [
+          0.973152756690979,
+          0.7581732273101807,
+          1.2169641256332397,
+          0.8972514867782593,
+          1.0177885293960571,
+          1.044427514076233,
+          1.1135979890823364,
+          1.1384378671646118,
+          0.9548138380050659,
+          0.7780618071556091,
+          0.9822038412094116,
+          1.0331982374191284,
+          0.908667266368866,
+          0.7615577578544617,
+          1.1440235376358032,
+          0.9167178869247437,
+          1.2319029569625854,
+          0.7792041301727295,
+          0.8439602851867676,
+          1.213566541671753,
+          0.821060299873352,
+          1.2359347343444824,
+          0.8650540113449097,
+          1.239984154701233
+        ]
+      },
+      "input_sha256": {
+        "x": "903921c36ceb56700ec5d08fdaa657b33b6ac59fcb28c8cab3097979ca1ae85c",
+        "y": "61613ad144dbac1e0dc31bf8e23b0bafa8752f6a67c27a3710badd16d1a24b1f",
+        "z": "faf6d45d5ef1a23d0a58bd9af0333ea823471abb46f8a2a578696d307a942bfd"
+      },
+      "reference_sha256": {
+        "quantized": "c9e8d485a9173f6a7558a9fe107b13bd392a793c5ebb5d0a04ee16e6696abaa0",
+        "scales": "734896c4f381cc267b1f7ba96dcfb81b898abbf552d5f490e26919a786d54faa",
+        "normalized": "f30a9b53321dd2534a9371e7b94aa8b4e914b3273c6c57da21c9cfd5749cec44"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                255
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                255
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "dd514a4c0746719e30b04eafba8ee8fdcd76ced673a116743f1e2eed9ddfcf12"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                255
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                255
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "dd514a4c0746719e30b04eafba8ee8fdcd76ced673a116743f1e2eed9ddfcf12"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                3,
+                255
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                3,
+                255
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "dd514a4c0746719e30b04eafba8ee8fdcd76ced673a116743f1e2eed9ddfcf12"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-10",
+      "shape": [
+        [
+          2,
+          769
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          769
+        ]
+      ],
+      "params": [
+        2,
+        769,
+        784,
+        0,
+        50
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 3456,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 3136,
+        "y": 3136,
+        "z": 6152
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float32"
+      },
+      "output_layout": [
+        {
+          "name": "quantized",
+          "dtype": "int8",
+          "shape": [
+            2,
+            769
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 1,
+            "rtol": 0
+          }
+        },
+        {
+          "name": "scales",
+          "dtype": "float32",
+          "shape": [
+            2
+          ],
+          "byte_offset": 1540,
+          "tolerance": {
+            "atol": 3e-05,
+            "rtol": 0.0002
+          }
+        },
+        {
+          "name": "normalized",
+          "dtype": "float16",
+          "shape": [
+            2,
+            769
+          ],
+          "byte_offset": 1548,
+          "tolerance": {
+            "atol": 0.002,
+            "rtol": 0.002
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.390380859375,
+          0.25390625,
+          -0.56689453125,
+          0.7041015625,
+          0.95068359375,
+          1.0849609375,
+          0.55908203125,
+          -1.0703125,
+          -0.3720703125,
+          0.066162109375,
+          0.6064453125,
+          -0.8037109375,
+          -0.88134765625,
+          -0.1505126953125,
+          0.287353515625,
+          0.6904296875,
+          0.34375,
+          -0.346923828125,
+          0.217041015625,
+          0.40283203125,
+          -0.134765625,
+          0.493896484375,
+          0.71630859375,
+          -1.015625
+        ],
+        "y": [
+          -0.71533203125,
+          -0.703125,
+          1.048828125,
+          0.728515625,
+          -0.118408203125,
+          0.92333984375,
+          -0.079345703125,
+          -0.81884765625,
+          0.71875,
+          -0.283203125,
+          0.08953857421875,
+          -0.974609375,
+          0.57958984375,
+          0.80908203125,
+          0.12646484375,
+          0.18701171875,
+          0.1839599609375,
+          0.021148681640625,
+          0.611328125,
+          -0.4765625,
+          0.53515625,
+          0.5146484375,
+          0.8857421875,
+          -0.2337646484375
+        ],
+        "z": [
+          1.0103492736816406,
+          0.9952048063278198,
+          1.01549232006073,
+          1.158457636833191,
+          1.1771010160446167,
+          0.8712208271026611,
+          0.9588106870651245,
+          1.2157065868377686,
+          0.9537854790687561,
+          1.1936426162719727,
+          1.113043189048767,
+          1.0329663753509521,
+          1.140030026435852,
+          1.1677709817886353,
+          1.2323209047317505,
+          1.1252548694610596,
+          0.8800848126411438,
+          1.0375868082046509,
+          0.941099226474762,
+          1.208080768585205,
+          0.8870367407798767,
+          0.9959495067596436,
+          1.1880894899368286,
+          0.9599301218986511
+        ]
+      },
+      "input_sha256": {
+        "x": "6216bc2a403858caaf7d13ab6ab83b3f9aeee9327f2317c33e310ee4f1504f91",
+        "y": "2471f869709be6f665fb7274874ad842a7a00d56ffebc017c10d1327bba841e6",
+        "z": "db4becd6b4f7708e9076d2a2e25000c9abedf302a99a55b7fe3b6b9aaf550cd3"
+      },
+      "reference_sha256": {
+        "quantized": "2879befc00ecca075873c2a3efe548ddc49ed7e9730a932afaa1102d45f9bea3",
+        "scales": "9a7a43aedd59ba0764e3f42ac45ac0012bac34f2426ec09272be1242a5f966e4",
+        "normalized": "8b348946000dfab4771f773da29d2758a471920203590c9ac45743cbae81af85"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                769
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                769
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "ed601438c6598eca90a9558cc17436dc4065d3e069cb54cd7721388e69f99b9d"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                769
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                769
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "ed601438c6598eca90a9558cc17436dc4065d3e069cb54cd7721388e69f99b9d"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "quantized",
+              "dtype": "int8",
+              "shape": [
+                2,
+                769
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 1,
+                "rtol": 0
+              }
+            },
+            {
+              "name": "scales",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 3e-05,
+                "rtol": 0.0002
+              }
+            },
+            {
+              "name": "normalized",
+              "dtype": "float16",
+              "shape": [
+                2,
+                769
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.002,
+                "rtol": 0.002
+              }
+            }
+          ],
+          "output_sha256": "ed601438c6598eca90a9558cc17436dc4065d3e069cb54cd7721388e69f99b9d"
+        }
+      ]
+    }
+  ],
+  "status": "executed"
+}

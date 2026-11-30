@@ -1,0 +1,15 @@
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/17c2deb5f1fc86fa33d7e3866a317fa89f15d2f66b75cf347d06f73cb85487e0/kernel.hip:34:28: error: expected expression
+   34 |     out[token * p.outputs +
+      |                            ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/17c2deb5f1fc86fa33d7e3866a317fa89f15d2f66b75cf347d06f73cb85487e0/kernel.hip:34:28: error: expected ']'
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/17c2deb5f1fc86fa33d7e3866a317fa89f15d2f66b75cf347d06f73cb85487e0/kernel.hip:34:8: note: to match this '['
+   34 |     out[token * p.outputs +
+      |        ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/17c2deb5f1fc86fa33d7e3866a317fa89f15d2f66b75cf347d06f73cb85487e0/kernel.hip:34:28: error: expected '}'
+   34 |     out[token * p.outputs +
+      |                            ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/17c2deb5f1fc86fa33d7e3866a317fa89f15d2f66b75cf347d06f73cb85487e0/kernel.hip:28:47: note: to match this '{'
+   28 |                                  GatedPlan p) {
+      |                                               ^
+3 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/17c2deb5f1fc86fa33d7e3866a317fa89f15d2f66b75cf347d06f73cb85487e0/kernel.hip -o "/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1/cache/17c2deb5f1fc86fa33d7e3866a317fa89f15d2f66b75cf347d06f73cb85487e0/kernel.so"

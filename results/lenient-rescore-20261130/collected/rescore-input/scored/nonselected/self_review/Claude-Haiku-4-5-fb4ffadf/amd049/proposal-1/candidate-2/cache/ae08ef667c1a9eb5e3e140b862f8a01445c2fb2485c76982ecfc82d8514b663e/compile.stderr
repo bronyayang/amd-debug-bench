@@ -1,0 +1,8 @@
+/workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd049/proposal-1/candidate-2/cache/ae08ef667c1a9eb5e3e140b862f8a01445c2fb2485c76982ecfc82d8514b663e/kernel.hip:80:9: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   80 |         hipMemsetAsync(temp, 0, count * plan.split_count * sizeof(double), stream);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx90a.
+/workspace/rescore-input/scored/nonselected/self_review/Claude-Haiku-4-5-fb4ffadf/amd049/proposal-1/candidate-2/cache/ae08ef667c1a9eb5e3e140b862f8a01445c2fb2485c76982ecfc82d8514b663e/kernel.hip:80:9: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   80 |         hipMemsetAsync(temp, 0, count * plan.split_count * sizeof(double), stream);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.

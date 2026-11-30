@@ -1,0 +1,97 @@
+{
+  "original_table_sha256": "123b00a66cc7332d4736e204d912d3d302fde74ba7571b6934d524dd1ded3ef1",
+  "original_scores": {
+    "Claude-Sonnet-5-5": [
+      81,
+      80,
+      81,
+      81
+    ],
+    "gpt-5.5": [
+      80,
+      81,
+      80,
+      81
+    ],
+    "Kimi-K3.1-Pro": [
+      80,
+      81,
+      81,
+      81
+    ],
+    "GPT-oss-20B": [
+      59,
+      65,
+      66,
+      74
+    ],
+    "gemini-3.8-flash": [
+      36,
+      58,
+      67,
+      75
+    ],
+    "DeepSeek-V4-Pro": [
+      47,
+      47,
+      61,
+      78
+    ],
+    "Claude-Haiku-4-5": [
+      44,
+      30,
+      50,
+      66
+    ]
+  },
+  "runs/ablation-mi250-20261118": {
+    "source_hashes_verified": 466,
+    "definitions_verified": 81
+  },
+  "runs/course-mi250-20261127": {
+    "source_hashes_verified": 473,
+    "definitions_verified": 81
+  },
+  "A": {
+    "episodes": 131,
+    "tasks": 65,
+    "by_policy": {
+      "no_report": 45,
+      "one_response": 54,
+      "self_review": 24,
+      "feedback": 8
+    },
+    "by_deployment": {
+      "Claude-Haiku-4-5": 71,
+      "DeepSeek-V4-Pro": 45,
+      "gemini-3.8-flash": 11,
+      "GPT-oss-20B": 4
+    }
+  },
+  "B": {
+    "episodes": 36,
+    "tasks": 28,
+    "by_policy": {
+      "no_report": 24,
+      "one_response": 8,
+      "self_review": 4,
+      "feedback": 0
+    },
+    "by_deployment": {
+      "gemini-3.8-flash": 34,
+      "GPT-oss-20B": 1,
+      "Kimi-K3.1-Pro": 1
+    }
+  },
+  "self_review_prompts": {
+    "proposals_verified": 1701,
+    "follow_up": "Review your previous implementation against the operation contract. No compilation or test results are available. Return your best complete kernel.hip in exactly one fenced C++ block, even if unchanged.",
+    "execution_or_format_feedback": false
+  },
+  "selected_original_rejections_replayed": 167,
+  "set_b_finish_reasons": {
+    "length": 22,
+    "content_filter": 13,
+    "stop": 1
+  }
+}

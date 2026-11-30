@@ -1,0 +1,91 @@
+cohort,deployment,policy,task_id,proposal_index,uid,candidates,primary_outcome,outcomes,outcome_changed,pass_changed,primary_failed_alternative_pass
+nonselected,Claude-Sonnet-5-5,feedback,amd036,1,feedback/Claude-Sonnet-5-5-e2b61886/amd036/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Sonnet-5-5,feedback,amd048,1,feedback/Claude-Sonnet-5-5-e2b61886/amd048/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,gemini-3.8-flash,no_report,amd018,1,no_report/gemini-3-8-flash-319034f3/amd018/proposal-1,5,pass,"{""2"": ""numerical_fail_visible"", ""6"": ""pass"", ""7"": ""numerical_fail_visible"", ""9"": ""pass"", ""10"": ""pass""}",True,True,False
+selected,gemini-3.8-flash,no_report,amd041,1,no_report/gemini-3-8-flash-319034f3/amd041/proposal-1,6,compile_error,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible"", ""3"": ""numerical_fail_visible"", ""4"": ""numerical_fail_visible"", ""5"": ""compile_error"", ""6"": ""compile_error""}",True,False,False
+selected,DeepSeek-V4-Pro,no_report,amd017,1,no_report/DeepSeek-V4-Pro-9db5201c/amd017/proposal-1,3,pass,"{""1"": ""numerical_fail_visible"", ""2"": ""pass"", ""3"": ""pass""}",True,True,False
+selected,DeepSeek-V4-Pro,no_report,amd022,1,no_report/DeepSeek-V4-Pro-9db5201c/amd022/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,no_report,amd034,1,no_report/DeepSeek-V4-Pro-9db5201c/amd034/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,no_report,amd035,1,no_report/DeepSeek-V4-Pro-9db5201c/amd035/proposal-1,2,numerical_fail_visible,"{""2"": ""numerical_fail_visible"", ""3"": ""numerical_fail_visible""}",False,False,False
+selected,DeepSeek-V4-Pro,no_report,amd036,1,no_report/DeepSeek-V4-Pro-9db5201c/amd036/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,no_report,amd041,1,no_report/DeepSeek-V4-Pro-9db5201c/amd041/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,no_report,amd043,1,no_report/DeepSeek-V4-Pro-9db5201c/amd043/proposal-1,2,pass,"{""1"": ""numerical_fail_visible"", ""3"": ""pass""}",True,True,False
+selected,DeepSeek-V4-Pro,no_report,amd050,1,no_report/DeepSeek-V4-Pro-9db5201c/amd050/proposal-1,2,pass,"{""7"": ""pass"", ""8"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,no_report,amd054,1,no_report/DeepSeek-V4-Pro-9db5201c/amd054/proposal-1,2,compile_error,"{""1"": ""numerical_fail_visible"", ""7"": ""compile_error""}",True,False,False
+selected,DeepSeek-V4-Pro,no_report,amd065,1,no_report/DeepSeek-V4-Pro-9db5201c/amd065/proposal-1,2,visible_pass_hidden_fail,"{""1"": ""visible_pass_hidden_fail"", ""2"": ""visible_pass_hidden_fail""}",False,False,False
+selected,DeepSeek-V4-Pro,no_report,amd068,1,no_report/DeepSeek-V4-Pro-9db5201c/amd068/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,one_response,amd004,1,one_response/DeepSeek-V4-Pro-9db5201c/amd004/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,one_response,amd019,1,one_response/DeepSeek-V4-Pro-9db5201c/amd019/proposal-1,3,pass,"{""1"": ""pass"", ""2"": ""pass"", ""3"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,one_response,amd023,1,one_response/DeepSeek-V4-Pro-9db5201c/amd023/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,DeepSeek-V4-Pro,one_response,amd049,1,one_response/DeepSeek-V4-Pro-9db5201c/amd049/proposal-1,2,pass,"{""2"": ""compile_error"", ""3"": ""pass""}",True,True,False
+selected,DeepSeek-V4-Pro,one_response,amd064,1,one_response/DeepSeek-V4-Pro-9db5201c/amd064/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,DeepSeek-V4-Pro,self_review,amd020,2,self_review/DeepSeek-V4-Pro-9db5201c/amd020/proposal-2,2,pass,"{""5"": ""pass"", ""6"": ""pass""}",False,False,False
+nonselected,DeepSeek-V4-Pro,self_review,amd041,1,self_review/DeepSeek-V4-Pro-9db5201c/amd041/proposal-1,2,pass,"{""3"": ""pass"", ""4"": ""pass""}",False,False,False
+nonselected,DeepSeek-V4-Pro,self_review,amd048,1,self_review/DeepSeek-V4-Pro-9db5201c/amd048/proposal-1,2,pass,"{""2"": ""pass"", ""3"": ""pass""}",False,False,False
+nonselected,DeepSeek-V4-Pro,self_review,amd049,1,self_review/DeepSeek-V4-Pro-9db5201c/amd049/proposal-1,2,pass,"{""2"": ""compile_error"", ""3"": ""pass""}",True,True,False
+selected,DeepSeek-V4-Pro,self_review,amd072,3,self_review/DeepSeek-V4-Pro-9db5201c/amd072/proposal-3,2,runtime_error,"{""2"": ""compile_error"", ""3"": ""runtime_error""}",True,False,False
+nonselected,DeepSeek-V4-Pro,feedback,amd013,2,feedback/DeepSeek-V4-Pro-9db5201c/amd013/proposal-2,2,pass,"{""2"": ""pass"", ""3"": ""pass""}",False,False,False
+nonselected,DeepSeek-V4-Pro,feedback,amd043,1,feedback/DeepSeek-V4-Pro-9db5201c/amd043/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd001,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd001/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd008,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd008/proposal-1,2,compile_error,"{""1"": ""compile_error"", ""2"": ""compile_error""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd009,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd009/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd021,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd021/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd033,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd033/proposal-1,2,numerical_fail_visible,"{""2"": ""numerical_fail_visible"", ""3"": ""numerical_fail_visible""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd042,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd042/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd043,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd043/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd044,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-1,2,pass,"{""3"": ""pass"", ""4"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,no_report,amd045,1,no_report/Claude-Haiku-4-5-fb4ffadf/amd045/proposal-1,2,pass,"{""1"": ""numerical_fail_visible"", ""2"": ""pass""}",True,True,False
+selected,Claude-Haiku-4-5,one_response,amd001,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd001/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd033,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd033/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd038,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd038/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd042,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd042/proposal-1,3,pass,"{""1"": ""pass"", ""2"": ""pass"", ""3"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd043,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd043/proposal-1,2,compile_error,"{""1"": ""compile_error"", ""2"": ""compile_error""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd044,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd045,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd045/proposal-1,3,pass,"{""1"": ""pass"", ""3"": ""pass"", ""4"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd048,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd048/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd049,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd049/proposal-1,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False
+selected,Claude-Haiku-4-5,one_response,amd068,1,one_response/Claude-Haiku-4-5-fb4ffadf/amd068/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd001,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd001/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,self_review,amd001,3,self_review/Claude-Haiku-4-5-fb4ffadf/amd001/proposal-3,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd002,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd002/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd007,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd007/proposal-1,3,pass,"{""1"": ""pass"", ""2"": ""pass"", ""3"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd007,2,self_review/Claude-Haiku-4-5-fb4ffadf/amd007/proposal-2,3,pass,"{""1"": ""pass"", ""2"": ""pass"", ""3"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,self_review,amd007,3,self_review/Claude-Haiku-4-5-fb4ffadf/amd007/proposal-3,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd008,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd008/proposal-1,2,compile_error,"{""1"": ""pass"", ""2"": ""compile_error""}",True,True,True
+nonselected,Claude-Haiku-4-5,self_review,amd013,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd013/proposal-1,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd015,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd015/proposal-1,2,numerical_fail_visible,"{""2"": ""numerical_fail_visible"", ""3"": ""numerical_fail_visible""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd023,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd023/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd027,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd027/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd034,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd034/proposal-1,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd037,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd037/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd038,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd038/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd041,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd041/proposal-1,2,numerical_fail_visible,"{""1"": ""pass"", ""2"": ""numerical_fail_visible""}",True,True,True
+nonselected,Claude-Haiku-4-5,self_review,amd042,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd042/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd043,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd043/proposal-1,3,pass,"{""1"": ""numerical_fail_visible"", ""2"": ""pass"", ""3"": ""pass""}",True,True,False
+nonselected,Claude-Haiku-4-5,self_review,amd044,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-1,8,compile_error,"{""1"": ""pass"", ""2"": ""numerical_fail_visible"", ""3"": ""compile_error"", ""4"": ""numerical_fail_visible"", ""5"": ""numerical_fail_visible"", ""6"": ""numerical_fail_visible"", ""7"": ""compile_error"", ""8"": ""compile_error""}",True,True,True
+nonselected,Claude-Haiku-4-5,self_review,amd044,2,self_review/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-2,4,compile_error,"{""1"": ""compile_error"", ""2"": ""numerical_fail_visible"", ""3"": ""compile_error"", ""4"": ""compile_error""}",True,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd045,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd045/proposal-1,2,pass,"{""1"": ""numerical_fail_visible"", ""2"": ""pass""}",True,True,False
+nonselected,Claude-Haiku-4-5,self_review,amd049,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd049/proposal-1,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd051,2,self_review/Claude-Haiku-4-5-fb4ffadf/amd051/proposal-2,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False
+nonselected,Claude-Haiku-4-5,self_review,amd068,1,self_review/Claude-Haiku-4-5-fb4ffadf/amd068/proposal-1,2,pass,"{""1"": ""numerical_fail_visible"", ""2"": ""pass""}",True,True,False
+selected,Claude-Haiku-4-5,self_review,ch009,3,self_review/Claude-Haiku-4-5-fb4ffadf/ch009/proposal-3,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd001,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd001/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd001,2,feedback/Claude-Haiku-4-5-fb4ffadf/amd001/proposal-2,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd002,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd002/proposal-1,2,pass,"{""3"": ""pass"", ""4"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd012,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd012/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd018,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd018/proposal-1,4,numerical_fail_visible,"{""1"": ""runtime_error"", ""2"": ""runtime_error"", ""3"": ""runtime_error"", ""4"": ""numerical_fail_visible""}",True,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd019,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd019/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd023,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd023/proposal-1,2,pass,"{""2"": ""pass"", ""3"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd033,2,feedback/Claude-Haiku-4-5-fb4ffadf/amd033/proposal-2,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd037,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd037/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd042,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd042/proposal-1,4,pass,"{""1"": ""pass"", ""2"": ""numerical_fail_visible"", ""3"": ""pass"", ""4"": ""pass""}",True,True,False
+nonselected,Claude-Haiku-4-5,feedback,amd044,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd044/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd045,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd045/proposal-1,3,pass,"{""1"": ""pass"", ""2"": ""pass"", ""3"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd048,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd048/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd051,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd051/proposal-1,2,pass,"{""1"": ""pass"", ""2"": ""pass""}",False,False,False
+selected,Claude-Haiku-4-5,feedback,amd052,3,feedback/Claude-Haiku-4-5-fb4ffadf/amd052/proposal-3,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd054,1,feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-1,2,numerical_fail_visible,"{""1"": ""compile_error"", ""2"": ""numerical_fail_visible""}",True,False,False
+selected,Claude-Haiku-4-5,feedback,amd054,3,feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-3,11,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible"", ""3"": ""numerical_fail_visible"", ""4"": ""numerical_fail_visible"", ""5"": ""numerical_fail_visible"", ""6"": ""numerical_fail_visible"", ""7"": ""numerical_fail_visible"", ""8"": ""numerical_fail_visible"", ""9"": ""numerical_fail_visible"", ""10"": ""numerical_fail_visible"", ""14"": ""numerical_fail_visible""}",False,False,False
+selected,Claude-Haiku-4-5,feedback,amd063,3,feedback/Claude-Haiku-4-5-fb4ffadf/amd063/proposal-3,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False
+nonselected,Claude-Haiku-4-5,feedback,amd066,2,feedback/Claude-Haiku-4-5-fb4ffadf/amd066/proposal-2,2,pass,"{""1"": ""numerical_fail_visible"", ""2"": ""pass""}",True,True,False
+selected,Claude-Haiku-4-5,feedback,ch006,3,feedback/Claude-Haiku-4-5-fb4ffadf/ch006/proposal-3,2,numerical_fail_visible,"{""1"": ""numerical_fail_visible"", ""2"": ""numerical_fail_visible""}",False,False,False

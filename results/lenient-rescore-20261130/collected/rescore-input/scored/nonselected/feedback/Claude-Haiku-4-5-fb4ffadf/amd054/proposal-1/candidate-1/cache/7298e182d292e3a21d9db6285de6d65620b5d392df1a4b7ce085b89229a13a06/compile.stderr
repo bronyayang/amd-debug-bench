@@ -1,0 +1,13 @@
+/workspace/rescore-input/scored/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-1/candidate-1/cache/7298e182d292e3a21d9db6285de6d65620b5d392df1a4b7ce085b89229a13a06/kernel.hip:7:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+    7 |     hipcub::DeviceScan::ExclusiveSum(nullptr, bytes, static_cast<const int*>(nullptr),
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    8 |                                     static_cast<int*>(nullptr), count);
+      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/rescore-input/scored/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-1/candidate-1/cache/7298e182d292e3a21d9db6285de6d65620b5d392df1a4b7ce085b89229a13a06/kernel.hip:34:39: error: kernel function 'operator()' must be a free function or static member function
+   34 |     auto add_kernel = [=] __global__ () {
+      |                                       ^
+/workspace/rescore-input/scored/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-1/candidate-1/cache/7298e182d292e3a21d9db6285de6d65620b5d392df1a4b7ce085b89229a13a06/kernel.hip:42:40: error: kernel function 'operator()' must be a free function or static member function
+   42 |     hipLaunchKernelGGL([=] __global__ () {
+      |                                        ^
+1 warning and 2 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-1/candidate-1/cache/7298e182d292e3a21d9db6285de6d65620b5d392df1a4b7ce085b89229a13a06/kernel.hip -o "/workspace/rescore-input/scored/nonselected/feedback/Claude-Haiku-4-5-fb4ffadf/amd054/proposal-1/candidate-1/cache/7298e182d292e3a21d9db6285de6d65620b5d392df1a4b7ce085b89229a13a06/kernel.so"

@@ -1,0 +1,22 @@
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:56: error: expected ')'
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                                        ^
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:52: note: to match this '('
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                                    ^
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:56: error: expected ')'
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                                        ^
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:33: note: to match this '('
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                 ^
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:56: error: expected ';' at end of declaration
+  164 |         reinterpret_cast<float*>(static_cast<char*>(out
+      |                                                        ^
+      |                                                        ;
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:164:56: error: expected '}'
+/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip:152:49: note: to match this '{'
+  152 |                             hipStream_t stream) {
+      |                                                 ^
+4 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.hip -o "/workspace/rescore-input/scored/selected/no_report/Kimi-K3-1-Pro-e9915925/ch008/proposal-1/candidate-1/cache/06584a0e804547fc4551be502369c169d22d3a66740c94d6353a1ac7218d2d38/kernel.so"

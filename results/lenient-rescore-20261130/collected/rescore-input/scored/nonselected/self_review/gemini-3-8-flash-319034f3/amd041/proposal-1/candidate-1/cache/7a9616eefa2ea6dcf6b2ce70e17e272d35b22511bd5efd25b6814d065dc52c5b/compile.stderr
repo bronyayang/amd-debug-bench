@@ -1,0 +1,23 @@
+In file included from /workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/bridge.hip.cpp:4:
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/kernel.hip:7:15: error: default initialization of an object of const type 'const int'
+    7 |     const int tid
+      |               ^  
+      |                   = 0
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/kernel.hip:7:18: error: expected ';' at end of declaration
+    7 |     const int tid
+      |                  ^
+      |                  ;
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/bridge.hip.cpp:9:8: error: expected unqualified-id
+    9 | extern "C" int bench_launch(const int32_t* x, const int32_t* aux,
+      |        ^
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/bridge.hip.cpp:17:8: error: expected unqualified-id
+   17 | extern "C" int bench_wave_size() {
+      |        ^
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/bridge.hip.cpp:23:2: error: expected '}'
+   23 | }
+      |  ^
+/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/kernel.hip:6:55: note: to match this '{'
+    6 |                                  int32_t* out, int n) {
+      |                                                       ^
+5 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=64 -x hip /workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/bridge.hip.cpp -o "/workspace/rescore-input/scored/nonselected/self_review/gemini-3-8-flash-319034f3/amd041/proposal-1/candidate-1/cache/7a9616eefa2ea6dcf6b2ce70e17e272d35b22511bd5efd25b6814d065dc52c5b/kernel.so"

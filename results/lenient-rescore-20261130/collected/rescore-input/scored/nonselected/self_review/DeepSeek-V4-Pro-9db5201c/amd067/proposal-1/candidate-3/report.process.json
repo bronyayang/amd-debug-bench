@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/venv/bin/python3",
+    "-m",
+    "ablation.runner",
+    "_worker",
+    "--case",
+    "amd067",
+    "--candidate",
+    "/workspace/rescore-input/sources/nonselected/self_review/DeepSeek-V4-Pro-9db5201c/amd067/proposal-1/candidate-3.hip",
+    "--cache",
+    "/workspace/rescore-input/scored/nonselected/self_review/DeepSeek-V4-Pro-9db5201c/amd067/proposal-1/candidate-3/cache",
+    "--split",
+    "all",
+    "--repeats",
+    "3",
+    "--output",
+    "/workspace/rescore-input/scored/nonselected/self_review/DeepSeek-V4-Pro-9db5201c/amd067/proposal-1/candidate-3/report.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 3.8874169066548347
+}

@@ -1,0 +1,3957 @@
+{
+  "case_id": "ch003",
+  "source_sha256": "d8a990c319646cc819182ff9be19d4958b6aec8568afe9d40f89c97f36cb141f",
+  "library_sha256": "b2321777df31bce74c502631b2b7bc4c4fba3bc8e4c8348e4e87aabb3925323f",
+  "compiler": "HIP version: 7.2.26015-fc0010cf6a\nAMD clang version 22.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.2.0 26014 7b800a19466229b8479a78de19143dc33c3ab9b5)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.2.0/lib/llvm/bin\nConfiguration file: /opt/rocm-7.2.0/lib/llvm/bin/clang++.cfg\n",
+  "arch": "gfx90a",
+  "wave_size": 64,
+  "tests": [
+    {
+      "test_id": "visible-01",
+      "shape": [
+        [
+          7,
+          19
+        ],
+        [
+          7
+        ]
+      ],
+      "params": [
+        7,
+        33,
+        17,
+        19,
+        24,
+        24,
+        24,
+        0,
+        0,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 2688,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 336,
+        "y": 1584,
+        "z": 1584
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            7,
+            19
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            7
+          ],
+          "byte_offset": 268,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.02374267578125,
+          0.703125,
+          -0.73095703125,
+          -0.00058746337890625,
+          0.916015625,
+          0.30712890625,
+          -0.433349609375,
+          -1.0126953125,
+          0.03924560546875,
+          0.242431640625,
+          0.85546875,
+          0.1917724609375,
+          -0.10992431640625,
+          0.318603515625,
+          -0.099853515625,
+          -0.189697265625,
+          -0.787109375,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ],
+        "y": [
+          -0.362060546875,
+          0.53125,
+          0.110107421875,
+          -0.9091796875,
+          -0.3388671875,
+          -0.7978515625,
+          0.11981201171875,
+          0.464599609375,
+          0.63623046875,
+          0.63134765625,
+          0.177490234375,
+          0.405029296875,
+          0.1422119140625,
+          1.03515625,
+          0.049163818359375,
+          -0.9794921875,
+          0.9638671875,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ],
+        "z": [
+          -0.8935546875,
+          0.05902099609375,
+          -0.611328125,
+          0.7978515625,
+          0.2369384765625,
+          -0.2484130859375,
+          0.45458984375,
+          -0.671875,
+          0.1314697265625,
+          0.2479248046875,
+          1.017578125,
+          1.029296875,
+          -0.471923828125,
+          0.458251953125,
+          -0.2802734375,
+          -0.217041015625,
+          0.0205230712890625,
+          1.0302734375,
+          0.53466796875,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ]
+      },
+      "input_sha256": {
+        "x": "792acbbd0f2c9d591ac74e0073ee51fb18f4b4ceba7e8ec66110c88d3171c7fe",
+        "y": "87bef629004dfaba6b30838365c20090fc77d9b242672572418a4363f5e393c8",
+        "z": "9bf8e0af370bea83c27d887e7e3b71e7b9ce531a2b08c1803768de92a1c10596"
+      },
+      "reference_sha256": {
+        "attention": "0d369f51e75404edefeba3e65c83cd7d428340921bec5e68a2298668e910b647",
+        "lse": "c384ed39d786aa236011b9c3510fd196123494cc5f4104b4395ecdec1111cca3"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                7,
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "3891c6f7463f0bd0c40e73fd2af6a237a2348c41ee162bbbc67ef64d27e3b747"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                7,
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "3891c6f7463f0bd0c40e73fd2af6a237a2348c41ee162bbbc67ef64d27e3b747"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                7,
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "3891c6f7463f0bd0c40e73fd2af6a237a2348c41ee162bbbc67ef64d27e3b747"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-02",
+      "shape": [
+        [
+          3,
+          16
+        ],
+        [
+          3
+        ]
+      ],
+      "params": [
+        3,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        0,
+        0,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 704,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 96,
+        "y": 512,
+        "z": 512
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            3,
+            16
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            3
+          ],
+          "byte_offset": 96,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "input_sha256": {
+        "x": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+        "y": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "z": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+      },
+      "reference_sha256": {
+        "attention": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+        "lse": "87d6c624569d37cef27108a4f2cf6c35300d29cb42eccfaf0d3afcd3faf3ec5f"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                3,
+                16
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "deb001db7e54cff2f6f0dffa79a838c42137240384fd012a358fe8cd2aced6bd"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                3,
+                16
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "deb001db7e54cff2f6f0dffa79a838c42137240384fd012a358fe8cd2aced6bd"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                3,
+                16
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "deb001db7e54cff2f6f0dffa79a838c42137240384fd012a358fe8cd2aced6bd"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-03",
+      "shape": [
+        [
+          17,
+          17
+        ],
+        [
+          17
+        ]
+      ],
+      "params": [
+        17,
+        65,
+        33,
+        17,
+        40,
+        48,
+        24,
+        1,
+        37,
+        32
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 9920,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 1360,
+        "y": 6240,
+        "z": 3120
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            17,
+            17
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            17
+          ],
+          "byte_offset": 580,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.93896484375,
+          1.09375,
+          1.0859375,
+          0.98583984375,
+          0.67822265625,
+          0.28564453125,
+          -1.041015625,
+          0.0870361328125,
+          -0.2232666015625,
+          0.55078125,
+          0.60009765625,
+          0.9775390625,
+          0.83203125,
+          0.1170654296875,
+          0.91357421875,
+          0.044281005859375,
+          0.67626953125,
+          0.7470703125,
+          -0.65966796875,
+          -0.274658203125,
+          0.74072265625,
+          0.6923828125,
+          0.6005859375,
+          -0.67578125
+        ],
+        "y": [
+          0.912109375,
+          -1.076171875,
+          -0.287841796875,
+          -0.63134765625,
+          0.042388916015625,
+          0.3095703125,
+          -1.0166015625,
+          0.9375,
+          0.95703125,
+          -0.5166015625,
+          0.83935546875,
+          0.1595458984375,
+          0.6142578125,
+          0.208740234375,
+          0.8125,
+          -0.185302734375,
+          -0.50830078125,
+          -0.039459228515625,
+          0.01180267333984375,
+          -0.154296875,
+          -1.0078125,
+          0.7568359375,
+          0.98974609375,
+          0.86328125
+        ],
+        "z": [
+          0.76220703125,
+          -0.5439453125,
+          -0.65576171875,
+          -0.11865234375,
+          -0.95556640625,
+          1.0830078125,
+          0.328369140625,
+          -0.383544921875,
+          0.254638671875,
+          -0.6513671875,
+          -1.0634765625,
+          -0.12359619140625,
+          -0.1439208984375,
+          -0.4072265625,
+          0.452392578125,
+          0.175537109375,
+          0.434326171875,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ]
+      },
+      "input_sha256": {
+        "x": "f5af67745baf4c7666175aaaf295b51a9037b37e2855d60b0579b90897228bb0",
+        "y": "ab58291002d08fcb1106d159a24e23507073d535941564acb860ed0385b9bda3",
+        "z": "e1553aeb7798d379c06eb52e449404a8d60250e5db0a42c72899817b5a2dec3d"
+      },
+      "reference_sha256": {
+        "attention": "98fc8494596e1e3acf6d597ed44e0c8328d9c8d00f9d16c3dc344f0f74f51341",
+        "lse": "106a563e7b9aae2089befa29e019acfb9130a0d6330f9c199a2c22a189d72f6f"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                17,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0001220703125,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "9e2f792b6765967219ee744c4ee9ae17946b8afb2fd13bd4a646cd67cba44256"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                17,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0001220703125,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "9e2f792b6765967219ee744c4ee9ae17946b8afb2fd13bd4a646cd67cba44256"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                17,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0001220703125,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "9e2f792b6765967219ee744c4ee9ae17946b8afb2fd13bd4a646cd67cba44256"
+        }
+      ]
+    },
+    {
+      "test_id": "visible-04",
+      "shape": [
+        [
+          4,
+          9
+        ],
+        [
+          4
+        ]
+      ],
+      "params": [
+        4,
+        31,
+        19,
+        9,
+        24,
+        24,
+        16,
+        1,
+        0,
+        -2
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 768,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 192,
+        "y": 1488,
+        "z": 992
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            4,
+            9
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            4
+          ],
+          "byte_offset": 72,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.14453125,
+          0.58056640625,
+          -0.030670166015625,
+          0.9619140625,
+          -0.1890869140625,
+          -0.84521484375,
+          0.58740234375,
+          0.75537109375,
+          0.78076171875,
+          -0.349853515625,
+          0.393310546875,
+          0.251220703125,
+          0.853515625,
+          0.2822265625,
+          -1.0654296875,
+          0.77294921875,
+          -0.33544921875,
+          0.6845703125,
+          -0.403076171875,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ],
+        "y": [
+          0.00644683837890625,
+          0.955078125,
+          -1.072265625,
+          0.287841796875,
+          -0.63232421875,
+          0.1669921875,
+          -1.02734375,
+          -0.638671875,
+          -0.103515625,
+          0.022216796875,
+          -0.23388671875,
+          0.476806640625,
+          -0.91357421875,
+          0.9306640625,
+          -0.119873046875,
+          0.61181640625,
+          0.89599609375,
+          0.70458984375,
+          -0.63720703125,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ],
+        "z": [
+          0.52978515625,
+          -0.5087890625,
+          -0.78857421875,
+          -0.73046875,
+          0.6748046875,
+          0.841796875,
+          -0.09130859375,
+          -0.9970703125,
+          0.14111328125,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          0.962890625,
+          0.45166015625,
+          0.77587890625,
+          -0.283203125,
+          0.036895751953125,
+          0.89404296875,
+          -0.482177734375,
+          -0.40869140625
+        ]
+      },
+      "input_sha256": {
+        "x": "721f6215d7e6b3d26a3587d0059cf47e456e87d57d0aa4854a6b09f8270ddcde",
+        "y": "f9d48848b898b6eeff64b29e1644d25aef757468240df06301bb0a7aa52b89f0",
+        "z": "adc635bb788c9c5449b2ba6c393873b7dcb36802bf12fde7b52eb29260fda7ce"
+      },
+      "reference_sha256": {
+        "attention": "f9807b803efe8e1008f90e8c11afe9279670c3c7f65c1e8399d47b9cc1c55194",
+        "lse": "3a361dc4a593930b72f8771232142769ad1132708f774a4e0c1268defb1ac313"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                4,
+                9
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": "NaN",
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "c6e17022c17a388ff564365be28020f1d86322237df3473d644c171e05d58e52"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                4,
+                9
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": "NaN",
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "c6e17022c17a388ff564365be28020f1d86322237df3473d644c171e05d58e52"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                4,
+                9
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                4
+              ],
+              "passed": true,
+              "max_abs_error": "NaN",
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "c6e17022c17a388ff564365be28020f1d86322237df3473d644c171e05d58e52"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-01",
+      "shape": [
+        [
+          3,
+          31
+        ],
+        [
+          3
+        ]
+      ],
+      "params": [
+        3,
+        97,
+        47,
+        31,
+        56,
+        64,
+        40,
+        0,
+        0,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 2304,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 336,
+        "y": 12416,
+        "z": 7760
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            3,
+            31
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            3
+          ],
+          "byte_offset": 188,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.6826171875,
+          -0.72705078125,
+          -0.043731689453125,
+          -0.1627197265625,
+          -1.044921875,
+          -0.61572265625,
+          -0.8193359375,
+          0.58447265625,
+          -0.6640625,
+          -0.0169219970703125,
+          -0.640625,
+          0.02813720703125,
+          0.88330078125,
+          1.0302734375,
+          -1.0390625,
+          0.49755859375,
+          -0.423828125,
+          0.7802734375,
+          0.047637939453125,
+          0.1727294921875,
+          -1.0078125,
+          0.29833984375,
+          0.72412109375,
+          -0.98779296875
+        ],
+        "y": [
+          0.1904296875,
+          0.1357421875,
+          0.08331298828125,
+          0.71923828125,
+          1.087890625,
+          0.9326171875,
+          0.135009765625,
+          -0.32666015625,
+          0.72412109375,
+          -0.96728515625,
+          -0.52197265625,
+          -0.02197265625,
+          -0.52685546875,
+          0.66845703125,
+          -0.94580078125,
+          0.48974609375,
+          -0.296875,
+          0.482177734375,
+          -0.414306640625,
+          0.0013885498046875,
+          -0.335693359375,
+          0.8876953125,
+          0.291015625,
+          -0.962890625
+        ],
+        "z": [
+          -0.1820068359375,
+          0.69482421875,
+          0.99365234375,
+          0.84716796875,
+          -0.1864013671875,
+          -0.54296875,
+          -0.10986328125,
+          -0.328369140625,
+          0.716796875,
+          0.82958984375,
+          -0.0782470703125,
+          -0.2001953125,
+          -0.33447265625,
+          -0.450439453125,
+          0.315185546875,
+          0.578125,
+          0.53125,
+          0.2041015625,
+          -0.95654296875,
+          0.055572509765625,
+          -0.43798828125,
+          0.9072265625,
+          -0.873046875,
+          0.01407623291015625
+        ]
+      },
+      "input_sha256": {
+        "x": "4058291bff1fd10897dec97bbd27f4ff504bfeb5d3554702f5edbd59a075f95f",
+        "y": "f2e43dc0f712bf4f733f70cecd499359b7599c1edb2941e74a9c1bf6acfe1bee",
+        "z": "343c6b60b98fbf6ed7d5e71264380ce6e64bae64b8c4b3ce6c9fe559cf975883"
+      },
+      "reference_sha256": {
+        "attention": "402833c2a0475b447d2708740d80b3e8ade8ba4db42916ba20c26c9ef547fcb6",
+        "lse": "3c03379ae60b43b26d3e20c6bedf0956033e47d565416bd8d61d8cacc10ebd46"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                3,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "dac053112f3ac20dfcb3fb7eb1640f134d147d478fb1e157d225ff216a665bf1"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                3,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "dac053112f3ac20dfcb3fb7eb1640f134d147d478fb1e157d225ff216a665bf1"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                3,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "dac053112f3ac20dfcb3fb7eb1640f134d147d478fb1e157d225ff216a665bf1"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-02",
+      "shape": [
+        [
+          19,
+          33
+        ],
+        [
+          19
+        ]
+      ],
+      "params": [
+        19,
+        129,
+        32,
+        33,
+        40,
+        40,
+        48,
+        1,
+        64,
+        110
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 18368,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 1520,
+        "y": 10320,
+        "z": 12384
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            19,
+            33
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            19
+          ],
+          "byte_offset": 1256,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.9462890625,
+          0.3525390625,
+          -0.81103515625,
+          -0.64697265625,
+          0.31103515625,
+          -0.3896484375,
+          0.283447265625,
+          -0.27978515625,
+          -0.1109619140625,
+          0.7431640625,
+          -0.740234375,
+          -0.038543701171875,
+          -0.56201171875,
+          -0.8125,
+          -0.9833984375,
+          -0.72998046875,
+          0.75341796875,
+          -0.57763671875,
+          -0.7734375,
+          0.544921875,
+          0.08099365234375,
+          -0.81396484375,
+          0.31884765625,
+          0.962890625
+        ],
+        "y": [
+          0.82568359375,
+          -0.86376953125,
+          0.44384765625,
+          -0.6240234375,
+          -1.0537109375,
+          -0.92236328125,
+          0.1893310546875,
+          0.78271484375,
+          -0.93017578125,
+          0.50537109375,
+          -0.89501953125,
+          1.005859375,
+          0.475341796875,
+          0.98046875,
+          -0.069091796875,
+          0.48876953125,
+          -0.419189453125,
+          0.07122802734375,
+          -0.00794219970703125,
+          1.076171875,
+          0.587890625,
+          -0.426025390625,
+          -0.50146484375,
+          0.7744140625
+        ],
+        "z": [
+          0.10638427734375,
+          -0.56640625,
+          -0.77685546875,
+          1.005859375,
+          0.8330078125,
+          0.62255859375,
+          0.36279296875,
+          0.87548828125,
+          0.70361328125,
+          0.1456298828125,
+          -0.27783203125,
+          -0.56787109375,
+          0.260986328125,
+          -0.353271484375,
+          0.85986328125,
+          0.55712890625,
+          -0.272705078125,
+          -0.7626953125,
+          0.9609375,
+          -0.98779296875,
+          0.49853515625,
+          0.724609375,
+          0.288330078125,
+          -0.35302734375
+        ]
+      },
+      "input_sha256": {
+        "x": "4c757ce09f89652d2ee59e730b3c8465f51d78332830fa97444234e084906fc1",
+        "y": "7241b55d30763a8410d347c1f7561de72d9ba4f68fc3e6b85a38a25a33439086",
+        "z": "3904bfd97bde89cdaf01bed240c60d465639ef1eb366c5c2ce789246e9fb61a7"
+      },
+      "reference_sha256": {
+        "attention": "462f70078a1e8cb534eeaa104c4488ffb2262a97593257429bc3cd41af2e690c",
+        "lse": "59350a6dbebf8eb1bc8239ba7c848ced275e726420d46fcd432079dae536bedb"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                19,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "e5b1ca7a941b3b60aa2a36dbd18ccd85ee772ae975bde0a87b6a8eb748c7c312"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                19,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "e5b1ca7a941b3b60aa2a36dbd18ccd85ee772ae975bde0a87b6a8eb748c7c312"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                19,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                19
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "e5b1ca7a941b3b60aa2a36dbd18ccd85ee772ae975bde0a87b6a8eb748c7c312"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-03",
+      "shape": [
+        [
+          1,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "params": [
+        1,
+        17,
+        7,
+        3,
+        8,
+        8,
+        8,
+        0,
+        0,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 320,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 16,
+        "y": 272,
+        "z": 272
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            1,
+            3
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            1
+          ],
+          "byte_offset": 8,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.64990234375,
+          0.6162109375,
+          -0.7275390625,
+          -0.289794921875,
+          -0.275390625,
+          1.072265625,
+          1.08984375,
+          17.5
+        ],
+        "y": [
+          -0.173583984375,
+          1.0732421875,
+          0.289306640625,
+          -0.921875,
+          0.943359375,
+          0.398193359375,
+          -0.354736328125,
+          17.5,
+          0.2037353515625,
+          0.49853515625,
+          0.947265625,
+          0.400634765625,
+          0.3017578125,
+          0.376708984375,
+          -0.57373046875,
+          17.5,
+          -0.80322265625,
+          0.6875,
+          0.630859375,
+          -0.5341796875,
+          0.8505859375,
+          -0.267578125,
+          -0.71484375,
+          17.5
+        ],
+        "z": [
+          -0.256591796875,
+          -0.61962890625,
+          0.90625,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          -0.58203125,
+          0.29345703125,
+          0.1527099609375,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          -0.5439453125,
+          -0.2154541015625,
+          1.0498046875,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ]
+      },
+      "input_sha256": {
+        "x": "397bebf737fccb9ac001f78d91ec9d8d56da44f5e29d2fb6843b64853ad5d247",
+        "y": "8098be200ed74576c4793c8bbbc627642a7c3cf5a82846880bb731dc0e3222e8",
+        "z": "86927a2c62166bb99391ede856122b9b12d63d3d0c57ae57a518c64cd088736f"
+      },
+      "reference_sha256": {
+        "attention": "327e91bd4a527e9529617fa5614eef8c5cd3d3910209b73434e8afe2420b8c87",
+        "lse": "24ace74773472e43f94e1e7b7a9992f879a720d3c0c2ffe8856c71de165ac93a"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                1,
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "9f651cd168d54287afeecc7310b2704e2aaf3fb6ea0a09b2fe887cf5edfc256c"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                1,
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "9f651cd168d54287afeecc7310b2704e2aaf3fb6ea0a09b2fe887cf5edfc256c"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                1,
+                3
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                1
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "9f651cd168d54287afeecc7310b2704e2aaf3fb6ea0a09b2fe887cf5edfc256c"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-04",
+      "shape": [
+        [
+          2,
+          16
+        ],
+        [
+          2
+        ]
+      ],
+      "params": [
+        2,
+        64,
+        64,
+        16,
+        64,
+        72,
+        24,
+        0,
+        0,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 768,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 256,
+        "y": 9216,
+        "z": 3072
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            2,
+            16
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            2
+          ],
+          "byte_offset": 64,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.60009765625,
+          0.308837890625,
+          -0.053466796875,
+          -0.427978515625,
+          0.56884765625,
+          0.63330078125,
+          -0.78369140625,
+          0.10833740234375,
+          0.1856689453125,
+          -0.45556640625,
+          0.443603515625,
+          0.35009765625,
+          0.147705078125,
+          -0.129638671875,
+          0.31884765625,
+          0.135986328125,
+          -1.07421875,
+          0.18896484375,
+          0.020294189453125,
+          0.79296875,
+          1.07421875,
+          -0.06475830078125,
+          -0.509765625,
+          -0.73193359375
+        ],
+        "y": [
+          -0.12457275390625,
+          -0.7998046875,
+          0.89111328125,
+          -0.421630859375,
+          -0.76708984375,
+          -0.157470703125,
+          0.86181640625,
+          0.339111328125,
+          -0.83447265625,
+          0.58251953125,
+          -0.300537109375,
+          -0.27099609375,
+          0.943359375,
+          -0.35205078125,
+          0.424072265625,
+          -0.61328125,
+          -0.061004638671875,
+          0.162841796875,
+          -0.06280517578125,
+          -0.4453125,
+          -0.7294921875,
+          0.7578125,
+          -0.6552734375,
+          0.73046875
+        ],
+        "z": [
+          -0.383056640625,
+          -0.322021484375,
+          -0.0052642822265625,
+          0.8037109375,
+          -0.30419921875,
+          -0.98095703125,
+          -0.0256500244140625,
+          0.033782958984375,
+          -0.68603515625,
+          0.32666015625,
+          0.005947113037109375,
+          -0.7392578125,
+          -0.5673828125,
+          0.3681640625,
+          0.51171875,
+          -0.5771484375,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ]
+      },
+      "input_sha256": {
+        "x": "7e84604b485f32e1e60614ec920f88b157e39124b1d602b708aa638c0d2a21f1",
+        "y": "14c2a0b704083618a91f692c687a8b9a2f206d7598bd02b43e984988bf5995ba",
+        "z": "c7e767b90b58aa674b88936ae84290e47787bc5dbb01874a347977a473a4c7b4"
+      },
+      "reference_sha256": {
+        "attention": "1c1816d50417fe8e96a9fa23f2f5c40700341d8460ec09701c20e5a1cfc319a6",
+        "lse": "f7c9542b764665c1c5fc89643af049f43ead712da56c4d8b023abfb4bc061239"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                16
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "06bbb33d2c2862cb0f74291a3f9db61ce9670f7f5c71a7829807b63c286f6e41"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                16
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "06bbb33d2c2862cb0f74291a3f9db61ce9670f7f5c71a7829807b63c286f6e41"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                16
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "06bbb33d2c2862cb0f74291a3f9db61ce9670f7f5c71a7829807b63c286f6e41"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-05",
+      "shape": [
+        [
+          13,
+          47
+        ],
+        [
+          13
+        ]
+      ],
+      "params": [
+        13,
+        113,
+        63,
+        47,
+        72,
+        72,
+        56,
+        1,
+        17,
+        75
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 9984,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 1872,
+        "y": 16272,
+        "z": 12656
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            13,
+            47
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            13
+          ],
+          "byte_offset": 1224,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.97998046875,
+          0.67138671875,
+          0.435791015625,
+          -1.0224609375,
+          -0.08349609375,
+          -0.78466796875,
+          -0.2314453125,
+          0.61474609375,
+          0.83984375,
+          -1.0771484375,
+          -0.97705078125,
+          -0.82080078125,
+          -0.1131591796875,
+          1.0673828125,
+          -0.6240234375,
+          0.42333984375,
+          -0.7451171875,
+          -0.603515625,
+          0.138671875,
+          -0.07037353515625,
+          -0.271484375,
+          0.6376953125,
+          0.468994140625,
+          -0.331787109375
+        ],
+        "y": [
+          0.56689453125,
+          0.50146484375,
+          -0.7998046875,
+          0.66650390625,
+          0.0906982421875,
+          -0.15478515625,
+          -0.201171875,
+          -0.2205810546875,
+          0.51953125,
+          -0.98876953125,
+          -0.427490234375,
+          0.129150390625,
+          0.5205078125,
+          -0.8076171875,
+          -0.9833984375,
+          -0.286376953125,
+          0.11199951171875,
+          0.310791015625,
+          -0.041015625,
+          0.982421875,
+          0.487548828125,
+          -0.9140625,
+          0.4052734375,
+          -0.1964111328125
+        ],
+        "z": [
+          0.8173828125,
+          -0.84765625,
+          0.78955078125,
+          -0.398193359375,
+          1.0361328125,
+          0.251220703125,
+          0.95556640625,
+          0.36962890625,
+          0.9599609375,
+          0.29541015625,
+          -0.056854248046875,
+          0.1781005859375,
+          -1.0595703125,
+          0.42333984375,
+          0.5244140625,
+          -0.23095703125,
+          -1.02734375,
+          0.277099609375,
+          0.1444091796875,
+          0.0322265625,
+          0.7568359375,
+          0.444580078125,
+          -0.34619140625,
+          -0.7080078125
+        ]
+      },
+      "input_sha256": {
+        "x": "fa4791030a516965f88a87de4c8fae20267dedb7277ad765fe2e0e7a2518bd0a",
+        "y": "528a908eaf86f02776d1954f47a25164c7c862c5c746cd1d0378f0a90803ebe2",
+        "z": "01ce85b059e4434e8925ea73108d0ee5f52f6b7ee248bd43ce735ae4a5ad9939"
+      },
+      "reference_sha256": {
+        "attention": "2a3ce83cae22f61b5e8064a20ff5bc15264dde4a88542c8c4301153e7e2a4585",
+        "lse": "c6ba34986ef2bfe5ed20fb8e2b9adbe49c35db5a14159b682b319f5bdcaa0e4c"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                13,
+                47
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                13
+              ],
+              "passed": true,
+              "max_abs_error": 2.384185791015625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "d5aa8a23f5e8c88ac0bc443b8337ccbaaa58a9723443c5bb240acfff7bf8509d"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                13,
+                47
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                13
+              ],
+              "passed": true,
+              "max_abs_error": 2.384185791015625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "d5aa8a23f5e8c88ac0bc443b8337ccbaaa58a9723443c5bb240acfff7bf8509d"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                13,
+                47
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                13
+              ],
+              "passed": true,
+              "max_abs_error": 2.384185791015625e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "d5aa8a23f5e8c88ac0bc443b8337ccbaaa58a9723443c5bb240acfff7bf8509d"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-06",
+      "shape": [
+        [
+          7,
+          17
+        ],
+        [
+          7
+        ]
+      ],
+      "params": [
+        7,
+        15,
+        9,
+        17,
+        16,
+        16,
+        24,
+        1,
+        5,
+        5
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 1472,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 224,
+        "y": 480,
+        "z": 720
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            7,
+            17
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            7
+          ],
+          "byte_offset": 240,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.358642578125,
+          0.8271484375,
+          0.2208251953125,
+          -0.85400390625,
+          0.7412109375,
+          -0.5576171875,
+          0.464111328125,
+          0.08746337890625,
+          1.060546875,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          -0.861328125,
+          0.356689453125,
+          0.77978515625,
+          0.40380859375,
+          -0.68115234375,
+          -0.260986328125,
+          0.76611328125,
+          0.345947265625
+        ],
+        "y": [
+          -0.041107177734375,
+          -0.97705078125,
+          -0.50390625,
+          0.1011962890625,
+          -0.90185546875,
+          -0.95556640625,
+          1.029296875,
+          -0.447998046875,
+          0.18408203125,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          0.8515625,
+          0.140869140625,
+          0.90576171875,
+          0.2261962890625,
+          -0.55712890625,
+          -0.71923828125,
+          -0.8330078125,
+          0.63671875
+        ],
+        "z": [
+          -0.08599853515625,
+          0.2880859375,
+          0.98046875,
+          -0.29736328125,
+          0.1446533203125,
+          0.9755859375,
+          -0.1593017578125,
+          0.08209228515625,
+          0.5546875,
+          -0.64453125,
+          0.35693359375,
+          -0.378173828125,
+          -0.0447998046875,
+          -0.289306640625,
+          -0.392333984375,
+          -0.1517333984375,
+          -0.469482421875,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ]
+      },
+      "input_sha256": {
+        "x": "18d142c299ddccc28feba0793b7d25455e1c89e254cf288db338b48874e7385c",
+        "y": "441486dadb7f499ceb212f35d80ad0e22d86fdc59241541be236fce5f800e069",
+        "z": "4a08438ad43eac3c5f9f764b3485b49f29f00c2fc7f487aabd43afc37eae8a14"
+      },
+      "reference_sha256": {
+        "attention": "0fb3c1b629a227bffb678f9a03401e75a831341566e996c6b7f45f32c2f8678e",
+        "lse": "bd20426e700a35f2dd3548386647280bae3d0c60dff8e9577760f6aafc29e75a"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                7,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 1.1920928955078125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "36d98764ad7f49bf4e60d50ea5078f768a19a2f6b3024f8558515635ea562cc1"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                7,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 1.1920928955078125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "36d98764ad7f49bf4e60d50ea5078f768a19a2f6b3024f8558515635ea562cc1"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                7,
+                17
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 1.1920928955078125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "36d98764ad7f49bf4e60d50ea5078f768a19a2f6b3024f8558515635ea562cc1"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-07",
+      "shape": [
+        [
+          9,
+          33
+        ],
+        [
+          9
+        ]
+      ],
+      "params": [
+        9,
+        35,
+        31,
+        33,
+        40,
+        40,
+        40,
+        1,
+        1,
+        -12
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 3456,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 720,
+        "y": 2800,
+        "z": 2800
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            9,
+            33
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            9
+          ],
+          "byte_offset": 596,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.8701171875,
+          -0.83544921875,
+          -0.0440673828125,
+          0.60498046875,
+          0.57568359375,
+          -0.195556640625,
+          -0.31884765625,
+          -0.875,
+          -0.0836181640625,
+          -0.673828125,
+          0.67822265625,
+          -0.57177734375,
+          0.82275390625,
+          0.1395263671875,
+          -0.29541015625,
+          0.814453125,
+          -0.72705078125,
+          0.043609619140625,
+          0.193359375,
+          0.900390625,
+          -0.3017578125,
+          -0.810546875,
+          0.438232421875,
+          0.365478515625
+        ],
+        "y": [
+          0.796875,
+          0.623046875,
+          -0.416748046875,
+          0.284423828125,
+          -0.0106658935546875,
+          0.7236328125,
+          1.0859375,
+          0.1307373046875,
+          -0.370361328125,
+          0.87109375,
+          -0.73095703125,
+          -0.493896484375,
+          0.39453125,
+          -0.2890625,
+          -0.7041015625,
+          -0.4677734375,
+          0.9658203125,
+          0.90576171875,
+          0.15087890625,
+          0.7958984375,
+          -0.568359375,
+          -0.78173828125,
+          0.9267578125,
+          -1.0458984375
+        ],
+        "z": [
+          0.7548828125,
+          0.389404296875,
+          0.75537109375,
+          -0.64013671875,
+          -0.1990966796875,
+          0.9970703125,
+          -0.6103515625,
+          -0.51953125,
+          0.289794921875,
+          -0.36572265625,
+          0.58251953125,
+          0.7431640625,
+          -0.546875,
+          0.4677734375,
+          -1.0771484375,
+          0.310302734375,
+          0.366455078125,
+          -0.84814453125,
+          -0.1739501953125,
+          -0.1444091796875,
+          -0.289794921875,
+          1.0595703125,
+          0.7080078125,
+          0.68701171875
+        ]
+      },
+      "input_sha256": {
+        "x": "195111372c6e86a5b109b50d86cb68387e30a151bd16b4f92d1e8281bfa22dba",
+        "y": "bd58319bb324891e0d37455c27aa3debe13219672838645242b10621699f46ba",
+        "z": "f3ece95da0036712d4233347410489d6f5d473d4cb2530cc59c6c3aecf3fb131"
+      },
+      "reference_sha256": {
+        "attention": "b78603bc8db41fbd56206b39491ee7a2055fb42d54252de9ff068e3807beaced",
+        "lse": "5ed1e6841e0b487571dff3e27c5f62e4911e6312d2a9f5285c8fa0fe5cee3db8"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                9,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                9
+              ],
+              "passed": true,
+              "max_abs_error": "NaN",
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "348fd342ae3759759ab6ad05f724927939558f85aa94ac26894a47eca464712b"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                9,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                9
+              ],
+              "passed": true,
+              "max_abs_error": "NaN",
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "348fd342ae3759759ab6ad05f724927939558f85aa94ac26894a47eca464712b"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                9,
+                33
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                9
+              ],
+              "passed": true,
+              "max_abs_error": "NaN",
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "348fd342ae3759759ab6ad05f724927939558f85aa94ac26894a47eca464712b"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-08",
+      "shape": [
+        [
+          2,
+          65
+        ],
+        [
+          2
+        ]
+      ],
+      "params": [
+        2,
+        255,
+        80,
+        65,
+        88,
+        96,
+        72,
+        0,
+        0,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 3072,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 352,
+        "y": 48960,
+        "z": 36720
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            2,
+            65
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            2
+          ],
+          "byte_offset": 260,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.3583984375,
+          0.1466064453125,
+          0.331298828125,
+          -0.6025390625,
+          -0.89794921875,
+          0.771484375,
+          -0.12841796875,
+          -0.1673583984375,
+          0.351806640625,
+          -1.060546875,
+          -0.18603515625,
+          -0.05303955078125,
+          -0.29345703125,
+          -0.07373046875,
+          1.0595703125,
+          -0.58251953125,
+          0.2138671875,
+          0.143310546875,
+          -0.58740234375,
+          0.2100830078125,
+          -0.413330078125,
+          0.265625,
+          -0.452392578125,
+          1.068359375
+        ],
+        "y": [
+          -0.00021326541900634766,
+          0.3349609375,
+          -0.16943359375,
+          0.3994140625,
+          0.8037109375,
+          0.4140625,
+          -0.7900390625,
+          -0.88623046875,
+          0.611328125,
+          -0.35302734375,
+          -0.057861328125,
+          -0.7109375,
+          0.1845703125,
+          -0.64892578125,
+          0.0033893585205078125,
+          0.96630859375,
+          -0.57958984375,
+          -0.68310546875,
+          -1.015625,
+          0.76953125,
+          0.4384765625,
+          0.80126953125,
+          0.257080078125,
+          -0.55810546875
+        ],
+        "z": [
+          0.0711669921875,
+          0.72265625,
+          0.85498046875,
+          0.461181640625,
+          0.9375,
+          -0.568359375,
+          0.6337890625,
+          -0.61181640625,
+          1.009765625,
+          -0.8544921875,
+          -0.46728515625,
+          -0.951171875,
+          0.8046875,
+          -0.7880859375,
+          0.3154296875,
+          0.4599609375,
+          0.95654296875,
+          0.60205078125,
+          -0.319091796875,
+          0.298095703125,
+          -0.14013671875,
+          0.96484375,
+          1.0966796875,
+          -0.2008056640625
+        ]
+      },
+      "input_sha256": {
+        "x": "007058c0b2d272d0500a8f2e4574dd061fdcf20aa0d8a1d9adcc2368701ca09f",
+        "y": "875f2beac1e3e8c19037be63d4f5ff8955296bac19d5ab35aadd5dec24d55155",
+        "z": "b88e60719df69f521eba24db6b21be62ef20d50251c23ab954b4e60cef57fe50"
+      },
+      "reference_sha256": {
+        "attention": "3837bc199a910b7dc730eac83608c7a6812f67449d8d6648bb8a111f6ea4a2eb",
+        "lse": "b5288d0cc44b4b666aa11f6187c25023ab7d555504cded37d0d43849bbdd9ebc"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "db8166b31a814ef9133144f77647f00fba9ebb866d92eb6351b5fd7ba3e26966"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "db8166b31a814ef9133144f77647f00fba9ebb866d92eb6351b5fd7ba3e26966"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                65
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "db8166b31a814ef9133144f77647f00fba9ebb866d92eb6351b5fd7ba3e26966"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-09",
+      "shape": [
+        [
+          5,
+          7
+        ],
+        [
+          5
+        ]
+      ],
+      "params": [
+        5,
+        48,
+        17,
+        7,
+        24,
+        24,
+        8,
+        0,
+        0,
+        0
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 1920,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 240,
+        "y": 2304,
+        "z": 768
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            5,
+            7
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            5
+          ],
+          "byte_offset": 72,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          0.583984375,
+          0.22900390625,
+          -0.72802734375,
+          -0.48779296875,
+          -0.62841796875,
+          0.2056884765625,
+          -0.31103515625,
+          -0.7998046875,
+          0.39013671875,
+          0.4296875,
+          0.84228515625,
+          -0.986328125,
+          0.390625,
+          -0.27978515625,
+          0.64794921875,
+          -0.6884765625,
+          0.7021484375,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ],
+        "y": [
+          -0.040008544921875,
+          0.0096588134765625,
+          0.58984375,
+          -0.1485595703125,
+          -0.95263671875,
+          -0.1915283203125,
+          -0.07440185546875,
+          1.0947265625,
+          0.11761474609375,
+          0.63671875,
+          0.293701171875,
+          -0.7236328125,
+          -0.0189056396484375,
+          0.417724609375,
+          -0.01320648193359375,
+          0.3271484375,
+          -0.6904296875,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5,
+          17.5
+        ],
+        "z": [
+          0.12103271484375,
+          -0.11602783203125,
+          0.052764892578125,
+          0.8349609375,
+          -0.343505859375,
+          0.77197265625,
+          -0.48876953125,
+          17.5,
+          -0.7763671875,
+          -0.61865234375,
+          -0.390869140625,
+          0.84619140625,
+          -0.78125,
+          -0.99658203125,
+          -1.0947265625,
+          17.5,
+          -0.9736328125,
+          0.048370361328125,
+          0.64892578125,
+          0.056182861328125,
+          0.29443359375,
+          -0.85400390625,
+          -0.61572265625,
+          17.5
+        ]
+      },
+      "input_sha256": {
+        "x": "2033be71556126267763abe2803f53dc7d4636599cccdb8b3c40dc1ffa89051d",
+        "y": "f802515da98b0f5b7f6f0ca2f271eea0a76fd5e5724e9bdc8baa4571447b16b7",
+        "z": "59e3c841628b52b7837bb8ac214c6156647547b05f173e478b4dec5140e580b6"
+      },
+      "reference_sha256": {
+        "attention": "f3afb5a1d01e542303f51c854a5a0b4dcc6209e370caaa26c93be3a138e7a475",
+        "lse": "34b0ba5bc2b5baa1d23fe9adecb005681cd3b90c065d6e2b10ae211ea01202ee"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                5,
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "39b71b39d07b4ed7d7e962bac9be601ad3a9660b3910a30518c9d8bb7926a5b7"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                5,
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "39b71b39d07b4ed7d7e962bac9be601ad3a9660b3910a30518c9d8bb7926a5b7"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                5,
+                7
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                5
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "39b71b39d07b4ed7d7e962bac9be601ad3a9660b3910a30518c9d8bb7926a5b7"
+        }
+      ]
+    },
+    {
+      "test_id": "heldout-10",
+      "shape": [
+        [
+          2,
+          31
+        ],
+        [
+          2
+        ]
+      ],
+      "params": [
+        2,
+        131,
+        48,
+        31,
+        56,
+        56,
+        32,
+        1,
+        0,
+        129
+      ],
+      "workspace_offset": 0,
+      "workspace_bytes": 1920,
+      "workspace_poison": 255,
+      "physical_input_bytes": {
+        "x": 224,
+        "y": 14672,
+        "z": 8384
+      },
+      "tensor_dtypes": {
+        "x": "torch.float16",
+        "y": "torch.float16",
+        "z": "torch.float16"
+      },
+      "output_layout": [
+        {
+          "name": "attention",
+          "dtype": "float16",
+          "shape": [
+            2,
+            31
+          ],
+          "byte_offset": 0,
+          "tolerance": {
+            "atol": 0.001,
+            "rtol": 0.002
+          }
+        },
+        {
+          "name": "lse",
+          "dtype": "float32",
+          "shape": [
+            2
+          ],
+          "byte_offset": 124,
+          "tolerance": {
+            "atol": 0.0002,
+            "rtol": 0.0001
+          }
+        }
+      ],
+      "input_preview": {
+        "x": [
+          -0.390380859375,
+          0.25390625,
+          -0.56689453125,
+          0.7041015625,
+          0.95068359375,
+          1.0849609375,
+          0.55908203125,
+          -1.0703125,
+          -0.3720703125,
+          0.066162109375,
+          0.6064453125,
+          -0.8037109375,
+          -0.88134765625,
+          -0.1505126953125,
+          0.287353515625,
+          0.6904296875,
+          0.34375,
+          -0.346923828125,
+          0.217041015625,
+          0.40283203125,
+          -0.134765625,
+          0.493896484375,
+          0.71630859375,
+          -1.015625
+        ],
+        "y": [
+          0.904296875,
+          0.33447265625,
+          0.64697265625,
+          0.118896484375,
+          0.97705078125,
+          -0.79541015625,
+          0.62890625,
+          0.12481689453125,
+          0.472900390625,
+          -0.0704345703125,
+          -0.0665283203125,
+          -0.375732421875,
+          1.056640625,
+          0.3515625,
+          0.61083984375,
+          -0.6953125,
+          -0.75048828125,
+          0.216796875,
+          0.95166015625,
+          1.0927734375,
+          -0.8916015625,
+          0.7109375,
+          -1.083984375,
+          0.2108154296875
+        ],
+        "z": [
+          0.693359375,
+          0.40478515625,
+          -0.4873046875,
+          -0.3447265625,
+          -0.95458984375,
+          0.7314453125,
+          0.5703125,
+          -0.74072265625,
+          -1.0380859375,
+          0.3017578125,
+          -0.289794921875,
+          0.294921875,
+          -0.38134765625,
+          -0.84521484375,
+          -0.279052734375,
+          -0.60107421875,
+          -1.0419921875,
+          0.81982421875,
+          0.55078125,
+          0.95166015625,
+          0.70166015625,
+          0.362548828125,
+          0.2061767578125,
+          1.0595703125
+        ]
+      },
+      "input_sha256": {
+        "x": "d994661a09222e3ff9ed8f12402db13ba42af018e9b50400256fbf706c193ddb",
+        "y": "a13785c0f4058efe601ec9406aca857a58232c6ed37c5dc6c842a42169387c58",
+        "z": "34768216518394626141162140a00d31439902f757f23ee154bc321534f7b139"
+      },
+      "reference_sha256": {
+        "attention": "2dd256fd844a7fb86dec002573ec07f673bb36fcf41971a2c4c11cf7961903d2",
+        "lse": "2c253002a5528b141a84e3d7450af5013e50734e5f0de976428d0f942363e5bd"
+      },
+      "passed": true,
+      "stable": true,
+      "trials": [
+        {
+          "repeat": 1,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "16ac6df7f4129ff966a453aae421be686caeeacd40c563007d0b37b18f52d522"
+        },
+        {
+          "repeat": 2,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "16ac6df7f4129ff966a453aae421be686caeeacd40c563007d0b37b18f52d522"
+        },
+        {
+          "repeat": 3,
+          "passed": true,
+          "checks": {
+            "exact_output": true,
+            "output_guards": true,
+            "inputs_unchanged": true,
+            "workspace_guards": true
+          },
+          "mismatch_count": 0,
+          "first_mismatches": [],
+          "outputs": [
+            {
+              "name": "attention",
+              "dtype": "float16",
+              "shape": [
+                2,
+                31
+              ],
+              "passed": true,
+              "max_abs_error": 0.0,
+              "comparison_tolerance": {
+                "atol": 0.001,
+                "rtol": 0.002
+              }
+            },
+            {
+              "name": "lse",
+              "dtype": "float32",
+              "shape": [
+                2
+              ],
+              "passed": true,
+              "max_abs_error": 4.76837158203125e-07,
+              "comparison_tolerance": {
+                "atol": 0.0002,
+                "rtol": 0.0001
+              }
+            }
+          ],
+          "output_sha256": "16ac6df7f4129ff966a453aae421be686caeeacd40c563007d0b37b18f52d522"
+        }
+      ]
+    }
+  ],
+  "status": "executed"
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "ch001",
+  "source_sha256": "f78d9a9e626f8b6c7964c6f46129beb9d17bbe8aae499f28fcf69b55ae45d4e0",
+  "source_path": "sources/nonselected/self_review/GPT-oss-20B-2413ee24/ch001/proposal-1/candidate-1.hip",
+  "uid": "self_review/GPT-oss-20B-2413ee24/ch001/proposal-1/candidate-1",
+  "outcome": "compile_error",
+  "gpu": 4,
+  "phase": "nonselected",
+  "report_sha256": "5ba2afbb70bee3854de99447c58e7c7ac9a43005a987d8b5949310b588594e62",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "amd052",
+  "source_sha256": "dd9a90a23be5af479df2504cf5497b085612837bf04ba5f471304da7e712517a",
+  "source_path": "sources/nonselected/self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1.hip",
+  "uid": "self_review/gemini-3-8-flash-319034f3/amd052/proposal-1/candidate-1",
+  "outcome": "compile_error",
+  "gpu": 6,
+  "phase": "nonselected",
+  "report_sha256": "6c3a2a67954bdf4fd8bd1ef47d3e7ce637a92c6b16b308afc77ae4186c6cedd4",
+  "frozen_commit": "138a30dd672f4251f153e02c3126c1875e8c2f8e"
+}

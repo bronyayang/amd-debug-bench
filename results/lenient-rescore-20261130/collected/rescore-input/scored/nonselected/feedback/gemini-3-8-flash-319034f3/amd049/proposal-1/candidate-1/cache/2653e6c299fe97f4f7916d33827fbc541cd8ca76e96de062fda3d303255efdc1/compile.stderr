@@ -1,0 +1,26 @@
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip:38:29: error: expected '}'
+   38 |             if (k < end_k) {
+      |                             ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip:38:28: note: to match this '{'
+   38 |             if (k < end_k) {
+      |                            ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip:38:29: error: expected '}'
+   38 |             if (k < end_k) {
+      |                             ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip:36:59: note: to match this '{'
+   36 |         for (int inner = 0; inner < plan.tile_k; ++inner) {
+      |                                                           ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip:38:29: error: expected '}'
+   38 |             if (k < end_k) {
+      |                             ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip:35:46: note: to match this '{'
+   35 |     for (int step = 0; step < steps; ++step) {
+      |                                              ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip:38:29: error: expected '}'
+   38 |             if (k < end_k) {
+      |                             ^
+/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip:22:64: note: to match this '{'
+   22 |                                   GemmPlan plan, double alpha) {
+      |                                                                ^
+4 errors generated when compiling for gfx90a.
+failed to execute:/opt/rocm-7.2.0/lib/llvm/bin/clang++  --offload-arch=gfx90a --driver-mode=g++ --hip-link  -O2 -std=c++17 -shared -fPIC -DBENCH_ROW_WIDTH=0 -x hip /workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.hip -o "/workspace/rescore-input/scored/nonselected/feedback/gemini-3-8-flash-319034f3/amd049/proposal-1/candidate-1/cache/2653e6c299fe97f4f7916d33827fbc541cd8ca76e96de062fda3d303255efdc1/kernel.so"
