@@ -18,6 +18,9 @@ measures all **1,891 successful episodes** (1,690 distinct sources) against
 their working implementations. All 16,373 configuration comparisons pass the
 timing checks. Ninety repairs are over 10% slower and nine exceed 2× latency;
 the original inputs and functional scores are unchanged.
+The [absolute latency summaries](results/performance-mi250-20261129/analysis/absolute/README.md)
+also give working and repaired GPU operation times in milliseconds, using
+the same task and configuration weighting as the ratios.
 
 **Completed lenient-extraction rescore (November 30):** rescoring saved responses
 on MI250 recovered passing kernels from 89 of 131 multiple-block submissions

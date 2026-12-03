@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "configurations": 16373,
+  "sources": 1690,
+  "episodes": 1891,
+  "ratio_cells_verified": 28,
+  "common_ratio_cells_verified": 28,
+  "input_sha256": {
+    "analysis/episodes.csv": "c1a57a5d6428ce72a93788195e300cd25cd5f7993b56660a9dcaa1b07bd3f9ba",
+    "analysis/configurations.csv": "3ff6c4328daf8bb91e3b6f276de4e1f114ef2fe1e7bd8583c0d4511b6363b8ea",
+    "analysis/unique-sources.csv": "2e481734918bbac2b93efd7cc0039aa65025c9a7a2f1a5a09bcec84b09283271",
+    "analysis/metrics.json": "18ab07aba83727d49ab9f0253f2fc07c4e44da0ef44ec737dd776bba854d1948"
+  },
+  "pooled": {
+    "episodes": 1891,
+    "working_ms": 0.0034915294977392814,
+    "repair_ms": 0.0034568353746301296,
+    "ratio": 0.9900633452669909
+  },
+  "new_model_calls": 0,
+  "new_gpu_runs": 0
+}

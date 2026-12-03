@@ -1,0 +1,35 @@
+% Derived from by_model_policy.csv produced by python3 -m performance.absolute.
+\begin{table}[!ht]
+\centering
+\small
+\caption{Absolute GPU latency by deployment and policy. Entries are geometric
+mean milliseconds; Working and Repair use the same successful tasks within
+each cell, with task counts as in Table~\ref{tab:latency}.}
+\label{tab:latency-absolute}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Deployment & Source & No report & One response & Self-review & Feedback \\
+\midrule
+Sonnet 5.5 & Working & 0.00380 & 0.00384 & 0.00380 & 0.00380 \\
+ & Repair & 0.00371 & 0.00384 & 0.00373 & 0.00364 \\
+\addlinespace
+GPT-5.5 & Working & 0.00384 & 0.00380 & 0.00371 & 0.00380 \\
+ & Repair & 0.00390 & 0.00375 & 0.00374 & 0.00374 \\
+\addlinespace
+Kimi K3.1 Pro & Working & 0.00376 & 0.00380 & 0.00380 & 0.00380 \\
+ & Repair & 0.00381 & 0.00384 & 0.00380 & 0.00382 \\
+\addlinespace
+GPT-oss-20B & Working & 0.00309 & 0.00340 & 0.00345 & 0.00350 \\
+ & Repair & 0.00310 & 0.00347 & 0.00352 & 0.00358 \\
+\addlinespace
+Gemini 3.8 Flash & Working & 0.00225 & 0.00269 & 0.00330 & 0.00355 \\
+ & Repair & 0.00218 & 0.00253 & 0.00310 & 0.00336 \\
+\addlinespace
+DeepSeek V4 Pro & Working & 0.00293 & 0.00295 & 0.00335 & 0.00375 \\
+ & Repair & 0.00289 & 0.00290 & 0.00334 & 0.00372 \\
+\addlinespace
+Haiku 4.5 & Working & 0.00295 & 0.00253 & 0.00351 & 0.00311 \\
+ & Repair & 0.00292 & 0.00249 & 0.00347 & 0.00304 \\
+\bottomrule
+\end{tabular*}
+\end{table}

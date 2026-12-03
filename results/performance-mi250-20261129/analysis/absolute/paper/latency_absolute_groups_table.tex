@@ -1,0 +1,20 @@
+% Derived from by_group.csv produced by python3 -m performance.absolute.
+\begin{table}[!ht]
+\centering
+\small
+\caption{Absolute GPU latency by implementation group. Working and Repair
+are geometric means over successful selected episodes. Milliseconds are
+rounded to five decimal places; ratios use unrounded values.}
+\label{tab:latency-absolute-groups}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Group & Episodes & Working (ms) & Repair (ms) & Repair/working \\
+\midrule
+Compact & 1205 & 0.00170 & 0.00171 & 1.007 \\
+Operator & 518 & 0.01248 & 0.01161 & 0.931 \\
+Pipeline & 168 & 0.01183 & 0.01258 & 1.063 \\
+\midrule
+All & 1891 & 0.00349 & 0.00346 & 0.990 \\
+\bottomrule
+\end{tabular*}
+\end{table}
